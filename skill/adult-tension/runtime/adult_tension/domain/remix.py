@@ -16,6 +16,155 @@ from . import worldpack as WP
 AUDIENCES = ("male", "female", "any")
 REMIX_MODES = ("same_era", "liminal_mansion")
 
+THEME_CATALOG = (
+    {
+        "id": "chaebol_workplace",
+        "title": "现代豪门与高压职场",
+        "summary": "摩天顶层、游艇专机与千亿控股权交割，在上下级博弈与贴身筹码间寸寸越界。",
+    },
+    {
+        "id": "xianmen_cultivation",
+        "title": "东方仙门与双修秘境",
+        "summary": "云海仙门、寒潭洞府与秘境双修，清冷道心在炉鼎契约与心魔暗涌中破戒失守。",
+    },
+    {
+        "id": "folk_occult",
+        "title": "中式民俗与深宅诡事",
+        "summary": "深山宗祠、苗疆蛊坛与雨夜古庙，旧俗红烛与封山迷雾里藏着不可外道的禁忌。",
+    },
+    {
+        "id": "taboo_undercurrent",
+        "title": "屋檐背德与白日暗流",
+        "summary": "深宅回廊、隔墙衣帽间与白日公堂，体面分寸之下涌动着隐秘背德与危险试探。",
+    },
+    {
+        "id": "loop_hypnosis",
+        "title": "时间循环与失神催眠",
+        "summary": "零点回档列车、沉香催眠室与规则公馆，在记忆错位、深睡失神与法则强制中沉沦。",
+    },
+    {
+        "id": "ancient_court",
+        "title": "古风宫闱与朝堂诏狱",
+        "summary": "紫禁深宫、诏狱暗室与边塞孤城，凤印密匣与私印交易牵动朝堂生杀与贴身拉扯。",
+    },
+    {
+        "id": "republic_noir",
+        "title": "民国乱世与租界风月",
+        "summary": "十里洋场、铁甲专列与霞飞路暗房，旗袍暗扣与乱世底片锁住风月和性命。",
+    },
+    {
+        "id": "western_gothic",
+        "title": "西幻圣堂与暗夜公国",
+        "summary": "哥特圣堂、黑石地牢与夜族公国，禁欲誓言在审判铁枷、血契与魅魔试炼下崩解。",
+    },
+    {
+        "id": "tokyo_onsen",
+        "title": "东京银座与神社私汤",
+        "summary": "东京町屋、京都古社与封山秘汤，榻榻米薄墙与氤氲水汽里尽是欲拒还迎的暧昧。",
+    },
+    {
+        "id": "scifi_bunker",
+        "title": "赛博霓虹与绝境孤舱",
+        "summary": "赛博霓虹暗堡、深空检疫站与万米潜舱，离线封控与气密门后只剩赤裸利害。",
+    },
+    {
+        "id": "stage_salon",
+        "title": "舞台艺术与私人沙龙",
+        "summary": "金色大厅、江南水榭与漫展后台，聚光灯外的一墙之隔正上演失态与私密交易。",
+    },
+    {
+        "id": "velvet_training",
+        "title": "花舫俱乐部与调教养成",
+        "summary": "秦淮画舫、银座天鹅绒俱乐部与暗室绳结，名册花冠与贴身训诫步步收紧防线。",
+    },
+)
+THEME_IDS = tuple(item["id"] for item in THEME_CATALOG)
+THEME_BY_ID = {item["id"]: item for item in THEME_CATALOG}
+
+_CONTEMPORARY_ERA_MARKERS = ("当代", "现代", "198", "199", "200", "千禧", "九十年代", "八十年代")
+_XIANMEN_HEAD_MARKERS = (
+    "仙尊", "仙门", "仙宗", "仙山", "仙侠", "玄门", "剑宗", "剑仙",
+    "合欢宗", "双修", "瑶池", "锁妖塔", "仙阙", "仙坊", "灵气复苏",
+)
+_SCIFI_HEAD_MARKERS = (
+    "近未来", "远未来", "赛博", "末世", "核冬", "灾后", "废土",
+    "量子物理", "轨道电梯", "深海万米", "跨海沉管", "极地超算", "强磁实验室",
+)
+_WESTERN_ERA_MARKERS = (
+    "哥特", "教廷", "圣堂", "大圣堂", "修道院", "小修女", "裁判所",
+    "古堡", "凡尔赛", "维多利亚", "喀尔巴阡", "巴黎大歌剧院", "巴黎大音乐厅",
+    "雪封行宫长皇女", "雪线圣女",
+)
+_JP_HEAD_MARKERS = (
+    "东京", "银座", "京都", "箱根", "伊豆", "横滨", "关东",
+    "幕末", "明治", "大正", "昭和", "日本", "平安末期", "秘汤", "风吕屋",
+)
+_REPUBLIC_HEAD_MARKERS = ("民国", "法租界", "租界", "1928年", "1930年代", "1940年", "1941年", "通商口岸")
+_ANCIENT_CN_HEAD_MARKERS = (
+    "大明", "明末", "盛唐", "唐末", "开元", "贞观", "天宝", "天启",
+    "宣统", "大雍", "紫禁", "长安", "秦淮", "大理寺", "诏狱", "玉门关",
+    "怀远坊", "西域大漠", "南疆旧历", "河湾水乡",
+)
+_CHAEBOL_HEAD_MARKERS = (
+    "财阀", "财团", "豪门", "女总裁", "女董事长", "女社长", "理事长", "女会长",
+    "女合伙人", "中环投行", "港交所", "私人游艇", "防暴游艇", "公务机", "拍卖行",
+    "秋拍", "矿洞里的鉴定师", "马术庄园", "头等舱", "超五星酒店", "港口夜班",
+    "报社", "停刊号", "便利店", "三甲", "孤岛疗养院", "老温泉疗养院", "司法鉴定",
+    "女刑警", "女警官", "女缉私", "压载舱", "散货轮", "LNG船", "机车改装",
+    "万人大礼堂", "藏书楼", "古籍馆", "老图书厅", "千年古书院", "莫高窟",
+    "击剑", "武道馆", "网球", "沙排", "花泳", "甜品主厨", "围棋", "跌打医馆",
+    "火箭", "风洞", "水坝", "地热田", "矿坑", "露天煤矿", "钻井平台", "加氢塔",
+    "悬挂单轨", "专列女上司", "雪国线", "重载蒸汽", "网吧包厢", "公海邮轮",
+    "银座地下政商俱乐部", "警视厅", "旧书肆", "睡眠医学中心", "顶楼私人诊所",
+)
+_CHAEBOL_NEAR_MODERN_ALLOW = frozenset((
+    "arms_dealer_heiress_yacht_standoff",
+    "forensic_pathologist_autopsy_isolation",
+    "frozen_border_river_contraband_hold",
+))
+_FOLK_BLOB_MARKERS = (
+    "冥婚", "红轿", "河神娘娘", "苗疆", "蛊坛", "百蛊", "鬼市", "狐面",
+    "灯会小镇", "摸金", "皇陵地宫", "流沙殿", "采参", "苏绣娘", "守陵村",
+    "剑巫女", "古刹借宿", "晒画", "文渊藏书楼",
+)
+_TABOO_HEAD_MARKERS = (
+    "继母", "长嫂", "妻妹", "人妻", "主妇", "名门媳", "少夫人", "未亡人",
+    "新寡", "俏寡妇", "俏贵妇", "华族妻", "假面蜜月", "俏青梅", "退租夜的室友",
+    "老街坊", "经筵屏风", "辩护席裙下", "新闻直播台", "豪门兄弟",
+)
+_LOOP_HEAD_MARKERS = (
+    "催眠", "心理诊所", "心理师", "心理沙龙", "睡眠医学", "深睡监测",
+    "零点回档", "回档列车", "定格十二分钟", "timestop", "规则公馆",
+    "无限流", "试炼圣所", "欲望回廊", "神经诊所",
+)
+_ANCIENT_COURT_BLOB_MARKERS = (
+    "诏狱", "镇抚使", "大理寺", "提刑", "女仵作", "紫禁", "冷宫", "废后",
+    "文华殿", "经筵", "摘星楼", "漏刻女官", "和亲公主", "玉门关", "怀远坊",
+    "女刺客", "秦淮", "风雪古刹",
+)
+_WESTERN_HEAD_MARKERS = (
+    "圣堂", "大圣堂", "修道院", "小修女", "审判官", "女审判长", "裁判所",
+    "雪线圣女", "堕纹的圣女", "女祭司", "女牧师", "女骑士", "骑士长", "重甲统领",
+    "铁骑", "精灵", "魅魔", "魔王", "魔皇女", "魔族", "魔军", "迷宫",
+    "深渊九十九层", "冒险者公会", "魔导", "炼金", "占星", "黑曜石庄园",
+    "暗夜大公", "血族", "古堡", "恶千金", "公爵千金", "公爵夫人", "凡尔赛",
+    "长皇女", "政变雪夜的皇女", "发条马戏", "蒸汽浴场", "浮空战舰", "蒸汽装甲", "弑神",
+)
+_SCIFI_BUNKER_EXTRA_HEAD = ("通信暗堡", "核发射井", "野战医院", "防线十四号", "极地特快", "联运快车")
+_STAGE_SALON_HEAD_MARKERS = (
+    "金色大厅", "大提琴", "女指挥", "钢琴千金", "音乐厅", "歌剧院", "首席舞姬",
+    "唱诗班", "昆曲", "评弹", "洛神", "点茶", "汉服模特", "梳头师",
+    "女影后", "女明星", "女团C位", "电台主持", "女主播", "虚拟主播", "中之人",
+    "声优", "Coser", "漫展", "舞见", "女画师", "涂装师", "仙女画师",
+    "周边店", "艺术季", "宋画特展", "设计师首秀", "高定车模", "发条马戏",
+)
+_VELVET_TRAINING_BLOB_MARKERS = (
+    "画舫", "花魁", "琵琶女行首", "妈妈桑", "训诫录", "天鹅绒俱乐部", "地下总会",
+    "名册除名", "绳艺教室", "三楼暗室的绳结", "女仆咖啡", "递辞呈的女仆长",
+    "掌权的冷艳女管家", "蒸汽浴场", "微醺的艺伎", "项圈越权", "镀金手铐",
+    "火刑颈圈", "名宠水疗", "暗拍名录",
+)
+
 _FEMALE_ORIENTED_MARKERS = (
     "男主",
     "指挥使",
@@ -187,19 +336,154 @@ def infer_world_audience(pack_or_index_entry, store=None):
     return "any"
 
 
-def sample_worlds_for_audience(worlds, audience="any", count=5, exclude_ids=(), seed=None, store=None):
-    """Sample `count` diverse, non-repeating worlds across eras and regions for `audience`.
+def _theme_hint():
+    return "可选题材：" + "、".join("%s（%s）" % (t["id"], t["title"]) for t in THEME_CATALOG)
 
-    - `audience == 'male'`: excludes `'female'` (male-lead) packs.
-    - `audience == 'female'`: prioritizes `'female'` (male-lead) packs first, then `'any'` packs.
-    - `audience == 'any'`: draws across the full pool.
-    """
-    if audience not in AUDIENCES:
+
+def validate_theme_id(theme, path="$.theme"):
+    """Validate `theme` against `THEME_CATALOG`, raising INVALID_INPUT with full hint on unknown ID."""
+    if theme is None:
+        return None
+    if not isinstance(theme, str) or theme not in THEME_BY_ID:
         raise AppError(
             INVALID_INPUT,
-            "未知受众分池：%r" % (audience,),
-            [detail("$.audience", "受众分池无效：%r" % (audience,), "可选：male、female、any", INVALID_INPUT)],
+            "未知题材大类：%s" % (theme,),
+            [detail(path, "未知题材 ID：%s" % (theme,), _theme_hint(), INVALID_INPUT)],
         )
+    return theme
+
+
+def classify_world_themes(pack_or_entry, store=None):
+    """Classify a world pack or index entry into >= 1 theme IDs from `THEME_CATALOG` (0 orphans)."""
+    if not isinstance(pack_or_entry, dict):
+        return ["chaebol_workplace"]
+    explicit = pack_or_entry.get("themes")
+    if isinstance(explicit, (list, tuple)):
+        valid_explicit = [t for t in explicit if t in THEME_BY_ID]
+        if valid_explicit:
+            return list(dict.fromkeys(valid_explicit))
+
+    entry = pack_or_entry
+    if store is not None and not (entry.get("title") or entry.get("summary") or entry.get("premise")):
+        wid = entry.get("id")
+        if isinstance(wid, str) and wid:
+            try:
+                raw = store.world_raw(wid)
+                if isinstance(raw, dict):
+                    entry = raw
+            except AppError:
+                pass
+
+    wid = str(entry.get("id") or "")
+    title = str(entry.get("title") or "")
+    era = str(entry.get("era") or "")
+    region = str(entry.get("region") or "")
+    summary = str(entry.get("summary") or "")
+    premise = str(entry.get("premise") or "")
+    head = " | ".join((wid, title, era, region))
+    blob = " | ".join((wid, title, era, region, summary, premise))
+    tags = set(entry.get("content_tags") or ())
+    eb = _era_bucket(era)
+
+    is_contemporary_era = any(k in era for k in _CONTEMPORARY_ERA_MARKERS)
+    is_xianmen = any(k in head for k in _XIANMEN_HEAD_MARKERS)
+    is_scifi_era = (
+        (eb == "scifi" and "魔导" not in era and "奇幻" not in era)
+        or any(k in head for k in _SCIFI_HEAD_MARKERS)
+    )
+    is_western_era = (
+        not is_contemporary_era
+        and not is_xianmen
+        and not is_scifi_era
+        and (
+            (eb == "fantasy" and "东方奇幻" not in era)
+            or any(k in (era + " | " + title + " | " + wid) for k in _WESTERN_ERA_MARKERS)
+        )
+    )
+    is_jp = (
+        not is_scifi_era
+        and not is_western_era
+        and any(k in head for k in _JP_HEAD_MARKERS)
+    )
+    is_republic = (
+        not is_contemporary_era
+        and not is_scifi_era
+        and not is_western_era
+        and eb != "fantasy"
+        and any(k in head for k in _REPUBLIC_HEAD_MARKERS)
+    )
+    is_ancient_cn = (
+        not is_xianmen
+        and not is_jp
+        and not is_western_era
+        and not is_contemporary_era
+        and any(k in head for k in _ANCIENT_CN_HEAD_MARKERS)
+    )
+
+    matched = []
+    if (
+        not is_xianmen
+        and not is_ancient_cn
+        and not is_republic
+        and not is_western_era
+        and (not is_scifi_era or wid in _CHAEBOL_NEAR_MODERN_ALLOW)
+        and any(k in head for k in _CHAEBOL_HEAD_MARKERS)
+    ):
+        matched.append("chaebol_workplace")
+    if is_xianmen:
+        matched.append("xianmen_cultivation")
+    if not is_jp and not is_western_era and not is_scifi_era and any(k in blob for k in _FOLK_BLOB_MARKERS):
+        matched.append("folk_occult")
+    if "infidelity" in tags or any(k in head for k in _TABOO_HEAD_MARKERS):
+        matched.append("taboo_undercurrent")
+    if any(k in head for k in _LOOP_HEAD_MARKERS):
+        matched.append("loop_hypnosis")
+    if is_ancient_cn and any(k in blob for k in _ANCIENT_COURT_BLOB_MARKERS):
+        matched.append("ancient_court")
+    if is_republic:
+        matched.append("republic_noir")
+    if is_western_era and not any(k in head for k in ("巴黎大歌剧院", "巴黎大音乐厅")):
+        matched.append("western_gothic")
+    elif (
+        not is_xianmen
+        and not is_ancient_cn
+        and not is_jp
+        and not is_republic
+        and not is_contemporary_era
+        and any(k in head for k in _WESTERN_HEAD_MARKERS)
+    ):
+        matched.append("western_gothic")
+    if is_jp:
+        matched.append("tokyo_onsen")
+    if (
+        (is_scifi_era and not is_xianmen and wid not in _CHAEBOL_NEAR_MODERN_ALLOW)
+        or any(k in head for k in _SCIFI_BUNKER_EXTRA_HEAD)
+    ):
+        matched.append("scifi_bunker")
+    if eb != "fantasy" and not is_ancient_cn and any(k in head for k in _STAGE_SALON_HEAD_MARKERS):
+        matched.append("stage_salon")
+    if any(k in blob for k in _VELVET_TRAINING_BLOB_MARKERS):
+        matched.append("velvet_training")
+
+    if matched:
+        return matched
+
+    # Deterministic fallback for minimal synthetic/custom entries so no world is ever an orphan.
+    eb = _era_bucket(era + " " + region)
+    if eb == "scifi":
+        return ["scifi_bunker"]
+    if eb == "fantasy":
+        return ["western_gothic"]
+    if eb == "modern_hist":
+        return ["republic_noir"]
+    if eb == "ancient":
+        if any(k in (era + region + title) for k in ("仙", "玄", "灵", "道")):
+            return ["xianmen_cultivation"]
+        return ["ancient_court"]
+    return ["chaebol_workplace"]
+
+
+def _extract_world_items(worlds, store=None):
     if not isinstance(worlds, (list, tuple, set, dict)) and hasattr(worlds, "index") and callable(worlds.index):
         if store is None:
             store = worlds
@@ -209,34 +493,149 @@ def sample_worlds_for_audience(worlds, audience="any", count=5, exclude_ids=(), 
         items = list(worlds["worlds"])
     else:
         items = list(worlds or [])
-
-    if count <= 0 or not items:
-        return []
-
-    excluded = set(exclude_ids or ())
-    annotated = []
+    valid = []
     for entry in items:
         if not isinstance(entry, dict):
             continue
-        wid = entry.get("id")
-        if not wid or wid in excluded:
+        if not entry.get("id"):
             continue
         if entry.get("status") not in (None, "released", "draft", "review"):
             continue
-        aud = infer_world_audience(entry, store=store)
-        annotated.append((aud, entry))
+        valid.append(entry)
+    return valid, store
+
+
+def sample_themes_for_audience(worlds, audience="any", count=5, exclude_themes=(), seed=None, store=None):
+    """Sample up to `count` non-empty theme categories for `audience`, with automatic wrap-around."""
+    if audience not in AUDIENCES:
+        raise AppError(
+            INVALID_INPUT,
+            "未知受众分池：%r" % (audience,),
+            [detail("$.audience", "受众分池无效：%r" % (audience,), "可选：male、female、any", INVALID_INPUT)],
+        )
+    valid_items, store = _extract_world_items(worlds, store=store)
+    annotated = [(infer_world_audience(e, store=store), e) for e in valid_items]
 
     if audience == "male":
-        pool = [(0 if aud == "male" else 1, entry) for aud, entry in annotated if aud != "female"]
+        aud_entries = [e for aud, e in annotated if aud != "female"]
     elif audience == "female":
-        pool = [(0 if aud == "female" else 1, entry) for aud, entry in annotated if aud in ("female", "any")]
-        if not pool:
-            pool = [(2, entry) for _aud, entry in annotated]
+        aud_entries = [e for aud, e in annotated if aud in ("female", "any")]
+        if not aud_entries:
+            aud_entries = [e for _aud, e in annotated]
     else:
-        pool = [(0, entry) for _aud, entry in annotated]
+        aud_entries = [e for _aud, e in annotated]
 
+    world_counts = {t["id"]: 0 for t in THEME_CATALOG}
+    for entry in aud_entries:
+        for tid in classify_world_themes(entry, store=store):
+            if tid in world_counts:
+                world_counts[tid] += 1
+
+    non_empty = [t for t in THEME_CATALOG if world_counts[t["id"]] > 0]
+    eff_seed = 1 if seed is None else int(seed)
+    if count <= 0 or not non_empty:
+        return {"themes": [], "can_reroll": False, "wrapped": False, "total_themes": len(non_empty), "seed": eff_seed}
+
+    excluded = set(exclude_themes or ())
+    available = [t for t in non_empty if t["id"] not in excluded]
+    wrapped = False
+    if not available:
+        available = list(non_empty)
+        wrapped = True
+
+    shuffled = rng.shuffled(eff_seed, "theme.sample", available, audience)
+    picked_raw = shuffled[: min(count, len(shuffled))]
+    themes_out = [
+        {
+            "id": t["id"],
+            "title": t["title"],
+            "summary": t["summary"],
+            "world_count": world_counts[t["id"]],
+        }
+        for t in picked_raw
+    ]
+    can_reroll = (len(available) - len(themes_out)) > 0
+    return {
+        "themes": themes_out,
+        "can_reroll": can_reroll,
+        "wrapped": wrapped,
+        "total_themes": len(non_empty),
+        "seed": eff_seed,
+    }
+
+
+def sample_worlds_for_audience(
+    worlds,
+    audience="any",
+    count=5,
+    exclude_ids=(),
+    seed=None,
+    store=None,
+    theme=None,
+    with_meta=False,
+):
+    """Sample `count` diverse, non-repeating worlds across eras and regions for `audience` (and optional `theme`).
+
+    - `audience == 'male'`: excludes `'female'` (male-lead) packs.
+    - `audience == 'female'`: prioritizes `'female'` (male-lead) packs first, then `'any'` packs.
+    - `audience == 'any'`: draws across the full pool.
+    - When `theme` is provided (or `with_meta=True`), returns a dict with `worlds`, `can_reroll`,
+      `wrapped`, and `theme_matched` (never raising NO_MATCH even when a theme has < `count` worlds,
+      and automatically wrapping around when `exclude_ids` exhausts the pool).
+    """
+    if audience not in AUDIENCES:
+        raise AppError(
+            INVALID_INPUT,
+            "未知受众分池：%r" % (audience,),
+            [detail("$.audience", "受众分池无效：%r" % (audience,), "可选：male、female、any", INVALID_INPUT)],
+        )
+    validate_theme_id(theme)
+    valid_items, store = _extract_world_items(worlds, store=store)
+
+    def _finish(picked_list, can_reroll_val, wrapped_val, matched_val):
+        if theme is not None or with_meta:
+            out = {
+                "worlds": picked_list,
+                "can_reroll": can_reroll_val,
+                "wrapped": wrapped_val,
+                "theme_matched": matched_val,
+            }
+            if theme is not None:
+                out["theme"] = theme
+            return out
+        return picked_list
+
+    if count <= 0 or not valid_items:
+        return _finish([], False, False, 0)
+
+    if theme is not None:
+        valid_items = [e for e in valid_items if theme in classify_world_themes(e, store=store)]
+        if not valid_items:
+            return _finish([], False, False, 0)
+
+    annotated = [(infer_world_audience(entry, store=store), entry) for entry in valid_items]
+    if audience == "male":
+        aud_pool = [(0 if aud == "male" else 1, entry) for aud, entry in annotated if aud != "female"]
+    elif audience == "female":
+        aud_pool = [(0 if aud == "female" else 1, entry) for aud, entry in annotated if aud in ("female", "any")]
+        if not aud_pool and theme is None:
+            aud_pool = [(2, entry) for _aud, entry in annotated]
+    else:
+        aud_pool = [(0, entry) for _aud, entry in annotated]
+
+    theme_matched = len(aud_pool)
+    if not aud_pool:
+        return _finish([], False, False, 0)
+
+    excluded = set(exclude_ids or ())
+    pool = [(tier, entry) for tier, entry in aud_pool if entry.get("id") not in excluded]
+    wrapped = False
     if not pool:
-        return []
+        if theme is not None or with_meta:
+            pool = list(aud_pool)
+            wrapped = True
+        else:
+            return []
 
     eff_seed = 1 if seed is None else seed
     # Sort deterministically by id first so rng.shuffled is independent of input order.
@@ -247,7 +646,8 @@ def sample_worlds_for_audience(worlds, audience="any", count=5, exclude_ids=(), 
 
     ordered_candidates = []
     for tier in sorted(tiers):
-        shuffled_tier = rng.shuffled(eff_seed, "audience.sample", tiers[tier], audience, tier)
+        rng_extra = (audience, tier, theme) if theme is not None else (audience, tier)
+        shuffled_tier = rng.shuffled(eff_seed, "audience.sample", tiers[tier], *rng_extra)
         ordered_candidates.extend((tier, entry) for entry in shuffled_tier)
 
     picked = []
@@ -289,7 +689,8 @@ def sample_worlds_for_audience(worlds, audience="any", count=5, exclude_ids=(), 
         last_disaster = "disaster" in (chosen.get("content_tags") or [])
         picked.append(copy.deepcopy(chosen))
 
-    return picked
+    can_reroll = (len(pool) - len(picked)) > 0
+    return _finish(picked, can_reroll, wrapped, theme_matched)
 
 
 def _matches_query(query, world_pack, tpl):

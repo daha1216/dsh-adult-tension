@@ -466,6 +466,121 @@ class AudienceAndRemixWorldTest(unittest.TestCase):
         with self.assertRaises(AppError):
             remix.build_remix_world(STORE, mode_type="invalid_mode")
 
+    def test_theme_catalog_zero_orphan_coverage_and_funnel_sampling(self):
+        self.assertEqual(len(remix.THEME_CATALOG), 12)
+        self.assertEqual(len(set(remix.THEME_IDS)), 12)
+        for item in remix.THEME_CATALOG:
+            self.assertNotIn("修仙", item["title"] + item["summary"])
+            self.assertTrue(item["title"] and item["summary"])
+
+        all_worlds = STORE.index()["worlds"]
+        self.assertGreaterEqual(len(all_worlds), 239)
+        for w in all_worlds:
+            themes = remix.classify_world_themes(w, store=STORE)
+            self.assertGreaterEqual(len(themes), 1, w["id"])
+            self.assertTrue(all(tid in remix.THEME_BY_ID for tid in themes), w["id"])
+        for sample_entry in all_worlds[:10]:
+            self.assertEqual(
+                remix.classify_world_themes(sample_entry, store=STORE),
+                remix.classify_world_themes(STORE.world_raw(sample_entry["id"])),
+            )
+
+        # Cross-era & substring anti-bleed guardrails across 239 official worlds
+        by_id = {w["id"]: remix.classify_world_themes(w, store=STORE) for w in all_worlds}
+        anti_bleed = (
+            ("frontier_tavern_exiled_paladin", "republic_noir", "western_gothic"),
+            ("librarian_atrium_ladder_choker_jam", "republic_noir", "chaebol_workplace"),
+            ("dual_cultivation_jade_spring_pavilion", "western_gothic", "xianmen_cultivation"),
+            ("immortal_auction_velvet_cage_palace", "western_gothic", "xianmen_cultivation"),
+            ("misty_miao_gu_altar_silver_bell_rite", "western_gothic", "folk_occult"),
+            ("dragonsfall_blood_banner", "stage_salon", "western_gothic"),
+            ("tsundere_maid_locker_overturn_trap", "scifi_bunker", "velvet_training"),
+            ("fencing_hall_rehab_duel", "tokyo_onsen", "chaebol_workplace"),
+            ("timestop_laboratory_blindzone", "tokyo_onsen", "loop_hypnosis"),
+            ("timestop_laboratory_blindzone", "chaebol_workplace", "scifi_bunker"),
+            ("opera_house_understage_mechanism", "velvet_training", "stage_salon"),
+            ("top_idol_van_wardrobe_breakout", "velvet_training", "stage_salon"),
+            ("guild_receptionist_vault_anchor_lock", "chaebol_workplace", "western_gothic"),
+            ("guild_receptionist_vault_anchor_lock", "scifi_bunker", "western_gothic"),
+            ("miko_mountain_curse_ritual", "chaebol_workplace", "tokyo_onsen"),
+            ("neon_bunker_hound_collar_override", "chaebol_workplace", "scifi_bunker"),
+            ("officer_trench_last_bullet_vow", "chaebol_workplace", "scifi_bunker"),
+            ("combat_surgeon_bunker_cavein_vigil", "chaebol_workplace", "scifi_bunker"),
+            ("kyoto_monastery_widow_forbidden", "folk_occult", "tokyo_onsen"),
+            ("sword_shrine_maiden_submerged_crypt_gate", "tokyo_onsen", "folk_occult"),
+        )
+        for wid, forbidden_theme, expected_theme in anti_bleed:
+            self.assertNotIn(forbidden_theme, by_id[wid], "%s bled into %s" % (wid, forbidden_theme))
+            self.assertIn(expected_theme, by_id[wid], "%s missing %s" % (wid, expected_theme))
+
+        for aud, min_non_empty in (("male", 12), ("female", 8)):
+            t1 = remix.sample_themes_for_audience(STORE, audience=aud, count=5, seed=11)
+            self.assertGreaterEqual(t1["total_themes"], min_non_empty)
+            self.assertEqual(len(t1["themes"]), 5)
+            self.assertTrue(t1["can_reroll"])
+            self.assertFalse(t1["wrapped"])
+            ids_1 = [t["id"] for t in t1["themes"]]
+            self.assertEqual(len(set(ids_1)), 5)
+            self.assertTrue(all(t["world_count"] > 0 for t in t1["themes"]))
+
+            # Deterministic seed reproduction
+            t1_again = remix.sample_themes_for_audience(STORE, audience=aud, count=5, seed=11)
+            self.assertEqual([t["id"] for t in t1_again["themes"]], ids_1)
+
+            # Reroll excludes previously shown themes without overlap
+            t2 = remix.sample_themes_for_audience(STORE, audience=aud, count=5, exclude_themes=ids_1, seed=12)
+            ids_2 = [t["id"] for t in t2["themes"]]
+            self.assertEqual(len(ids_2), 5)
+            self.assertFalse(set(ids_1) & set(ids_2))
+            self.assertFalse(t2["wrapped"])
+
+            # Exhausting all non-empty themes wraps around cleanly without error or empty list
+            t_wrap = remix.sample_themes_for_audience(
+                STORE,
+                audience=aud,
+                count=5,
+                exclude_themes=list(remix.THEME_IDS),
+                seed=13,
+            )
+            self.assertEqual(len(t_wrap["themes"]), 5)
+            self.assertTrue(t_wrap["wrapped"])
+            self.assertTrue(t_wrap["can_reroll"])
+
+        # Theme-scoped 5-world draw (large pool vs <5 pool + exhaustion wrap-around + bad theme error)
+        m_draw = remix.sample_worlds_for_audience(STORE, audience="male", count=5, seed=21, theme="chaebol_workplace")
+        self.assertEqual(len(m_draw["worlds"]), 5)
+        self.assertGreaterEqual(m_draw["theme_matched"], 5)
+        self.assertTrue(m_draw["can_reroll"])
+        self.assertFalse(m_draw["wrapped"])
+        for w in m_draw["worlds"]:
+            self.assertIn("chaebol_workplace", remix.classify_world_themes(w, store=STORE))
+            self.assertNotEqual(remix.infer_world_audience(w, store=STORE), "female")
+
+        f_small = remix.sample_worlds_for_audience(STORE, audience="female", count=5, seed=22, theme="loop_hypnosis")
+        self.assertGreater(len(f_small["worlds"]), 0)
+        self.assertLess(f_small["theme_matched"], 5)
+        self.assertEqual(len(f_small["worlds"]), f_small["theme_matched"])
+        self.assertFalse(f_small["can_reroll"])
+        self.assertFalse(f_small["wrapped"])
+
+        f_wrapped = remix.sample_worlds_for_audience(
+            STORE,
+            audience="female",
+            count=5,
+            exclude_ids=[w["id"] for w in f_small["worlds"]],
+            seed=23,
+            theme="loop_hypnosis",
+        )
+        self.assertEqual(len(f_wrapped["worlds"]), f_small["theme_matched"])
+        self.assertTrue(f_wrapped["wrapped"])
+
+        with self.assertRaises(AppError) as caught:
+            remix.sample_worlds_for_audience(STORE, audience="male", count=5, theme="no_such_theme")
+        self.assertEqual(caught.exception.code, "INVALID_INPUT")
+        hint = caught.exception.details[0]["hint"]
+        for tid in remix.THEME_IDS:
+            self.assertIn(tid, hint)
+
 
 if __name__ == "__main__":
     unittest.main()

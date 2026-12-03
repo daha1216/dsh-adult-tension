@@ -145,6 +145,9 @@
 |---|---|---|---|
 | `include_drafts` | 布尔 | 否，默认 `false` |  |
 | `audience` | 枚举：`male` / `female` / `any` | 否，默认 `"any"` | 受众分池：male 男性向（排除女性向男主包）/ female 女性向（优先男主与双性适配包）/ any 不限 |
+| `theme` | `ID` 或 null | 否，默认 `null` | 题材大类 ID（见 sample_themes 返回的 12 大题材），过滤该题材下的世界 |
+| `sample_themes` | 整数 1..10 或 null | 否，默认 `null` | 按受众池抽取 N 个非空题材大类（如开局抽 5 个题材供选），返回 themes 与 can_reroll_themes |
+| `exclude_themes` | 数组（`ID`，0–30 项） | 否，默认 `[]` | 换一批重随题材时排除已展示过的题材 ID（全部排空时自动回绕） |
 | `sample` | 整数 1..10 或 null | 否，默认 `null` | 跨时代与地域打散抽取 N 个候选世界（如开局抽 5 个供选） |
 | `exclude_world_ids` | 数组（`ID`，0–50 项） | 否，默认 `[]` | 换一批重随时排除已展示过的世界 ID |
 | `seed` | 整数 1..999999 或 null | 否，默认 `null` | sample 抽样随机种子（省略时每次随机抽新的一批） |
@@ -166,6 +169,7 @@
 | `request_id` | `RequestId` | 是 |  |
 | `mode` | 枚举：`daily` / `pressure` / `random` 或 null | 否，默认 `null` | daily 日常 / pressure 压力 / random 玩家明确说“随便”时；replay 时可省略 |
 | `audience` | 枚举：`male` / `female` / `any` | 否，默认 `"any"` | 受众分池：male 男性向 / female 女性向 / any 不限 |
+| `theme` | `ID` 或 null | 否，默认 `null` | 按题材大类在对应受众池内随机抽选世界直接开局（见 list-worlds 的 sample_themes）；不与 locks.world_id、world_query、custom_world、my_world、remix、replay 同用 |
 | `seed` | 整数 1..999999 或 null | 否，默认 `null` |  |
 | `replay` | 布尔 | 否，默认 `false` | “重开 N 号”：按本机记录的该种子开局条件复现 |
 | `world_query` | 字符串，≤40 字 或 null | 否，默认 `null` | 玩家点名的世界名称或关键词（例如“港口夜班”“凡尔赛”），运行时按标题、ID、时代、地域与完整简介匹配；唯一命中即开局，多个匹配返回 NO_MATCH 附 candidates，无匹配返回 NOT_FOUND。不与 locks.world_id、custom_world、my_world、remix、replay 同用 |

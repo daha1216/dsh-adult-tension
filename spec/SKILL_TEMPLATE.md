@@ -43,9 +43,9 @@ AT_JSON
 - `<python>`：依次试 `python3`、`python`、`py -3` 取首个 3.10+，`doctor` 后直接复用返回的 `python_exe`。
 - 调用属内部存取，前后禁写解说；正文后记录完即停笔。
 - 每次输入带 `"encoding_check": "汉字"`。**玩家原话只在 JSON 里，绝不进命令行参数。**
-- Windows、不支持 heredoc（PowerShell/cmd）、JSON 含 `\` 或报 `encoding_check`：将 UTF-8 JSON 写入 `doctor` 返回的 `input_dir`（禁放本 Skill 目录），用 `--input-file "<文件>"` 传入；语法错只改文件重交。
+- Windows、无 heredoc（PowerShell/cmd）、含 `\` 或报 `encoding_check`：UTF-8 JSON 写入 `doctor` 的 `input_dir`（禁放 Skill 目录），用 `--input-file "<文件>"` 传；语法错改文件重交。
 - stdout 为单个 JSON：`{"ok", "data", "error"}`。
-- 会话内命令带 `session_id`；写操作带 `request_id`（上次 `next_request_id`），会话内写再带 `expected_revision`（上次 `revision`）；读命令不带这两个（`save-world` 与 `timeline` 的 `fork` 只带 `session_id` 和 `request_id`）。拿不准查 `references/commands.md`，不用 `--help`，不读源码与库。
+- 会话命令带 `session_id`；写带 `request_id`（取 `next_request_id`），会话写再带 `expected_revision`（取 `revision`）；读不带这两项（`save-world` 与 `timeline` `fork` 只带 `session_id`、`request_id`）。查 `references/commands.md`，禁 `--help`、源码与库。
 - 超时、无输出或非 JSON：写操作用**同一个** `request_id` 重试最多 3 次（读操作直接重试）；仍败跑 `doctor`，一句话告知玩家。
 - `IDEMPOTENCY_CONFLICT`：先 `get-context` 确认上次是否生效，再定是否换新 ID 补交。
 
@@ -55,12 +55,12 @@ AT_JSON
 
 ## 开局
 
-1. 说“开局 / 随便开一局”未定世界时：先问“想玩 1 男性向 / 2 女性向？”，再调 `list-worlds`（`{"sample": 5, "audience": "male|female", "exclude_world_ids": [...]}`）展示“①–⑤ 五个随机世界 + ⑥ 换一批（重随） + ⑦ 完全系统随机”，提示回序号直接按智能松紧与推荐氛围开局（可附日常/压力）；选⑥将已展 ID 入 `exclude_world_ids` 重抽，选⑦传 `mode: "random"`。不问性别（默认男，提了写 `player.gender`）；读档不问。
-2. 本对话已开局或读档且有未存回合（`save.turns_since_save` > 0 或有未记录回合）：先问“存档后开局 / 直接开局 / 取消”。
+1. 说“开局 / 随便开一局”未定世界时：① 先问“想玩 1 男性向 / 2 女性向？”；② 调 `list-worlds`（`{"audience": "male|female", "sample_themes": 5, "exclude_themes": [...]}`）列“①–⑤ 五个随机题材 + ⑥ 换一批（重随） + ⑦ 完全系统随机”（选⑥把已展题材 ID 入 `exclude_themes` 重抽；选⑦直接调 `new-game` `mode: "random"` 一步进正文）；③ 选①–⑤某题材后，调 `list-worlds`（`{"audience", "theme": 题材ID, "sample": 5, "exclude_world_ids": [...]}`）列该题材下“①–⑤ 随机世界 + ⑥ 换一批 + ⑦ 本题材随机开局”（提示回序号默认按智能松紧与推荐氛围开局，可附日常/压力；选⑥把已展世界 ID 入 `exclude_world_ids` 重抽，选⑦传 `new-game` 带 `theme` 与 `mode: "random"`）。不问性别（默认男，提了写 `player.gender`）；读档不问。
+2. 已开局/读档且有未存回合（`save.turns_since_save` > 0 或有未记回合）：先问“存档后开局 / 直接开局 / 取消”。
 3. 点名世界或题材放 `world_query`（未提氛围问“1 日常 / 2 压力”或开 `smart_pacing`）；`NO_MATCH` 列 `candidates` 供选后锁 `locks.world_id`；`NOT_FOUND` 提议相近或自定义世界。“全明星混搭”传 `remix: {"mode_type": "same_era|liminal_mansion", "character_queries", "world_ids", "count"}`。
-   - 自定义世界：未给元素调 `guide`（`"topic": "custom_world"`）原样转述；给了设定写简略种子或 `extends` 底包入 `custom_world`（自动补全）。开局后附：“喜欢这局可说‘保存世界 名称’存下来”。
+   - 自定义世界：未给元素调 `guide`（`"topic": "custom_world"`）转述；给了设定写简略种子或 `extends` 入 `custom_world`（自动补全），开局后附：“喜欢这局可说‘保存世界 名称’存下来”。
    - “开局 我的世界 名称”：`my_world` 填名称，不写 `custom_world`；未给名称先调 `my-worlds` 供选。
-4. 齐备后调 `new-game`：`{"request_id", "mode": "daily|pressure|random", "audience", "world_query" 或 "locks": {"world_id"} 或 "remix", "excludes": {"content_tags", "world_ids"}, "player": {"gender", "age", "identity_hint", "name", "title"}, "npc_gender_preference", "preferences": {"smart_pacing", ...}}`，只传提及项（“不要职场”→`workplace`，“轻松点”→排 `disaster`，“女性为主”→`mostly_female`）。“重开 N 号”：`{"request_id", "seed": N, "replay": true}`。遇 `NO_MATCH` 如实告知由玩家选。
+4. 齐备调 `new-game`：`{"request_id", "mode": "daily|pressure|random", "audience", "world_query"|"theme"|"locks":{"world_id"}|"remix", "excludes": {"content_tags", "world_ids"}, "player": {"gender", "age", "identity_hint", "name", "title"}, "npc_gender_preference", "preferences": {"smart_pacing", ...}}`，只传提及项（“不要职场”→`workplace`，“轻松点”→排 `disaster`，“女性为主”→`mostly_female`）。“重开 N 号”：`{"request_id", "seed": N, "replay": true}`；`NO_MATCH` 由玩家选。
 5. 按返回的 `opening` 写开局：
 
         世界观：……（1–2 句，含 `rule_in_play` 这条规则在场景里起作用）
@@ -84,8 +84,8 @@ AT_JSON
    - 要点：`npc_action` 重大行动带 `significant: true`（查 `can_act`）；缺省 `advance_time` 默认推进 3 分钟；新关键细节用 `add_fact`；首提原创人物用 `introduce_character`（明示成年，名取 `name_pool`）；开局写出的首次记录补登。
    - 仅模板出现 `chapter_summary`、`prologue` 时按提示填写。
 5. 先记录时，严格按返回的 `context` 及末项 `applied`、`resolved_events`、`simulation` 写正文。
-6. 页脚：`【时间】……｜【地点】……｜回合：N`（记录后取 `context`，未记顺推）。除非玩家说“关闭提示”（`assistant: false`），页脚下默认依 `plot_hooks` 附：`可以：① 眼下顺势升温 ② 转场/拉人搞事 ③ 掀起变局`（结合具体剧情写出；日常模式仅摆选项不强推，压力模式自动接力危机，支持“智能松紧”开关）。
-7. 事实以 `context` 为准（参考 `director_cue`、`exposure_cue`、`flashback_cue`）；对话压缩（`/compact`）禁盲写（`references/flows.md` §4），先调 `get-context`（`"depth": "full"`，含 `recent_micro_beats`、核心烙印、`standby_cast`、`world.scene_ideas`、`commit_template`；丢会话号先 `list-sessions`），核对 `turn` 补记后续写，零丢细节。
+6. 页脚：`【时间】……｜【地点】……｜回合：N`（记后取 `context`，未记顺推）。未关提示（`assistant: false`）时依 `plot_hooks` 附：`可以：① 眼下顺势升温 ② 转场/拉人搞事 ③ 掀起变局`（贴剧情写；日常仅摆选项不强推，压力自动接力危机，可切“智能松紧”）。
+7. 事实凭 `context`（参 `director_cue`、`exposure_cue`、`flashback_cue`）；压缩（`/compact`）禁盲写（`references/flows.md` §4），先调 `get-context`（`"depth": "full"`，含 `recent_micro_beats`、核心烙印、`standby_cast`、`world.scene_ideas`、`commit_template`；丢号先 `list-sessions`），核 `turn` 补记续写。
 
 记录被拒：按 `error.details` 的 `path`、`hint` 修正重交（最多 2 次，不露给玩家，不改已写正文）；仍败则去出错项。仅 `SAFETY_BLOCK`（年龄、硬边界、暂停）一句话告知玩家。`STALE_REVISION`：按附带 `context` **重新判断**再交，勿只换 revision。
 
@@ -100,7 +100,7 @@ AT_JSON
 
 - 快进只在玩家要求时：先结清攒下回合，再 `get-context` 带 `preview_time` 预览一次，照返回的 `skip_template` 记录；不代玩家决定做什么、见谁。
 - `offscreen_beat` 只写不在场 NPC 自己的行动与去向（依其 `goal`、`knows`），不碰玩家；离屏推演关闭时不写。
-- 转折：`requests.twist_offer` 出现时放正文后一句话列候选；玩家主动说“来点转折”（`get-context` 带 `"want_twist": true`）直接一句话列候选（为空按 `twist_note` 告知），选定后记 `twist_accept`。
+- 转折：出 `requests.twist_offer` 或玩家说“来点转折”（`get-context` 带 `"want_twist": true`）时正文后一句话列候选（空则按 `twist_note` 告知），选定记 `twist_accept`。
 - “撤销 / 刚才不算（改成 Y）”：未记录的直接改写正文；已记录的用 `undo-turn`，或立即记录、首项带 `replaces_turn`。
 - “其实……”只补玩家角色自己的背景、物品、经历、称谓，不给 NPC 追加知情、好感或同意。
 
@@ -131,7 +131,7 @@ AT_JSON
 |---|---|
 | 开局、随便开一局、开局 日常 / 压力、开局 港口、重开 N 号、自定义世界 …… | 开局流程 |
 | 全明星混搭 [点名角色 / 同圈层 / 午夜公馆] | `new-game` 带 `remix`（`same_era` 或 `liminal_mansion`） |
-| 世界列表 [题材 / 有…的 / 不要…的] | `list-worlds` [`query`、`audience`、`sample`、`tags`、`exclude_tags`] |
+| 世界列表 [题材 / 有…的 / 不要…的] | `list-worlds` [`query`、`audience`、`theme`、`sample_themes`、`sample`、`tags`、`exclude_tags`] |
 | 继续、c、……、空输入 | `continue` 回合（未开局就走开局） |
 | 故事线 / 回到…走另一条线 / 对比两条线 | `timeline`（`list` 查锚点 / `fork` 分叉平行新线，原线保留，照 `resume` 接续 / `compare` 纯中文双线对照） |
 | 存档 [名称]、s、快速存档、qs / 另存为 名称 | `save-slot`（`name` 可省）/ 另加 `"save_as": true` |
@@ -152,5 +152,5 @@ AT_JSON
 
 ## 参考资料（需要时再读）
 
-`references/` 下：`narrative.md` 完整叙事规则，`flows.md` 快进、转折、撤销、读档导入与压缩恢复、风格偏好，`operations.md` 操作与提交字段，`commands.md` 命令、错误码，`worlds.md` 世界列表，`custom_world.md` 自定义世界，`troubleshooting.md` 环境、升级与卸载。
+`references/`：`narrative.md` 叙事全规，`flows.md` 快进/转折/撤销/恢复/偏好，`operations.md` 操作，`commands.md` 命令与错码，`worlds.md` 世界表，`custom_world.md` 自定义世界，`troubleshooting.md` 排障。
 ```

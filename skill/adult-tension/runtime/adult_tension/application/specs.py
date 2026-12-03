@@ -103,6 +103,12 @@ NEW_GAME = _obj(
         "request_id": F(S.RequestId()),
         "mode": F(S.Nullable(S.Enum("daily", "pressure", "random")), required=False, default=None, desc="daily 日常 / pressure 压力 / random 玩家明确说“随便”时；replay 时可省略"),
         "audience": F(S.Enum("male", "female", "any"), required=False, default="any", desc="受众分池：male 男性向 / female 女性向 / any 不限"),
+        "theme": F(
+            S.Nullable(S.Id()),
+            required=False,
+            default=None,
+            desc="按题材大类在对应受众池内随机抽选世界直接开局（见 list-worlds 的 sample_themes）；不与 locks.world_id、world_query、custom_world、my_world、remix、replay 同用",
+        ),
         "seed": F(S.Nullable(S.Int(1, 999999)), required=False, default=None),
         "replay": F(S.Bool(), required=False, default=False, desc="“重开 N 号”：按本机记录的该种子开局条件复现"),
         "world_query": F(
@@ -227,6 +233,24 @@ LIST_WORLDS = _obj(
     {
         "include_drafts": F(S.Bool(), required=False, default=False),
         "audience": F(S.Enum("male", "female", "any"), required=False, default="any", desc="受众分池：male 男性向（排除女性向男主包）/ female 女性向（优先男主与双性适配包）/ any 不限"),
+        "theme": F(
+            S.Nullable(S.Id()),
+            required=False,
+            default=None,
+            desc="题材大类 ID（见 sample_themes 返回的 12 大题材），过滤该题材下的世界",
+        ),
+        "sample_themes": F(
+            S.Nullable(S.Int(1, 10)),
+            required=False,
+            default=None,
+            desc="按受众池抽取 N 个非空题材大类（如开局抽 5 个题材供选），返回 themes 与 can_reroll_themes",
+        ),
+        "exclude_themes": F(
+            S.List(S.Id(), max_items=30, unique=True),
+            required=False,
+            default=[],
+            desc="换一批重随题材时排除已展示过的题材 ID（全部排空时自动回绕）",
+        ),
         "sample": F(S.Nullable(S.Int(1, 10)), required=False, default=None, desc="跨时代与地域打散抽取 N 个候选世界（如开局抽 5 个供选）"),
         "exclude_world_ids": F(S.List(S.Id(), max_items=50, unique=True), required=False, default=[], desc="换一批重随时排除已展示过的世界 ID"),
         "seed": F(S.Nullable(S.Int(1, 999999)), required=False, default=None, desc="sample 抽样随机种子（省略时每次随机抽新的一批）"),

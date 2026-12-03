@@ -179,12 +179,13 @@ def include_drafts(ctx, payload):
     return bool(payload.get("include_drafts")) or ctx.drafts_switch()
 
 
-def _world_candidates(ctx, conditions, include_drafts, audience="any"):
+def _world_candidates(ctx, conditions, include_drafts, audience="any", theme=None):
     from ..domain import remix
 
     store = ctx.content()
     index = store.index()
     allowed = [w for w in index["worlds"] if include_drafts or w["status"] == "released"]
+    excluded = set(conditions["excludes"]["world_ids"])
     locked = conditions["locks"].get("world_id")
     if locked:
         entry = next((w for w in index["worlds"] if w["id"] == locked), None)
@@ -209,19 +210,24 @@ def _world_candidates(ctx, conditions, include_drafts, audience="any"):
             for w in allowed
             if not (excluded_tags & set(w.get("content_tags") or ()))
             and (mode == "random" or not w.get("modes") or mode in w["modes"])
+            and w["id"] not in excluded
         ]
+        if theme is not None:
+            remix.validate_theme_id(theme)
+            allowed = [w for w in allowed if theme in remix.classify_world_themes(w, store=store)]
         if audience == "male":
             filtered = [w for w in allowed if remix.infer_world_audience(w, store=store) != "female"]
-            if filtered:
+            if filtered or theme is not None:
                 allowed = filtered
         elif audience == "female":
             female_first = [w for w in allowed if remix.infer_world_audience(w, store=store) == "female"]
             any_pool = [w for w in allowed if remix.infer_world_audience(w, store=store) == "any"]
-            if female_first:
+            if theme is not None:
+                allowed = (female_first + any_pool) if (female_first or any_pool) else []
+            elif female_first:
                 allowed = female_first
             elif any_pool:
                 allowed = any_pool
-    excluded = set(conditions["excludes"]["world_ids"])
     return sorted(w["id"] for w in allowed if w["id"] not in excluded)
 
 
@@ -450,6 +456,30 @@ def new_game(ctx, payload):
         ]
         if clash:
             problems.append(detail("$.world_query", "world_query 不和 %s 同用" % "、".join(clash), "已知世界 ID 时只用 locks.world_id", INVALID_INPUT))
+    if payload["theme"] is not None:
+        theme_clash = [
+            name
+            for name, given in (
+                ("locks.world_id", payload["locks"].get("world_id")),
+                ("world_query", payload["world_query"] is not None),
+                ("custom_world", has_custom_world),
+                ("my_world", has_my_world),
+                ("remix", has_remix),
+                ("replay", payload["replay"]),
+            )
+            if given
+        ]
+        if theme_clash:
+            problems.append(
+                detail(
+                    "$.theme",
+                    "theme 不和 %s 同用" % "、".join(theme_clash),
+                    "按题材随机开局时不要同时指定具体世界或使用重开",
+                    INVALID_INPUT,
+                )
+            )
+        elif payload["theme"] not in remix.THEME_BY_ID:
+            problems.append(detail("$.theme", "未知题材 ID：%s" % payload["theme"], remix._theme_hint(), INVALID_INPUT))
     if problems:
         raise AppError(INVALID_INPUT, problems[0]["reason"], problems)
     if payload["world_query"] is not None:
@@ -457,7 +487,11 @@ def new_game(ctx, payload):
         world_id = _match_world_query(ctx, payload["world_query"], include_drafts(ctx, payload))
         payload["locks"] = dict(payload["locks"], world_id=world_id)
     conditions = opening.normalize_conditions(payload)
+    if payload["theme"] is not None:
+        conditions["theme"] = payload["theme"]
     audience = payload["audience"]
+    if audience != "any":
+        conditions["audience"] = audience
     if audience == "female" and payload["npc_gender_preference"] == "any" and not has_custom_world and not has_my_world:
         conditions["npc_gender_preference"] = "mostly_male"
     elif audience == "male" and payload["npc_gender_preference"] == "any" and not has_custom_world and not has_my_world:
@@ -480,12 +514,13 @@ def new_game(ctx, payload):
                     "本机没有 %d 号开局的记录" % seed,
                     [detail("$.seed", "找不到这个种子的开局条件", "请玩家说明模式（日常 / 压力），再用同一种子与条件重开", NOT_FOUND)],
                 )
+        eff_audience = conditions.get("audience") or audience
         local_custom = custom
         if has_remix:
             if seed is None:
                 seed = next(seed_stream())
             rmx = payload["remix"]
-            eff_aud = audience if audience != "any" else "male"
+            eff_aud = eff_audience if eff_audience != "any" else "male"
             rmx_raw = remix.build_remix_world(
                 ctx.content(),
                 mode_type=rmx["mode_type"],
@@ -502,7 +537,13 @@ def new_game(ctx, payload):
                 seed = next(seed_stream())
             pack, planned = local_custom, opening.plan(local_custom, seed, conditions)
         else:
-            worlds = _world_candidates(ctx, conditions, include_drafts(ctx, payload), audience=audience)
+            worlds = _world_candidates(
+                ctx,
+                conditions,
+                include_drafts(ctx, payload),
+                audience=eff_audience,
+                theme=conditions.get("theme"),
+            )
             if not worlds:
                 raise opening.no_match(["排除之后没有可选的世界"], None, conditions)
             if seed is None:
@@ -1334,6 +1375,9 @@ def list_worlds(ctx, payload):
     index = store.index()
     drafts = include_drafts(ctx, payload)
     problems = _unknown_excluded_tags(ctx, payload["tags"], "$.tags") + _unknown_excluded_tags(ctx, payload["exclude_tags"], "$.exclude_tags")
+    theme = payload["theme"]
+    if theme is not None and theme not in remix.THEME_BY_ID:
+        problems.append(detail("$.theme", "未知题材 ID：%s" % theme, remix._theme_hint(), INVALID_INPUT))
     if problems:
         raise AppError(INVALID_INPUT, problems[0]["reason"], problems)
     worlds = [w for w in index["worlds"] if drafts or w["status"] == "released"]
@@ -1341,42 +1385,102 @@ def list_worlds(ctx, payload):
     wanted, unwanted = set(payload["tags"]), set(payload["exclude_tags"])
     if wanted or unwanted:
         worlds = [w for w in worlds if wanted <= set(w["content_tags"]) and not unwanted & set(w["content_tags"])]
-    excluded_wids = set(payload["exclude_world_ids"])
-    if excluded_wids:
-        worlds = [w for w in worlds if w["id"] not in excluded_wids]
+
     audience = payload["audience"]
-    if audience == "male" and payload["sample"] is None:
-        worlds = [w for w in worlds if remix.infer_world_audience(w, store=store) != "female"]
-    elif audience == "female" and payload["sample"] is None:
-        f_list = [w for w in worlds if remix.infer_world_audience(w, store=store) == "female"]
-        a_list = [w for w in worlds if remix.infer_world_audience(w, store=store) == "any"]
-        worlds = (f_list + a_list) if (f_list or a_list) else worlds
+    excluded_wids = set(payload["exclude_world_ids"])
+    sample_themes = payload["sample_themes"]
+    eff_seed = None
+
+    if sample_themes is not None:
+        eff_seed = payload["seed"] if payload["seed"] is not None else next(seed_stream())
+        t_res = remix.sample_themes_for_audience(
+            worlds,
+            audience=audience,
+            count=sample_themes,
+            exclude_themes=payload["exclude_themes"],
+            seed=eff_seed,
+            store=store,
+        )
+        out["themes"] = t_res["themes"]
+        out["can_reroll_themes"] = t_res["can_reroll"]
+        out["themes_wrapped"] = t_res["wrapped"]
+        out["sample_seed"] = eff_seed
+
+    tag_pool = list(worlds)
+    if theme is not None:
+        tag_pool = [w for w in tag_pool if theme in remix.classify_world_themes(w, store=store)]
+    if audience == "male":
+        tag_pool = [w for w in tag_pool if remix.infer_world_audience(w, store=store) != "female"]
+    elif audience == "female":
+        f_list = [w for w in tag_pool if remix.infer_world_audience(w, store=store) == "female"]
+        a_list = [w for w in tag_pool if remix.infer_world_audience(w, store=store) == "any"]
+        tag_pool = (f_list + a_list) if (f_list or a_list or theme is not None) else tag_pool
+    if excluded_wids and payload["sample"] is None and theme is None:
+        tag_pool = [w for w in tag_pool if w["id"] not in excluded_wids]
+
     # what the listed worlds carry, for browsing by tag (before the query/sample cut)
-    counts = collections.Counter(tag for w in worlds for tag in w["content_tags"])
+    counts = collections.Counter(tag for w in tag_pool for tag in w["content_tags"])
     labels = {t["id"]: t["label"] for t in store.tags()["tags"]}
     out["tag_counts"] = [{"id": tag, "label": labels[tag], "count": n} for tag, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
-    if payload["query"] is not None:
-        # matched against the whole entry (title, era, place, full summary)
-        scored = world_query_matches(worlds, payload["query"])
-        worlds = [entry for _score, entry in scored[:LIST_QUERY_LIMIT]]
-        out["matched"] = len(scored)
-    elif wanted or unwanted or excluded_wids or audience != "any":
-        out["matched"] = len(worlds)
+
+    if sample_themes is not None and payload["sample"] is None and theme is None and payload["query"] is None:
+        out["worlds"] = []
+        return out
+
     if payload["sample"] is not None:
-        eff_seed = payload["seed"] if payload["seed"] is not None else next(seed_stream())
-        worlds = remix.sample_worlds_for_audience(
-            worlds,
+        cand_worlds = worlds
+        if payload["query"] is not None:
+            scored = world_query_matches(cand_worlds, payload["query"])
+            cand_worlds = [entry for _score, entry in scored]
+            out["matched"] = len(scored)
+        if eff_seed is None:
+            eff_seed = payload["seed"] if payload["seed"] is not None else next(seed_stream())
+        s_res = remix.sample_worlds_for_audience(
+            cand_worlds,
             audience=audience,
             count=payload["sample"],
             exclude_ids=excluded_wids,
             seed=eff_seed,
             store=store,
+            theme=theme,
+            with_meta=True,
         )
+        worlds = s_res["worlds"]
         out["sample_seed"] = eff_seed
         out["sampled"] = len(worlds)
-        if "matched" not in out:
+        out["can_reroll_worlds"] = s_res["can_reroll"]
+        out["worlds_wrapped"] = s_res["wrapped"]
+        if theme is not None:
+            out["theme"] = theme
+            out["theme_title"] = remix.THEME_BY_ID[theme]["title"]
+            out["theme_matched"] = s_res["theme_matched"]
+            if "matched" not in out:
+                out["matched"] = s_res["theme_matched"]
+        elif "matched" not in out:
             out["matched"] = len(worlds)
-    if "matched" in out and not out["matched"]:
+    else:
+        worlds = tag_pool
+        if theme is not None:
+            out["theme"] = theme
+            out["theme_title"] = remix.THEME_BY_ID[theme]["title"]
+            out["theme_matched"] = len(worlds)
+            if excluded_wids:
+                unexcl = [w for w in worlds if w["id"] not in excluded_wids]
+                if worlds and not unexcl:
+                    out["worlds_wrapped"] = True
+                else:
+                    worlds = unexcl
+                    out["worlds_wrapped"] = False
+            out["can_reroll_worlds"] = False
+        if payload["query"] is not None:
+            # matched against the whole entry (title, era, place, full summary)
+            scored = world_query_matches(worlds, payload["query"])
+            worlds = [entry for _score, entry in scored[:LIST_QUERY_LIMIT]]
+            out["matched"] = len(scored)
+        elif wanted or unwanted or excluded_wids or audience != "any" or theme is not None:
+            out["matched"] = len(worlds)
+
+    if "matched" in out and not out["matched"] and theme is None:
         out["hint"] = "没有匹配的世界：换个关键词或标签，或不带条件列出全部；都没有就提议最接近的世界或自定义世界，由玩家选"
     keys = ("id", "title", "modes", "status") if drafts else ("id", "title", "modes")
     out["worlds"] = [dict({k: w[k] for k in keys}, summary=one_line(w["summary"])) for w in worlds]

@@ -453,6 +453,112 @@ class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
             sf = service.list_worlds(ctx, {"audience": "female", "sample": 5, "seed": 7})
             self.assertEqual(len(sf["worlds"]), 5)
 
+    def test_three_step_theme_funnel_and_new_game_with_theme(self):
+        from adult_tension.application import guide
+        from adult_tension.domain import remix
+
+        with app() as ctx:
+            ids = Ids()
+            guide_text = guide.run(ctx, {})["text"]
+            self.assertIn("五个题材与五个世界", guide_text)
+            self.assertIn("换一批", guide_text)
+
+            for aud in ("male", "female"):
+                # Step 2: draw 5 themes, reroll, and exhaust wrap-around
+                step2 = service.list_worlds(ctx, {"audience": aud, "sample_themes": 5, "seed": 31})
+                self.assertEqual(len(step2["themes"]), 5)
+                self.assertTrue(step2["can_reroll_themes"])
+                self.assertFalse(step2["themes_wrapped"])
+                self.assertEqual(step2["worlds"], [])
+                shown_themes = [t["id"] for t in step2["themes"]]
+
+                step2_reroll = service.list_worlds(
+                    ctx,
+                    {"audience": aud, "sample_themes": 5, "exclude_themes": shown_themes, "seed": 32},
+                )
+                self.assertEqual(len(step2_reroll["themes"]), 5)
+                self.assertFalse(set(shown_themes) & {t["id"] for t in step2_reroll["themes"]})
+
+                step2_wrap = service.list_worlds(
+                    ctx,
+                    {"audience": aud, "sample_themes": 5, "exclude_themes": list(remix.THEME_IDS), "seed": 33},
+                )
+                self.assertEqual(len(step2_wrap["themes"]), 5)
+                self.assertTrue(step2_wrap["themes_wrapped"])
+
+                # Step 3: draw up to 5 concrete worlds within chosen theme
+                chosen_theme = shown_themes[0]
+                step3 = service.list_worlds(
+                    ctx,
+                    {"audience": aud, "theme": chosen_theme, "sample": 5, "seed": 34},
+                )
+                self.assertGreater(len(step3["worlds"]), 0)
+                self.assertLessEqual(len(step3["worlds"]), 5)
+                self.assertEqual(step3["theme"], chosen_theme)
+                self.assertIn("can_reroll_worlds", step3)
+                for w in step3["worlds"]:
+                    raw_pack = ctx.content().world_raw(w["id"])
+                    self.assertIn(chosen_theme, remix.classify_world_themes(raw_pack))
+
+                # Step 3 Option 7: direct random opening scoped to chosen theme + replay
+                opened = service.new_game(
+                    ctx,
+                    {
+                        "request_id": ids(),
+                        "mode": "random",
+                        "audience": aud,
+                        "theme": chosen_theme,
+                        "seed": 105 if aud == "male" else 205,
+                    },
+                )
+                self.assertEqual(opened["turn"], 1)
+                opened_wid = session(ctx, opened["session_id"])["world_id"]
+                self.assertIn(chosen_theme, remix.classify_world_themes(ctx.content().world_raw(opened_wid)))
+
+                replayed = service.new_game(
+                    ctx,
+                    {"request_id": ids(), "seed": opened["seed"], "replay": True},
+                )
+                self.assertEqual(session(ctx, replayed["session_id"])["world_id"], opened_wid)
+
+            # Small theme (<5 worlds) under female never raises NO_MATCH and wraps cleanly on reroll
+            small = service.list_worlds(ctx, {"audience": "female", "theme": "loop_hypnosis", "sample": 5, "seed": 40})
+            self.assertGreater(len(small["worlds"]), 0)
+            self.assertFalse(small["can_reroll_worlds"])
+            small_wrap = service.list_worlds(
+                ctx,
+                {
+                    "audience": "female",
+                    "theme": "loop_hypnosis",
+                    "sample": 5,
+                    "exclude_world_ids": [w["id"] for w in small["worlds"]],
+                    "seed": 41,
+                },
+            )
+            self.assertTrue(small_wrap["worlds_wrapped"])
+            self.assertEqual(len(small_wrap["worlds"]), len(small["worlds"]))
+
+            # Unknown theme and mutual-exclusion checks
+            with self.assertRaises(AppError) as bad_list:
+                service.list_worlds(ctx, {"theme": "unknown_theme_xyz", "sample": 5})
+            self.assertEqual((bad_list.exception.code, bad_list.exception.details[0]["path"]), ("INVALID_INPUT", "$.theme"))
+
+            for extra in (
+                {"locks": {"world_id": "harbor_night_shift"}},
+                {"world_query": "港口"},
+                {"replay": True, "seed": 105},
+                {"remix": {"mode_type": "same_era", "count": 2}},
+            ):
+                payload = dict({"request_id": ids(), "mode": "random", "theme": "chaebol_workplace"}, **extra)
+                with self.assertRaises(AppError) as bad_ng:
+                    service.new_game(ctx, payload)
+                self.assertEqual(bad_ng.exception.code, "INVALID_INPUT")
+                self.assertTrue(any(d["path"] == "$.theme" for d in bad_ng.exception.details))
+
+            with self.assertRaises(AppError) as bad_theme_ng:
+                service.new_game(ctx, {"request_id": ids(), "mode": "random", "theme": "bad_theme_id"})
+            self.assertEqual((bad_theme_ng.exception.code, bad_theme_ng.exception.details[0]["path"]), ("INVALID_INPUT", "$.theme"))
+
     def test_new_game_all_star_remix_and_smart_pacing_toggle(self):
         with app() as ctx:
             ids = Ids()
