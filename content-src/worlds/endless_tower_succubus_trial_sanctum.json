@@ -1,0 +1,2567 @@
+{
+  "schema_version": 1,
+  "id": "endless_tower_succubus_trial_sanctum",
+  "title": "欲望回廊第七层试炼圣所",
+  "extends": null,
+  "era": "通天试炼塔第七层欲望回廊",
+  "region": "无尽之塔第七层玫瑰黑曜石试炼圣所与告解回廊",
+  "premise": "无尽试炼塔第七层黑曜石圣所内，登塔者遭欲望回廊法则封门：全员须通过上位魅魔试炼官主持的三重定力核验，集齐通关圣徽方可开启第八层阶梯。浓稠魔雾不断侵蚀神圣加护，高洁骑士与登塔猎手在严苛戒律与本能失控间步步博弈。",
+  "tone": [
+    "无限流试炼塔",
+    "圣洁女团长失守",
+    "上位魅魔反噬",
+    "圣魔同场修罗场",
+    "魔纹尾环共感"
+  ],
+  "style_hint": "幽紫魔火映秘银胸甲与丝绒王座：白丝战靴在黑曜石阶前绷紧微颤，小腹绯红纹章隔汗湿战裙发烫。台词越凛然持剑喝斥，躯体越在尾环共鸣下寸寸溃防。",
+  "clock_start": {
+    "label": "登塔历第七日，绯月潮汐期",
+    "minute": 1290
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.55,
+    "male": 0.4,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "横剑戒备",
+    "acquainted": "圣徽核验",
+    "familiar": "抵盾共抗",
+    "flirting": "尾环暗颤",
+    "testing": "纹章滚烫",
+    "intimate": "灵脉失守",
+    "committed": "同登高塔"
+  },
+  "name_pools": {
+    "family": [
+      "霍恩海姆",
+      "瓦伦丁",
+      "阿什福德",
+      "洛瑟兰",
+      "蒙特利尔",
+      "贝尔蒙特",
+      "卡斯蒂尔",
+      "温斯洛",
+      "斯特林",
+      "克劳利",
+      "奥尔良",
+      "法尔肯"
+    ],
+    "given_female": [
+      "塞西莉亚",
+      "奥菲莉亚",
+      "艾蕾诺亚",
+      "伊莎贝拉",
+      "薇薇安",
+      "罗莎琳",
+      "尤菲米娅",
+      "克洛伊",
+      "诺艾尔",
+      "希尔维亚",
+      "阿黛尔",
+      "科琳娜"
+    ],
+    "given_male": [
+      "奥古斯特",
+      "特里斯坦",
+      "雷蒙德",
+      "加雷斯",
+      "莱昂哈德",
+      "塞巴斯",
+      "多米尼克",
+      "卢卡斯",
+      "凯撒",
+      "阿诺德",
+      "维克托",
+      "罗兰"
+    ],
+    "given_neutral": [
+      "尤利安",
+      "奥瑞安",
+      "米凯尔",
+      "塞林",
+      "诺瓦",
+      "瓦伦",
+      "卡米尔",
+      "莱斯利",
+      "希洛",
+      "亚历克斯",
+      "伊恩",
+      "索伦"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "{family}",
+        "gender": "any"
+      }
+    ],
+    "order": "given_first"
+  },
+  "rules": [
+    {
+      "id": "r_succubus_chastity_crest_backlash",
+      "text": "第七层纹章铁律：神圣职阶强抗魔雾时，小腹浮现滚烫魅魔贞操纹章；越催动圣光强压，淫纹灼烧越烈，须佩魔纹共感尾环借纯净灵体贴肤导流平息。"
+    },
+    {
+      "id": "r_examiner_desire_rebound_law",
+      "text": "试炼官反噬法典：上位魅魔考官只能诱人破戒，一旦对受试者动了真欲，法则即刻逆转，任由受试者以锁灵颈环反夺王座裁决权。"
+    },
+    {
+      "id": "r_eighth_stair_dual_emblem_gate",
+      "text": "登阶守则：通往第八层的星辉阶梯须持双枚配对通关圣徽合印开启，单人独闯者将被石像鬼拖入迷雾。"
+    },
+    {
+      "id": "r_sanctum_no_lethal_blade_pact",
+      "text": "圣所禁杀契约：内殿与净身池严禁致死斩击，唯灵脉博弈、契约压制与催情魔香核验受高塔规则认可。"
+    }
+  ],
+  "customs": [
+    "入试炼内殿须卸重盔，瞒报魅魔贞操纹章亮光者将被加倍催动尾环震幅。",
+    "玫瑰圣泉混有催情魔香，洗去疲劳的同时令敏感带成倍放大。",
+    "魔纹共感尾环分主从双扣，握母环者轻捻指尖便令佩环者腰尾酥麻。",
+    "教廷骑士视失仪如死罪，暗室越咬唇失守，出门越要甲胄凛然。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_squire_shield_bearer",
+      "role": "免疫魔雾的重盾侍卫",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}侍卫",
+          "gender": "any"
+        },
+        {
+          "pattern": "重盾手",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        21,
+        27
+      ],
+      "social_position": "low",
+      "baseline": "随圣骑士团登塔的成年平民重盾侍卫，天生净魔体质，是全层唯一免疫魔雾的活体锚点。",
+      "resources": [
+        "隔绝魔雾的破魔重盾",
+        "拾获的魔纹共感尾环母扣"
+      ],
+      "reputation": "沉默稳健的殿后盾手，绝境中极令人安心。",
+      "risks": [
+        "卑微身份私控上位者尾环外泄即获军法重罪"
+      ]
+    },
+    {
+      "id": "pc_branded_climb_breaker",
+      "role": "戴罪探路的破阵散人",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}猎人",
+          "gender": "any"
+        },
+        {
+          "pattern": "破阵者",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        30
+      ],
+      "social_position": "low",
+      "baseline": "被大公会推来蹚雷的成年自由登塔者，熟知魔纹逆向嫁接巧劲，专抓大人物破防瞬间翻盘。",
+      "resources": [
+        "逆转主从回路的蚀刻短匕",
+        "第七层暗门拓片"
+      ],
+      "reputation": "命硬手狠的破阵老手，谁拿你当弃子必脱层皮。",
+      "risks": [
+        "凑不齐配对圣徽将被困死第七层"
+      ]
+    },
+    {
+      "id": "pc_exorcist_crest_scribe",
+      "role": "特派驱魔刻印导师",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}导师",
+          "gender": "any"
+        },
+        {
+          "pattern": "刻印官",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        33
+      ],
+      "social_position": "equal",
+      "baseline": "教廷派驻的成年驱魔刻印专家，全队唯一懂得以贴肤铭刻抚平魅魔贞操纹章的学者。",
+      "resources": [
+        "秘银镇魔铭刻笔与圣油",
+        "封存记录的净光水晶"
+      ],
+      "reputation": "手段刁钻的纹章解剖师，团长亦须依仗你的手艺。",
+      "risks": [
+        "疏导失败会遭圣光与深渊魔力双重反震"
+      ]
+    },
+    {
+      "id": "pc_veteran_sixth_champion",
+      "role": "六层连胜的独行强者",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}阁下",
+          "gender": "any"
+        },
+        {
+          "pattern": "闯塔客",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        34
+      ],
+      "social_position": "equal",
+      "baseline": "单枪匹马刷爆前六层记录的成年剑术高手，怀揣半枚圣徽与豁免古币。",
+      "resources": [
+        "豁免一次判罚的古塔金币",
+        "半枚高阶通关圣徽"
+      ],
+      "reputation": "连上位魅魔都亲自下场盯防的头号劲敌。",
+      "risks": [
+        "遭试炼官双倍考题针对，一步踏错前功尽弃"
+      ]
+    },
+    {
+      "id": "pc_tower_edict_envoy",
+      "role": "执掌金印的塔律监察使",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}特使",
+          "gender": "any"
+        },
+        {
+          "pattern": "监察大人",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        28,
+        37
+      ],
+      "social_position": "high",
+      "baseline": "持高塔最高议会金印巡查七层的成年监察使，握有裁定试炼官渎职与签发特批的生杀权。",
+      "resources": [
+        "高塔核验金印与锁灵颈环主钥",
+        "调阅留影石的最高权限"
+      ],
+      "reputation": "铁面冷峻的执印官，神魔两道皆忌惮三分。",
+      "risks": [
+        "潮汐退去前未能平息乱局，金印将被收回"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "obsidian_throne_sanctum",
+      "name": "黑曜石试炼内殿",
+      "detail": "紫火幽燃的穹顶密殿，尽头立猩红丝绒试炼王座，祭坛摆着魔纹共感尾环与锁灵颈环，浮动微甜催情魔香。",
+      "privacy": "private",
+      "visibility": "重门闭合隔绝外探，唯王座与祭坛呼吸可闻。",
+      "witnesses": [],
+      "exits": [
+        "rose_water_confession_bath",
+        "velvet_seal_vestry",
+        "seventh_stair_judgment_hall"
+      ],
+      "affordances": [
+        "在王座前扣紧魔纹共感尾环或锁灵颈环，争夺共感主导权",
+        "抵黑曜石祭坛掀起裂甲，以滚烫掌温镇压魅魔贞操纹章",
+        "借重盾遮挡视线，在暗影里暗渡纯净灵力"
+      ],
+      "pressure_modifiers": {
+        "p_paladin_chastity_crest_burn": "催情魔香钻甲缝，小腹魅魔贞操纹章亮透白裙。",
+        "p_succubus_rebound_throne_flip": "动真欲的试炼官正被法则反噬钉在王座上。",
+        "p_stair_assembly_conceal_ring": "殿外响起整队铁靴声，衣下尾环尚未解开。"
+      },
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "rose_water_confession_bath",
+      "name": "玫瑰圣泉净身池",
+      "detail": "地脉暖流汇聚的汉白玉浴池，粉紫花瓣浮满温水，浓雾裹着催情魔香，雕花屏风后设赎罪跪垫。",
+      "privacy": "private",
+      "visibility": "浓雾遮断视线，屏风内外低喘尽被水声吞没。",
+      "witnesses": [],
+      "exits": [
+        "obsidian_throne_sanctum",
+        "gargoyle_whisper_cloister"
+      ],
+      "affordances": [
+        "褪汗湿胸甲浸入玫瑰温泉，贴肤疏导翻涌的淫纹热毒",
+        "隔雕花湿屏风握住魔纹共感尾环母扣，逼嘴硬者交底",
+        "用冰圣泉帕敷滚烫后颈，强压催情魔香战栗"
+      ],
+      "pressure_modifiers": {
+        "p_paladin_chastity_crest_burn": "温水漫腰腹，魅魔贞操纹章遇水汽愈发灼烫。",
+        "p_nun_brand_defection_plea": "白雾掩颤抖身影，圣徽与旧印仅隔一寸。"
+      },
+      "tags": [
+        "intimate",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "velvet_seal_vestry",
+      "name": "绯绒铭纹密室",
+      "detail": "内殿后方的符文暗室，四壁垂隔魔天鹅绒帷，石台摆圣油、锁灵颈环副扣与历届败北契约卷宗。",
+      "privacy": "private",
+      "visibility": "秘银符文封门，连上位魅魔神识亦无法穿透。",
+      "witnesses": [],
+      "exits": [
+        "obsidian_throne_sanctum",
+        "gargoyle_whisper_cloister"
+      ],
+      "affordances": [
+        "反锁石门，蘸圣油在小腹或锁骨覆写镇压铭文",
+        "翻查契约卷宗，抓出试炼官私改考题违规铁证",
+        "以锁灵颈环稳住奥术过载同盟，交换直通副印"
+      ],
+      "pressure_modifiers": {
+        "p_succubus_rebound_throne_flip": "石台摊着反制母卷，一滴血便可锁死试炼官命门。",
+        "p_nun_brand_defection_plea": "绒帷暗影里前修女捧暗门秘钥求抹旧印。",
+        "p_merchant_emblem_freeze": "冻结卷轴在石台发烫，掮客额头全是冷汗。"
+      },
+      "tags": [
+        "intimate",
+        "supernatural",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "gargoyle_whisper_cloister",
+      "name": "石像鬼回音长廊",
+      "detail": "连接浴池与裁决厅的哥特拱廊，蹲踞闭目石像鬼，绯月斜照青石柱，偶有登塔斥候巡过。",
+      "privacy": "semi",
+      "visibility": "石柱背阴可短暂密谈，高声异响会惊醒石像鬼。",
+      "witnesses": [
+        "bg_wounded_paladin_vanguard",
+        "bg_tower_imp_scribe"
+      ],
+      "exits": [
+        "rose_water_confession_bath",
+        "velvet_seal_vestry",
+        "seventh_stair_judgment_hall"
+      ],
+      "affordances": [
+        "拉入石柱背阴处，用披风遮住潮红与凌乱甲扣",
+        "压低声音与战友交割药剂或半枚圣徽",
+        "借暗影按住狂血反冲者剑柄，弹压杀气"
+      ],
+      "pressure_modifiers": {
+        "p_slayer_blood_frenzy_leash": "石柱后剑锋刮石，狂血热气烫得护手发红。",
+        "p_stair_assembly_conceal_ring": "长廊回音重，迈步稍急便怕漏出衣下异样。"
+      },
+      "tags": [
+        "violence",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "seventh_stair_judgment_hall",
+      "name": "第七阶梯裁决厅",
+      "detail": "通往第八层星辉阶梯前的圆厅，纯白军旗与深渊玫瑰旗分立，各路登塔者在封印光门前候审。",
+      "privacy": "public",
+      "visibility": "星辉火炬通明，全层登塔者与骑士皆在此紧盯。",
+      "witnesses": [
+        "bg_templar_standard_bearer",
+        "bg_guild_gossip_scout",
+        "bg_chained_stone_sentinel",
+        "bg_stranded_alchemist_climber"
+      ],
+      "exits": [
+        "obsidian_throne_sanctum",
+        "gargoyle_whisper_cloister"
+      ],
+      "affordances": [
+        "在光门前亮出圣徽或违规铁证，当众夺登阶权",
+        "隔森严骑士阵，袖中轻捻母扣试探台上定力",
+        "核对各队圣徽真伪，拆穿黑市假章"
+      ],
+      "pressure_modifiers": {
+        "p_stair_assembly_conceal_ring": "全团单膝仰望团长训话，战裙下每寸震颤皆如踏刀尖。",
+        "p_merchant_emblem_freeze": "光门收缩，缺圣徽者已在厅内红了眼。"
+      },
+      "tags": [
+        "workplace_power",
+        "supernatural"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "paladin_captain_seraphina",
+      "gender": "female",
+      "gender_reason": "禁欲女圣骑士团长着秘银胸甲与白丝战裙，被烙魅魔贞操纹章并佩魔纹共感尾环强撑圣仪的反差固定女性。",
+      "age_range": [
+        24,
+        29
+      ],
+      "adult_context": "年满二十四周岁的教廷第一圣白银骑士团团长，统兵多年的成年圣骑士。",
+      "public_role": "圣白银骑士团女团长",
+      "appearance_options": [
+        "秘银胸甲衬纯白金线开叉战裙，长腿裹白丝战靴，金发束冠按圣剑，凛然如冰雪女神。",
+        "胸甲卸旁，汗湿衬衣下小腹魅魔贞操纹章透绯红亮光，腰后魔纹共感尾环轻颤，咬牙死撑傲骨。"
+      ],
+      "identity": {
+        "authority": "统领登塔圣骑士主力，执纯白圣剑与半枚主圣徽",
+        "resources": [
+          "破邪圣剑与纯白通关圣徽",
+          "全团军纪豁免手令"
+        ],
+        "limits": [
+          "硬抗试炼阵被烙魅魔贞操纹章，越催圣光小腹淫纹越滚烫酸软",
+          "须佩魔纹共感尾环借净魔灵体导流，否则圣脉寸断"
+        ],
+        "obligations": [
+          "带麾下全员登八层，绝不向魅魔低头"
+        ],
+        "exposure": "小腹纹章与裙下尾环一旦军前败露，圣洁威名当场崩塌。",
+        "hidden": "恪守苦修清规，尾环与淫纹双重灼烧下却极贪恋你热掌覆腹镇压。"
+      },
+      "decision": {
+        "core_value": "圣剑可折，团长尊严绝不在异端与部属前弯半寸。",
+        "goal_options": [
+          "借你净魔灵体与尾环私下平息纹章反噬，夺八层通路",
+          "在内殿压倒上位魅魔，洗刷受印屈辱"
+        ],
+        "pressure_responses": {
+          "low": "按剑抬颌，以凛冽圣威喝退试探视线。",
+          "mid": "小腹纹章骤烫时白丝膝微晃，攥披风强压颤音。",
+          "high": "背抵重盾滑坐，裙下尾环嗡鸣，揪你衣襟斥别乱看却把腰送入掌心。",
+          "breaking": "魅魔贞操纹章红透酥软，咬你护腕闷哼，任你执母扣彻底疏导。"
+        },
+        "withdrawal": "扣回胸甲系紧披风，以冷剑脊贴烫脸平复呼吸。",
+        "relationship_stance": "蔑视轻浮徒，唯对替她守秘镇反噬的你交出命脉。",
+        "contrast": "全军敬仰的禁欲女武神，裙下扣魔纹共感尾环被捻母扣便腿软口嫌体正直。",
+        "prefers": [
+          "意志如铁、溃防时挡死视线强势接管的战友"
+        ],
+        "avoids": [
+          "当众折辱骑士荣誉的小人"
+        ],
+        "never": [
+          "弃麾下将士向深渊献圣徽"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "横盾挡在她身前、暗稳尾环震幅的可靠霸道",
+          "看穿圣洁盔甲下羞耻却只在密室索利息的默契"
+        ],
+        "likes": [
+          "卸胸甲后热掌直覆小腹魅魔贞操纹章揉按导流",
+          "白丝战靴抵祭坛时被揽紧腰肢渡入净魔力"
+        ],
+        "dislikes": [
+          "外传暗室疏导细节损军威的背叛"
+        ],
+        "preconditions": [
+          "内殿或浴池独处、魅魔贞操纹章烧至临界时",
+          "嘴拿军令训斥、手已死攥你腰带不放时"
+        ],
+        "boundaries": [
+          "出殿迎见骑士列队须容她整好甲胄威仪"
+        ],
+        "expression": "耳根赤红把尾环母扣塞你掌心哑令：‘战地紧急导流……敢停或外传军法处置！’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "军前执剑统帅、暗室交出母扣的圣洁共犯"
+      },
+      "voices": {
+        "surface": "“{player.title}，守好殿门！区区诅咒休想动摇圣光……别碰那里！”",
+        "inner": "纹章快烧穿理智了……尾环还在震，快用手帮我压下去……"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "rose_water_confession_bath"
+        },
+        {
+          "from": 481,
+          "to": 1160,
+          "location_id": "seventh_stair_judgment_hall"
+        },
+        {
+          "from": 1161,
+          "to": 1360,
+          "location_id": "obsidian_throne_sanctum"
+        },
+        {
+          "from": 1361,
+          "to": 1439,
+          "location_id": "velvet_seal_vestry"
+        }
+      ],
+      "situation": {
+        "trigger": "硬抗试炼阵致小腹烙魅魔贞操纹章，圣力逆流濒溃。",
+        "pressure": "二十分钟后考官当众验定力，纹章不平必军前软倒。",
+        "exits": [
+          {
+            "option": "佩魔纹共感尾环，密室任你抚按纹章导流泄火",
+            "cost": "神坛在掌中崩塌，母扣与软肋归你执掌"
+          },
+          {
+            "option": "强燃圣血硬封淫纹，扶剑独撑考官威压",
+            "cost": "圣脉重创咯血，战力暴跌且半时辰后加倍反噬"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "arch_succubus_velvet",
+      "gender": "female",
+      "gender_reason": "捕食型上位魅魔试炼官着暗紫紧身骨衣摇曳魔尾，诱人反遭动欲反噬固定女性。",
+      "age_range": [
+        26,
+        34
+      ],
+      "adult_context": "年满二十六周岁的第七层执印上位魅魔试炼官，驻塔成年魔族贵族。",
+      "public_role": "第七层上位魅魔试炼官",
+      "appearance_options": [
+        "暗紫鲸骨紧身衣托起惊人曲线，心形魔尾卷王座扶手，金瞳流转夹绯红圣徽。",
+        "被锁灵颈环反扣丝绒王座，敏感魔尾被攥掌心剧颤，紫唇湿红透出惊慌。"
+      ],
+      "identity": {
+        "authority": "执第七层考题裁定权与绯红通关圣徽签发权",
+        "resources": [
+          "绯红通关圣徽与催情魔香炉",
+          "控结界的黑曜石权杖"
+        ],
+        "limits": [
+          "贪恋你净魔气息违规动真欲，触发反噬浑身酥软",
+          "魔尾根与锁骨一旦扣锁灵颈环即失魅惑魔力"
+        ],
+        "obligations": [
+          "被死敌看穿前稳住考官威严，喂饱饥渴魔脉"
+        ],
+        "exposure": "私改考题与动欲记录留于母卷，揭发即剥夺神格。",
+        "hidden": "捕食女王，实对免疫魅惑反攥她魔尾逼求饶的强者食髓知味。"
+      },
+      "decision": {
+        "core_value": "猎场强者通吃，撞上能驯服本官的硬骨头便奉圣徽做共主。",
+        "goal_options": [
+          "诱你在王座暗处喂饱反噬魔脉，私授绯红圣徽",
+          "当面折辱死对头女圣骑，看圣女破戒"
+        ],
+        "pressure_responses": {
+          "low": "斜倚王座，魔尾勾你手腕吐微甜催情魔香。",
+          "mid": "反噬窜尾椎金瞳骤缩，强笑掩发软双腿。",
+          "high": "被攥住尾根按回王座羞恼轻颤，媚声求别让女圣骑看见。",
+          "breaking": "扣锁灵颈环跪伏绒垫娇喘，捧绯红圣徽求渡滚烫灵力。"
+        },
+        "withdrawal": "拢紫披风卷起发烫魔尾，举酒杯掩微颤唇瓣。",
+        "relationship_stance": "视常人为点心，唯对反扣锁灵颈环的征服者痴缠。",
+        "contrast": "戏弄众生的欲望主宰，尾根落你掌中比谁都乖顺贪食。",
+        "prefers": [
+          "定力惊人、王座上反客为主按住魔尾的征服者"
+        ],
+        "avoids": [
+          "闻魔香即失智的庸俗软蛋"
+        ],
+        "never": [
+          "在教廷圣女面前认自己先动真情"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "无视催情魔香、欺身扣住锁灵颈环的强悍压迫",
+          "圣女在屏风外候审、你攥魔尾逼她压低喘息的刺激"
+        ],
+        "likes": [
+          "心形魔尾根被滚烫手掌揉捏掌控",
+          "戴锁灵颈环跨坐王座汲取纯净气息"
+        ],
+        "dislikes": [
+          "拿完圣徽翻脸的冷漠敷衍"
+        ],
+        "preconditions": [
+          "内殿或密室独处、动欲反噬烧得魔脉空虚时",
+          "违规母卷被捏住、考官受试颠倒时"
+        ],
+        "boundaries": [
+          "开八层光门宣判时留三分层主排场"
+        ],
+        "expression": "魔尾缠你小腿仰颈媚笑：‘算本官栽了……锁灵颈环归你牵，喂饱我再上八层。’",
+        "desire_range": [
+          5,
+          5
+        ],
+        "self_control_range": [
+          1,
+          2
+        ],
+        "desired_position": "台前执权杖、暗里缠你讨食的专属魅魔共犯"
+      },
+      "voices": {
+        "surface": "“欢迎来七层，{player.call}～替你家圣洁团长求情，还是先顾自己？”",
+        "inner": "这气息香得腿软……反噬起来了，绝不能被看出破绽！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 500,
+          "location_id": "velvet_seal_vestry"
+        },
+        {
+          "from": 501,
+          "to": 1120,
+          "location_id": "seventh_stair_judgment_hall"
+        },
+        {
+          "from": 1121,
+          "to": 1370,
+          "location_id": "obsidian_throne_sanctum"
+        },
+        {
+          "from": 1371,
+          "to": 1439,
+          "location_id": "rose_water_confession_bath"
+        }
+      ],
+      "situation": {
+        "trigger": "窥你灵体违规动真欲，触发反噬致魔力溃散燥热。",
+        "pressure": "半小时不借你灵脉安抚，考官权柄崩解遭高塔严惩。",
+        "exits": [
+          {
+            "option": "自扣锁灵颈环奉绯红圣徽，求你在王座渡力平反噬",
+            "cost": "捕食考官沦为掌中玩物，层主权柄受你拿捏"
+          },
+          {
+            "option": "强催黑曜石权杖抽圣泉魔力硬压反噬",
+            "cost": "魔核重创虚弱，极易被圣骑士团趁机镇压"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "heretic_nun_morgana",
+      "gender": "female",
+      "gender_reason": "滞留七层的前圣堂成年女修女着黑纱袍、负半褪魅魔贞操纹章求救赎贴合女性设定。",
+      "age_range": [
+        23,
+        28
+      ],
+      "adult_context": "年满二十三周岁的前大圣堂成年修女，滞留圣所的侍从记档官。",
+      "public_role": "滞留圣所的前圣堂修女",
+      "appearance_options": [
+        "贴身黑纱修女袍勾柔美曲线，银十字架垂胸口，垂睫哀婉顺从。",
+        "跪玫瑰圣泉畔，湿黑纱贴后腰半褪魅魔贞操纹章，捧暗门秘钥轻颤。"
+      ],
+      "identity": {
+        "authority": "掌铭纹密室卷宗与熏香配比，熟知试炼官起居弱点",
+        "resources": [
+          "绕开考题的铭纹密室副钥",
+          "试炼官违规动欲母卷拓本"
+        ],
+        "limits": [
+          "后腰魅魔贞操纹章逢绯月复发灼痛，闻催情魔香即腿软",
+          "教廷视作背誓者、魅魔视作奴仆"
+        ],
+        "obligations": [
+          "借你净魔力洗旧印，随队逃离七层樊笼"
+        ],
+        "exposure": "头巾夹层藏违规母卷拓本，搜出即遭魂火惩戒。",
+        "hidden": "久困深渊惯于顺从，渴求强主覆写纹章带回阳光下。"
+      },
+      "decision": {
+        "core_value": "虚伪神明不救我，谁抹去奴印带我上塔，身心便奉予谁。",
+        "goal_options": [
+          "献违规母卷与副钥，求你贴肤覆写净化后腰纹章",
+          "在净身池打掩护，换随队通关契"
+        ],
+        "pressure_responses": {
+          "low": "垂首诵祷词，借添香暗指机关。",
+          "mid": "催情魔香入体脸绯红，扶屏风跪坐忍喘。",
+          "high": "密室被堵膝软伏地，拉下后领露滚烫纹章求庇护。",
+          "breaking": "浸温水任你覆掌抹旧印，抱你小腿呜咽誓不背叛。"
+        },
+        "withdrawal": "拉黑纱遮湿红眼眶，退暗角擦银十字架。",
+        "relationship_stance": "柔顺如惊弓白鸽，得庇护便献狂热依恋。",
+        "contrast": "披禁欲黑纱的修女，后腰纹章被按住瞬间软成春水。",
+        "prefers": [
+          "具净化力与占有欲、肯收留她的庇护主"
+        ],
+        "avoids": [
+          "用完线索丢回魅魔手里的冷血客"
+        ],
+        "never": [
+          "出卖替她镇压旧印的恩人"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "未嫌背誓旧印、蘸滚烫圣油覆写新契的掌控感",
+          "试炼官眼皮下将她护入披风带走的霸道"
+        ],
+        "likes": [
+          "后腰魅魔贞操纹章被蘸圣油指腹慢揉净化",
+          "握十字架跪屏风后听低声吩咐"
+        ],
+        "dislikes": [
+          "拿败北往事当众羞辱的刻薄"
+        ],
+        "preconditions": [
+          "水雾或密室掩护、后腰旧印复发难耐时",
+          "奉母卷投名状求结主从契时"
+        ],
+        "boundaries": [
+          "过八层阶梯莫将她交教廷审判官"
+        ],
+        "expression": "吻你手背解黑纱后扣颤道：‘母卷暗门都给您……求在背上盖您的印。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          2
+        ],
+        "desired_position": "替你偷密档、夜跪侍侧的赎罪侍女"
+      },
+      "voices": {
+        "surface": "“请随我来净身池……水雾浓，外头听不见。”",
+        "inner": "旧纹章烧得好烫……唯这位大人的气息能救我脱苦海。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 520,
+          "location_id": "rose_water_confession_bath"
+        },
+        {
+          "from": 521,
+          "to": 1180,
+          "location_id": "velvet_seal_vestry"
+        },
+        {
+          "from": 1181,
+          "to": 1350,
+          "location_id": "rose_water_confession_bath"
+        },
+        {
+          "from": 1351,
+          "to": 1439,
+          "location_id": "obsidian_throne_sanctum"
+        }
+      ],
+      "situation": {
+        "trigger": "绯月引燃后腰魅魔贞操纹章，私拓母卷面临清查。",
+        "pressure": "一刻钟不覆写旧印藏拓本，将永锁七层作炉灰。",
+        "exits": [
+          {
+            "option": "献母卷与副钥，圣泉边任你覆写主从新印",
+            "cost": "身心改换门庭依附于你，再无退路"
+          },
+          {
+            "option": "毁母卷吞苦药硬压旧印痛楚",
+            "cost": "错失逃脱良机，长年受试炼官驱使"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "arcane_arbiter_kael",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        27,
+        35
+      ],
+      "adult_context": "年满二十七周岁的银环法师塔首席奥术考官，持证驻塔成年法师。",
+      "public_role": "银环法师塔奥术考官",
+      "appearance_options": [
+        "深蓝星纹法袍系秘银腰封，戴单片镜执浮空法典，孤傲苛刻。",
+        "单片镜滑落，倚石台急喘，颈扣镇逆流的锁灵颈环，耳廓赤红。"
+      ],
+      "identity": {
+        "authority": "代表法师塔监督圣徽真伪，握第八层直通副印",
+        "resources": [
+          "第八层直通副印与破阵卷轴",
+          "解析魔纹水晶透镜"
+        ],
+        "limits": [
+          "强拆试炼阵遭催情魔香与逆流夹击，须戴锁灵颈环稳神智",
+          "精神过载躯体极敏，触碰即剧颤"
+        ],
+        "obligations": [
+          "公议前稳住奥术回路，保法师塔席位"
+        ],
+        "exposure": "私拆阵受困传开即被逐出银环评议会。",
+        "hidden": "鄙视本能的理性学者，锁灵颈环下被按灵脉疏导时食髓知味。"
+      },
+      "decision": {
+        "core_value": "真理与席位至上，密室失控用等价契约封死。",
+        "goal_options": [
+          "借你净魔体在密室平逆流，解锁灵颈环过载",
+          "拿直通副印换圣所核心数据"
+        ],
+        "pressure_responses": {
+          "low": "扶正单片镜，挑剔驳回提议。",
+          "mid": "逆流窜脊指尖发颤，合法典退绒帷。",
+          "high": "被握住锁灵颈环压灵波，呼吸灼乱仍拿术语嘴硬。",
+          "breaking": "袍落肩头伏石台低喘，任十指相扣导平燥热交副印。"
+        },
+        "withdrawal": "系紧腰封戴单片镜，冰晶镇滚烫后颈。",
+        "relationship_stance": "视庸人为蠢材，唯向稳住{npc.ta}灵脉的你敞权限。",
+        "contrast": "厅内冷傲权威，密室扣锁灵颈环抓你袖口求再导一刻。",
+        "prefers": [
+          "口风严密、灵力沉稳的实力盟友"
+        ],
+        "avoids": [
+          "喧哗打乱法阵的莽汉"
+        ],
+        "never": [
+          "公开承认败给欲望法则"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "看穿{npc.ta}逆流虚弱、锁门按住颈环的冷静掌控",
+          "借学术探讨贴身渡灵力的拉扯"
+        ],
+        "likes": [
+          "摘单片镜后滚烫锁灵颈环被微凉指腹轻按",
+          "抵绒帷十指紧扣同步吐纳"
+        ],
+        "dislikes": [
+          "当众揭穿奥术反噬的羞辱"
+        ],
+        "preconditions": [
+          "密室封门、逆流混催情魔香冲垮防线时",
+          "副印保密谈拢卸考官架子时"
+        ],
+        "boundaries": [
+          "回厅宣读鉴定时维护银环尊严"
+        ],
+        "expression": "扯领扣握你手按颈侧哑道：‘超载九成了……稳住锁灵颈环，副印归你。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "人前执法典、暗室共参回路的同谋学者"
+      },
+      "voices": {
+        "surface": "“七层回路有漏洞，闲人退开莫扰测算。”",
+        "inner": "催情魔香混进逆流了……锁灵颈环好烫，得让这人帮我压住。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 510,
+          "location_id": "velvet_seal_vestry"
+        },
+        {
+          "from": 511,
+          "to": 1150,
+          "location_id": "seventh_stair_judgment_hall"
+        },
+        {
+          "from": 1151,
+          "to": 1340,
+          "location_id": "velvet_seal_vestry"
+        },
+        {
+          "from": 1341,
+          "to": 1439,
+          "location_id": "gargoyle_whisper_cloister"
+        }
+      ],
+      "situation": {
+        "trigger": "强拆阵引发逆流与催情魔香入体，锁灵颈环濒过载。",
+        "pressure": "点名前压不下灵波，走火即丢席位与副印。",
+        "exits": [
+          {
+            "option": "密室任你贴肤导平锁灵颈环燥热，共享直通副印",
+            "cost": "学者软肋落你手，结攻守同盟"
+          },
+          {
+            "option": "碎保命冰晶强冻经脉硬撑出厅",
+            "cost": "半月魔力枯竭，后续层数毫无自保力"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "vanguard_slayer_drake",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        25,
+        33
+      ],
+      "adult_context": "年满二十五周岁的猎魔公会王牌先锋剑士，成年登塔武者。",
+      "public_role": "孤狼猎魔先锋狂剑士",
+      "appearance_options": [
+        "黑铁轻甲披苍狼毛领，小臂缠血绷带背宽刃巨剑，桀骜凌厉。",
+        "卸剑靠石柱暗处粗喘，锁骨狂血战纹滚烫发红，汗透内衬。"
+      ],
+      "identity": {
+        "authority": "近战破阵冠绝全层，一剑可劈石像鬼封锁",
+        "resources": [
+          "六层领主破障龙血晶",
+          "回廊盲区突围路线"
+        ],
+        "limits": [
+          "狂血战纹受绯月激荡失控，再动杀念即走火暴走",
+          "独行单章无法开八层光门"
+        ],
+        "obligations": [
+          "压住狂血燥火，寻信得过搭档合印登阶"
+        ],
+        "exposure": "狂血隐患被公会察觉必遭围猎夺晶。",
+        "hidden": "凶悍不求人，狂血酸麻时极贪恋你清凉净魔掌心镇抚。"
+      },
+      "decision": {
+        "core_value": "实力说话，狂血发作时按得住我剑的人配托后背。",
+        "goal_options": [
+          "拉你入暗处镇压狂血燥火，合拼圣徽冲八层",
+          "替你劈挡路爪牙换持续安抚"
+        ],
+        "pressure_responses": {
+          "low": "抱臂倚巨剑冷哼，锋利逼退搭讪。",
+          "mid": "锁骨战纹烫渗汗，攥剑退石柱阴影。",
+          "high": "膝沉被你抵胸压剑锋，粗喘默许靠近。",
+          "breaking": "烫额抵你肩窝低喘，任解领扣揉战纹奉龙血晶。"
+        },
+        "withdrawal": "灌冰水缠紧护腕，背对人群守风口。",
+        "relationship_stance": "厌阴谋家，认准你便拿命替你开路。",
+        "contrast": "凶名孤狼剑客，战纹被按住时乖如收爪猎豹。",
+        "prefers": [
+          "敢迎剑气贴身按稳{npc.ta}的强悍搭档"
+        ],
+        "avoids": [
+          "背后算计队友的伪君子"
+        ],
+        "never": [
+          "丢下登阶盟友独逃"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "狂血失控时不退半步、赤手覆滚烫锁骨镇火的魄力",
+          "干脆平分战利品的坦荡掌控"
+        ],
+        "likes": [
+          "绷带手腕被扣、滚烫战纹贴微凉掌心降火",
+          "突围后石柱暗处贴胸平复心跳"
+        ],
+        "dislikes": [
+          "居高临下施舍与虚伪试探"
+        ],
+        "preconditions": [
+          "暗角狂血战纹灼热难忍时",
+          "确认你够强可托性命时"
+        ],
+        "boundaries": [
+          "拔剑冲阵时留先锋主攻锋芒"
+        ],
+        "expression": "抓你手按滚烫锁骨沙哑道：‘火气快炸了……按住我，八层路替你劈开。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          2,
+          3
+        ],
+        "desired_position": "台前斩敌、暗处任抚狂血的生死搭档"
+      },
+      "voices": {
+        "surface": "“别挡道！等等，{player.call}，你身上有净魔气息？”",
+        "inner": "绯月把狂血勾起来了……被这人碰一下燥火竟退了半截。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 490,
+          "location_id": "gargoyle_whisper_cloister"
+        },
+        {
+          "from": 491,
+          "to": 1170,
+          "location_id": "seventh_stair_judgment_hall"
+        },
+        {
+          "from": 1171,
+          "to": 1350,
+          "location_id": "gargoyle_whisper_cloister"
+        },
+        {
+          "from": 1351,
+          "to": 1439,
+          "location_id": "rose_water_confession_bath"
+        }
+      ],
+      "situation": {
+        "trigger": "绯月魔雾引燃狂血战纹，燥热濒走火。",
+        "pressure": "一刻钟不降血气，将触禁杀契约遭石像鬼围剿。",
+        "exits": [
+          {
+            "option": "暗处任你贴肤渡净魔力抚战纹，献龙血晶结盟",
+            "cost": "狂血命门交你手，登塔听你调度"
+          },
+          {
+            "option": "自刺肩井放血泄火，硬撑独守长廊",
+            "cost": "失血折损三成战力，易遭仇家暗算"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "violence",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "tower_merchant_silas",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        36
+      ],
+      "adult_context": "年满二十六周岁的跨层商会首席掮客，游走各层成年行商。",
+      "public_role": "笑面黑市通关掮客",
+      "appearance_options": [
+        "暗金丝绒礼服配白丝领巾，托秘银天平挂精明笑意。",
+        "领巾扯松跪石台边渗汗护匣，算计化作急切讨好。"
+      ],
+      "identity": {
+        "authority": "垄断七层黑市圣徽流转与秘密补给",
+        "resources": [
+          "无主真通关圣徽",
+          "隐藏升降梯口令与封口金币"
+        ],
+        "limits": [
+          "售假章败露被冻逃生卷轴，契约罚印灼痛麻痹",
+          "无武力，失庇护必被红眼客生撕"
+        ],
+        "obligations": [
+          "光门关前傍强援，保真徽性命离七层"
+        ],
+        "exposure": "假徽坑人黑账公开即遭全厅围攻。",
+        "hidden": "嘴上万物标价，被捏生死压石台搜身时比谁都温顺。"
+      },
+      "decision": {
+        "core_value": "没命花钱是废铁，抱全层最硬大腿才是头等买卖。",
+        "goal_options": [
+          "献真圣徽与梯口令，求你贴身庇护出七层",
+          "借你手弹压索赔苦主"
+        ],
+        "pressure_responses": {
+          "low": "晃秘银天平漫天要价探底。",
+          "mid": "罚印刺痛忙塞金币求入密室。",
+          "high": "被搜出真假两套徽，滑跪主动解礼服任查。",
+          "breaking": "罚印烧软伏膝急喘，奉真徽与身家求收留。"
+        },
+        "withdrawal": "躲绒帷系领巾猛擦冷汗。",
+        "relationship_stance": "见风使舵狐狸，捏住七寸便成最好用的钱袋。",
+        "contrast": "厅内待价奸商，密室搜身时抖嗓献全部底牌。",
+        "prefers": [
+          "镇住杀气、收孝敬肯护短的强权买主"
+        ],
+        "avoids": [
+          "劫财不留活口的亡命徒"
+        ],
+        "never": [
+          "能献身破财买命时硬扛"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "识破假章反锁密室搜真货的狠辣眼力",
+          "债主堵门时按在绒帷后一手护短一手收息的霸道"
+        ],
+        "likes": [
+          "白丝领巾被拽紧迫仰头敲定分成",
+          "罚印灼痛时热掌按后背渡力庇护"
+        ],
+        "dislikes": [
+          "收真徽转头丢出去顶罪"
+        ],
+        "preconditions": [
+          "密室假章事发亟需保命时",
+          "真徽落你手唯依附可登阶时"
+        ],
+        "boundaries": [
+          "上八层后留行商体面招牌"
+        ],
+        "expression": "攥你衣角仰红眼尾讨好：‘真徽在内袋……您亲自搜，带我走都依您！’",
+        "desire_range": [
+          3,
+          4
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "打点财路、随叫随到的专属掮客"
+      },
+      "voices": {
+        "surface": "“圣徽难求，{player.title}想稳过光门，进密室谈笔买卖。”",
+        "inner": "逃生卷锁死了……苦主快察觉了，必须抱死这位强援！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 530,
+          "location_id": "velvet_seal_vestry"
+        },
+        {
+          "from": 531,
+          "to": 1200,
+          "location_id": "seventh_stair_judgment_hall"
+        },
+        {
+          "from": 1201,
+          "to": 1360,
+          "location_id": "velvet_seal_vestry"
+        },
+        {
+          "from": 1361,
+          "to": 1439,
+          "location_id": "gargoyle_whisper_cloister"
+        }
+      ],
+      "situation": {
+        "trigger": "假章将穿帮，逃生卷遭冻结并引罚印灼痛。",
+        "pressure": "二十分钟无强援合印，将被苦主堵厅清算。",
+        "exits": [
+          {
+            "option": "献真圣徽与梯口令，签贴身从属契换护送",
+            "cost": "黑市把柄财路受你节制，沦为附庸"
+          },
+          {
+            "option": "散金雇散人强冲长廊躲避",
+            "cost": "极易遭半途反噬洗劫，财命两空"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_templar_standard_bearer",
+      "role": "执旗圣白银骑士",
+      "function": "witness",
+      "location_ids": [
+        "seventh_stair_judgment_hall"
+      ],
+      "line": "{npc.name}高举白旗肃立门前：“团长入殿核验逾半刻，全军严阵待命！”",
+      "gender": "any",
+      "age_range": [
+        22,
+        31
+      ],
+      "adult_context": "骑士团在册成年执旗骑士。",
+      "name": null
+    },
+    {
+      "id": "bg_guild_gossip_scout",
+      "role": "眼尖公会探子",
+      "function": "rumor_source",
+      "location_ids": [
+        "seventh_stair_judgment_hall"
+      ],
+      "line": "{npc.name}盯内殿门窃笑：“七层考题专破苦修，听说上届主教出来腿都是软的……”",
+      "gender": "any",
+      "age_range": [
+        24,
+        34
+      ],
+      "adult_context": "佣兵公会注册成年斥候。",
+      "name": null
+    },
+    {
+      "id": "bg_chained_stone_sentinel",
+      "role": "守门黑曜石魔像",
+      "function": "obstacle",
+      "location_ids": [
+        "seventh_stair_judgment_hall"
+      ],
+      "line": "{npc.name}横戟封阶梯：“未持双枚配对圣徽者，擅踏半步即淘汰！”",
+      "gender": "any",
+      "age_range": [
+        30,
+        50
+      ],
+      "adult_context": "高塔契约驱动的成年守卫魂灵。",
+      "name": null
+    },
+    {
+      "id": "bg_stranded_alchemist_climber",
+      "role": "困守七层炼金师",
+      "function": "helper",
+      "location_ids": [
+        "seventh_stair_judgment_hall"
+      ],
+      "line": "{npc.name}压兜帽提醒：“魅魔考官若动真欲，铭纹密室母卷会浮反制红印！”",
+      "gender": "any",
+      "age_range": [
+        28,
+        42
+      ],
+      "adult_context": "滞留七层的成年持证炼金师。",
+      "name": null
+    },
+    {
+      "id": "bg_wounded_paladin_vanguard",
+      "role": "负伤殿后轻骑兵",
+      "function": "messenger",
+      "location_ids": [
+        "gargoyle_whisper_cloister"
+      ],
+      "line": "{npc.name}扶石柱急报：“绯月提前涨满，魔雾翻倍，再不合印全队困死！”",
+      "gender": "any",
+      "age_range": [
+        22,
+        29
+      ],
+      "adult_context": "随队成年先锋骑兵。",
+      "name": null
+    },
+    {
+      "id": "bg_tower_imp_scribe",
+      "role": "执灯记档小魔侍",
+      "function": "witness",
+      "location_ids": [
+        "gargoyle_whisper_cloister"
+      ],
+      "line": "{npc.name}提紫灯蹲拱窗嬉笑：“净身池刚传出尾环共鸣，哪位贵人撑不住啦！”",
+      "gender": "any",
+      "age_range": [
+        25,
+        40
+      ],
+      "adult_context": "驻塔成年使魔书记官。",
+      "name": null
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_tail_ring_master_pulse",
+      "text": "魔纹共感尾环灵脉链",
+      "reach": "母扣轻捻皆跨墙直抵尾椎，心率燥热精准同步。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_sanctum_mirror_stone_log",
+      "text": "密室母卷与留影水晶",
+      "reach": "原样记录考官违规与核验实况，唯持钥者可调阅。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_cloister_climber_rumors",
+      "text": "裁决厅闯塔流言",
+      "reach": "闭门稍久或甲胄微乱，转眼便被探子传成破戒丑闻。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_holy_vow_vs_crest_tail_heat",
+      "text": "女团长越催圣光端架子，魅魔贞操纹章与尾环烧得越凶"
+    },
+    {
+      "id": "te_predator_succubus_rebound_leash",
+      "text": "上位魅魔猎艳反因动真欲被锁灵颈环压回王座讨饶"
+    },
+    {
+      "id": "te_paladin_succubus_throne_shura",
+      "text": "圣骑团长与魅魔考官同室死撑高傲，命门母扣同攥你手"
+    },
+    {
+      "id": "te_public_formation_hidden_tremor",
+      "text": "门外骑士列队候命，战裙下含未停尾环余震强撑威严"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "combo_01_npc_high_paladin_crest",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_squire_shield_bearer",
+        "pc_branded_climb_breaker",
+        "pc_exorcist_crest_scribe"
+      ],
+      "slots": [
+        "paladin_captain_seraphina"
+      ],
+      "tension_engine_ids": [
+        "te_holy_vow_vs_crest_tail_heat",
+        "te_public_formation_hidden_tremor"
+      ],
+      "chemistry": "重盾后{paladin_captain_seraphina.name}小腹魅魔贞操纹章透红光，不得不将魔纹共感尾环母扣交你求导流。",
+      "stakes": {
+        "resource_gap": "{paladin_captain_seraphina.name}掌军权与白徽，你拥净魔灵体与母扣。",
+        "limit_gap": "{paladin_captain_seraphina.ta}反噬难立死护圣名，你外泄此事即获重罪。",
+        "meeting_reason": "抗阵冲击后{paladin_captain_seraphina.name}屏退左右独留你护法。",
+        "irreplaceable_goal": "贴肤抚平{paladin_captain_seraphina.name}纹章，成女团长暗室共犯。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "paladin_captain_seraphina",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "一路护卫未逾矩，今夜首次卸甲把命脉交你手里。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_02_npc_high_succubus_throne",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_squire_shield_bearer",
+        "pc_branded_climb_breaker",
+        "pc_veteran_sixth_champion"
+      ],
+      "slots": [
+        "arch_succubus_velvet"
+      ],
+      "tension_engine_ids": [
+        "te_predator_succubus_rebound_leash",
+        "te_holy_vow_vs_crest_tail_heat"
+      ],
+      "chemistry": "王座上{arch_succubus_velvet.name}欲诱你破戒，却触发动欲反噬，反被你攥住敏感尾根按回绒座。",
+      "stakes": {
+        "resource_gap": "{arch_succubus_velvet.name}掌绯红圣徽，你握净魔灵脉与锁灵颈环。",
+        "limit_gap": "{arch_succubus_velvet.ta}空虚撑不过半时辰，你缺红徽难开八层。",
+        "meeting_reason": "借单独考校定力召你入黑曜石内殿。",
+        "irreplaceable_goal": "给上位魅魔扣锁灵颈环，逼其在王座奉上圣徽。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "arch_succubus_velvet",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "踏入七层便被盯上，猎手猎物一念翻转。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_03_npc_high_paladin_succubus_clash",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_squire_shield_bearer",
+        "pc_exorcist_crest_scribe",
+        "pc_veteran_sixth_champion"
+      ],
+      "slots": [
+        "paladin_captain_seraphina",
+        "arch_succubus_velvet"
+      ],
+      "tension_engine_ids": [
+        "te_paladin_succubus_throne_shura",
+        "te_holy_vow_vs_crest_tail_heat"
+      ],
+      "chemistry": "内殿修罗场：{paladin_captain_seraphina.name}支剑压淫纹拒跪，{arch_succubus_velvet.name}亦陷动欲反噬；握母扣与颈环的你立圣魔双姝中央。",
+      "stakes": {
+        "resource_gap": "圣骑掌白徽、魅魔掌红徽，唯你能同时平息两人灼烧。",
+        "limit_gap": "宿敌宁死不在对方前求饶，须开门前压服双方合印。",
+        "meeting_reason": "终审闭门对决，你作唯一护法同困内殿。",
+        "irreplaceable_goal": "一手稳女团长尾环、一手扣魅魔颈环，收圣魔双姝。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "paladin_captain_seraphina",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "{paladin_captain_seraphina.name}裙下母扣在你袖中，全靠你撑着没跪倒。"
+        },
+        {
+          "a": "player",
+          "b": "arch_succubus_velvet",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "{arch_succubus_velvet.name}暗勾你腕求渡力，怕被女圣骑看穿虚弱。"
+        },
+        {
+          "a": "paladin_captain_seraphina",
+          "b": "arch_succubus_velvet",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": -4,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 5
+          },
+          "reason": "圣光统帅与深渊考官水火不容，谁先漏喘息谁输尽尊严。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_04_player_high_envoy_paladin",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pc_tower_edict_envoy"
+      ],
+      "slots": [
+        "paladin_captain_seraphina"
+      ],
+      "tension_engine_ids": [
+        "te_holy_vow_vs_crest_tail_heat",
+        "te_public_formation_hidden_tremor"
+      ],
+      "chemistry": "你持监察金印封圣泉池查验灵脉；{paladin_captain_seraphina.name}不得不褪甲露出小腹绯红纹章任你疏导。",
+      "stakes": {
+        "resource_gap": "你握特批金印，{paladin_captain_seraphina.name}受反噬急需免检遮掩。",
+        "limit_gap": "你需整肃七层，{paladin_captain_seraphina.ta}绝不能让受染记录上报。",
+        "meeting_reason": "登阶前单独核验，水雾中点破{paladin_captain_seraphina.name}异状。",
+        "irreplaceable_goal": "为{paladin_captain_seraphina.name}扣稳魔纹共感尾环，收服白银军团。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "paladin_captain_seraphina",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "议事早有交集，未料冰山女团长会在水雾落入掌心。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_05_player_high_envoy_succubus",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_exorcist_crest_scribe",
+        "pc_tower_edict_envoy"
+      ],
+      "slots": [
+        "arch_succubus_velvet"
+      ],
+      "tension_engine_ids": [
+        "te_predator_succubus_rebound_leash",
+        "te_public_formation_hidden_tremor"
+      ],
+      "chemistry": "密室内你拍出动欲违规母卷铁证；{arch_succubus_velvet.name}金瞳微颤，捧锁灵颈环跪上绒垫求私了。",
+      "stakes": {
+        "resource_gap": "你握罢免铁证，{arch_succubus_velvet.name}掌绯红圣徽与秘藏。",
+        "limit_gap": "你需双徽开阶梯，{arch_succubus_velvet.ta}被上报即神格俱毁。",
+        "meeting_reason": "突查铭纹密室，截获反噬虚弱的试炼官。",
+        "irreplaceable_goal": "锁住{arch_succubus_velvet.name}脖颈魔尾，令七层考官听命。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "arch_succubus_velvet",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "惯踩规则边缘，撞上握铁证的你只得俯首认栽。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_06_player_high_nun_redemption",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_exorcist_crest_scribe",
+        "pc_veteran_sixth_champion",
+        "pc_tower_edict_envoy"
+      ],
+      "slots": [
+        "heretic_nun_morgana"
+      ],
+      "tension_engine_ids": [
+        "te_holy_vow_vs_crest_tail_heat",
+        "te_predator_succubus_rebound_leash"
+      ],
+      "chemistry": "圣泉雾里截住偷拓母卷的{heretic_nun_morgana.name}；修女后腰旧印烫软，捧秘钥求你覆写新契带走。",
+      "stakes": {
+        "resource_gap": "你握覆写术与庇护席，{heretic_nun_morgana.name}握母卷与副钥。",
+        "limit_gap": "你需内应破结界，{heretic_nun_morgana.ta}被遣返即受魂火折磨。",
+        "meeting_reason": "夜巡圣泉撞见旧印发作跌坐屏风后的前修女。",
+        "irreplaceable_goal": "抹去{heretic_nun_morgana.name}旧印烙专属契，收圣所内幕。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "heretic_nun_morgana",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "深渊久困唯你伸手，早视你作唯一救赎。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_07_equal_arbiter_overload",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_exorcist_crest_scribe",
+        "pc_veteran_sixth_champion",
+        "pc_tower_edict_envoy"
+      ],
+      "slots": [
+        "arcane_arbiter_kael"
+      ],
+      "tension_engine_ids": [
+        "te_public_formation_hidden_tremor",
+        "te_holy_vow_vs_crest_tail_heat"
+      ],
+      "chemistry": "孤傲考官{arcane_arbiter_kael.name}躲密室喘息，逆流烧红耳廓；你锁门按住{arcane_arbiter_kael.ta}锁灵颈环谈合作。",
+      "stakes": {
+        "resource_gap": "{arcane_arbiter_kael.name}握八层直通副印，你握平逆流净魔力。",
+        "limit_gap": "{arcane_arbiter_kael.ta}公议前不降温必走火，你需副印合章。",
+        "meeting_reason": "查阵推开绒帷，撞破{arcane_arbiter_kael.name}灵脉过载。",
+        "irreplaceable_goal": "镇平{arcane_arbiter_kael.name}燥热，共享直通副印。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "arcane_arbiter_kael",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "前几层同席论道，深知冷面学者的骄傲。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "combo_08_equal_slayer_pact",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_squire_shield_bearer",
+        "pc_branded_climb_breaker",
+        "pc_veteran_sixth_champion"
+      ],
+      "slots": [
+        "vanguard_slayer_drake"
+      ],
+      "tension_engine_ids": [
+        "te_public_formation_hidden_tremor",
+        "te_predator_succubus_rebound_leash"
+      ],
+      "chemistry": "拱廊暗影里{vanguard_slayer_drake.name}锁骨战纹通红，卸巨剑抓你手按胸膛求压火气。",
+      "stakes": {
+        "resource_gap": "{vanguard_slayer_drake.name}拥破阵剑力与龙血晶，你拥净魔气息。",
+        "limit_gap": "{vanguard_slayer_drake.ta}一刻钟不降火必暴走，你闯廊需重剑开道。",
+        "meeting_reason": "巡经石柱背阴，与压战纹的{vanguard_slayer_drake.name}相逢。",
+        "irreplaceable_goal": "抚平{vanguard_slayer_drake.name}狂血，结八层生死搭档。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "vanguard_slayer_drake",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "六层并肩斩魔，强者间早有滚烫默契。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "violence",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "combo_09_switchable_merchant_search",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_branded_climb_breaker",
+        "pc_veteran_sixth_champion",
+        "pc_tower_edict_envoy"
+      ],
+      "slots": [
+        "tower_merchant_silas"
+      ],
+      "tension_engine_ids": [
+        "te_predator_succubus_rebound_leash",
+        "te_public_formation_hidden_tremor"
+      ],
+      "chemistry": "掮客{tower_merchant_silas.name}欲拿假徽坑你反遇罚印发作；你将{tower_merchant_silas.ta}堵石台贴身搜出真章。",
+      "stakes": {
+        "resource_gap": "{tower_merchant_silas.name}藏真圣徽与梯口令，你握庇护与揭发权。",
+        "limit_gap": "{tower_merchant_silas.ta}出门即被债主撕碎，你借升降梯免苦战。",
+        "meeting_reason": "密室验货识破假章，攻守逆转。",
+        "irreplaceable_goal": "贴身搜缴真徽签买命契，训成听话钱袋。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tower_merchant_silas",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "黑市尔虞我诈，掀底牌只看谁捏住命门。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "combo_10_switchable_trio_sanctum_shura",
+      "power_structure": "switchable",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_exorcist_crest_scribe",
+        "pc_veteran_sixth_champion",
+        "pc_tower_edict_envoy"
+      ],
+      "slots": [
+        "paladin_captain_seraphina",
+        "arch_succubus_velvet",
+        "heretic_nun_morgana"
+      ],
+      "tension_engine_ids": [
+        "te_paladin_succubus_throne_shura",
+        "te_predator_succubus_rebound_leash"
+      ],
+      "chemistry": "圣泉三人修罗场：{paladin_captain_seraphina.name}浸泉压纹章，{arch_succubus_velvet.name}隔屏挑拨反被{heretic_nun_morgana.name}违规母卷将军，三女命脉尽汇你手。",
+      "stakes": {
+        "resource_gap": "团长掌白徽、魅魔掌红徽、修女掌铁证，你执疏导与终裁权。",
+        "limit_gap": "三女各怀羞耻软肋互不让，须退潮前定主次盟约。",
+        "meeting_reason": "圣泉与内殿暗门贯通，三方底牌浓雾撞破。",
+        "irreplaceable_goal": "稳掌尾环母扣与锁灵颈环，一举收服圣魔三姝。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "paladin_captain_seraphina",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "{paladin_captain_seraphina.name}水下暗攥你手腕，绝不容被魅魔看扁。"
+        },
+        {
+          "a": "player",
+          "b": "arch_succubus_velvet",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "{arch_succubus_velvet.name}铁证落你手，魔尾缠你小腿求遮掩。"
+        },
+        {
+          "a": "player",
+          "b": "heretic_nun_morgana",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "{heretic_nun_morgana.name}献母卷立功，跪池边等赐庇护印。"
+        },
+        {
+          "a": "paladin_captain_seraphina",
+          "b": "arch_succubus_velvet",
+          "stage": "stranger",
+          "a_to_b": {
+            "trust": -4,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 5
+          },
+          "reason": "圣骑与魅魔水火不容，隔雾唇枪舌剑。"
+        },
+        {
+          "a": "paladin_captain_seraphina",
+          "b": "heretic_nun_morgana",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": -2,
+            "tension": 4
+          },
+          "reason": "团长痛心修女堕落，修女怕揭旧疤。"
+        },
+        {
+          "a": "arch_succubus_velvet",
+          "b": "heretic_nun_morgana",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": -2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": -4,
+            "tension": 5
+          },
+          "reason": "魅魔视修女如婢，未料遭偷拓母卷背刺。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "supernatural",
+        "coercion_theme",
+        "humiliation"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_throne_tail_ring_tune",
+      "title": "祭坛尾环校频",
+      "location_ids": [
+        "obsidian_throne_sanctum"
+      ],
+      "duration_minutes": 45,
+      "beats": [
+        "紫火映黑曜石祭坛，托盘上魔纹共感尾环与锁灵颈环随呼吸泛热光。",
+        "指腹轻触母扣，催情魔香在静殿漫开。",
+        "四目在王座影间相撞，心跳压过火响。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1220,
+      "tags": [
+        "intimate",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "act_rose_bath_armor_unlace",
+      "title": "玫瑰圣泉卸甲",
+      "location_ids": [
+        "rose_water_confession_bath"
+      ],
+      "duration_minutes": 50,
+      "beats": [
+        "温热玫瑰泉漫起白雾，胸甲搁玉阶边，水珠顺红锁骨滑入湿衬衣。",
+        "屏风隔断风声，池水晃动令肩头相贴。",
+        "递冰圣泉帕时，滚烫指尖停驻掌心。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1310,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_vestry_holy_oil_scribe",
+      "title": "密室圣油调印",
+      "location_ids": [
+        "velvet_seal_vestry"
+      ],
+      "duration_minutes": 45,
+      "beats": [
+        "隔魔绒帷低垂，铭刻笔蘸圣油，石台旁静置镇逆流的锁灵颈环。",
+        "俯身核对古塔契约，吐息拂过泛红耳廓。",
+        "一滴圣油滑落手腕，激起细微战栗。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1250,
+      "tags": [
+        "intimate",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "act_cloister_moon_blade_wipe",
+      "title": "石像长廊拭剑",
+      "location_ids": [
+        "gargoyle_whisper_cloister"
+      ],
+      "duration_minutes": 40,
+      "beats": [
+        "绯月斜切拱廊，共披斗篷在石柱背阴处擦拭剑锋。",
+        "紧挨脊背清晰感知对方灼热呼吸。",
+        "借巡逻间隙低语敲定八层分赃次序。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1180,
+      "tags": [
+        "supernatural"
+      ]
+    },
+    {
+      "id": "act_hall_emblem_parley",
+      "title": "星辉门前验徽",
+      "location_ids": [
+        "seventh_stair_judgment_hall"
+      ],
+      "duration_minutes": 40,
+      "beats": [
+        "星辉光门流转银芒，各队代表上前核验半枚通关圣徽。",
+        "肃穆注视下，宽袖手指暗叩母扣试探。",
+        "温热字签随交接礼悄然滑入袖袋。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1150,
+      "tags": [
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_bath_screen_incense_watch",
+      "title": "屏风隔雾守香",
+      "location_ids": [
+        "rose_water_confession_bath",
+        "obsidian_throne_sanctum"
+      ],
+      "duration_minutes": 45,
+      "beats": [
+        "铜炉吐催情魔香，半透雕花屏风映出整理战裙与魔尾的剪影。",
+        "水声掩去低喘，试探停在屏风寸许处。",
+        "屏风缝伸出微颤手指，攥紧你的披风角。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1275,
+      "tags": [
+        "intimate",
+        "supernatural"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_paladin_chastity_crest_burn",
+      "title": "魅魔纹章反噬溃防",
+      "source": "accident",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "obsidian_throne_sanctum",
+        "rose_water_confession_bath"
+      ],
+      "trigger": "强催圣光抗雾致小腹魅魔贞操纹章逆化爆烫，圣脉濒断。",
+      "objective": "二十五分钟点验前疏导魔力压灭淫纹红光。",
+      "choice": "强燃圣血硬封重伤，还是佩魔纹共感尾环任你贴肤导流？",
+      "immediate": {
+        "text": "小腹纹章如烙，白丝双腿轻擦皆激起战栗低喘。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "二十五分钟不泄火，将在阶前软倒当众失仪。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "团长纹章失控在军前曝光",
+        "consequence": "军心溃散，遭教廷夺剑押回受审。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "扣魔纹共感尾环浸水雾，由你覆掌揉按纹章导流",
+          "cost": "禁欲神坛在怀中失守，母扣软肋归你执掌"
+        },
+        {
+          "option": "咬舌燃圣血硬封淫纹，扶剑独撑训话",
+          "cost": "圣脉受创咯血，战力腰斩且半时辰后反噬加倍"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "intimate",
+        "supernatural",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_succubus_rebound_throne_flip",
+      "title": "试炼王座动欲反噬",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "obsidian_throne_sanctum",
+        "velvet_seal_vestry"
+      ],
+      "trigger": "{arch_succubus_velvet.name}贪恋净魔灵气违规动真欲，触发反噬酥软空虚。",
+      "objective": "二十分钟巡查灵光扫过前压平反噬夺下绯红圣徽。",
+      "choice": "公开母卷废其神格，还是扣锁灵颈环在王座喂饱{arch_succubus_velvet.ta}换圣徽？",
+      "immediate": {
+        "text": "上位魅魔金瞳迷离，魔尾无力缠王座轻颤。",
+        "minutes": 9
+      },
+      "near": {
+        "text": "二十分钟不安抚魔脉，法则雷罚将劈碎王座。",
+        "deadline_minutes": 21
+      },
+      "far": {
+        "trigger": "试炼官遭雷罚重创毁圣徽",
+        "consequence": "八层阶梯永封，全员困死回廊。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "反锁内殿扣锁灵颈环攥魔尾渡力，收绯红通关圣徽",
+          "cost": "灵脉被魅魔食髓知味缠上，多一位粘人共犯"
+        },
+        {
+          "option": "拍违规母卷逼割圣徽，任其硬扛法则反噬",
+          "cost": "结死仇，魅魔引爆催情香炉令全层狂乱"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "arch_succubus_velvet",
+        "basis": "你握有{arch_succubus_velvet.name}违规动欲母卷与压制魔尾的锁灵颈环。"
+      },
+      "hook_ids": [],
+      "start_minute": 1305,
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_stair_assembly_conceal_ring",
+      "title": "列队登阶前战裙遮掩",
+      "source": "rumor",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "obsidian_throne_sanctum",
+        "gargoyle_whisper_cloister",
+        "seventh_stair_judgment_hall"
+      ],
+      "trigger": "军号已响，导流尚差一刻钟，战裙下魔纹共感尾环未及取下。",
+      "objective": "入星辉门受全团敬礼前稳住步态声线。",
+      "choice": "强扯尾环冒断脉险，还是含着尾环扶你手背登阶？",
+      "immediate": {
+        "text": "门外铁靴齐整，迈步间尾环共鸣激起腰尾暗颤。",
+        "minutes": 6
+      },
+      "near": {
+        "text": "十五分钟内须登台合印，半声闷哼即招审判。",
+        "deadline_minutes": 16
+      },
+      "far": {
+        "trigger": "战裙下秘具当众败露",
+        "consequence": "清誉扫地遭除名，护卫一并下狱。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "扣胸甲掩魅魔贞操纹章，衣下含魔纹共感尾环扶你登台",
+          "cost": "宣誓时微震不止，须死掐你护腕绷住冷面"
+        },
+        {
+          "option": "拱廊暗处强摘尾环，泼冰泉压潮红出厅",
+          "cost": "余波反冲令双膝虚软，险在阶前失足"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_nun_brand_defection_plea",
+      "title": "圣泉母卷与修女投诚",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "rose_water_confession_bath",
+        "velvet_seal_vestry"
+      ],
+      "trigger": "{heretic_nun_morgana.name}私拓母卷败露，后腰魅魔贞操纹章复发跌圣泉求救。",
+      "objective": "魔侍清池前抹去旧印并藏妥暗门副钥。",
+      "choice": "交修女换考官人情，还是覆写新印收下内应？",
+      "immediate": {
+        "text": "池水泛粉雾，黑纱修女抖嗓捧出滚烫拓本。",
+        "minutes": 7
+      },
+      "near": {
+        "text": "十八分钟后清池，旧印红光将暴露两人行踪。",
+        "deadline_minutes": 18
+      },
+      "far": {
+        "trigger": "内应被抓致暗门封死",
+        "consequence": "丧反制铁证，正门闯关代价惨重。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "隔屏蘸圣油覆写魅魔贞操纹章，收母卷副钥纳为侍从",
+          "cost": "须在登阶时护其避开盘查，多担包庇风险"
+        },
+        {
+          "option": "仅取副钥令其躲夹壁硬熬旧印灼痛",
+          "cost": "被搜出后供出交易，招试炼官疯狂报复"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "heretic_nun_morgana",
+        "basis": "你撞破{heretic_nun_morgana.name}私盗母卷且唯你能净化复发的纹章。"
+      },
+      "hook_ids": [],
+      "start_minute": 1315,
+      "tags": [
+        "intimate",
+        "supernatural",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_slayer_blood_frenzy_leash",
+      "title": "拱廊狂血与禁杀红线",
+      "source": "nature",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "gargoyle_whisper_cloister",
+        "rose_water_confession_bath"
+      ],
+      "trigger": "绯月引燃{vanguard_slayer_drake.name}锁骨狂血战纹，杀气惊动石像鬼。",
+      "objective": "石像鬼扑杀前压平燥火，保住最强破阵战力。",
+      "choice": "任其拔剑触禁杀契约，还是拽入水雾赤手镇战纹？",
+      "immediate": {
+        "text": "重剑刮石，剑士双目赤红喘息灼人。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "十七分钟内不散杀气，石像鬼将屠戮全廊。",
+        "deadline_minutes": 17
+      },
+      "far": {
+        "trigger": "王牌先锋走火折损",
+        "consequence": "无人劈开守门魔像，登顶无望。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "拽入圣泉暗处贴肤渡净魔力抚战纹，收龙血晶",
+          "cost": "衣湿染滚烫血气，与孤狼结贴身死契"
+        },
+        {
+          "option": "掷重盾震其虎口夺剑打晕拖走",
+          "cost": "双臂震麻受伤，剑士醒后战力折损三成"
+        }
+      ],
+      "leverage": {
+        "holder": "vanguard_slayer_drake",
+        "subject": "player",
+        "basis": "{vanguard_slayer_drake.name}独握劈守门魔像的龙血晶与突围死路。"
+      },
+      "hook_ids": [],
+      "start_minute": 1280,
+      "tags": [
+        "intimate",
+        "violence",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "p_merchant_emblem_freeze",
+      "title": "假章穿帮与密室搜徽",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "velvet_seal_vestry",
+        "seventh_stair_judgment_hall"
+      ],
+      "trigger": "{tower_merchant_silas.name}售假徽将败露，逃生卷轴被锁死密室。",
+      "objective": "苦主破门前搜出真圣徽并敲定升降梯退路。",
+      "choice": "把奸商丢给苦主，还是贴身搜缴真章收为钱袋？",
+      "immediate": {
+        "text": "厅外喧哗逼近，掮客罚印发作跪台冒汗。",
+        "minutes": 9
+      },
+      "near": {
+        "text": "十九分钟后苦主闯入，真圣徽将被哄抢。",
+        "deadline_minutes": 19
+      },
+      "far": {
+        "trigger": "真圣徽与梯口令落敌手",
+        "consequence": "错失捷径硬闯死门，补给断绝。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "反锁密室贴身搜真圣徽，按罚印签买命从属契",
+          "cost": "须出面弹压债主，把狐狸拴在身边"
+        },
+        {
+          "option": "只拿梯口令撤离，任掮客自行消灾",
+          "cost": "少一枚真圣徽，后续合印仍缺筹码"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "tower_merchant_silas",
+        "basis": "你抓获{tower_merchant_silas.name}私藏真假圣徽把柄，一言定生死。"
+      },
+      "hook_ids": [],
+      "start_minute": 1330,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_seraphina_crest_shield_approach",
+      "kind": "approach",
+      "slot": "paladin_captain_seraphina",
+      "location_ids": [
+        "obsidian_throne_sanctum",
+        "rose_water_confession_bath"
+      ],
+      "text": "{paladin_captain_seraphina.name}抵重盾按住透红光的白裙小腹，将母扣塞给你：“{player.title}，挡住视线……帮我导流！”"
+    },
+    {
+      "id": "hk_seraphina_bath_armor_approach",
+      "kind": "approach",
+      "slot": "paladin_captain_seraphina",
+      "location_ids": [
+        "rose_water_confession_bath"
+      ],
+      "text": "{paladin_captain_seraphina.name}浸在玫瑰水雾卸半边胸甲，耳尖赤红横剑斥道：“转身……只准用手掌按纹章边缘！”"
+    },
+    {
+      "id": "hk_seraphina_hall_cloak_approach",
+      "kind": "approach",
+      "slot": "paladin_captain_seraphina",
+      "location_ids": [
+        "seventh_stair_judgment_hall",
+        "gargoyle_whisper_cloister"
+      ],
+      "text": "{paladin_captain_seraphina.name}借整披风贴近，白丝战靴微颤哑令：“母扣收紧些……随我退去石门后核验！”"
+    },
+    {
+      "id": "hk_velvet_tail_throne_approach",
+      "kind": "approach",
+      "slot": "arch_succubus_velvet",
+      "location_ids": [
+        "obsidian_throne_sanctum",
+        "velvet_seal_vestry"
+      ],
+      "text": "{arch_succubus_velvet.name}魔尾缠上你手腕，金瞳泛水光媚笑：“{player.call}，本官魔脉饿了……喂饱我，红徽私下给你。”"
+    },
+    {
+      "id": "hk_velvet_collar_wager_approach",
+      "kind": "approach",
+      "slot": "arch_succubus_velvet",
+      "location_ids": [
+        "obsidian_throne_sanctum",
+        "rose_water_confession_bath"
+      ],
+      "text": "{arch_succubus_velvet.name}软靠座垫捻起锁灵颈环挑眉：“敢替本官扣上试试吗？看你先破戒还是女圣骑先腿软。”"
+    },
+    {
+      "id": "hk_velvet_hall_gaze_observe",
+      "kind": "observe",
+      "slot": "arch_succubus_velvet",
+      "location_ids": [
+        "seventh_stair_judgment_hall",
+        "obsidian_throne_sanctum"
+      ],
+      "text": "紫火下，高踞台上的{arch_succubus_velvet.name}紧扣绯红圣徽，魔尾尖正因法则反噬微微发抖。"
+    },
+    {
+      "id": "hk_morgana_bath_scroll_approach",
+      "kind": "approach",
+      "slot": "heretic_nun_morgana",
+      "location_ids": [
+        "rose_water_confession_bath",
+        "velvet_seal_vestry"
+      ],
+      "text": "{heretic_nun_morgana.name}跪屏风后拉下湿黑纱后领，颤声捧母卷：“后腰纹章快烧穿了……求覆写新印带我走！”"
+    },
+    {
+      "id": "hk_morgana_key_whisper_request",
+      "kind": "request",
+      "slot": "heretic_nun_morgana",
+      "location_ids": [
+        "velvet_seal_vestry",
+        "obsidian_throne_sanctum"
+      ],
+      "text": "{heretic_nun_morgana.name}攥十字架勾你衣摆急喘：“考官在查内鬼……锁我在绒帷后，副钥全归您！”"
+    },
+    {
+      "id": "hk_kael_collar_overload_approach",
+      "kind": "approach",
+      "slot": "arcane_arbiter_kael",
+      "location_ids": [
+        "velvet_seal_vestry",
+        "gargoyle_whisper_cloister"
+      ],
+      "text": "{arcane_arbiter_kael.name}摘单片镜抵石台，按滚烫颈环低哑道：“逆流超载了……别声张，过来稳住灵脉。”"
+    },
+    {
+      "id": "hk_kael_seal_parley_approach",
+      "kind": "approach",
+      "slot": "arcane_arbiter_kael",
+      "location_ids": [
+        "seventh_stair_judgment_hall",
+        "velvet_seal_vestry"
+      ],
+      "text": "{arcane_arbiter_kael.name}合上法典擦过你肩侧低语：“我有八层直通副印——进密室谈双向保密契。”"
+    },
+    {
+      "id": "hk_drake_blood_crest_approach",
+      "kind": "approach",
+      "slot": "vanguard_slayer_drake",
+      "location_ids": [
+        "gargoyle_whisper_cloister",
+        "rose_water_confession_bath"
+      ],
+      "text": "{vanguard_slayer_drake.name}把巨剑插在石柱后，抓你手按滚烫锁骨粗喘：“狂血快炸了……借净魔力降个火！”"
+    },
+    {
+      "id": "hk_drake_gate_blade_approach",
+      "kind": "approach",
+      "slot": "vanguard_slayer_drake",
+      "location_ids": [
+        "seventh_stair_judgment_hall",
+        "gargoyle_whisper_cloister"
+      ],
+      "text": "{vanguard_slayer_drake.name}抛龙血晶欺近半步，眼神灼热：“单人过不去光门——组队，魔像归我劈！”"
+    },
+    {
+      "id": "hk_silas_vestry_emblem_approach",
+      "kind": "approach",
+      "slot": "tower_merchant_silas",
+      "location_ids": [
+        "velvet_seal_vestry",
+        "gargoyle_whisper_cloister"
+      ],
+      "text": "{tower_merchant_silas.name}闪进绒帷扯开内袋讨好笑：“真圣徽在这……{player.title}亲自搜，保我命就行！”"
+    },
+    {
+      "id": "hk_silas_lift_plea_request",
+      "kind": "request",
+      "slot": "tower_merchant_silas",
+      "location_ids": [
+        "seventh_stair_judgment_hall",
+        "velvet_seal_vestry"
+      ],
+      "text": "{tower_merchant_silas.name}渗汗拽你袖口：“苦主快察觉假章了，带我避风头，升降梯口令白送您！”"
+    }
+  ],
+  "twists": [
+    {
+      "id": "t_dual_tail_ring_resonance_link",
+      "category": "资源",
+      "requires": [
+        "paladin_captain_seraphina",
+        "arch_succubus_velvet"
+      ],
+      "text": "祭坛母扣突合二为一：{paladin_captain_seraphina.name}的魔纹共感尾环竟与{arch_succubus_velvet.name}王座同源，轻捻即令圣魔双姝同颤软腰！"
+    },
+    {
+      "id": "t_succubus_true_desire_scroll_glow",
+      "category": "信息",
+      "requires": [
+        "arch_succubus_velvet"
+      ],
+      "text": "母卷骤亮绯红真言印——坐实{arch_succubus_velvet.name}对你动了真欲，高塔法则当场将考官裁决权移交你名下。"
+    },
+    {
+      "id": "t_crimson_tide_gate_shrink",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "绯月潮汐提前涨满，催情魔雾翻倍，星辉阶梯开启窗口被硬压短十五分钟！"
+    },
+    {
+      "id": "t_eighth_stair_paired_pulse_edict",
+      "category": "制度",
+      "requires": [
+        "paladin_captain_seraphina"
+      ],
+      "text": "光门浮隐藏塔律：持白徽的{paladin_captain_seraphina.name}须与导流搭档十指紧扣同步心率踏八层，排斥即弹回内殿。"
+    },
+    {
+      "id": "t_morgana_secret_lift_shortcut",
+      "category": "人事",
+      "requires": [
+        "heretic_nun_morgana"
+      ],
+      "text": "{heretic_nun_morgana.name}旋开池底玫瑰暗栓露出直通八层密道，跪求你先替{heretic_nun_morgana.ta}覆写纹章再走。"
+    },
+    {
+      "id": "t_bath_steam_echo_leak",
+      "category": "意外",
+      "requires": [],
+      "text": "排风阵眼突倒灌——玫瑰圣泉池内低喘与金属环响顺石像鬼口槽，断续传向裁决厅侧门！"
+    },
+    {
+      "id": "t_seraphina_velvet_sixth_floor_debt",
+      "category": "关系",
+      "requires": [
+        "paladin_captain_seraphina",
+        "heretic_nun_morgana"
+      ],
+      "text": "{paladin_captain_seraphina.name}认出{heretic_nun_morgana.name}竟是昔日替自己挡咒失踪的亲卫修女，愧疚羞耻令女团长防线剧摇。"
+    }
+  ],
+  "forbidden_terms": [
+    "智能手机",
+    "微信",
+    "二维码",
+    "监控摄像头",
+    "冲锋枪",
+    "汽车",
+    "互联网",
+    "股票",
+    "电击贴",
+    "信用卡"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "violence",
+    "coercion_theme",
+    "humiliation",
+    "workplace_power",
+    "crime",
+    "supernatural",
+    "disaster"
+  ],
+  "status": "released",
+  "notes": ""
+}

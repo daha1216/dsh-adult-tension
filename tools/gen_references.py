@@ -138,7 +138,7 @@ def render_commands():
             lines.append(
                 "\n**一次记录**：一次 `commit-turn` 记录 `turns` 里的回合（1–%d 项，按发生的顺序）。"
                 "引擎逐项应用，每项是一个回合，各自可以撤销；任何一项不合法，整次记录被拒、状态不变，错误路径以 `$.turns[i]` 开头。"
-                "只有第一项可以写 `replaces_turn`；含 `roll`、`twist_accept` 或触发到期事件的回合只能作为 `turns` 的最后一项（须按引擎裁定结果续写正文）。"
+                "只有第一项可以写 `replaces_turn`；无随机掷骰的普通 `deadline` 到期可在批内顺滑结算，含 `roll`、`twist_accept` 或其他到期事件的回合只能作为 `turns` 的最后一项（须按引擎裁定结果续写正文）。"
                 "上下文 `requests` 要求的章节摘要、前情写在第一项；记录中途引擎新提出的要求在记录结束时才出现，由下一次记录的第一项补上。"
                 "返回 `turns`（每项的 `turn`、`applied`、`resolved_events`、`simulation`）、时钟和下一回合的上下文（单次提交多于 1 个回合时返回 `full`；单回合默认返回 `brief`，但在以下 6 种情形亦返回 `full`：上次提交失败后、地点变化、有新角色入场/登场、跨日、出现 `requests.prologue`、或当前回合为 5 的倍数）。\n" % specs.RECORD_MAX_TURNS
             )
@@ -245,7 +245,7 @@ def render_custom_world():
     )
     lines.append("## 提交与修正\n\n")
     lines.append("1. 先和玩家确认：时代与地方、日常还是压力、想见到的两三个人。玩家没说的，按时代常识补齐，不要追问细节。\n")
-    lines.append("2. 从文末的示例改起，写一个 JSON 对象：`\"custom\": true`，`id` 建议以 `custom_` 开头的小写字母、数字、下划线，避免与内置世界重名，不写 `extends`。\n")
+    lines.append("2. 可写简略种子（给出 `title`、`era`、`premise`、2–3 名人物、2 个地点与 1 个钩子即可，亦可用 `\"extends\": \"base_...\"` 继承 12 套时代底包，由引擎确定性补齐缺省项并剔除撞名），或从文末示例改起写完整 JSON 对象（`\"custom\": true`，`id` 建议以 `custom_` 开头，避免与内置世界重名）。\n")
     lines.append("3. 直接调用 `new-game`（不先用 `verify-content` 预检，它是开发工具），输入 `{\"request_id\", \"mode\", \"custom_world\": {...}}`；可带 `seed`、`player`、`npc_gender_preference`、`preferences`、`excludes.content_tags`，不带 `world_query`、`my_world`、`locks.world_id`、`excludes.world_ids`、`replay`。\n")
     lines.append("4. 返回 `CONTENT_ERROR` 时，`details` 一次列出全部问题，路径以 `$.custom_world` 开头；逐条改好，换新的 `request_id` 重新提交。只有需要玩家补设定时才把问题讲给玩家。\n")
     lines.append("5. 开局后玩家说“保存世界 名字”：`save-world` 存下这一局的世界包；以后 `new-game` 带 `\"my_world\": \"名字\"`（不写 `custom_world`）再开，运行时按同样的规则重新校验。`my-worlds` 列出，`delete-world` 删除。\n\n")

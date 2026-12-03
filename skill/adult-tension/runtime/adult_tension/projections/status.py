@@ -114,6 +114,98 @@ def lines(state, content):
     return out
 
 
+def _peer_trust_words(value):
+    if value <= -3:
+        return "彼此敌意很深"
+    if value <= -1:
+        return "暗存戒心"
+    if value == 0:
+        return "谨慎观望"
+    if value <= 2:
+        return "尚算融洽"
+    return "交情颇深"
+
+
+def _undercurrent_items(state):
+    player = state["player_id"]
+    present_npcs = [c for c in state["scene"]["present"] if c != player]
+    items = []
+    seen_pairs = set()
+    for key, edge in sorted(state["relationships"].items()):
+        a, b = edge["from"], edge["to"]
+        if player in (a, b) or a not in state["characters"] or b not in state["characters"]:
+            continue
+        pair = frozenset((a, b))
+        if pair in seen_pairs:
+            continue
+        # Only surface NPC-NPC undercurrents among people present or already connected to the player
+        if not ({a, b} & set(present_npcs)) and not (SS.has_edge_either(state, player, a) and SS.has_edge_either(state, player, b)):
+            continue
+        seen_pairs.add(pair)
+        rev = SS.edge(state, b, a)
+        min_trust = min(edge["trust"], rev["trust"] if rev else edge["trust"])
+        max_ten = max(edge["tension"], rev["tension"] if rev else edge["tension"])
+        bits = [_peer_trust_words(min_trust)]
+        ten_word = tension_words(max_ten)
+        if ten_word:
+            bits.append(ten_word)
+        items.append("%s与%s（%s）：%s" % (_name(state, a), _name(state, b), ST.STAGE_LABELS[edge["stage"]], "，".join(bits)))
+
+    for lv in SS.active_leverage(state):
+        if not SS.knows(state, player, lv["basis_fact_id"]):
+            continue
+        if lv["holder"] == player:
+            items.append("你手里攥着%s的软肋，对方不得不有所顾忌" % _name(state, lv["subject"]))
+        elif lv["subject"] == player:
+            items.append("%s正拿捏着你的把柄，行事需留心分寸" % _name(state, lv["holder"]))
+        else:
+            items.append("%s正握着%s的把柄，两人之间暗流涌动" % (_name(state, lv["holder"]), _name(state, lv["subject"])))
+
+    p_conds = [c["text"] for c in state["characters"][player]["status"].get("conditions") or ()]
+    if p_conds:
+        items.append("你眼下的状态：%s" % "、".join(p_conds))
+    return items or ["眼下身边人之间尚未挑明额外的横生枝节"]
+
+
+def _ears_and_wind_items(state, world):
+    player = state["player_id"]
+    scene = state["scene"]
+    location = SS.location(world, scene["location_id"])
+    items = []
+    if location:
+        privacy_words = {
+            "public": "众目睽睽的公开场所",
+            "semi": "半掩耳目的过渡角落",
+            "private": "关得上门的私密之处",
+        }.get(location["privacy"], "眼下所在之处")
+        items.append("当前处境：%s——%s" % (privacy_words, location["visibility"]))
+        witness_names = [
+            "%s（%s）" % (state["characters"][wid]["name"], state["characters"][wid]["public_role"])
+            for wid in (location.get("witnesses") or ())
+            if wid in state["characters"]
+        ]
+        if witness_names:
+            items.append("附近常驻耳目：%s" % "、".join(witness_names))
+    nearby_people = [
+        "%s（%s）" % (ch["name"], ch["public_role"])
+        for cid, ch in sorted(state["characters"].items())
+        if cid not in scene["present"] and ch["status"]["location_id"] == scene["location_id"]
+    ]
+    if nearby_people:
+        items.append("同在一处却未凑近的人：%s" % "、".join(nearby_people[:4]))
+    for ch in world.get("channels") or ():
+        way = "原话直传" if ch["fidelity"] == "exact" else "口耳相传易走样"
+        items.append("风声路径：%s（%s，%s）" % (ch["text"], way, ch["reach"]))
+    rumors = [
+        f["text"]
+        for f in FA.of(state).known_to(player)
+        if f.get("origin") == "rumor"
+    ]
+    for r_text in rumors[-3:]:
+        items.append("已入耳的风声：%s" % r_text)
+    return items or ["四周暂时清静，没有格外的耳目与风声"]
+
+
 def detail_sections(state, content):
     world = content["world"]
     player = state["player_id"]
@@ -126,6 +218,8 @@ def detail_sections(state, content):
         if reasons:
             changes.append("%s（%s）：%s" % (_name(state, edge["from"]), ST.STAGE_LABELS[edge["stage"]], "；".join(reasons)))
     sections.append({"title": "关系变化的原因", "items": changes or ["还没有值得一提的变化"]})
+    sections.append({"title": "暗流与身边人关系", "items": _undercurrent_items(state)})
+    sections.append({"title": "隔墙耳目与风声", "items": _ears_and_wind_items(state, world)})
     deadlines = []
     for event in _player_events(state):
         deadlines.append("%s：%s前" % (event["title"], CL.label(event["due"], world.get("clock_style", "hm"))))
@@ -145,9 +239,17 @@ def detail_sections(state, content):
     sections.append({"title": "人物", "items": people or ["身边没有熟人"]})
     movers = [char["name"] for cid, char in sorted(state["characters"].items()) if cid in state["scene"]["present"] and cid != player and char["tier"] != "background" and SS.can_act(state, cid)]
     sections.append({"title": "谁可能主动出手", "items": movers or ["眼下没有人会主动出手"]})
+    if state.get("epilogue_plaque"):
+        plaque = state["epilogue_plaque"]
+        p_items = [plaque.get("summary") or "风波落定，关系铭刻成章。"]
+        for bond in plaque.get("bonds") or ():
+            verdict = bond.get("portrait") or bond.get("verdict") or ""
+            p_items.append("%s（%s）：%s" % (bond["name"], bond["role"], verdict))
+        sections.append({"title": "终局铭牌", "items": p_items})
     prefs = state["preferences"]
     settings = (
         ["%s：%s" % (label, "开" if prefs[key] else "关") for key, label in PREFERENCE_WORDS.items()]
+        + (["智能松紧：开"] if prefs.get("smart_pacing") else [])
         + ["人称：%s" % {"second": "第二人称", "first": "第一人称", "third": "第三人称"}[prefs["person"]]]
         + [
             "配对偏好：%s" % meta.PREFERENCE_LABELS[prefs["npc_gender_preference"]],

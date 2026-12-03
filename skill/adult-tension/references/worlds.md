@@ -2,30 +2,30 @@
 
 # 世界列表
 
-内容版本：`2026.11.26.3`。只有 `released` 的世界参与随机开局、出现在 `list-worlds` 里。玩家问某类题材时用 `list-worlds` 带 `query`，点名开局用 `new-game` 的 `world_query`，都按标题、时代、地方和完整介绍匹配。“有超自然的”“不要灾难的”这类按内容标签浏览：`list-worlds` 带 `tags` / `exclude_tags`。
+内容版本：`2026.12.03`。只有 `released` 的世界参与随机开局、出现在 `list-worlds` 里。玩家问某类题材时用 `list-worlds` 带 `query`，点名开局用 `new-game` 的 `world_query`，都按标题、时代、地方和完整介绍匹配。“有超自然的”“不要灾难的”这类按内容标签浏览：`list-worlds` 带 `tags` / `exclude_tags`。
 
 | 内容标签 | ID | 已发布世界数 |
 |---|---|---|
 | 轻度暧昧 | `romance_light` | 33 |
-| 亲密 | `intimate` | 210 |
-| 直白的性描写 | `explicit` | 178 |
-| 暴力 | `violence` | 72 |
-| 胁迫 | `coercion_theme` | 144 |
-| 羞辱 | `humiliation` | 107 |
-| 身体伤害 | `bodily_harm` | 102 |
-| 酒精与药物 | `substance` | 55 |
+| 亲密 | `intimate` | 238 |
+| 直白的性描写 | `explicit` | 206 |
+| 暴力 | `violence` | 81 |
+| 胁迫 | `coercion_theme` | 172 |
+| 羞辱 | `humiliation` | 134 |
+| 身体伤害 | `bodily_harm` | 104 |
+| 酒精与药物 | `substance` | 66 |
 | 怀孕 | `pregnancy` | 0 |
-| 死亡 | `death` | 24 |
-| 职场权力关系 | `workplace_power` | 163 |
-| 出轨 | `infidelity` | 8 |
-| 违法犯罪 | `crime` | 144 |
-| 赌博 | `gambling` | 32 |
-| 职场 | `workplace` | 155 |
-| 夜生活 | `nightlife` | 20 |
-| 超自然 | `supernatural` | 35 |
-| 灾难 | `disaster` | 143 |
+| 死亡 | `death` | 25 |
+| 职场权力关系 | `workplace_power` | 191 |
+| 出轨 | `infidelity` | 11 |
+| 违法犯罪 | `crime` | 166 |
+| 赌博 | `gambling` | 36 |
+| 职场 | `workplace` | 173 |
+| 夜生活 | `nightlife` | 24 |
+| 超自然 | `supernatural` | 46 |
+| 灾难 | `disaster` | 160 |
 
-下表共 211 个已发布（`released`）世界，均支持**日常**与**压力**两种模式。
+下表共 239 个已发布（`released`）世界，均支持**日常**与**压力**两种模式。
 
 | 世界 | ID | 一句话 |
 |---|---|---|
@@ -33,6 +33,7 @@
 | 九十九层的吊篮 | `abyss_dungeon_exiled_saintess` | 深渊九十九层的钟乳石大溶洞终年不见天日，只有连接上层矿道的悬空吊篮定时升降。 |
 | 受审的高傲女骑士 | `abyssal_dungeon_knightess_crest` | 低魔黑暗帝国北境的黑曜石要塞里，圣殿女骑士长兵败受审，锁骨上烙着一道每逢子夜就灼痛的深渊魔纹，押在地下三层的断罪地牢；主审是曾与骑士长并肩七年的前廷大审判官。 |
 | 不肯签字的女飞官 | `aerospace_simulator_pod_gauge_release` | 商业航天测控基地的总装大厅里，悬空的全动模拟飞行球舱日夜运转。 |
+| 午后御前经筵屏风后的太傅女官 | `afternoon_imperial_lecture_screen_shadow` | 未时正的盛夏日影斜穿文华殿雕花格扇，洒在金砖地面与鎏金冰鉴上。 |
 | 旧校地窖女会长 | `afterschool_cellar_president_confession` | 2002年秋末，私立圣罗兰大学的百年西洋旧校舍即将拆除改建。 |
 | 秘药高热女首席 | `alchemy_archive_potion_backlash` | 皇家魔导院地下炼药暗室里，冷面首席带着后辈秘密复原古代共鸣秘药：白日授课审稿，入夜隔着结界守在导管旁试药。 |
 | 禁触的雪线圣女 | `alpine_sanctuary_dagger_rescue` | 海拔四千米的雪线神殿逢初冬封山，当值圣女按祖制严守禁触戒律，独居祭坛后的守夜暖室。 |
@@ -47,9 +48,12 @@
 | 救球扑地女主攻 | `beach_volleyball_anchor_vibe_trap` | 三亚海滨国际沙排公开赛进入女子决赛日。 |
 | 梅雨阁楼编目员 | `bookstore_atrium_paperweight_rescue` | 江南临河的百年旧书肆，黄梅天里细雨连绵，青石阶与乌篷船水埠终日笼在水汽里。 |
 | 月份牌上的女郎 | `calendar_poster` | 一张脸可以卖三次：银幕一次，街墙一次，舞池一次；演员、画师、大班和侦探都在算这张脸到底归谁。 |
+| 圣堂告解室破戒的大审判官 | `cathedral_inquisitor_vow_break` | 深秋寒雨笼罩圣卢西安大圣堂，晚祷钟歇后外院落锁宵禁。 |
 | 赌输的大提琴家 | `cellist_hall_tailpin_lock_jam` | 维也纳金色大厅协奏曲首演前一周，清冷傲岸的大提琴独奏家每晚留馆加练。 |
+| 顶层玻璃宫豪门兄弟的争夺局 | `chaebol_brothers_glass_penthouse_rivalry` | 深秋暴雨夜笼罩八十八层顶层玻璃宫，两位财阀世子的千亿继承决选在午夜零点封票。 |
 | 暗渠里的女董事长 | `chaebol_chairwoman_submerged_maybach` | 老董事长猝逝，长女接掌千亿财阀，叔叔一派在董事会里虎视眈眈，只等新任董事长出一次错。 |
 | 地下金库财阀千金 | `chaebol_heiress_vault_hostage` | 跨国控股权交割前夜，财阀长女带人下到双子塔负五层钛合金金库核对最后一批信托底单。 |
+| 半山豪宅妻妹的隔墙衣帽间 | `chaebol_villa_two_sisters_banquet_wall` | 太平山顶悬崖庄园正举行百亿商业联姻订婚夜宴：端庄强势的财阀长姐在水晶灯宴厅举杯周旋，而向来傲慢毒舌的成年豪门妻妹，却因私挪五千万彩礼蓝钻填补赌窟窿被掐住死穴，躲在与宴厅仅隔一道雕花护墙板的镜面衣帽间里。 |
 | 大理寺提刑女官 | `chang_an_rainy_dali_temple_inquest` | 唐末长安，宰相嫡长子暴毙平康坊，案落大理寺。 |
 | 天池采参女把头 | `changbai_ginseng_blizzard_crevasse` | 宣统二年九月，长白山初雪已落，采参世家的新任女把头接下差事，领着关东地质考察队与奉天参行掌柜进老林子上天池，一边寻祖传参脉，一边勘火山岩层。 |
 | 风雪古刹借宿夜 | `changming_temple_snowbound` | 明末天启年间，太行绝顶半废石寺是官道唯一落脚处。 |
@@ -68,6 +72,9 @@
 | 车行里的女机械师 | `cool_mechanic_storm_hangar_rollup_jam` | 海边废弃老机库改成的机车改装工坊里，机油味和工具声响了三年。 |
 | 冰窖验骨女仵作 | `coroner_court_ice_vault_deadlock` | 贞观盛夏，长安酷暑难当，大理寺地下十丈贮有万斤秦岭坚冰的玄武岩停尸厅成了三法司最森冷的角力场。 |
 | 登台前的Coser | `cosplayer_dressing_tent_zipper_jam` | 十万人云集的国际动漫盛会首日，主舞台压轴是顶流千金Coser亲手监制的钛铝合金可动翼甲大秀。 |
+| 深宅长嫂的掌家暗账 | `courtyard_mansion_sister_in_law_ledger` | 江南织造老字号深宅门风森严：长房大少爷流连十里洋场经年不归，年轻端庄的掌家长嫂独执乌木对牌与家法戒尺，白日在正厅肃立规矩，入夜关进栖云堂内账房核对银票。 |
+| 冥婚红轿停灵夜 | `crimson_palanquin_paper_bride_hall` | 湘黔交界的深山宗祠连降暴雨，山路塌方封死出谷石桥。 |
+| 猩红规则公馆的镜室告解 | `crimson_rules_mansion_mirror_chapel` | 血月红雾封锁的猩红公馆内，六名受困者每晚须入地下镜室完成真言告解与契约核验，换取次日豁免蜡封。 |
 | 假面蜜月女卧底 | `cruise_spy_honeymoon_suite` | 公海豪华邮轮上，两名受训特工伪装成新婚夫妇潜入总统套房窃取微缩胶卷。 |
 | 好望角的女轮机长 | `cryogenic_lng_tank_relief_crisis` | 十万吨级LNG船驶过好望角外海已四十七天，船员每周仅二十分钟卫星电话配额，周六餐厅歌会是唯一消遣。 |
 | 酸雨天轨缆车 | `cyberpunk_neon_elevator_cable_crisis` | 跨城天轨缆车在酸雨云层间往返，车窗外是巨企核心区的霓虹全息广告，主缆维护预算一季比一季少。 |
@@ -79,17 +86,21 @@
 | 赶稿暗室女画师 | `doujin_artist_deadline_blackout` | 夏季大型漫展开展前夜，超人气傲娇同人女画师在复式LOFT画室通宵冲刺压轴新刊。 |
 | 弑神血旗女团长 | `dragonsfall_blood_banner` | 极北冻原的断角大峡谷里终年风雪，暗蓝极光压着崖顶。 |
 | 暴走的暗精灵斥候 | `drow_scout_ancient_ruins_shelter` | 深渊裂隙异动之际，王立远征军先遣队驻扎地下迷宫第十层古精灵遗迹勘探封魔祭台。 |
+| 瑶池借灵双修秘阁 | `dual_cultivation_jade_spring_pavilion` | 东昆仑云海之巅，名门瑶台仙宗每隔十载开启后山瑶池借灵秘境。 |
 | 沙暴封窟夜 | `dunhuang_fresco_cave_sandstorm` | 莫高窟九层楼下的职工宿舍区，壁画修复师和驻窟工程师隔壁住了两年：一个日夜待在洞窟脚手架上，一笔一笔为盛唐壁画做加固与临摹；一个常年巡看洞内温湿度和防沙门。 |
+| 江景复式继母的独处周末 | `duplex_penthouse_stepmother_rainy_leave` | 跨江大桥因台风封闭，老董事长远在瑞士疗养未归，滨江顶层复式豪宅迎来微妙的暴雨周末：年仅二十九岁、无任何血缘关系的高雅策展人继母独居二楼玻璃主卧，端着长辈分寸维持体面；而美术馆三千万亏空对赌与严苛婚前忠诚核查恰在今夜撞期，留宿屋檐下的成年继承人、闺蜜合伙人与信托律师各怀鬼胎。 |
 | 金色大厅女指挥 | `elegant_conductor_pit_hydraulic_stall` | 百年国家大剧院的金色大厅里，红丝绒座椅静立水晶灯下。 |
 | 宫廷大占星术士 | `elegant_diviner_astrology_tower_clock` | 皇历四百年冬至九星连珠前夕，帝国星象学院传统派与新历派的历法之争暗流涌动。 |
 | 退租夜的室友 | `elevator_umbrella_tip_brake_release` | 沿海特大城市三十层的高层公寓里，两人合租了三年，冰箱上贴着泛黄的值日表，玄关并排摆着两双拖鞋。 |
 | 单膝正骨女祭司 | `elven_priestess_collapsed_sanctuary` | 迷宫都市地下三十三层的月辉古圣坛，由圣月王庭首席女祭司长率队常驻，日夜镇抚躁动的上古封魔源核。 |
+| 欲望回廊第七层试炼圣所 | `endless_tower_succubus_trial_sanctum` | 无尽试炼塔第七层黑曜石圣所内，登塔者遭欲望回廊法则封门：全员须通过上位魅魔试炼官主持的三重定力核验，集齐通关圣徽方可开启第八层阶梯。 |
 | 嘴硬的马术女骑手 | `equestrian_heiress_stable_fire_trap` | 欧式私人马术庄园与会员制赛马俱乐部迎来夏季大奖赛前夕，骄矜嘴硬的头牌千金女骑手白天在沙地跳障、看台品茶，与常驻马术兽医斗了整夏的嘴。 |
 | 开库日的少夫人 | `estate_vault_lockout_tea_scoop_rescue` | 太湖之畔的百年深宅，每年六月初六启地库晒画。 |
 | 成人礼的礼仪讲师 | `etiquette_podium_magnet_trap` | 湖南千年古书院明伦堂即将举行年度成人礼大典，端庄清丽的国学首席女讲师身着天青真丝改良旗袍登台督导揖礼，候领终身聘书。 |
 | 神乐夜的伏魔殿 | `exorcist_miko_broken_kagura_hall` | 深山古社的伏魔殿隐在千年杉林深处，大殿正中悬着一顶八角鎏金青铜华盖。 |
 | 大屏前的仙女画师 | `fairy_artist_tablet_clamp_trap` | 当代艺术双年展揭幕前夕，清冷国画女画师驻留双创园区挑空工坊闭关赶制参展巨幅，私下却匿名连载高人气成人同人画稿。 |
 | 王座受降魔皇女 | `fallen_demon_empress_throne_pact` | 神魔旧纪元末期，纯血魔王皇女镇守悬空石砌神殿的精金王座，周旋于盟约见证使、地质学者与教廷来使之间。 |
+| 冷宫废后的朱砂罪印 | `fallen_empress_cold_palace_seal_grudge` | 大雍永宁三年冬，曾代天子批红六载、执掌赤金凤印的铁血皇后因北境兵变案受牵连被废黜，幽禁于皇城北苑碎玉轩。 |
 | 黑石水牢女骑士 | `fallen_knight_dungeon_pact` | 黑石要塞上月被征服军攻陷，圣王国近卫女骑士长断后被俘，戴着秘银手枷关在地下三层水牢。 |
 | 压载舱的王牌女谍 | `female_agent_cargo_hold_interrogation` | 2000年代初东海公海台风季，伪装成万吨散货轮的武装间谍母船在水线以下暗流涌动。 |
 | 地下剑馆女冠军 | `fencing_hall_rehab_duel` | 盛夏台风季，省击剑中心地下二层封闭专馆正值奥运选拔内部对抗赛。 |
@@ -100,6 +111,7 @@
 | 紫禁封宫夜 | `forbidden_city_snowbound_cabinet_secret` | 架空皇朝的紫禁深宫，太上皇久病卧榻；司礼监女尚仪掌着天子六玺与一只朱批传位密匣，当朝首辅是昔年太学旧识，也是储位之争里最难缠的对手。 |
 | 台风夜解剖室 | `forensic_pathologist_autopsy_isolation` | 江海市司法鉴定中心地下二层在强台风夜骤然断电闭锁，政法世家出身的首席女法医正守着胃壁藏有离线微缩胶卷的第三具遗体，防数据遭远程抹除。 |
 | 退队的重甲统领 | `frontier_tavern_exiled_paladin` | 极北黑曜石边境要塞迎来暴风雪封山季，退队的圣殿重甲女统领率旧部借道入堡避寒，与领主派驻的铁腕督军、攻城器械师及随军医官同处一城。 |
+| 寒山仙尊道心失守夜 | `frost_peak_immortal_master_heart_demon` | 霜降寒潮封锁太微剑宗凛霜绝顶，护山剑阵入夜落锁。 |
 | 破冰底舱女缉私 | `frozen_border_river_contraband_hold` | 极北界河封冻航季，万吨破冰船顶着浮冰驶近国境关卡。 |
 | 粉钻压轴设计师 | `gemologist_auction_display_harness_jam` | 维港秋拍季，五十九克拉艳彩粉钻领衔预展与压轴夜拍。 |
 | 首发前夜女店长 | `gentle_merch_shop_loft_latch_trap` | 十月的动漫文化街区，独栋周边集合店正为明早的周年限定马口铁吧唧首发通宵备货。 |
@@ -107,6 +119,7 @@
 | 高原井喷女地质师 | `geothermal_deep_well_blowout_preventer` | 海拔四千米的高原地热田寒夜缺氧，超深高温探井逼近临界高压层。 |
 | 鬼市掌灯引路娘 | `ghost_market` | 鬼市每次开在不同的窟里，回去的路要靠人记；灯灭之前，你得决定信谁画的图。 |
 | 更衣室的造假底片 | `ginza_club_csuite_wardrobe_secret` | 东京银座八丁目地下的会员制俱乐部“黑曜石”，是执掌三千亿市值的神崎财投女社长每周固定落脚三次的私密领地：外厅开威士忌定并购价码，内室三折镜前换装锁入机密账册。 |
+| 银座天鹅绒俱乐部妈妈桑训诫录 | `ginza_velvet_lounge_hostess_crown_ledger` | 东京银座七丁目顶楼的会员制俱乐部“天鹅绒”，凭一本烫金花冠账册排定政商名流席次与女公关身价。 |
 | 中日擂台女擂主 | `go_master_tatami_corset_trap` | 深秋杭州棋院悬空演播厅内，中日围棋擂台决胜局汇聚千万目光。 |
 | 掌权的冷艳女管家 | `gothic_castle_head_maid_discipline` | 十九世纪末的黑森林深处，一座古堡孤悬在绝壁上。 |
 | 递辞呈的女仆长 | `gothic_manor_maid_secret` | 孤岛悬崖的黑石古堡，白日以戒尺管教全府的女仆长，与古堡继承人间压着多年情愫；主仆越界一经查实便要逐出古堡。 |
@@ -117,6 +130,7 @@
 | 拆迁前的老街坊 | `half_street` | 拆迁公告贴出来了，签约越早补偿越多；在这条街上住了几十年的人，要在搬走之前把彼此的人情账算清。 |
 | 水上洛神女舞者 | `hanfu_fairy_pavilion_bell_dudou_jam` | 江南古风影视城迎来古典舞《洛神》水上实景排演周。 |
 | 港口夜班 | `harbor_night_shift` | 集装箱码头的夜班从晚八点到早八点，灯一直亮到天明，人很少，交接班的十分钟里什么都可能发生。 |
+| 合欢宗红莲鼎炉大典 | `hehuan_crimson_lotus_cauldron_hall` | 南海云梦泽深处，玄门大派合欢宗每逢甲子开启红莲鼎炉大典。 |
 | 压载舱里的人质 | `heiress_ballast_tank_submersion` | 北大西洋风暴季，跨国航运财阀的奢华邮轮正航行公海。 |
 | 安全屋的财团千金 | `heiress_panic_room_stalemate` | 半山豪宅迎来信托控股权交割前夜，接掌大权的冷傲千金坐镇主卧与安全屋核验密约。 |
 | 首演前钢琴千金 | `heiress_piano_choker_lever_jam` | 严冬音乐学院迎来财阀千金的钢琴硕士毕业独奏首演。 |
@@ -124,7 +138,9 @@
 | 洪峰水坝女调度 | `hydroelectric_penstock_intake_gate_stuck` | 峡谷混凝土重力坝进入七月主汛期，水工与调度人员吃住在坝上，半山腰移民村灯火夜夜映江。 |
 | 十马赫风洞女总师 | `hypersonic_wind_tunnel_nozzle_jam` | 西南山沟里的三线深地老基地，十马赫高超风洞一次吹风耗尽半城电力，试验总排在后半夜低谷窗口。 |
 | 被窥破的催眠师 | `hypnosis_clinic_subconscious_backlash` | 海滨悬崖私立脑科学研究所，冷面首席主试正与受试博士生连夜做双向脑电催眠测试。 |
+| 万宝仙阙暗拍名录 | `immortal_auction_velvet_cage_palace` | 东海云端之上，巨型浮空仙坊万宝仙阙每逢朔望开启不问出处的暗拍名录。 |
 | 政变雪夜的皇女 | `imperial_princess_cabin_warmth` | 罗曼诺夫风高魔帝国政变阴云笼罩北境，第一顺位冰霜皇女携半枚近卫金章避入黑松林绝壁木屋。 |
+| 诏狱暗室镇抚使的私印交易 | `imperial_prison_guard_commander` | 万历三十六年冬，科道弹劾案牵连朝野，密卷连夜移交北镇抚司诏狱。 |
 | 水银殿的女审判长 | `inquisition_dungeon_pact_reversal` | 欧式古典圣殿裁判所的哥特阶梯大殿内，前首席女审判长遭罗织“纵放异端”罪名面临复审夜讯。 |
 | 破产名门女家督 | `izu_autumn_villa_debt_contract` | 昭和初年，名门九条家因丝绢期货亏空面临清算，新任女家督退居伊豆断崖红叶山庄，欲以祖传古砚抵押。 |
 | 太鼓下的女主将 | `kendo_captain_scoreboard_bell_trap` | 西湖畔百年桧木武道馆迎来全国剑道女子团体决赛。 |
@@ -138,17 +154,22 @@
 | 救生舱的王牌机师 | `mecha_pilot_wreckage_cockpit` | 近地轨道战役进入残骸封锁期，联合舰队王牌少校机师所乘双人救生舱漂泊于拉格朗日暗区，外有叛舰巡逻光束与打捞拖船觊觎，内有军法特派官追索黑匣。 |
 | 悬空的双人座舱 | `mecha_valkyrie_cockpit_synchronize` | 地下二十米的战术机甲整备机库内，冷傲王牌女机师与首席领航员、整备总长、航空军医、军械上尉及监察少校连夜联调双座战甲。 |
 | 枕下的旧恨 | `mending_market` | 灾难过去了，可灾难里欠下的债和做过的事没过去；正在重建的小镇，要不要记住这些？ |
+| 零点回档列车的第七次失守 | `midnight_loop_express_car_seven_reset` | 跨海夜行特快“朔月”号驶入浓重海雾，每逢零点三十分鸣笛过桥便无声回档至二十三点四十五分。 |
 | 握黑账的女社长 | `midnight_penthouse_executive_secret` | 维港天际中心八十八层，神谷集团社长白天在董事会上言辞如刀，入夜独自留守看报表，首席秘书总最后一个离开。 |
 | 受困神龛大巫女 | `miko_mountain_curse_ritual` | 御神山半腰有一座千年古社，主祭殿外挑出一段悬空十二米的木构神乐回廊。 |
 | 世纪末网吧包厢 | `millennium_netcafe` | 网上认识的人一个个走进了这条街；网名后面的那个人，和你想象的是不是同一个？ |
+| 苗疆蛊坛银铃饲主夜 | `misty_miao_gu_altar_silver_bell_rite` | 十万大山深处的云雾苗寨每逢霜降举行百蛊蜕壳秘祀，藤索吊桥升起封死出寨山涧。 |
 | 藏起堕纹的圣女 | `monastery_saintess_fallen_crest` | 讨伐深渊领主归来后，大圣女左肩胛下暗留一道紫黑咒痕，每逢午夜灼痛反扑，一旦被裁判所测魔罗盘照实便是异端火刑。 |
+| 早间八点新闻直播台导播连线 | `morning_live_news_anchor_teleprompter` | 早晨八点整的金色朝阳穿透三十层全景玻璃幕墙，照亮京海卫视早间新闻直播台。 |
 | 薄墙那头的主妇 | `neighbor_wife_thin_wall` | 泡沫初破的东京墨田区，昭和三层木造公寓墙薄得能听见隔壁翻身。 |
+| 霓虹暗堡狂犬保镖的项圈越权 | `neon_bunker_hound_collar_override` | 新历八十四年，电磁暴切断新九龙通讯，财阀防空暗堡转入离线封控。 |
 | 神经诊所的筹码 | `neon_scrap_clinic` | 辐射酸雨日夜倾盆的海湾沉船城，搁浅战舰的锈蚀底舱里开着一家神经诊所。 |
 | 考评门外女主任 | `night_clinic_blackout_prescription` | 四层负压无菌配药中心泛着幽蓝紫外光，弥漫含氯消毒液与酒精冷香，承担全院重症特药及营养液终审配制。 |
 | 改写故障日志 | `night_repair` | 城市的一切都有记录，只有夜班修理工知道哪些记录是假的。 |
 | 核井防爆门下沉 | `nuclear_silo_blast_door_lockdown` | 冷战末期进入封存终审阶段的百米地下核发射井，重返阵地的发射指挥女上尉带队驻井清点，与防化士官长、后勤监察少校、老铆焊工长、主治医官及见习技术员同处深井。 |
 | 告解窗前小修女 | `nun_confessional_snowbound_sanctuary` | 阿尔卑斯绝壁的黑石修道院被暴雪彻底封山，悬崖吊桥已被雪崩砸断。 |
 | 规培护士查房夜 | `nurse_station_cart_garter_clip_jam` | 上海三甲医院急诊楼昼夜通明，规培满一年的年轻护士在玻璃护士站核对医嘱、清点抢救车。 |
+| 黑曜石庄园暗夜大公的血契 | `obsidian_manor_archduke_blood_contract` | 红月蚀夜降临黑森林边境，暴雨冲毁外道，核验停战圣约的教廷使团滞留黑曜石庄园。 |
 | 弹尽粮绝女少校 | `officer_trench_last_bullet_vow` | 架空帝国末年北境冻土，零下三十度暴雪围困第七突出部十四号混凝土掩体。 |
 | 台风夜的月池 | `offshore_oil_platform_diverter` | 超强台风锁死海空航线，末班直升机离场后，超深水半潜式钻井平台化作孤悬狂浪的钢铁孤岛。 |
 | 斗轮机女总指挥 | `open_pit_coal_excavator_fire` | 零下三十度白毛风席卷草原露天煤矿，六十米高的万吨轮斗挖掘机夜班迎风运转。 |
@@ -158,9 +179,11 @@
 | 76号冷艳女处长 | `paramount_shanghai_secret_agent` | 1941年深秋，上海成了孤岛，静安寺路上的百乐门照旧夜夜笙歌。 |
 | 港交所敲钟日 | `partner_boardroom_arm_lace_jam` | 香港中环，独角兽上市前的闭门路演进入最后一周。 |
 | 评委前的甜品主厨 | `pastry_chef_oven_hinge_corset_jam` | 外滩米其林三星法餐厅迎来年度复评之夜，冷艳甜品女主厨坐镇全景玻璃岛台，直面苛刻主评委与满席长焦镜头。 |
+| 钟摆心理沙龙的催眠响指 | `pendulum_salon_hypnotic_trigger_bell` | 津海市首席女法医官因悬案创伤，每逢周四深夜独自造访钟摆私人心理沙龙接受声学脱敏。 |
 | 冰山女物理学家 | `physics_professor_magnetic_containment` | 暴雨季的深地科研中心负七层，二十特斯拉托卡马克正值闭环调试。 |
 | 评弹女先生留扣 | `pingtan_diva_stage_wrench_rescue` | 江南老街的百年书场，每逢开书，老听客泡壶碧螺春，等评弹女先生接着唱《玉蜻蜓》第三十八回留扣。 |
 | 雪封行宫长皇女 | `princess_lodge_avalanche_spur_lever` | 阿尔卑斯雪峰之巅的旧皇家猎苑行宫里，暴风雪拍打着结冰的彩绘玻璃。 |
+| 顶楼私人诊所首席心理师的反噬 | `private_clinic_hypnotist_tables_turned` | 暴雨夜封锁跨江大桥，五十八层私人诊所开启会员夜诊。 |
 | 唱诗班的领唱 | `pure_choir_sister_organ_choker_jam` | 海港百年大教堂每逢主日大弥撒，挑空圣咏阁楼便聚满三千信众仰望的目光。 |
 | 吊威亚的汉服模特 | `pure_hanfu_model_wire_ribbon_knot_jam` | 深秋夜的国风数字影视基地，百万级非遗苏绣商业大片正在主棚连夜赶拍。 |
 | 吊笼里的管理员 | `pure_librarian_shelving_lift_crisis` | 国家图书馆古籍部挑空中庭设有高空检修吊笼与智能密集书库，金丝眼镜女管理员常驻闭馆后的绿罩台灯下审定善本出入。 |
@@ -168,12 +191,14 @@
 | 大运会女单决赛 | `pure_tennis_idol_umpire_hook_trap` | 八月盛夏的大运会万人网球中心，顶着清纯光环的成年头号种子隐瞒骨盆旧伤与贴身康复限位绳，强撑出战女单决胜焦点战。 |
 | 第十一次告白 | `pure_voice_actress_booth_lock` | 国家数字音频中心的深秋子夜，乙女游戏年度资料片正值压轴收官。 |
 | 头等舱配餐间 | `purser_airbar_choker_drawer_jam` | 外资航空的波音777跨洋夜航穿行在平流层，头等舱跃层环形吧台亮着琥珀色壁灯。 |
+| 秦淮画舫头牌调音录 | `qinhuai_painted_barge_silk_proprietor` | 仲秋秦淮花榜开榜之夜，十里灯船如昼，“潇湘大画舫”停泊江心竞逐魁首红匾：一边是没入乐籍仍冷若寒霜、死守清白拒不陪酒的罪臣落难才女，一边是眼波流转、暗攒赎身银欲脱壳的上届花魁娘子。 |
 | 画舫琵琶女行首 | `qinhuai_pipa_painted_boat_leak` | 明末清初的秦淮画舫，教坊司首席琵琶女行首每夜在顶楼雕花主厅弹《十面埋伏》，两淮盐商、复社名士与巡江官差皆为座上客。 |
 | 隔离第二十天 | `quarantine_ring` | 二十一天里谁也不能离站；数据比人先到，可数据也会说谎。 |
 | 防护服裂女主刀 | `quarantine_ward_scalpel_isolation` | 北方海岛的私人神经与感染医学疗养院，冷面女外科主任执掌地下负压隔离病区。 |
 | 开播前的电台主持 | `radio_host_studio_mic_chain_trap` | 上海街角的临街落地玻璃电台直播间，收听率常居榜首的深夜治愈主持每夜坐镇孤台，窗外数十支长焦彻夜蹲守。 |
 | 抢救孤本掌卷女 | `rainy_archive_manuscript_authentication` | 梅雨连绵的江南古镇，冰山女掌卷独守文渊藏书楼宋版孤本五年。 |
 | 藏离婚书的人妻 | `rainy_night_childhood_neighbor_wife` | 1998年夏末的东京郊外，老木造公寓枫叶庄里住着一对在同一条老街长大的青梅竹马。 |
+| 河神娘娘庙守夜禁忌 | `rainy_river_god_shrine_incense_vigil` | 白水荡三年一度的祭河大典恰逢夏汛暴涨，唯一官渡铁索被狂浪拍断，送嫁仪仗与外埠来客同困芦苇孤洲的河神娘娘庙。 |
 | 风暴天桥女合伙人 | `red_circle_lawyer_storm_skybridge` | 陆家嘴双子塔三百米高空的六十二层玻璃天桥，是百亿跨境并购午夜交割的主席台。 |
 | 加氢塔下的检修季 | `refinery_hydrocrack_pressure_seal` | 化工城大检修季，装置区搭满脚手架，三千名外协工驻扎厂外板房村，每张特级动火作业票须集齐七人签字。 |
 | 偏厅受审除籍女 | `registry_city` | 契约一登记就自动执行，真名读出来就生效；在这座城里，谁握着你的真名，谁就握着你的命。 |
@@ -195,6 +220,7 @@
 | 皇家飞艇泄压 | `steampunk_airship_furnace_rupture` | 无畏级浮空战舰在边境雷云巡航，帝国最年轻的首席女动力总监锁守超压锅炉舱，防烫束腰下暗藏越级试压手稿；督战武官握着封舱死令与船厂回扣账步步逼近。 |
 | 夺冠后的女主播 | `streamer_arena_headphone_bell_jam` | 上海万人电竞馆总决赛夺冠之夜，千万粉丝成年顶流女主播身着露肩水手服短裙坐镇中央隔音玻璃房，雪白脖颈系着坠有纯银铃铛的丝绒颈饰。 |
 | 万米深海女潜员 | `subsea_abyss_airlock_stalemate` | 万米海沟底部的深海科考站常年承压运转，清冷首席技术女总监执掌载人深潜器与减压气闸调度。 |
+| 正午最高法庭辩护席裙下暗流 | `sunlit_high_court_counsel_undercurrent` | 十点三十分的刺眼晴光穿过特区最高法院穹顶高窗，直射在旁听席满座的第一大法庭。 |
 | 幕布后高定车模 | `supercar_model_chassis_ankle_cuff_jam` | 上海国际车展中央大厅，清冷孤傲的首席高定女车模立于半亿概念超跑旋转展台聚光灯下，台下两百支长焦镜头严阵以待。 |
 | 雪困专列女上司 | `supervisor_stranded_diesel_train` | 暴雪封阻北国荒原支线，外贸女部长腕上锁着百亿竞标密码箱，与下属及各怀心思的同行者滞留在老旧柴油专列上。 |
 | 宗祠绣轩苏绣娘 | `suzhou_embroidery_cellar_flood` | 太湖梅雨涨水季，百年宗祠绣轩正值古建大修。 |
@@ -223,7 +249,9 @@
 | 名宠水疗院院长 | `vet_spa_salon_collar_chain_jam` | 上海外滩高奢名宠水疗会馆内，全景落地玻璃将操作厅与名流沙龙隔成明暗两界。 |
 | 断头台前恶千金 | `villainess_dungeon_pardon_standoff` | 王城政变前夜，遭构陷下狱的公爵千金被羁押在玄武岩重刑水牢。 |
 | 公爵千金的药圃 | `villainess_greenhouse_barrier_collapse` | 被王太子当众退婚的第七天，满宫皆传恶役公爵千金给圣女候补下毒。 |
+| 私人睡眠医学中心深睡监测夜 | `vip_sleep_clinic_deep_rem_observation` | 江景摩天楼顶层的私立睡眠医学中心，专为失眠权贵提供慢波诱导与整夜脑电监测。 |
 | 深巷闭户俏寡妇 | `ward_curfew` | 长安怀远坊暮鼓落锁，初雪封巷，一坊成孤岛。 |
+| 专列包厢少帅的镀金手铐 | `warlord_train_marshal_velvet_handcuffs` | 民国十七年腊月暴风雪夜，关外少帅的铁甲专列载着军火提单与三百万军饷债券疾驰北上。 |
 | 最后三支血清 | `wasteland_clinic_desperate_pact` | 强酸雨季封锁第七避难所地表铅门，地下负三层战地诊所握有全区仅剩的三支抗辐射血清与独立供氧回路。 |
 | 酸雨夜的净化师 | `wasteland_vault_airlock_filter` | 强酸雨季笼罩废土，第07号地下避难所外层气闸与消杀隔离区昼夜轮值。 |
 | 香槟塔前的司仪 | `wedding_hostess_champagne_handcuff_jam` | 外滩超五星酒店举办世纪夜宴，十二层捷克水晶香槟塔立在宴厅中央。 |

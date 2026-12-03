@@ -51,7 +51,7 @@ TOP = (
         "events": DICT, "leverage": DICT, "pressure": "dict?", "preferences": DICT, "safety": DICT, "memory": DICT,
         "counters": DICT, "requests": DICT, "undo_floor": INT,
     },
-    {},
+    {"epilogue_plaque": "dict?"},
 )
 CLOCK = ({"day": INT, "minute": INT}, {})
 SCENE = ({"id": STR, "location_id": STR, "present": LIST, "since": DICT, "responses": LIST}, {})
@@ -63,7 +63,7 @@ CHARACTER = (
         "baseline": "str?", "decision": "dict?", "function": "str?", "identity": "dict?", "identity_id": "str?",
         "intimacy": "dict?", "line": "str?", "reputation": "str?", "resources": "list?", "risks": "list?", "schedule": "list?",
         "situation": "dict?", "social_position": "str?", "template_id": "str?", "voices": "dict?", "kin_of": "str?",
-        "introduced_turn": "int?", "promoted_turn": "int?",
+        "introduced_turn": "int?", "promoted_turn": "int?", "iconic_quotes": "list?",
     },
 )
 IDENTITY_CARD = (
@@ -103,11 +103,11 @@ SITUATION_CARD = ({"trigger": STR, "pressure": STR, "exits": LIST}, {"deadline":
 EXIT_CARD = ({"option": STR, "cost": STR}, {})
 TWIST_ENTRY = ({"category": STR, "text": STR, "day": INT, "turn": INT}, {"twist_id": "str?", "id": "str?"})
 SCHEDULE_SLOT = ({"from": INT, "to": INT, "location_id": STR}, {})
-STATUS = ({"location_id": "str?", "mood": "str?", "conditions": LIST}, {})
+STATUS = ({"location_id": "str?", "mood": "str?", "conditions": LIST}, {"grudge_level": INT, "shame_aftermath": INT})
 CONDITION = ({"kind": STR, "text": STR, "until": "dict?"}, {"since_turn": "int?"})
 FACT = (
     {"id": STR, "key": STR, "text": STR, "truth": BOOL, "known_by": LIST, "believed_by": LIST, "visibility": STR, "origin": STR, "turn": INT, "spreading": BOOL, "coord": LIST},
-    {"spread_hops": INT, "source_fact_id": "str?", "channel_id": "str?"},
+    {"spread_hops": INT, "source_fact_id": "str?", "channel_id": "str?", "milestone": BOOL, "location_id": "str?"},
 )
 EVENT = (
     {
@@ -124,12 +124,19 @@ LEVERAGE = (
 )
 PREFERENCES = (
     {"inner_view": BOOL, "assistant": BOOL, "offscreen_simulation": BOOL, "voice": DICT, "npc_gender_preference": STR, "person": STR, "pace": STR, "explicitness": STR},
-    {},
+    {"smart_pacing": BOOL},
 )
 VOICE = ({"voice": STR, "cause": STR, "since_turn": INT, "trigger": "str?"}, {"via": STR})
 SAFETY = ({"paused": BOOL, "boundaries": LIST}, {})
 BOUNDARY = ({"id": STR, "text": STR, "tags": LIST, "created_turn": INT}, {})
-MEMORY = ({"turns": LIST, "chapters": LIST, "prologue": "str?", "open_action": "str?", "last_quotes": LIST}, {})
+MEMORY = (
+    {"turns": LIST, "chapters": LIST, "prologue": "str?", "open_action": "str?", "last_quotes": LIST},
+    {"recent_micro_beats": LIST, "milestone_fact_ids": LIST},
+)
+MICRO_BEAT = (
+    {"turn": INT, "clock": STR, "location": STR, "summary": STR, "quotes": LIST, "state_shifts": LIST, "open_action": STR},
+    {},
+)
 MEMORY_TURN = ({"turn": INT, "day": INT, "mode": STR, "summary": STR, "open_action": STR, "quotes": LIST}, {"offscreen": LIST})
 CHAPTER = ({"index": INT, "from_turn": INT, "to_turn": INT, "day": INT, "summary": STR}, {})
 # chapter_requested_at is initialized to None in opening.py and unused at runtime;
@@ -139,7 +146,7 @@ COUNTERS = (
         "next": DICT, "major_action_turn": DICT, "event_keys": DICT, "intimacy_evidence": DICT, "twists": DICT,
         "last_chapter_turn": INT, "chapter_count": INT, "chapter_requested_at": "int?", "offscreen_beat_turn": DICT,
     },
-    {},
+    {"pressure_arc": DICT, "quiet_turns": INT, "smart_spark_turn": INT},
 )
 NEXT = ({"fact": INT, "event": INT, "leverage": INT, "scene": INT, "boundary": INT}, {})
 TWISTS = ({"auto_offered": BOOL, "accepted_days": LIST, "accepted": LIST}, {})
@@ -275,7 +282,7 @@ def check_state(state, world=None):
                     c.bad(spath + ".location_id", "地点不在内容快照中：%s" % slot["location_id"])
         if "kin_of" in char and char["kin_of"] is not None and char["kin_of"] not in known:
             c.bad(path + ".kin_of", "角色不存在：%s" % char["kin_of"])
-        for lkey in ("resources", "risks", "background"):
+        for lkey in ("resources", "risks", "background", "iconic_quotes"):
             if char.get(lkey) is not None:
                 c.str_list(char[lkey], "%s.%s" % (path, lkey))
         if cid != state.get("player_id") and char["tier"] in ST.TIERS:
@@ -431,6 +438,12 @@ def check_state(state, world=None):
         for index, mturn in c.each(memory["turns"], MEMORY_TURN, "$.memory.turns"):
             c.str_list(mturn["quotes"], "$.memory.turns[%d].quotes" % index)
         c.each(memory["chapters"], CHAPTER, "$.memory.chapters")
+        if "recent_micro_beats" in memory:
+            for index, mb in c.each(memory["recent_micro_beats"], MICRO_BEAT, "$.memory.recent_micro_beats"):
+                c.str_list(mb["quotes"], "$.memory.recent_micro_beats[%d].quotes" % index)
+                c.str_list(mb["state_shifts"], "$.memory.recent_micro_beats[%d].state_shifts" % index)
+        if "milestone_fact_ids" in memory:
+            c.str_list(memory["milestone_fact_ids"], "$.memory.milestone_fact_ids")
     counters = c.shape(state.get("counters"), COUNTERS, "$.counters")
     if counters is not None:
         nxt = c.shape(counters["next"], NEXT, "$.counters.next")

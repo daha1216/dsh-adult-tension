@@ -1,0 +1,2476 @@
+{
+  "schema_version": 1,
+  "id": "chaebol_brothers_glass_penthouse_rivalry",
+  "title": "顶层玻璃宫豪门兄弟的争夺局",
+  "extends": null,
+  "era": "当代东亚金融都市寒雨夜",
+  "region": "云顶中心八十八层全息玻璃顶层复式宫邸",
+  "premise": "深秋暴雨夜笼罩八十八层顶层玻璃宫，两位财阀世子的千亿继承决选在午夜零点封票。禁欲冷面的掌权长兄坐镇雪松书房，桀骜滚烫的疯犬弟弟盘踞悬空泳池房，双门丝绒衣帽间居中暗通；监察少董、总审计师与私人医官齐聚席间，一墙之隔的暗夺一触即发。",
+  "tone": [
+    "豪门雄竞",
+    "兄弟暗夺",
+    "一墙之隔",
+    "领带束腕",
+    "玻璃迷情"
+  ],
+  "style_hint": "现代财阀顶奢冷感与双男雄竞荷尔蒙：纯黑高定三件套马甲裹紧的宽肩窄腰、敞领黑丝绸衬衫、滚动的喉结、真丝领带缠腕与单向雾化玻璃上的滚烫掌印。写透长兄的克制失控与弟弟的直球疯犬侵略感。",
+  "clock_start": {
+    "label": "十一月中旬，深秋冷雨",
+    "minute": 1320
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.35,
+    "male": 0.6,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "酒杯冷睨",
+    "acquainted": "隔墙试探",
+    "familiar": "暗门私会",
+    "flirting": "领带缠指",
+    "testing": "双狼争锋",
+    "intimate": "雾玻失守",
+    "committed": "顶层共冕"
+  },
+  "name_pools": {
+    "family": [
+      "傅",
+      "顾",
+      "沈",
+      "裴",
+      "贺",
+      "陆",
+      "周",
+      "谢",
+      "温",
+      "纪",
+      "秦",
+      "梁",
+      "孟",
+      "商"
+    ],
+    "given_female": [
+      "知意",
+      "清欢",
+      "晚音",
+      "舒窈",
+      "南乔",
+      "明微",
+      "希音",
+      "思齐",
+      "若初",
+      "嘉树",
+      "书瑶",
+      "映棠"
+    ],
+    "given_male": [
+      "砚舟",
+      "靳言",
+      "宴礼",
+      "时衍",
+      "承洲",
+      "景深",
+      "庭樾",
+      "怀川",
+      "闻洲",
+      "执玉",
+      "牧野",
+      "妄臣"
+    ],
+    "given_neutral": [
+      "以宁",
+      "知白",
+      "未央",
+      "清和",
+      "书白",
+      "汝舟",
+      "怀素",
+      "见微",
+      "行简",
+      "少微",
+      "听澜",
+      "星河"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_midnight_trust_ballot_deadline",
+      "text": "家族信托零点整通过加密终端封存黄金表决票，逾时未签则触发第三方强行托管。"
+    },
+    {
+      "id": "r_one_way_electro_glass_privacy",
+      "text": "衣帽间与泳池房设单向电控雾化玻璃，通电呈白幕隔绝外厅视线，断电即单向透视。"
+    },
+    {
+      "id": "r_penthouse_elevator_storm_lock",
+      "text": "唱票前私人直达梯锁停八十八层，在场董事与顾问未经双房联签不得离场。"
+    },
+    {
+      "id": "r_morality_clause_veto_audit",
+      "text": "遗嘱附严苛品行否决条款，任一继承人若被坐实违规对赌或丑闻把柄，即刻丧权。"
+    }
+  ],
+  "customs": [
+    "玻璃宫全屋铺厚羊绒吸音毯并开启新风白噪音，一墙之隔的锁扣轻响唯有贴壁可闻。",
+    "长兄习惯亲手打温莎结真丝领带示威严自持，二少偏爱敞领把领带缠在掌心逗弄猎物。",
+    "高空夜宴表面举香槟寒暄，每一次借故去衣帽间整理仪容都是暗度陈仓的交锋。",
+    "家族秘柜采用掌静脉认证，越不可告人的私密藏品越锁在贴近起居的暗屉。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_golden_vote_trust_executor",
+      "role": "执掌黄金票信托执行人",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}执行人",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}代表",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        32
+      ],
+      "social_position": "equal",
+      "baseline": "老爷子钦点的成年独立信托执行人，手握决定三千亿帝国归属的黄金一票，两兄弟今夜都得看你眼色争宠夺权。",
+      "resources": [
+        "零点定鼎的家族信托黄金表决密钥",
+        "双门衣帽间中立保险柜最高查阅权"
+      ],
+      "reputation": "冷静锋利的律政界新星，从不被豪门虚名唬住。",
+      "risks": [
+        "零点前若被强行逼签失衡条款，将背负终身连带责任"
+      ]
+    },
+    {
+      "id": "pc_regulatory_merger_commissioner",
+      "role": "证监并购特别督察官",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}专员",
+          "gender": "any"
+        },
+        {
+          "pattern": "督察专员",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        35
+      ],
+      "social_position": "high",
+      "baseline": "奉命核查寰宇跨境换股合规性的成年特别督察官，一纸叫停函足以令两兄弟双双出局。",
+      "resources": [
+        "随时可签发的并购紧急叫停核查函",
+        "调阅集团离岸资金底档的特别授权码"
+      ],
+      "reputation": "金融街谈之色变的铁面钦差，专克财阀傲骨。",
+      "risks": [
+        "孤身赴顶层夜宴，须防狗急跳墙者设局拉你下水"
+      ]
+    },
+    {
+      "id": "pc_foster_ward_pr_director",
+      "role": "长住顶层的故交公关总监",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}总监",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        28
+      ],
+      "social_position": "low",
+      "baseline": "年满二十三岁且无血缘的世交遗孤，执掌集团危机公关长住顶层，深谙长兄的禁欲伪装与弟弟的疯犬脾性。",
+      "resources": [
+        "顶层私密房间与衣帽间暗门的指纹通行权",
+        "压下两兄弟数桩致命绯闻的公关黑匣"
+      ],
+      "reputation": "豪门兄弟唯一不设防却又争相独占的掌印人。",
+      "risks": [
+        "身家挂钩集团，站错队便会被新家主彻底锁在身边"
+      ]
+    },
+    {
+      "id": "pc_wallstreet_white_knight_partner",
+      "role": "华尔街救市基金合伙人",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}合伙人",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}董事",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        34
+      ],
+      "social_position": "equal",
+      "baseline": "手握二十亿美元过桥授信的成年私募合伙人，买断了二少海外违规对赌底单，连夜登顶待价而沽。",
+      "resources": [
+        "即刻到账的二十亿美元白衣骑士注资契",
+        "二少海外对赌爆仓的原始交割单副本"
+      ],
+      "reputation": "嗅觉敏锐的资本猎手，擅长在豪门内斗收割全场。",
+      "risks": [
+        "零点开盘前不落签，对冲仓位面临反噬风险"
+      ]
+    },
+    {
+      "id": "pc_penthouse_chief_secretary",
+      "role": "董事长室首席机要秘书",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}秘书",
+          "gender": "any"
+        },
+        {
+          "pattern": "首席特助",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        22,
+        29
+      ],
+      "social_position": "low",
+      "baseline": "年满二十二岁的集团首席机要秘书，掌长兄印鉴与二少日程，意外撞见衣帽间暗屉里为你备下的隐秘器物。",
+      "resources": [
+        "全层电控雾化玻璃切换平板与书房副码",
+        "老爷子病榻口述录音的未删减备份卡"
+      ],
+      "reputation": "能力卓绝守口如瓶的首席特助，两房争相挖角。",
+      "risks": [
+        "私存录音一旦败露，将同时承受两兄弟雷霆怒火"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "walkin_velvet_tie_closet",
+      "name": "双门暗通丝绒衣帽间",
+      "detail": "居中连接长兄书房与弟弟泳池房的密闭步入式衣帽间，胡桃木岛台陈列高定真丝领带与袖扣，内墙指纹暗屉半掩，单向雾化镜映出幽暗光影。",
+      "privacy": "private",
+      "visibility": "两侧隔音暗门反锁后外界不觉，隔门却能听清两室脚步声。",
+      "witnesses": [],
+      "exits": [
+        "elder_brother_cedar_study",
+        "younger_brother_infinity_pool"
+      ],
+      "affordances": [
+        "拉开岛台黑丝绒暗屉，翻出私藏的静音震动环、金属锁精环与染香真丝领带",
+        "抽出一根真丝领带将闯入者手腕反束在岛台铜栏边贴耳审问",
+        "听着另一侧门把转动声，捂住怀中人嘴唇抵在雾化镜前压下粗喘"
+      ],
+      "pressure_modifiers": {
+        "p_brother_wall_closet_squeeze": "左右暗门外分别停着长兄与弟弟脚步，岛台后退无可退。",
+        "p_study_secret_drawer_reckoning": "半开的黑丝绒暗屉就在手边，金属环与领带折射幽光。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "elder_brother_cedar_study",
+      "name": "长兄雪松隔音书房",
+      "detail": "冷峻黑曜石书房，整面防弹落地窗俯瞰暴雨霓虹。黑真皮扶手椅旁设威士忌柜与加密签章台，浸着雪松与烟草冷香。",
+      "privacy": "private",
+      "visibility": "厚重隔音门配掌纹锁，合拢后与外厅喧嚣彻底隔绝。",
+      "witnesses": [],
+      "exits": [
+        "walkin_velvet_tie_closet",
+        "skyline_glass_atrium_salon"
+      ],
+      "affordances": [
+        "在黑曜石桌前摊开选票，用真丝领带缠住上位者手腕交换签章",
+        "从书桌底层暗格取出静音震动环，逼冷面掌权者在视讯会前妥协",
+        "将人困在真皮高背椅与滚烫胸膛间，隔着落地窗夜雨争夺主导权"
+      ],
+      "pressure_modifiers": {
+        "p_study_secret_drawer_reckoning": "签章台红灯闪烁，暗格证物摆上桌面令禁欲假面崩裂。",
+        "p_midnight_ballot_regulatory_halt": "主屏距零点封票读秒跳动，每分钟都在挤压底线。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "younger_brother_infinity_pool",
+      "name": "二少悬空玻璃泳池房",
+      "detail": "八十八层悬挑恒温泳池卧房，蓝水泛夜光波纹，池畔设黑真皮躺椅与调光玻璃幕墙，漫着佛手柑与烈酒热气。",
+      "privacy": "private",
+      "visibility": "单向雾化玻璃开启后密不透风，水声掩尽低哑喘息。",
+      "witnesses": [],
+      "exits": [
+        "walkin_velvet_tie_closet",
+        "rain_skybridge_wine_terrace"
+      ],
+      "affordances": [
+        "打开池畔暗柜取出金属锁精环与静音震动环，反制桀骜逼近的二少",
+        "在温热池边扯湿黑丝绸衬衫，将人抵在单向雾化玻璃幕墙上深吻",
+        "切换玻璃透光档，隔着白幕试探外廊经过者的心理防线"
+      ],
+      "pressure_modifiers": {
+        "p_offshore_margin_bet_exposure": "湿衬衫紧贴胸膛，海外对赌交割单在池灯下无所遁形。",
+        "p_brother_wall_closet_squeeze": "隔衣帽间暗门便是长兄书房，每次水声都像挑衅。"
+      },
+      "tags": [
+        "intimate",
+        "nightlife",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "skyline_glass_atrium_salon",
+      "name": "八十八层全景玻璃主厅",
+      "detail": "挑高八米的云顶宴会厅，全息玻璃穹顶流淌霓虹雨幕。大理石吧台陈列香槟塔，董事顾问衣冠楚楚暗流汹涌。",
+      "privacy": "public",
+      "visibility": "射灯璀璨视野无遮，私密眼神拉扯皆在众人审视下。",
+      "witnesses": [
+        "bg_suited_penthouse_guard",
+        "bg_board_veteran_director",
+        "bg_financial_media_columnist",
+        "bg_trust_legal_clerk"
+      ],
+      "exits": [
+        "elder_brother_cedar_study",
+        "rain_skybridge_wine_terrace"
+      ],
+      "affordances": [
+        "在吧台碰杯周旋，当众亮出监管核查函或信托条款压场",
+        "借香槟塔遮挡在桌下轻勾指尖，约五分钟后衣帽间私会",
+        "观察两兄弟紧绷下颌，故意向其中一方递手帕添火"
+      ],
+      "pressure_modifiers": {
+        "p_midnight_ballot_regulatory_halt": "电子钟逼近零点，众董事目光齐聚你手中的表决平板。",
+        "p_offshore_audit_freeze_raid": "审计封箱摆上中岛台，席间气氛骤降冰点。"
+      },
+      "tags": [
+        "workplace",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "rain_skybridge_wine_terrace",
+      "name": "高空冷雨藏酒连廊",
+      "detail": "悬架塔楼间的玻璃连廊，恒温酒柜藏满名庄红酒。三百米高空暴雨抽打幕墙，幽蓝地灯映出深邃暗影。",
+      "privacy": "semi",
+      "visibility": "高大酒柜隔出半封闭盲区，雨声轰鸣，偶有侍者穿行。",
+      "witnesses": [
+        "bg_hvac_glass_technician"
+      ],
+      "exits": [
+        "skyline_glass_atrium_salon",
+        "younger_brother_infinity_pool"
+      ],
+      "affordances": [
+        "退入酒柜盲区，被高定西装外套裹住抵在冰凉玻璃墙边谈判",
+        "用平板调暗连廊灯光，掩护密室中人悄然换场",
+        "借品鉴醒酒之机，秘密交换录音卡或对赌底单"
+      ],
+      "pressure_modifiers": {
+        "p_storm_power_surge_glass_flicker": "高空落雷令雾化电流不稳，连廊光影明灭。",
+        "p_offshore_audit_freeze_raid": "连廊尽头电梯已锁，须在巡检前藏好存储卡。"
+      },
+      "tags": [
+        "workplace_power",
+        "disaster"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "stoic_chaebol_elder_brother",
+      "gender": "male",
+      "gender_reason": "标题头牌男主之一“禁欲冷面掌权长兄”，高定三件套马甲、滚动喉结与暗格破防后的偏执占有欲为核心卖点，固定男性。",
+      "age_range": [
+        29,
+        34
+      ],
+      "adult_context": "寰宇集团代理董事长兼家族长子，常青藤商学院硕士成年掌门人。",
+      "public_role": "寰宇集团禁欲掌权长兄",
+      "appearance_options": [
+        "纯黑高定三件套西装马甲严丝合缝勾勒宽肩窄腰与长腿，温莎结真丝领带系至喉结，无框眼镜后眸光冷冽深沉，铂金袖扣下指骨修长有力。",
+        "脱去外套仅着白衬衫与黑马甲，小臂挽起青筋分明，锋利下颌线紧绷，靠近时浸着冷冽雪松与威士忌醇香。"
+      ],
+      "identity": {
+        "authority": "掌集团日常最高签字权、董事会召集权与主书房金库",
+        "resources": [
+          "集团五成二董事预签票与公章密钥",
+          "董事会合规豁免签批权与十亿私募额度"
+        ],
+        "limits": [
+          "差你手里的黄金一票方能压倒弟弟坐稳家主位",
+          "衣帽间暗屉私藏器物与失眠隐疾若曝光则威严扫地"
+        ],
+        "obligations": [
+          "零点封票前拿下黄金票，将不安分的弟弟踢出局"
+        ],
+        "exposure": "曾动用私人基金暗中收购你名下相关合约以将你留在集团。",
+        "hidden": "衣帽间指纹暗屉锁着染有你香气的真丝领带、静音震动环与金属锁精环；人前越端着长兄架子克制自持，隔墙听见弟弟缠你时嫉妒得越想把你锁在书房。"
+      },
+      "decision": {
+        "core_value": "秩序与大权必须握在掌心；让我乱了分寸的你，绝不让给弟弟半分。",
+        "goal_options": [
+          "零点前在雪松书房拿下你的黄金支持票",
+          "将你留在主翼过夜，彻底斩断二少的觊觎"
+        ],
+        "pressure_responses": {
+          "low": "端坐黑曜石桌后轻扣铂金袖扣，声线低沉平稳剖析利弊。",
+          "mid": "反锁书房门摘下无框眼镜，高大身躯逼近将你困在椅臂间。",
+          "high": "暗屉秘密被翻出时喉结剧烈滚动，攥紧你手腕扯下真丝领带哑声警告。",
+          "breaking": "马甲领口凌乱、佩戴着金属锁精环与静音震动环将你抵在雾化玻璃前，额角青筋暴起，滚烫粗重的鼻息埋在你颈窝失控索求。"
+        },
+        "withdrawal": "退至落地窗前仰饮纯麦威士忌，指节死攥领带压下急喘。",
+        "relationship_stance": "表面沉稳守礼的掌权长兄；一旦越界破防，占有欲阴沉霸道寸步不让。",
+        "contrast": "财经封面上清心寡欲的冷面家主，衣帽间里用真丝领带缠住手腕时喘息滚烫沙哑。",
+        "prefers": [
+          "能看穿他克制伪装、敢亲手扯松他温莎结领带的聪明人"
+        ],
+        "avoids": [
+          "在媒体前多嘴的蠢货与二少的挑衅"
+        ],
+        "never": [
+          "在继承权与你这两件事上向弟弟退让半寸"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "一墙之隔弟弟正在找你，你却躲在他怀里捂住他嘴唇的独占感",
+          "暗屉私藏被你当面把玩时羞耻与兴奋交织的失控感"
+        ],
+        "likes": [
+          "解下温热真丝领带束住手腕、在黑曜石桌沿抵死深吻",
+          "高定马甲下紧绷腰腹与滚动喉结被你指尖慢磨试探"
+        ],
+        "dislikes": [
+          "你在他面前提弟弟的名字或收弟弟的东西"
+        ],
+        "preconditions": [
+          "书房或衣帽间反锁、暗屉秘密与选票条件摊牌时",
+          "目睹弟弟越界靠近你、嫉妒冲垮理智时"
+        ],
+        "boundaries": [
+          "步出书房主持唱票前须重打领带维持家主体面"
+        ],
+        "expression": "单手扣紧你后脑按向滚烫胸膛，嗓音低哑发颤：‘别去隔壁……选票归我，今晚你也只能待在我房里。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "台前执掌帝国、暗室为你失控沉沦的唯一家主"
+      },
+      "voices": {
+        "surface": "“老二行事荒唐，{player.title}把选票交给我才最稳妥。”",
+        "inner": "刚才碰过老二的手了吗……真想拿领带把这双手绑在书房哪儿也不准去。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "elder_brother_cedar_study"
+        },
+        {
+          "from": 301,
+          "to": 1290,
+          "location_id": "skyline_glass_atrium_salon"
+        },
+        {
+          "from": 1291,
+          "to": 1439,
+          "location_id": "elder_brother_cedar_study"
+        }
+      ],
+      "situation": {
+        "trigger": "决选夜二少携海外资本杀回，而衣帽间暗屉竟忘上双锁。",
+        "pressure": "零点前须锁定黄金票，防止暗屉私藏与收购底档外泄。",
+        "exits": [
+          {
+            "option": "签署联席章程让渡三成决策权，换你当场投赞成票",
+            "cost": "独裁家主权受制，重大决议须与你共掌"
+          },
+          {
+            "option": "在衣帽间任你动用暗屉器物与领带惩罚封口，换你冷落弟弟",
+            "cost": "长兄冷傲自尊碎尽，身心把柄彻底落入你掌心"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "unruly_hound_younger_brother",
+      "gender": "male",
+      "gender_reason": "标题头牌男主之二“桀骜疯犬财阀弟弟”，敞领黑丝绸衬衫、直球侵略与甘当裙下疯犬的男性荷尔蒙拉满，固定男性。",
+      "age_range": [
+        24,
+        28
+      ],
+      "adult_context": "寰宇集团海外事业部总裁兼次子，年满二十四岁的成年继承人。",
+      "public_role": "桀骜夺权的财阀二少",
+      "appearance_options": [
+        "纯黑丝绸衬衫肆意解开两颗顶扣，露出精悍锁骨与紧实胸肌，宽肩窄腰长腿斜倚池畔，左耳黑钻耳钉闪着野性冷光。",
+        "刚出泳池微湿黑发垂落锋利眉骨，修长手臂青筋清晰，滚动喉结沾着水珠，侵略性目光死死锁在你身上。"
+      ],
+      "identity": {
+        "authority": "掌集团海外风投版块，握有掀翻长兄旧账的狙击筹码",
+        "resources": [
+          "海外董事四成八联署票与泳池翼楼控制权",
+          "长兄秘密动用基金追踪你的调查底稿"
+        ],
+        "limits": [
+          "海外衍生品对赌有二十亿缺口，坐实即触发品行否决条款",
+          "若失了你的黄金票今晚便满盘皆输"
+        ],
+        "obligations": [
+          "零点前虎口夺食抢下继承权，把虚伪大哥拉下神坛"
+        ],
+        "exposure": "海外对赌交割单副本正流落在顶层酒会来客手中。",
+        "hidden": "泳池暗柜备着静音震动环与金属锁精环；嘴上叫嚣抢大哥的一切，实则疯魔迷恋你，只要你肯顺毛哄一句，让他戴着锁精环跪在池边听令都甘之如饴。"
+      },
+      "decision": {
+        "core_value": "大哥不敢争的我明着抢；董事长位置我要，你更得归我。",
+        "goal_options": [
+          "买回或销毁海外对赌底单，零点反杀长兄夺位",
+          "在一墙之隔把你拉进泳池房，让大哥听着动静发疯"
+        ],
+        "pressure_responses": {
+          "low": "歪头晃香槟杯邪气低笑，长腿一伸拦住你去书房的路。",
+          "mid": "从暗门一把将你拽进怀里抵上雾化玻璃，滚烫鼻息喷洒耳侧。",
+          "high": "对赌底单被捏住时眼尾泛红，抓着你的手按向胸口发狠讨饶。",
+          "breaking": "被真丝领带反束双腕、戴上锁精环与静音震动环跪抵躺椅边，喉结滚烫急喘着仰头蹭你掌心求你别走。"
+        },
+        "withdrawal": "扎进泳池游完两圈，抹去水珠恶狠狠盯紧衣帽间门。",
+        "relationship_stance": "对外是咬人见血的豪门疯犬，唯独在你面前直球索爱、极易被顺毛反驯。",
+        "contrast": "商战狠辣的混世二少，被你拿领带勒住下巴警告时乖顺又滚烫。",
+        "prefers": [
+          "敢压灭他嚣张气焰、拽着衬衫领口命令他听话的你"
+        ],
+        "avoids": [
+          "像他大哥那样端着虚伪礼教的老古板"
+        ],
+        "never": [
+          "乖乖把心上人让给一墙之隔的大哥"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "隔着雾化玻璃或衣帽间木门，瞒着长兄与你十指紧扣的刺激",
+          "你拿暗柜器物惩罚他莽撞越界时的窒息驯服感"
+        ],
+        "likes": [
+          "湿透黑丝绸衬衫贴着滚烫腹肌将你抱上吧台索吻",
+          "戴着锁精环与静音震动环在煎熬中听你发号施令"
+        ],
+        "dislikes": [
+          "你视线越过他看向长兄书房的疏离"
+        ],
+        "preconditions": [
+          "雾化玻璃开启或衣帽间反锁、对赌把柄摊牌时",
+          "兄弟争抢白热化、急于在你身上烙印记时"
+        ],
+        "boundaries": [
+          "绝不让外厅娱记拍到不利于你的照片"
+        ],
+        "expression": "滚烫薄唇咬住你指尖低喘：‘别管大哥那个假圣人了……环我戴上了，票投给我，给你当一辈子狗好不好？’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          2
+        ],
+        "desired_position": "为你夺权、私下任你牵绳训诫的专属疯犬"
+      },
+      "voices": {
+        "surface": "“大哥书房像冰窖，{player.call}不如来泳池边喝一杯，要什么我都给。”",
+        "inner": "隔壁那扇门只要敢锁上，我现在就去拉整层楼的电闸！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "younger_brother_infinity_pool"
+        },
+        {
+          "from": 301,
+          "to": 1280,
+          "location_id": "skyline_glass_atrium_salon"
+        },
+        {
+          "from": 1281,
+          "to": 1439,
+          "location_id": "younger_brother_infinity_pool"
+        }
+      ],
+      "situation": {
+        "trigger": "夺权夜惊觉对赌底单外流，且撞破长兄在衣帽间藏有你的私物。",
+        "pressure": "零点前须压下把柄抢过黄金票，否则直接被品行条款踢出局。",
+        "exits": [
+          {
+            "option": "交出海外四成收益权与长兄黑料，换你销毁对赌底单",
+            "cost": "经济命脉归你节制，夺位后亦须听命于你"
+          },
+          {
+            "option": "在泳池房戴上金属锁精环与静音震动环立誓，换你站队相助",
+            "cost": "桀骜二少被拴上贴身缰绳，整晚受你掌中遥控器拿捏"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation",
+        "gambling"
+      ]
+    },
+    {
+      "id": "family_consigliere_uncle_peer",
+      "gender": "male",
+      "gender_reason": "女性向三号头牌男主“监察会笑面少董”，酒红丝绒西装金丝镜优雅猎手形象，强化多男修罗场，固定男性。",
+      "age_range": [
+        28,
+        33
+      ],
+      "adult_context": "寰宇集团监察会主席兼旁系少董，法学博士毕业的成年资本家。",
+      "public_role": "集团监察会笑面少董",
+      "appearance_options": [
+        "深酒红丝绒双排扣西装衬出宽肩窄腰长腿，金丝眼镜后眼尾狭长带笑，修长指节慢晃水晶杯冰球。",
+        "斜倚藏酒连廊玻璃幕墙，气度优雅从容，低沉嗓音极具蛊惑力。"
+      ],
+      "identity": {
+        "authority": "掌品行否决条款启动权与第三方托管提名权",
+        "resources": [
+          "一票冻结两兄弟资格的监察主席印签",
+          "两兄弟财务与私德瑕疵的双份黑匣档案"
+        ],
+        "limits": [
+          "旁系持股仅一成五，无黄金执行人配合难独吞大局",
+          "暗中操盘关联套现，底账锁在离岸审计链上"
+        ],
+        "obligations": [
+          "挑动两兄弟两败俱伤，零点顺势渔翁得利"
+        ],
+        "exposure": "开曼壳公司套现五亿的划款指令出自他私人终端。",
+        "hidden": "衣帽间中立柜底层的备用静音震动环正是他放进去搅局的，最爱看掌权者失控，更想把执棋的你拢入羽翼。"
+      },
+      "decision": {
+        "core_value": "鹬蚌相争渔翁得利，玻璃宫最珍贵的战利品从来是你。",
+        "goal_options": [
+          "诱你联手触发品行条款，踢掉两兄弟共掌寰宇",
+          "抹平开曼套现底账，保住监察主席金身"
+        ],
+        "pressure_responses": {
+          "low": "扶正金丝眼镜举杯致意，三言两语点破两兄弟各自底牌。",
+          "mid": "在酒柜暗影挡住去路，用口袋巾擦去你指尖酒渍低语。",
+          "high": "开曼流水被亮出时笑意微敛，反手锁门贴耳谈分赃。",
+          "breaking": "金丝眼镜摘落、丝绒西装领口被拽乱，抵着酒柜低哑急喘签下豁免书。"
+        },
+        "withdrawal": "退至露台暗处慢品红酒，摩挲杯沿紧盯你的身影。",
+        "relationship_stance": "游刃有余的斯文败类猎手，被你掐住七寸时生出致命沉迷。",
+        "contrast": "席间温雅公允的裁判长，密室拿静音震动环做赌注时疯得毫不逊色。",
+        "prefers": [
+          "在两兄弟夹击下仍冷静执刀、敢与他合谋的聪明人"
+        ],
+        "avoids": [
+          "被感情冲昏头白送筹码的蠢人"
+        ],
+        "never": [
+          "未锁死免责退路前交出监察否决印"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "在酒柜阴影与你贴耳密谋颠覆选局的背德默契",
+          "金丝眼镜被摘、真丝领带勒紧颈侧的失控快感"
+        ],
+        "likes": [
+          "隔着冰凉玻璃幕墙与滚烫胸膛圈住你慢条斯理索吻",
+          "把开关交到你手心赌谁先在酒席乱了呼吸"
+        ],
+        "dislikes": [
+          "粗鲁失礼的喧哗"
+        ],
+        "preconditions": [
+          "连廊盲区或衣帽间落锁、把柄与否决印互换时",
+          "联手做局将两兄弟耍得团团转时"
+        ],
+        "boundaries": [
+          "返厅宣读结论前须整理好丝绒礼服"
+        ],
+        "expression": "握你的手按向酒红马甲心口低笑：‘他们争得头破血流……不如选我，监察印和我今晚都归你管。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "台前执槌定夺、幕后与你平分帝国的优雅共犯"
+      },
+      "voices": {
+        "surface": "“他们俩火气太大，{player.title}不如来藏酒廊听听第三种解法。”",
+        "inner": "连开曼的壳都查穿了……真想把这聪明人锁在身边细细品尝。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "rain_skybridge_wine_terrace"
+        },
+        {
+          "from": 301,
+          "to": 1300,
+          "location_id": "skyline_glass_atrium_salon"
+        },
+        {
+          "from": 1301,
+          "to": 1439,
+          "location_id": "rain_skybridge_wine_terrace"
+        }
+      ],
+      "situation": {
+        "trigger": "欲抛出品行审查杀招，却惊觉审计已锁定自己的套现壳公司。",
+        "pressure": "封票前须拿回开曼流水，否则先一步身败名裂。",
+        "exits": [
+          {
+            "option": "按你指令动用或压下否决权，换取销毁套现流水",
+            "cost": "丧失渔翁地位，沦为你控局的白手套"
+          },
+          {
+            "option": "在衣帽间交出黑匣档案并受领带束腕立誓结盟",
+            "cost": "笑面猎手反入网中，命门彻底被你攥紧"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "private_family_physician",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        28,
+        36
+      ],
+      "adult_context": "家族私人医疗顾问，临床医学博士毕业的成年医师。",
+      "public_role": "家族首席私人医疗顾问",
+      "appearance_options": [
+        "浅灰羊绒马甲配白衬衫，携医疗平板与冷杉喷雾，清隽冷静。",
+        "修长手指扣听诊器，审视瞳孔与心率精准克制。"
+      ],
+      "identity": {
+        "authority": "掌遗嘱清醒度鉴定书与继承人适格评估权",
+        "resources": [
+          "坐实或推翻遗嘱效力的医学公证报告",
+          "缓解重度失眠的冷杉安神香膏"
+        ],
+        "limits": [
+          "私替长兄隐瞒失眠用药记录，违反章程",
+          "鉴定书得罪新主必遭清算"
+        ],
+        "obligations": [
+          "零点前交遗嘱鉴定签字并保住诊所牌照"
+        ],
+        "exposure": "平板隐藏区存有替长兄违规开强效处方的记录。",
+        "hidden": "表面清冷疏离，对密闭空间脉搏失速的近身交锋极易动摇。"
+      },
+      "decision": {
+        "core_value": "豪门血脉不过心电图，唯定海神针值得托付底牌。",
+        "goal_options": [
+          "用遗嘱鉴定签字换销毁违规处方",
+          "借私密问诊与手握黄金票的你结盟"
+        ],
+        "pressure_responses": {
+          "low": "划开平板，平静报出心率指标。",
+          "mid": "反锁侧门搭腕脉，低声试探风向。",
+          "high": "处方被点破时呼吸微促，拉你入暗影谈条件。",
+          "breaking": "领口微乱抵镜急喘，颤指签下生效名。"
+        },
+        "withdrawal": "退至吧台饮冰水，垂眸平复烫耳。",
+        "relationship_stance": "公事中立，交换秘密与体温后死心塌地护你。",
+        "contrast": "冷静医官，被按腕逼问时指尖滚烫发颤。",
+        "prefers": [
+          "情绪稳定、敢亮牌交易的掌局者"
+        ],
+        "avoids": [
+          "摔东西失控的狂徒"
+        ],
+        "never": [
+          "篡改过敏源害人性命"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "隔薄衬衫听诊时骤快的心跳与热息",
+          "把柄落你手却被体面护住的张力"
+        ],
+        "likes": [
+          "温热指腹慢揉后颈与手腕内侧",
+          "雾化玻璃后十指紧扣感受体温"
+        ],
+        "dislikes": [
+          "惊动记者的失态"
+        ],
+        "preconditions": [
+          "隔间落锁、鉴定书与把柄互换时",
+          "寒雨夜借调理失眠独处时"
+        ],
+        "boundaries": [
+          "返厅宣读前须理好马甲"
+        ],
+        "expression": "手指滑入你掌心低喘：‘鉴定书签好了……心率未平，别急着出去。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "掌医疗否决书、暗处抚平紧绷的专属医官"
+      },
+      "voices": {
+        "surface": "“气压偏低，{player.title}脉搏略快，随我去侧间缓一缓。”",
+        "inner": "处方怎会泄底……得在零点前把私盟锁牢。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "walkin_velvet_tie_closet"
+        },
+        {
+          "from": 301,
+          "to": 1290,
+          "location_id": "skyline_glass_atrium_salon"
+        },
+        {
+          "from": 1291,
+          "to": 1439,
+          "location_id": "younger_brother_infinity_pool"
+        }
+      ],
+      "situation": {
+        "trigger": "两房逼改遗嘱结论，违规处方正被追查。",
+        "pressure": "封票前须择明主保住资历。",
+        "exits": [
+          {
+            "option": "出遗嘱有效公证书助你控场，换抹除处方",
+            "cost": "彻底得罪另一方，与你荣辱与共"
+          },
+          {
+            "option": "交两兄弟健康软肋作投名状，换续聘庇护",
+            "cost": "职业操守越界，终身把柄握在你手"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "substance",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "offshore_audit_comptroller",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        30,
+        39
+      ],
+      "adult_context": "离岸信托总审计师，执业十二年的成年财务专家。",
+      "public_role": "离岸家族信托总审计师",
+      "appearance_options": [
+        "藏蓝西装配暗银胸针，提钛合金密码箱，目光冷锐。",
+        "皮鞋踏玻璃栈道无声，翻底表滴水不漏。"
+      ],
+      "identity": {
+        "authority": "掌三百亿离岸冻结码与违规否决汇报权",
+        "resources": [
+          "开曼三百亿信托实时流水底表",
+          "当场冻结任一房资金的审计红牌"
+        ],
+        "limits": [
+          "曾做税务递延擦边球，底稿锁在随身U盘",
+          "零点交不出无保留意见将被踢出信托圈"
+        ],
+        "obligations": [
+          "核清对赌缺口与套现账，完成零点交割"
+        ],
+        "exposure": "贴身U盘藏着灰色税务回佣协议。",
+        "hidden": "极迷恋高空密室被人撕开精英外壳的紧绷拉锯。"
+      },
+      "decision": {
+        "core_value": "报表服务赢家，筹码最高者定哪页账消失。",
+        "goal_options": [
+          "借红牌换销毁灰色回佣底稿",
+          "倒向决胜方保首席席位"
+        ],
+        "pressure_responses": {
+          "low": "轻叩箱锁，冷报核查时限。",
+          "mid": "在盲区亮红牌，压声试探诚意。",
+          "high": "U盘被点破神色骤变，掩门求勾兑。",
+          "breaking": "领口微散抵冷玻璃急喘，颤手输核销码。"
+        },
+        "withdrawal": "退角落饮冰水，平复乱跳脉息。",
+        "relationship_stance": "惯拿红牌施压，遇硬掐命门者便彻底俯首。",
+        "contrast": "人前数字机器，暗处夺U盘时呼吸滚烫。",
+        "prefers": [
+          "手握实锤、封票前敢豪赌的强者"
+        ],
+        "avoids": [
+          "不懂规则胡缠的门外汉"
+        ],
+        "never": [
+          "让回佣协议流向监管"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "高空玻璃墙边贴身夺U盘的压迫感",
+          "官威剥落、按下核销绿灯的坠落感"
+        ],
+        "likes": [
+          "领口微解、手背被按在冷玻璃听雨声",
+          "隔酒柜听侍者经过时屏息紧贴"
+        ],
+        "dislikes": [
+          "喧哗引来记者拍照"
+        ],
+        "preconditions": [
+          "盲区或书房落锁、红牌与U盘互锁时",
+          "封票迫近敲定同盟时"
+        ],
+        "boundaries": [
+          "归档报告格式须合规"
+        ],
+        "expression": "按你输密码的手低喘：‘无保留意见签好了……再待五分钟。’",
+        "desire_range": [
+          3,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "台前掌账本、幕后替你抹痕的盟友"
+      },
+      "voices": {
+        "surface": "“封账剩半小时，二十亿缺口今晚须有人买单。”",
+        "inner": "U盘怎会走漏……须趁唱票前稳住这人。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "elder_brother_cedar_study"
+        },
+        {
+          "from": 301,
+          "to": 1310,
+          "location_id": "skyline_glass_atrium_salon"
+        },
+        {
+          "from": 1311,
+          "to": 1439,
+          "location_id": "rain_skybridge_wine_terrace"
+        }
+      ],
+      "situation": {
+        "trigger": "清查暗账发现过桥资金连着自己涉足的灰壳。",
+        "pressure": "上传前须拆解关联账页免烧身。",
+        "exits": [
+          {
+            "option": "签无保留函助你定局，换抽走底单",
+            "cost": "违背中立准则，与新掌权方深度锁死"
+          },
+          {
+            "option": "借红牌暂扣账册，逼签免责附约",
+            "cost": "留越权操作痕，随时受制于对方"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "penthouse_butler_concierge",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        27,
+        35
+      ],
+      "adult_context": "玻璃宫内务总管，管家学院毕业的成年总管。",
+      "public_role": "玻璃宫首席内务总管",
+      "appearance_options": [
+        "黑燕尾礼服配雪白手套与耳麦，仪态端肃。",
+        "托银盘立光影处，尽掌门禁与雾化玻璃。"
+      ],
+      "identity": {
+        "authority": "掌雾化玻璃后台、衣帽间解锁与监控离线权",
+        "resources": [
+          "锁闭或打通双门衣帽间的最高总卡",
+          "记录今夜卧房进出的门禁日志"
+        ],
+        "limits": [
+          "受终身保密竞业契束缚，站错队遭封杀",
+          "私拷门禁日志，被发现必遭重惩"
+        ],
+        "obligations": [
+          "维持夜宴体面，寻能撕毁竞业契的新主"
+        ],
+        "exposure": "总控室藏着两兄弟夜入衣帽间的日志备份。",
+        "hidden": "表面恭谨克制，唯独对你怀着偏执温柔的忠犬心意。"
+      },
+      "decision": {
+        "core_value": "少爷们把这当战场，我只替你守住想锁的门。",
+        "goal_options": [
+          "献总卡与日志，换豁免终身竞业契",
+          "用雾化玻璃遮掩你行踪，独占温存"
+        ],
+        "pressure_responses": {
+          "low": "递热帕，借盲区低报两兄弟位置。",
+          "mid": "切白玻璃塞总卡，白手套轻擦你手心。",
+          "high": "日志揭穿时耳红，反锁衣帽间求收留。",
+          "breaking": "白手套褪半抵岛台，声颤任凭差遣。"
+        },
+        "withdrawal": "退侍应台擦杯，垂眸掩加快心跳。",
+        "relationship_stance": "人前影子总管，私下甘冒奇险的心腹。",
+        "contrast": "端肃管家，雾化镜后被拽领结时眼神湿烫。",
+        "prefers": [
+          "不看低{npc.ta}、肯在暗门后握紧{npc.ta}手的你"
+        ],
+        "avoids": [
+          "拿违约金践踏尊严的暴君"
+        ],
+        "never": [
+          "把总卡交给气头上抓你的人"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "夹缝里由{npc.ta}切白玻璃护你的秘密快感",
+          "摘下{npc.ta}白手套十指紧扣的体温反差"
+        ],
+        "likes": [
+          "理礼服领口时贴耳感受温热呼吸",
+          "背抵木门挡住外侧拧门把声响"
+        ],
+        "dislikes": [
+          "冷漠颐指气使"
+        ],
+        "preconditions": [
+          "雾化玻璃全盲档或衣帽间独处时",
+          "允诺撕竞业契、交付总卡时"
+        ],
+        "boundaries": [
+          "迎宾前须理妥彼此礼服"
+        ],
+        "expression": "白手套按锁低语：‘两侧锁死了，雾化玻璃开着……外头谁也看不见。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "台前侍立、暗夜为你掌锁的管家"
+      },
+      "voices": {
+        "surface": "“醒酒茶已备，玻璃已调私密档，请{player.title}放心。”",
+        "inner": "只要一句话，把整层门禁改写我也绝不皱眉。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "walkin_velvet_tie_closet"
+        },
+        {
+          "from": 301,
+          "to": 1330,
+          "location_id": "skyline_glass_atrium_salon"
+        },
+        {
+          "from": 1331,
+          "to": 1439,
+          "location_id": "walkin_velvet_tie_closet"
+        }
+      ],
+      "situation": {
+        "trigger": "两房追查谁动过暗门，门禁后台即将被调阅。",
+        "pressure": "零点前须找靠山销毁日志免追责。",
+        "exits": [
+          {
+            "option": "献门禁总卡助你控局，换豁免竞业契",
+            "cost": "彻底得罪落败房，去留与你深度绑定"
+          },
+          {
+            "option": "锁双门衣帽间藏人避搜，以把柄结死盟",
+            "cost": "同困夹层暗室，一损俱损无中立余地"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "nightlife"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_suited_penthouse_guard",
+      "role": "私人电梯保镖领班",
+      "function": "obstacle",
+      "location_ids": [
+        "skyline_glass_atrium_salon"
+      ],
+      "line": "{npc.name}横在电梯前：“封票前直达梯已锁死，无长兄与二少双签谁也下不了楼！”",
+      "gender": "any",
+      "age_range": [
+        26,
+        38
+      ],
+      "adult_context": "持特卫证的成年安保领班。",
+      "name": null
+    },
+    {
+      "id": "bg_board_veteran_director",
+      "role": "观望站队的元老常董",
+      "function": "rumor_source",
+      "location_ids": [
+        "skyline_glass_atrium_salon"
+      ],
+      "line": "{npc.name}晃着香槟低叹：“大少稳重差一票，二少有海外猛钱，全看黄金票落谁家。”",
+      "gender": "any",
+      "age_range": [
+        42,
+        56
+      ],
+      "adult_context": "任职二十年的成年元老董事。",
+      "name": null
+    },
+    {
+      "id": "bg_financial_media_columnist",
+      "role": "受邀晚宴财经主编",
+      "function": "witness",
+      "location_ids": [
+        "skyline_glass_atrium_salon"
+      ],
+      "line": "{npc.name}偷瞄内廊轻笑：“两位继承人频频往衣帽间看，里头藏着什么宝贝？”",
+      "gender": "any",
+      "age_range": [
+        29,
+        40
+      ],
+      "adult_context": "财经周刊持证成年主编。",
+      "name": null
+    },
+    {
+      "id": "bg_trust_legal_clerk",
+      "role": "信托公证计时专员",
+      "function": "messenger",
+      "location_ids": [
+        "skyline_glass_atrium_salon"
+      ],
+      "line": "{npc.name}捧加密平板提醒：“距零点自动封票还剩最后三十五分钟！”",
+      "gender": "any",
+      "age_range": [
+        24,
+        32
+      ],
+      "adult_context": "律所执业的成年公证专员。",
+      "name": null
+    },
+    {
+      "id": "bg_hvac_glass_technician",
+      "role": "幕墙弱电巡检师",
+      "function": "helper",
+      "location_ids": [
+        "rain_skybridge_wine_terrace"
+      ],
+      "line": "{npc.name}收检修表低语：“雷暴干扰稳压器，雾化玻璃切档小心别误触透光键。”",
+      "gender": "any",
+      "age_range": [
+        30,
+        44
+      ],
+      "adult_context": "物业持证成年弱电工程师。",
+      "name": null
+    },
+    {
+      "id": "bg_sommelier_bar_server",
+      "role": "吧台首席侍酒师",
+      "function": "witness",
+      "location_ids": [
+        "skyline_glass_atrium_salon"
+      ],
+      "line": "{npc.name}擦醒酒器低语：“刚送进书房和泳池的冰桶都空了，两边火药味重得很。”",
+      "gender": "any",
+      "age_range": [
+        25,
+        34
+      ],
+      "adult_context": "持证成年侍酒师主管。",
+      "name": null
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_encrypted_trust_terminal",
+      "text": "局域网选票倒数屏",
+      "reach": "同步主厅与书房票比及封票时限，全场可见。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_butler_bone_earpiece_line",
+      "text": "总管骨传导内线",
+      "reach": "直连门禁传感器，精准播报人员走动。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_closet_vent_acoustic_bleed",
+      "text": "衣帽间新风暗槽回音",
+      "reach": "横跨书房、衣帽间与泳池，将压抑低喘模糊传向隔壁。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_twin_doors_brother_rivalry",
+      "text": "双门衣帽间左通长兄书房、右连弟弟泳池，一门之隔的脚步把偷欢与争抢逼至窒息"
+    },
+    {
+      "id": "te_velvet_drawer_secret_toys",
+      "text": "丝绒暗屉翻出静音震动环与锁精环，上位者独占暗癖化作反向驯服的把柄"
+    },
+    {
+      "id": "te_electro_glass_thin_veil",
+      "text": "单向电控雾化玻璃隔开璀璨酒会与滚烫喘息，贴在白幕内侧生怕误触透光键"
+    },
+    {
+      "id": "te_midnight_golden_vote_leverage",
+      "text": "零点黄金票与品行否决条款悬顶，豪门骄子不得不交出贴身控制权换取加冕"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "cb_1_npc_high_elder_study",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_foster_ward_pr_director",
+        "pc_penthouse_chief_secretary",
+        "pc_golden_vote_trust_executor"
+      ],
+      "slots": [
+        "stoic_chaebol_elder_brother"
+      ],
+      "tension_engine_ids": [
+        "te_twin_doors_brother_rivalry",
+        "te_velvet_drawer_secret_toys"
+      ],
+      "chemistry": "书房落锁，高定三件套的{stoic_chaebol_elder_brother.name}解袖扣逼问黄金票意向；当你从相连衣帽间暗屉拎出那条染香真丝领带，冷面长兄喉结滚动瞬间失了从容。",
+      "stakes": {
+        "resource_gap": "{stoic_chaebol_elder_brother.name}掌五成二票与大印，你握黄金票与暗屉把柄。",
+        "limit_gap": "零点不签功亏一篑，长兄更绝不容暗屉失态传去隔壁。",
+        "meeting_reason": "酒会中途被长兄叫进书房闭门核对条款。",
+        "irreplaceable_goal": "扯松{stoic_chaebol_elder_brother.name}温莎结，逼高傲长兄向你俯首让权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "stoic_chaebol_elder_brother",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "多年克制守礼，每次视线相撞却压着烧穿理智的暗火。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cb_2_player_high_elder_leash",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_regulatory_merger_commissioner",
+        "pc_wallstreet_white_knight_partner"
+      ],
+      "slots": [
+        "stoic_chaebol_elder_brother"
+      ],
+      "tension_engine_ids": [
+        "te_midnight_golden_vote_leverage",
+        "te_velvet_drawer_secret_toys"
+      ],
+      "chemistry": "你持叫停函或二十亿注资契坐主位，看急需定局的{stoic_chaebol_elder_brother.name}反锁衣帽间谈判；半掩暗屉恰在手边，主导权尽归你掌心。",
+      "stakes": {
+        "resource_gap": "你握监管令或救市巨资，{stoic_chaebol_elder_brother.name}差临门一脚受制于你。",
+        "limit_gap": "你需零点前锁回报，对方宁暗室受制也不丢家主位。",
+        "meeting_reason": "长兄请入内室单独商议附加条款。",
+        "irreplaceable_goal": "用暗屉真丝领带与器物训服{stoic_chaebol_elder_brother.name}签城下之盟。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "stoic_chaebol_elder_brother",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "谈判桌数次交锋，早看透冷硬西装下紧绷的弦。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "cb_3_switchable_younger_pool",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_golden_vote_trust_executor",
+        "pc_foster_ward_pr_director",
+        "pc_wallstreet_white_knight_partner"
+      ],
+      "slots": [
+        "unruly_hound_younger_brother"
+      ],
+      "tension_engine_ids": [
+        "te_twin_doors_brother_rivalry",
+        "te_electro_glass_thin_veil"
+      ],
+      "chemistry": "泳池水雾蒸腾，敞领黑衬衫的{unruly_hound_younger_brother.name}把你抵上雾化玻璃索票；你亮出对赌底单轻拍其脸颊，桀骜疯犬呼吸一滞甘愿伸出双腕。",
+      "stakes": {
+        "resource_gap": "{unruly_hound_younger_brother.name}握海外猛钱，你握废其资格的对赌实据与黄金票。",
+        "limit_gap": "隔墙是长兄耳目，二少既怕底单曝光更怕你转向大哥。",
+        "meeting_reason": "酒会间隙被二少拽过暗门拉入悬空泳池房。",
+        "irreplaceable_goal": "给嚣张的{unruly_hound_younger_brother.name}套上贴身缰绳，收服豪门疯犬。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "unruly_hound_younger_brother",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "二少从不掩饰滚烫觊觎，每次重逢都像烈火撞冰。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cb_4_equal_uncle_consigliere",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_golden_vote_trust_executor",
+        "pc_regulatory_merger_commissioner",
+        "pc_wallstreet_white_knight_partner"
+      ],
+      "slots": [
+        "family_consigliere_uncle_peer"
+      ],
+      "tension_engine_ids": [
+        "te_midnight_golden_vote_leverage",
+        "te_electro_glass_thin_veil"
+      ],
+      "chemistry": "藏酒廊冷雨敲窗，酒红丝绒西装的{family_consigliere_uncle_peer.name}邀你联手废掉两兄弟；你点破开曼套现编码，逼笑面裁判摘下金丝镜谈真格。",
+      "stakes": {
+        "resource_gap": "{family_consigliere_uncle_peer.name}掌否决槌与黑匣，你握其套现铁证与决胜票。",
+        "limit_gap": "零点不结盟难压两房反扑，酒柜阴影谁先心动谁让利。",
+        "meeting_reason": "避开大厅耳目在连廊盲区举杯密商。",
+        "irreplaceable_goal": "撕开{family_consigliere_uncle_peer.name}优雅假面，连印带人收为盟友。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "family_consigliere_uncle_peer",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "多次董事局过招，深知彼此是最危险的棋手。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "crime"
+      ]
+    },
+    {
+      "id": "cb_5_player_high_physician",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_regulatory_merger_commissioner",
+        "pc_golden_vote_trust_executor",
+        "pc_wallstreet_white_knight_partner"
+      ],
+      "slots": [
+        "private_family_physician"
+      ],
+      "tension_engine_ids": [
+        "te_electro_glass_thin_veil",
+        "te_midnight_golden_vote_leverage"
+      ],
+      "chemistry": "侧间白幕亮起，你调出违规处方，清隽的{private_family_physician.name}呼吸微滞，退抵玻璃墙交出评估笔。",
+      "stakes": {
+        "resource_gap": "你握吊销牌照筹码，{private_family_physician.name}握遗嘱公证权。",
+        "limit_gap": "你需公证书封翻案，医官不销痕必遭清算。",
+        "meeting_reason": "借复核病历传{private_family_physician.name}入侧室。",
+        "irreplaceable_goal": "令{private_family_physician.name}签铁案公证书效忠于你。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "private_family_physician",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "陪护多次夜谈，知清冷医官非铁石心肠。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "substance"
+      ]
+    },
+    {
+      "id": "cb_6_npc_high_comptroller",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_foster_ward_pr_director",
+        "pc_penthouse_chief_secretary",
+        "pc_golden_vote_trust_executor"
+      ],
+      "slots": [
+        "offshore_audit_comptroller"
+      ],
+      "tension_engine_ids": [
+        "te_midnight_golden_vote_leverage",
+        "te_electro_glass_thin_veil"
+      ],
+      "chemistry": "{offshore_audit_comptroller.name}亮冻结红牌施压；你贴耳报回佣U盘号，总审计师神色骤变掩侧门。",
+      "stakes": {
+        "resource_gap": "{offshore_audit_comptroller.name}掌冻结码，你握其回佣把柄。",
+        "limit_gap": "红牌落下全冻结，审计师亦怕U盘外流。",
+        "meeting_reason": "核对离岸附件时在连廊单独对峙。",
+        "irreplaceable_goal": "拿捏{offshore_audit_comptroller.name}签无保留合规函。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "offshore_audit_comptroller",
+          "stage": "stranger",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 5
+          },
+          "reason": "初次交锋互掐命脉，高空幕墙边寸步不让。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "cb_7_equal_butler_card",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_golden_vote_trust_executor",
+        "pc_regulatory_merger_commissioner",
+        "pc_foster_ward_pr_director"
+      ],
+      "slots": [
+        "penthouse_butler_concierge"
+      ],
+      "tension_engine_ids": [
+        "te_twin_doors_brother_rivalry",
+        "te_electro_glass_thin_veil"
+      ],
+      "chemistry": "衣帽间微暗，{penthouse_butler_concierge.name}将门禁总卡递入你手，你握微凉指尖允豁免竞业契。",
+      "stakes": {
+        "resource_gap": "{penthouse_butler_concierge.name}掌锁控后台，你握人事豁免权。",
+        "limit_gap": "两房随时查后台，唯联手能控局。",
+        "meeting_reason": "借换醒酒茶在衣帽间密商。",
+        "irreplaceable_goal": "收总卡与{penthouse_butler_concierge.name}死忠，掌每扇暗门。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "penthouse_butler_concierge",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 4
+          },
+          "reason": "私宴多次暗护，默契胜过两房主子。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_8_switchable_butler_closet",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_foster_ward_pr_director",
+        "pc_penthouse_chief_secretary",
+        "pc_wallstreet_white_knight_partner"
+      ],
+      "slots": [
+        "penthouse_butler_concierge"
+      ],
+      "tension_engine_ids": [
+        "te_twin_doors_brother_rivalry",
+        "te_electro_glass_thin_veil"
+      ],
+      "chemistry": "走廊脚步逼近，{penthouse_butler_concierge.name}切白镜锁双门护你入暗影；体温交缠，平板在掌心易手。",
+      "stakes": {
+        "resource_gap": "{penthouse_butler_concierge.name}掌离线监控，你握抹痕权限。",
+        "limit_gap": "门外两房找人，乱了气息即引破门。",
+        "meeting_reason": "避追踪同困步入式衣帽间。",
+        "irreplaceable_goal": "攻破{penthouse_butler_concierge.name}防线结生死私盟。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "penthouse_butler_concierge",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "深夜善后多回，情愫比夜色更浓。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "cb_9_npc_high_brothers_rivalry",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_golden_vote_trust_executor",
+        "pc_foster_ward_pr_director",
+        "pc_penthouse_chief_secretary"
+      ],
+      "slots": [
+        "stoic_chaebol_elder_brother",
+        "unruly_hound_younger_brother"
+      ],
+      "tension_engine_ids": [
+        "te_twin_doors_brother_rivalry",
+        "te_midnight_golden_vote_leverage"
+      ],
+      "chemistry": "衣帽间双门齐开——高定马甲的{stoic_chaebol_elder_brother.name}冷脸扣你左腕命回书房，敞领衬衫的{unruly_hound_younger_brother.name}邪笑揽你右肩往泳池带，亲兄弟当场撕破体面争抢！",
+      "stakes": {
+        "resource_gap": "{stoic_chaebol_elder_brother.name}掌公章，{unruly_hound_younger_brother.name}掌海外财团，你倒向谁就定谁登顶。",
+        "limit_gap": "不敢惊动外厅元老，狭室独占欲烧至极点。",
+        "meeting_reason": "封票前二十分钟，两兄弟在衣帽间同时堵住你。",
+        "irreplaceable_goal": "在双男雄竞修罗场执掌缰绳，令两兄弟争相俯首献印。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "stoic_chaebol_elder_brother",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "长兄见弟弟碰你，镜片后克制瞬间结成寒冰怒火。"
+        },
+        {
+          "a": "player",
+          "b": "unruly_hound_younger_brother",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "弟弟偏当着大哥面蹭你耳垂，誓把人抢进泳池房。"
+        },
+        {
+          "a": "stoic_chaebol_elder_brother",
+          "b": "unruly_hound_younger_brother",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": -3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 5
+          },
+          "reason": "继承权叠加对同一人的占有欲，兄弟水火不容。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cb_10_switchable_younger_physician",
+      "power_structure": "switchable",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_golden_vote_trust_executor",
+        "pc_regulatory_merger_commissioner",
+        "pc_wallstreet_white_knight_partner"
+      ],
+      "slots": [
+        "unruly_hound_younger_brother",
+        "private_family_physician"
+      ],
+      "tension_engine_ids": [
+        "te_electro_glass_thin_veil",
+        "te_midnight_golden_vote_leverage"
+      ],
+      "chemistry": "泳池雾化白幕低垂，{unruly_hound_younger_brother.name}湿发敞领逼问遗嘱底稿，{private_family_physician.name}执平板立池边；手握黄金票与处方把柄的你一言定乾坤。",
+      "stakes": {
+        "resource_gap": "{unruly_hound_younger_brother.name}握联署票，{private_family_physician.name}握鉴定书，你握对赌单与裁决权。",
+        "limit_gap": "隔墙长兄随时察觉，三方须在封票前敲定铁盟。",
+        "meeting_reason": "二少约医官核病历，与你在泳池房三方会合。",
+        "irreplaceable_goal": "同时收服二少与医官，攥紧遗嘱与股权双线。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "unruly_hound_younger_brother",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "哪怕谈千亿遗嘱，二少滚烫视线仍不离你的唇。"
+        },
+        {
+          "a": "player",
+          "b": "private_family_physician",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "医官早与你暗通声气，只等你的手势落签。"
+        },
+        {
+          "a": "unruly_hound_younger_brother",
+          "b": "private_family_physician",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "二少疑医官偏帮长兄，医官亦忌二少暴烈。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "substance"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_closet_velvet_drawer_find",
+      "title": "衣帽间暗屉搜获",
+      "location_ids": [
+        "walkin_velvet_tie_closet"
+      ],
+      "duration_minutes": 60,
+      "beats": [
+        "双门衣帽间胡桃木岛台的黑丝绒暗屉未锁严，露出染香真丝领带、静音震动环与金属锁精环。",
+        "单向雾化镜映出走近的高大身影，皮鞋踏羊绒毯无声逼近。",
+        "镜中目光骤然相撞，暗门咔哒落锁。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_study_whisky_tie_knot",
+      "title": "雪松书房夜雨议票",
+      "location_ids": [
+        "elder_brother_cedar_study"
+      ],
+      "duration_minutes": 55,
+      "beats": [
+        "窗外暴雨如注，黑曜石桌摊着信托协议，威士忌冰球轻撞杯壁。",
+        "俯身核对签名栏时，指尖擦过紧扣至喉结的温莎结真丝领带。",
+        "呼吸在雪松冷香里陡沉，谁也未先退开。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_pool_mist_glass_drink",
+      "title": "悬空泳池雾幕夜酌",
+      "location_ids": [
+        "younger_brother_infinity_pool"
+      ],
+      "duration_minutes": 65,
+      "beats": [
+        "恒温泳池蓝波微漾，池畔暗柜半敞露出一枚静音震动环，雾化玻璃隔断外廊视线。",
+        "递香槟时水珠顺敞领滑落，滚烫胸膛贴近后背。",
+        "水声掩去低笑，白幕外掠过寻人脚步。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "act_salon_champagne_ballot_watch",
+      "title": "全景主厅香槟周旋",
+      "location_ids": [
+        "skyline_glass_atrium_salon"
+      ],
+      "duration_minutes": 50,
+      "beats": [
+        "全息玻璃穹顶映灯火，倒数屏显示两房票数紧咬。",
+        "举杯间，左右两道灼热视线同时锁在你身上。",
+        "桌下指尖轻擦，无声约好衣帽间见。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "workplace",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "act_terrace_rain_cellar_taste",
+      "title": "藏酒廊听雨醒酒",
+      "location_ids": [
+        "rain_skybridge_wine_terrace"
+      ],
+      "duration_minutes": 45,
+      "beats": [
+        "高空冷雨抽打连廊，恒温酒柜蓝光拉长交叠剪影。",
+        "带体温的西装披上肩头，红酒醇香萦绕鼻端。",
+        "盲区仅容擦肩，低语融进雨声轰鸣。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1305,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_closet_cufflink_fitting",
+      "title": "雾化镜前整装试探",
+      "location_ids": [
+        "walkin_velvet_tie_closet",
+        "elder_brother_cedar_study"
+      ],
+      "duration_minutes": 50,
+      "beats": [
+        "衣帽间绒盘陈列铂金袖扣与暗纹真丝领带。",
+        "扣袖扣时指腹擦过绷紧腕脉，隔墙泳池水声隐约可闻。",
+        "镜中视线胶着，空气燥热令人喉紧。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1365,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_brother_wall_closet_squeeze",
+      "title": "双门衣帽间兄弟夹击",
+      "source": "person",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "walkin_velvet_tie_closet",
+        "younger_brother_infinity_pool",
+        "elder_brother_cedar_study"
+      ],
+      "trigger": "你在衣帽间翻看暗屉时一侧已进一人，另一侧门外兄弟正拧动把手问你在不在里面！",
+      "objective": "破门前稳住屋内人呼吸并敲定黄金票条件。",
+      "choice": "用真丝领带束腕并扣上静音震动环逼其无声签让，还是推开另一扇门引爆双男对质？",
+      "immediate": {
+        "text": "门把轻响，门外低沉嗓音只隔一层胡桃木门。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十五分钟不定归属，两房保镖将强封内廊清场。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "衣帽间私会丑闻传出大厅",
+        "consequence": "触发品行审查双双废票，第三方托管收割全场。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "真丝领带束腕并让屋内人戴静音震动环与锁精环无声签附约",
+          "cost": "隔门强压粗喘，遥控归你但招其偏执死缠"
+        },
+        {
+          "option": "拉开门让两兄弟当面对峙，借双狼互咬逼双方加码让利",
+          "cost": "火药桶彻底引爆，今夜休想踏出顶层半步"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_study_secret_drawer_reckoning",
+      "title": "雪松书房暗屉摊牌",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "elder_brother_cedar_study",
+        "walkin_velvet_tie_closet"
+      ],
+      "trigger": "{stoic_chaebol_elder_brother.name}私藏染香领带、锁精环与收购底档在桌前摊开，唱票读秒迫近。",
+      "objective": "封票前拿捏长兄软肋签下联席章程与豁免。",
+      "choice": "收三成联席否决权锁回暗屉，还是命禁欲家主亲戴金属锁精环登席主持封票？",
+      "immediate": {
+        "text": "镜片后耳根泛红，书房门已从内落锁。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "半小时不输黄金密钥，长兄十年布局尽毁。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "长兄私癖与暗箱收购曝光",
+        "consequence": "清誉崩盘痛失家主位，集团分裂动荡。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "签下联席章程与免责书，当面锁回丝绒暗屉",
+          "cost": "与深沉霸道的长兄绑在同一权力王座上"
+        },
+        {
+          "option": "命长兄西裤下佩好锁精环与静音震动环回主厅唱票",
+          "cost": "禁欲神坛崩塌，唱票后必遭彻夜疯狂索偿"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "stoic_chaebol_elder_brother",
+        "basis": "你撞破{stoic_chaebol_elder_brother.name}暗屉私藏禁忌器物及暗购合约底档。"
+      },
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_offshore_margin_bet_exposure",
+      "title": "泳池房二十亿对赌雷",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "younger_brother_infinity_pool",
+        "walkin_velvet_tie_closet"
+      ],
+      "trigger": "{unruly_hound_younger_brother.name}海外二十亿违规对赌单面临呈堂，否决槌随时落下。",
+      "objective": "审查前压下交割单并驯服二少交出海外权。",
+      "choice": "注资平仓换四成股权，还是在雾化玻璃前领带束腕给二少扣上锁精环立誓？",
+      "immediate": {
+        "text": "池水映紧绷胸膛，外厅少董已在核对议程。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十二分钟后启动审查，坐实即剥夺继承权。",
+        "deadline_minutes": 22
+      },
+      "far": {
+        "trigger": "二少被品行条款除名",
+        "consequence": "海外盘口崩盘遭清算，牵连合作方亏损。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "过桥授信平掉缺口，换海外事业部联席印鉴",
+          "cost": "巨资深度套牢在二少战车上"
+        },
+        {
+          "option": "逼二少戴锁精环与静音震动环跪玻璃边按印效忠",
+          "cost": "驯服恶犬同时被其滚烫占有欲彻底缠死"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "unruly_hound_younger_brother",
+        "basis": "你手握触发品行否决的{unruly_hound_younger_brother.name}海外对赌底单。"
+      },
+      "hook_ids": [],
+      "start_minute": 1345,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation",
+        "gambling"
+      ]
+    },
+    {
+      "id": "p_midnight_ballot_regulatory_halt",
+      "title": "零点封票与监管叫停",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "skyline_glass_atrium_salon",
+        "elder_brother_cedar_study",
+        "rain_skybridge_wine_terrace"
+      ],
+      "trigger": "大屏进入最后半小时读秒，监察与监管席要求核验遗嘱与换股合规性。",
+      "objective": "零点前凑齐医学公证、审计绿灯与黄金票定鼎。",
+      "choice": "暂停选局移交托管，还是暗室敲定附约扶一方加冕？",
+      "immediate": {
+        "text": "公证员举起加密平板，全场鸦雀无声。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "三十分钟封票钟响，未过半则控制权旁落。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "决选流产股价闪崩",
+        "consequence": "市值蒸发，在场高管悉数遭清洗。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "联手少董抛品行审查冻结两房，共组管委会",
+          "cost": "招致长兄与弟弟两头恶狼联手报复"
+        },
+        {
+          "option": "在衣帽间收妥胜选方静音震动环遥控器，登台投决胜票",
+          "cost": "新家主风光加冕，台下呼吸全归你指尖掌控"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1355,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "p_offshore_audit_freeze_raid",
+      "title": "离岸审计红牌盘查",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "skyline_glass_atrium_salon",
+        "rain_skybridge_wine_terrace"
+      ],
+      "trigger": "{offshore_audit_comptroller.name}封锁连廊核验未申报存储卡与关联契约。",
+      "objective": "盘查前拿到核销码或藏妥病榻录音卡。",
+      "choice": "点破税务回佣U盘逼放行，还是退入酒柜盲区贴身藏卡过检？",
+      "immediate": {
+        "text": "钛合金箱开启，扫描仪红光亮起。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "二十分钟核毕，查出私档即刻亮红牌冻结。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "录音卡或授信函被暂扣",
+        "consequence": "丧议价主动权，沦为博弈牺牲品。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "贴耳报出回佣U盘协议，逼审计师签绿灯码",
+          "cost": "与离岸审计高层互握黑料死结"
+        },
+        {
+          "option": "借西装遮掩在酒柜暗处贴身藏卡瞒过核验",
+          "cost": "盲区胸膛紧贴擦过衣袋，呼吸灼热险失控"
+        }
+      ],
+      "leverage": {
+        "holder": "offshore_audit_comptroller",
+        "subject": "player",
+        "basis": "{offshore_audit_comptroller.name}掌三百亿离岸冻结红牌与现场核验权。"
+      },
+      "hook_ids": [],
+      "start_minute": 1310,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_storm_power_surge_glass_flicker",
+      "title": "雷暴雾化玻璃闪断险",
+      "source": "accident",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "rain_skybridge_wine_terrace",
+        "younger_brother_infinity_pool",
+        "walkin_velvet_tie_closet"
+      ],
+      "trigger": "高空落雷击中稳压器，泳池与衣帽间的雾化玻璃出现间歇透明闪断！",
+      "objective": "备用电切入前遮蔽凌乱身影免被外廊窥见。",
+      "choice": "凭管家卡退入木柜盲区屏息，还是扯大衣裹紧彼此滚入泳池死角？",
+      "immediate": {
+        "text": "白幕滋啦轻响，骤闪一秒透明视野！",
+        "minutes": 8
+      },
+      "near": {
+        "text": "十八分钟不切稳压，内室将暴露在连廊视野下。",
+        "deadline_minutes": 18
+      },
+      "far": {
+        "trigger": "密室画面被财经主编拍下",
+        "consequence": "明早头版丑闻爆全城，涉事方名誉扫地。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "闪入衣帽间实木岛台盲区，真丝领带缚住乱动的手",
+          "cost": "狭暗呼吸交缠，克制防线溃不成军"
+        },
+        {
+          "option": "冒雨去连廊检修口合备用闸，湿透回房更衣",
+          "cost": "湿衬衫紧贴肌肤，换衣擦出汹涌暗火"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1365,
+      "tags": [
+        "intimate",
+        "disaster"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_elder_study_tie_approach",
+      "kind": "approach",
+      "slot": "stoic_chaebol_elder_brother",
+      "location_ids": [
+        "elder_brother_cedar_study",
+        "walkin_velvet_tie_closet"
+      ],
+      "text": "{stoic_chaebol_elder_brother.name}反手合上隔音门，修长手指慢解温莎结真丝领带逼近半步，嗓音低哑：“离老二远点——选票条件，进书房谈。”"
+    },
+    {
+      "id": "hk_elder_drawer_catch_approach",
+      "kind": "approach",
+      "slot": "stoic_chaebol_elder_brother",
+      "location_ids": [
+        "walkin_velvet_tie_closet"
+      ],
+      "text": "{stoic_chaebol_elder_brother.name}从书房暗门步入，一把按住你搭在丝绒暗屉边的手，喉结紧绷呼吸滚烫：“谁准{player.title}乱翻这里面的东西？”"
+    },
+    {
+      "id": "hk_elder_glass_jealous_observe",
+      "kind": "observe",
+      "slot": "stoic_chaebol_elder_brother",
+      "location_ids": [
+        "elder_brother_cedar_study",
+        "skyline_glass_atrium_salon"
+      ],
+      "text": "窗影下，素来沉稳的{stoic_chaebol_elder_brother.name}死盯泳池走廊方向，攥威士忌杯的指节泛白。"
+    },
+    {
+      "id": "hk_younger_pool_glass_pin",
+      "kind": "approach",
+      "slot": "unruly_hound_younger_brother",
+      "location_ids": [
+        "younger_brother_infinity_pool",
+        "walkin_velvet_tie_closet"
+      ],
+      "text": "{unruly_hound_younger_brother.name}带湿热酒气从暗门将你抵上雾化玻璃，耳钉擦过鬓角邪笑：“大哥在隔壁找你呢……嘘，选我还是选那个假圣人？”"
+    },
+    {
+      "id": "hk_younger_collar_grab_approach",
+      "kind": "approach",
+      "slot": "unruly_hound_younger_brother",
+      "location_ids": [
+        "younger_brother_infinity_pool",
+        "skyline_glass_atrium_salon"
+      ],
+      "text": "{unruly_hound_younger_brother.name}长腿横拦吧台转角，抓你的手按向敞开的滚烫胸口哑声道：“对赌单在{player.call}手里吧？把我赔给你够不够？”"
+    },
+    {
+      "id": "hk_uncle_wine_blindspot_approach",
+      "kind": "approach",
+      "slot": "family_consigliere_uncle_peer",
+      "location_ids": [
+        "rain_skybridge_wine_terrace",
+        "skyline_glass_atrium_salon"
+      ],
+      "text": "{family_consigliere_uncle_peer.name}晃着红酒挡在酒柜盲区，金丝镜后笑意深长：“他们兄弟谁赢你都麻烦，不如把票押给我平分寰宇？”"
+    },
+    {
+      "id": "hk_uncle_pocket_silk_approach",
+      "kind": "approach",
+      "slot": "family_consigliere_uncle_peer",
+      "location_ids": [
+        "rain_skybridge_wine_terrace",
+        "walkin_velvet_tie_closet"
+      ],
+      "text": "{family_consigliere_uncle_peer.name}摘下金丝镜欺身靠近，指腹擦过杯沿低语：“开曼的账既然查到了，今晚想废掉谁，我听你的。”"
+    },
+    {
+      "id": "hk_physician_cedar_mist_approach",
+      "kind": "approach",
+      "slot": "private_family_physician",
+      "location_ids": [
+        "younger_brother_infinity_pool",
+        "skyline_glass_atrium_salon"
+      ],
+      "text": "{private_family_physician.name}掩上侧门搭上你脉门低语：“两房都在逼改遗嘱鉴定书——进里间谈，我只认你的签字。”"
+    },
+    {
+      "id": "hk_physician_rx_plea_request",
+      "kind": "request",
+      "slot": "private_family_physician",
+      "location_ids": [
+        "walkin_velvet_tie_closet",
+        "younger_brother_infinity_pool"
+      ],
+      "text": "{private_family_physician.name}退进白幕后拽你衣袖低求：“帮我压下那张失眠处方单，两兄弟的体检底档全给你！”"
+    },
+    {
+      "id": "hk_comptroller_red_card_block",
+      "kind": "approach",
+      "slot": "offshore_audit_comptroller",
+      "location_ids": [
+        "rain_skybridge_wine_terrace",
+        "skyline_glass_atrium_salon",
+        "elder_brother_cedar_study"
+      ],
+      "text": "{offshore_audit_comptroller.name}提密码箱拦在连廊尽头，目光冷锐：“封账剩半小时，未核销的私密契约拿出来好商量。”"
+    },
+    {
+      "id": "hk_comptroller_usb_whisper",
+      "kind": "approach",
+      "slot": "offshore_audit_comptroller",
+      "location_ids": [
+        "rain_skybridge_wine_terrace",
+        "elder_brother_cedar_study"
+      ],
+      "text": "{offshore_audit_comptroller.name}合拢玻璃门压低声音：“税务U盘编码是你透的？开条件，无保留审计函现在就签！”"
+    },
+    {
+      "id": "hk_butler_master_card_slip",
+      "kind": "approach",
+      "slot": "penthouse_butler_concierge",
+      "location_ids": [
+        "walkin_velvet_tie_closet",
+        "skyline_glass_atrium_salon"
+      ],
+      "text": "{penthouse_butler_concierge.name}递热帕时将温热门禁总卡塞入你掌心：“两侧暗门都能反锁，今晚只听您吩咐。”"
+    },
+    {
+      "id": "hk_butler_log_tablet_observe",
+      "kind": "observe",
+      "slot": "penthouse_butler_concierge",
+      "location_ids": [
+        "walkin_velvet_tie_closet"
+      ],
+      "text": "柔光下，{penthouse_butler_concierge.name}正清除衣帽间门禁记录，撞见你时耳根微红。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "t_elder_secret_contract_vault",
+      "category": "信息",
+      "requires": [
+        "stoic_chaebol_elder_brother"
+      ],
+      "text": "书房暗格解密：三年来替你挡明枪暗箭的匿名信托皆出自{stoic_chaebol_elder_brother.name}私账，暗屉锁精环都刻着你生日密码。"
+    },
+    {
+      "id": "t_twin_doors_simultaneous_knock",
+      "category": "人事",
+      "requires": [
+        "stoic_chaebol_elder_brother",
+        "unruly_hound_younger_brother"
+      ],
+      "text": "你与{unruly_hound_younger_brother.name}刚翻开丝绒暗屉，隔壁{stoic_chaebol_elder_brother.name}已按指纹推开左门半寸——两兄弟隔岛台险些当场撞破！"
+    },
+    {
+      "id": "t_golden_ballot_dual_vein_auth",
+      "category": "资源",
+      "requires": [
+        "stoic_chaebol_elder_brother"
+      ],
+      "text": "黄金密钥触发防胁迫锁：须你与获选人掌心贴合静脉器持续读条两分钟，心率飙升即重读！"
+    },
+    {
+      "id": "t_consigliere_morality_hearing_now",
+      "category": "制度",
+      "requires": [
+        "family_consigliere_uncle_peer"
+      ],
+      "text": "{family_consigliere_uncle_peer.name}敲响监察槌启动临时听证：命两兄弟十五分钟后同赴主厅自证清白，逾期视作弃权！"
+    },
+    {
+      "id": "t_nyse_opening_ballot_cut",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "做空机构突袭夜盘股价，托管行发紧急通牒：封票死线被迫提前二十分钟！"
+    },
+    {
+      "id": "t_younger_remote_surrender_wager",
+      "category": "关系",
+      "requires": [
+        "unruly_hound_younger_brother"
+      ],
+      "text": "{unruly_hound_younger_brother.name}把静音震动环遥控器塞进你手包，红着眼尾贴耳挑衅：只要肯投{unruly_hound_younger_brother.ta}一票，主厅就任宣誓时随你开最高档。"
+    },
+    {
+      "id": "t_lightning_glass_transparent_flash",
+      "category": "意外",
+      "requires": [],
+      "text": "惊雷劈中稳压器，泳池单向雾化玻璃断电透明十秒——外廊侍者近在咫尺，内侧紧贴身影险些暴露！"
+    }
+  ],
+  "forbidden_terms": [
+    "马车",
+    "煤油灯",
+    "圣旨",
+    "算盘",
+    "飞鸽传书",
+    "银票",
+    "轿子",
+    "电报机",
+    "火折子",
+    "铜钱"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "coercion_theme",
+    "humiliation",
+    "substance",
+    "workplace_power",
+    "crime",
+    "gambling",
+    "workplace",
+    "nightlife",
+    "disaster"
+  ],
+  "status": "released",
+  "notes": ""
+}

@@ -848,6 +848,7 @@ def instantiate(pack, seed, conditions, planned, content_version):
         "person": person,
         "pace": "standard",
         "explicitness": "standard",
+        "smart_pacing": bool(conditions.get("smart_pacing", False)),
     }
     state = {
         "schema_version": STATE_SCHEMA_VERSION,
@@ -1129,6 +1130,63 @@ def instantiate_standby(state, world, slot, location_id=None, turn=None, fact_co
             "spreading": False,
             "coord": fact_coord() if fact_coord else [turn_no, 900 + idx],
         }
+
+    # Import preset relationships & chemistry from world.cast_combos so standby
+    # rivals / confidants enter with established history instead of as strangers.
+    player_id = state["player_id"]
+    p_pos = player.get("social_position")
+    matching_combos = [c for c in world.get("cast_combos", []) if slot in c.get("slots", ())]
+    if matching_combos:
+        active_set = set(state["characters"])
+        matching_combos.sort(
+            key=lambda c: (
+                -sum(1 for s in c["slots"] if s != slot and s in active_set),
+                0 if (not p_pos or p_pos in c.get("player_positions", ())) else 1,
+                c["id"],
+            )
+        )
+        chemistry_added = False
+        for c_idx, combo in enumerate(matching_combos):
+            for rel in combo.get("relations", ()):
+                a_raw, b_raw = rel["a"], rel["b"]
+                if slot not in (a_raw, b_raw):
+                    continue
+                a_cid = player_id if a_raw == "player" else a_raw
+                b_cid = player_id if b_raw == "player" else b_raw
+                other_cid = b_cid if a_cid == slot else a_cid
+                if other_cid not in state["characters"] or SS.has_edge_either(state, slot, other_cid):
+                    continue
+                reason = render(rel["reason"], scopes)
+                for src, dst, values in ((a_cid, b_cid, rel["a_to_b"]), (b_cid, a_cid, rel["b_to_a"])):
+                    state["relationships"]["%s>%s" % (src, dst)] = {
+                        "from": src,
+                        "to": dst,
+                        "trust": values["trust"],
+                        "tension": values["tension"],
+                        "stage": rel["stage"],
+                        "history": [{"turn": turn_no, "change": "init", "reason": reason}],
+                    }
+            if not chemistry_added and combo.get("chemistry"):
+                knowers = [player_id] + [s for s in combo["slots"] if s in state["characters"]]
+                knowers = list(dict.fromkeys(c for c in knowers if c in state["characters"]))
+                chem_key = "combo.standby.%s" % slot
+                if len(knowers) >= 2 and SS.true_fact_by_key(state, chem_key) is None:
+                    chem_text = render(combo["chemistry"], scopes)
+                    cfid = SS.next_id(state, "fact", "f")
+                    state["facts"][cfid] = {
+                        "id": cfid,
+                        "key": chem_key,
+                        "text": chem_text,
+                        "truth": True,
+                        "known_by": knowers,
+                        "believed_by": [],
+                        "visibility": "public",
+                        "origin": "setup",
+                        "turn": turn_no,
+                        "spreading": False,
+                        "coord": fact_coord() if fact_coord else [turn_no, 910 + c_idx],
+                    }
+                    chemistry_added = True
     return npc
 
 

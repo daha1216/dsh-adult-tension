@@ -53,6 +53,15 @@ class Context:
         if paths.is_inside(self.data_dir, self.skill_root):
             return "数据目录位于 Skill 目录内部，升级时会被覆盖", "把数据目录放在 Skill 目录之外"
         try:
+            db_file = paths.db_path(self.data_dir)
+            if (
+                os.path.isdir(self.data_dir)
+                and os.path.isfile(db_file)
+                and os.access(self.data_dir, os.W_OK)
+                and os.access(db_file, os.W_OK)
+                and all(os.path.isdir(os.path.join(self.data_dir, sub)) for sub in paths.SUBDIRS)
+            ):
+                return None
             os.makedirs(self.data_dir, exist_ok=True)
             for sub in paths.SUBDIRS:
                 os.makedirs(os.path.join(self.data_dir, sub), exist_ok=True)

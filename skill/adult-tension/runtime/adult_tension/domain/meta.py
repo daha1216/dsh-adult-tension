@@ -237,12 +237,12 @@ def set_preferences(state, content=None, changes=None):
     receipts = []
     problems = []
     changed = False
-    for key in ("inner_view", "assistant", "offscreen_simulation"):
+    for key in ("inner_view", "assistant", "offscreen_simulation", "smart_pacing"):
         if key in changes:
-            if prefs[key] != changes[key]:
+            if prefs.get(key, False) != changes[key]:
                 changed = True
-            prefs[key] = changes[key]
-            label = {"inner_view": "内心可见", "assistant": "叙事助手", "offscreen_simulation": "离屏推演"}[key]
+            prefs[key] = bool(changes[key])
+            label = {"inner_view": "内心可见", "assistant": "叙事助手", "offscreen_simulation": "离屏推演", "smart_pacing": "智能松紧"}[key]
             suffix = "（世界冻结）" if key == "offscreen_simulation" and not changes[key] else ""
             receipts.append("%s：%s%s" % (label, "开" if changes[key] else "关", suffix))
     if "person" in changes:
@@ -292,7 +292,10 @@ def set_preferences(state, content=None, changes=None):
         raise AppError(problems[0]["code"], problems[0]["reason"], problems)
     if not receipts:
         raise AppError(INVALID_INPUT, "没有要改的设置", [detail("$", "至少给一个设置", None, INVALID_INPUT)])
-    payload = {"receipt": "；".join(receipts), "preferences": {k: prefs[k] for k in SHOWN_PREFERENCES}, "changed": changed}
+    shown = {k: prefs[k] for k in SHOWN_PREFERENCES if k in prefs}
+    if "smart_pacing" in prefs:
+        shown["smart_pacing"] = bool(prefs["smart_pacing"])
+    payload = {"receipt": "；".join(receipts), "preferences": shown, "changed": changed}
     if not changed:
         return None, payload
     return _bump(work), payload

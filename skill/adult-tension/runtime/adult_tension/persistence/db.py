@@ -36,7 +36,18 @@ def connect(path):
         )
     conn = sqlite3.connect(path, timeout=BUSY_TIMEOUT_MS / 1000.0, isolation_level=None)
     conn.execute("PRAGMA busy_timeout=%d" % BUSY_TIMEOUT_MS)
-    conn.execute("PRAGMA synchronous=FULL")
+    conn.execute("PRAGMA temp_store=MEMORY")
+    try:
+        mode_row = conn.execute("PRAGMA journal_mode").fetchone()
+    except sqlite3.OperationalError as exc:
+        conn.close()
+        if _is_busy(exc):
+            raise _busy_error(exc)
+        raise
+    if mode_row and str(mode_row[0]).lower() == "wal":
+        conn.execute("PRAGMA synchronous=NORMAL")
+    else:
+        conn.execute("PRAGMA synchronous=FULL")
     return conn
 
 
@@ -419,7 +430,9 @@ def ensure_schema(conn, backups_dir):
     backup_file = None
     if current == 0:
         try:
-            conn.execute("PRAGMA journal_mode=WAL")
+            mode_row = conn.execute("PRAGMA journal_mode=WAL").fetchone()
+            if mode_row and str(mode_row[0]).lower() == "wal":
+                conn.execute("PRAGMA synchronous=NORMAL")
         except sqlite3.OperationalError as exc:
             if _is_busy(exc):
                 raise _busy_error(exc)

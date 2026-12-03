@@ -5,6 +5,7 @@ as hooks. All randomness is derived from structured coordinates.
 """
 
 from . import clock as CL
+from . import director
 from . import facts as FA
 from . import opening
 from . import rng
@@ -246,6 +247,7 @@ def finalize_requests(state, world, crossed_day, accepted_twist):
     memory = state["memory"]
     requests["chapter_summary"] = crossed_day or (state["turn"] - counters["last_chapter_turn"] >= CHAPTER_EVERY)
     requests["prologue"] = len(memory["chapters"]) > CHAPTER_CAP
+    relayed_in_finalize = director.advance_pressure_arc(state, world)
     # An offer is shown once: in the context the day-crossing record returns.
     # The next record takes it or lets it go; a candidate's id can still be
     # accepted after that (twist_accept checks the world, not the offer).
@@ -255,6 +257,40 @@ def finalize_requests(state, world, crossed_day, accepted_twist):
         if offer:
             requests["twist_offer"] = offer
             counters["twists"]["auto_offered"] = True
+            arc = counters.get("pressure_arc")
+            if isinstance(arc, dict):
+                arc["last_twist_turn"] = state["turn"]
+    elif not accepted_twist and state["clock"]["day"] not in counters["twists"]["accepted_days"]:
+        arc = counters.get("pressure_arc") or {}
+        relayed_now = (relayed_in_finalize or arc.get("relayed_turn") == state["turn"]) and not arc.get("completed")
+        act2_ready = (
+            state["mode"] == "pressure"
+            and arc.get("act", 1) >= 2
+            and crossed_day
+            and state["turn"] - arc.get("last_twist_turn", 0) >= director.TWIST_RELAY_COOLDOWN
+        )
+        smart_ready = (
+            bool(state["preferences"].get("smart_pacing"))
+            and (
+                (
+                    counters.get("quiet_turns", 0) >= director.SMART_PACING_QUIET_TURNS
+                    and state["turn"] - arc.get("last_twist_turn", 0) >= director.SMART_PACING_QUIET_TURNS
+                )
+                or counters.get("smart_spark_turn") == state["turn"]
+            )
+        )
+        if relayed_now or act2_ready or smart_ready:
+            offer = director.standby_first_twists(state, world, _eligible, render_twist, "twist.relay", state["turn"], state["clock"]["day"])
+            if offer:
+                requests["twist_offer"] = offer
+                arc_mut = counters.setdefault(
+                    "pressure_arc",
+                    {"act": 1, "used_ids": [], "completed": False, "last_twist_turn": 0, "relayed_turn": 0},
+                )
+                arc_mut["last_twist_turn"] = state["turn"]
+            if smart_ready:
+                counters["quiet_turns"] = 0
+                counters["smart_spark_turn"] = state["turn"]
 
 
 def prologue_source(state):

@@ -70,36 +70,59 @@ PLAYER = S.Obj(
 )
 PACE_DESC = "节奏：slow 慢热 / standard 标准 / direct 直接；只影响写法，不影响规则"
 EXPLICITNESS_DESC = "尺度：subtle 含蓄 / standard 标准 / explicit 直白；只影响写法，不影响规则"
+SMART_PACING_DESC = "智能松紧：开启后连续平淡时自动递暗流偶遇引子，压力模式自动接力多幕危机"
 PREFERENCES = S.Obj(
     {
         "inner_view": F(S.Bool(), required=False),
         "assistant": F(S.Bool(), required=False),
         "offscreen_simulation": F(S.Bool(), required=False),
+        "smart_pacing": F(S.Bool(), required=False, desc=SMART_PACING_DESC),
         "person": F(S.Enum(*ST.PERSONS), required=False),
         "pace": F(S.Enum(*ST.PACES), required=False, desc=PACE_DESC),
         "explicitness": F(S.Enum(*ST.EXPLICITNESS), required=False, desc=EXPLICITNESS_DESC),
     },
     name="偏好",
 )
+REMIX = S.Obj(
+    {
+        "mode_type": F(
+            S.Enum("same_era", "liminal_mansion"),
+            required=False,
+            default="same_era",
+            desc="same_era 同年代圈层无缝混搭 / liminal_mansion 午夜轮回欲望公馆跨时代混搭",
+        ),
+        "world_ids": F(S.List(S.Id(), max_items=6, unique=True), required=False, default=[], desc="指定抽取角色的世界 ID 列表（可省略）"),
+        "character_queries": F(S.List(S.Str(1, 40), max_items=6), required=False, default=[], desc="点名想同台登场的角色或身份关键词"),
+        "count": F(S.Int(2, 4), required=False, default=3, desc="混搭抽取的核心角色人数（2..4）"),
+    },
+    name="全明星混搭",
+)
 
 NEW_GAME = _obj(
     {
         "request_id": F(S.RequestId()),
         "mode": F(S.Nullable(S.Enum("daily", "pressure", "random")), required=False, default=None, desc="daily 日常 / pressure 压力 / random 玩家明确说“随便”时；replay 时可省略"),
+        "audience": F(S.Enum("male", "female", "any"), required=False, default="any", desc="受众分池：male 男性向 / female 女性向 / any 不限"),
         "seed": F(S.Nullable(S.Int(1, 999999)), required=False, default=None),
         "replay": F(S.Bool(), required=False, default=False, desc="“重开 N 号”：按本机记录的该种子开局条件复现"),
         "world_query": F(
             S.Nullable(S.Str(1, 40)),
             required=False,
             default=None,
-            desc="玩家点名的世界名称或关键词（例如“港口夜班”“凡尔赛”），运行时按标题、ID、时代、地域与完整简介匹配；唯一命中即开局，多个匹配返回 NO_MATCH 附 candidates，无匹配返回 NOT_FOUND。不与 locks.world_id、custom_world、my_world、replay 同用",
+            desc="玩家点名的世界名称或关键词（例如“港口夜班”“凡尔赛”），运行时按标题、ID、时代、地域与完整简介匹配；唯一命中即开局，多个匹配返回 NO_MATCH 附 candidates，无匹配返回 NOT_FOUND。不与 locks.world_id、custom_world、my_world、remix、replay 同用",
         ),
         "locks": F(LOCKS, required=False, default={}),
         "excludes": F(EXCLUDES, required=False, default={}),
         "player": F(PLAYER, required=False, default={}),
         "npc_gender_preference": F(S.Enum(*ST.NPC_GENDER_PREFERENCES), required=False, default="any"),
-        "custom_world": F(S.Nullable(S.Any("自定义世界包")), required=False, default=None, desc="自定义世界包；不与 my_world、locks.world_id、excludes.world_ids、replay、world_query 同用"),
-        "my_world": F(S.Nullable(S.Str(1, 60)), required=False, default=None, desc="玩家保存过的世界名（my-worlds 列出），不与 custom_world、locks.world_id、excludes.world_ids、replay、world_query 同用"),
+        "remix": F(
+            S.Nullable(REMIX),
+            required=False,
+            default=None,
+            desc="全明星跨界混搭开局：从现有世界抽取多位核心角色同台博弈；不与 custom_world、my_world、locks.world_id、excludes.world_ids、replay、world_query 同用",
+        ),
+        "custom_world": F(S.Nullable(S.Any("自定义世界包")), required=False, default=None, desc="自定义世界包（支持 extends 继承 12 时代底包及简略种子自动补全）；不与 my_world、remix、locks.world_id、excludes.world_ids、replay、world_query 同用"),
+        "my_world": F(S.Nullable(S.Str(1, 60)), required=False, default=None, desc="玩家保存过的世界名（my-worlds 列出），不与 custom_world、remix、locks.world_id、excludes.world_ids、replay、world_query 同用"),
         "preferences": F(PREFERENCES, required=False, default={}),
         "include_drafts": F(S.Bool(), required=False, default=False),
     },
@@ -179,6 +202,17 @@ EXPORT_SAVE = _obj(
     },
     "export-save",
 )
+EXPORT_REPORT = _obj(
+    {
+        "session_id": F(S.Nullable(SESSION_ID), required=False, default=None, desc="导出当前游玩进度的关系图谱与剧情战报（与 slot 二选一，必填其一）"),
+        "slot": F(S.Nullable(S.Str(1, 60)), required=False, default=None, desc="导出这个存档的关系图谱与剧情战报（与 session_id 二选一，必填其一）"),
+        "kind": F(S.Enum("all", "graph", "poster"), required=False, default="all", desc="all 关系图谱+长图战报双视图 / graph 暗流关系图谱 / poster 竖版长图剧情战报"),
+        "title": F(S.Nullable(S.Str(1, 80)), required=False, default=None, desc="可选自定义标题（省略时自动采用世界标题）"),
+        "path": F(S.Nullable(S.Str(1, 400)), required=False, default=None, desc="玩家明确给出的绝对路径（.html）；不给时写到数据目录的 exports/"),
+        "overwrite": F(S.Bool(), required=False, default=False),
+    },
+    "export-report",
+)
 IMPORT_SAVE = _obj(
     {
         "request_id": F(S.RequestId()),
@@ -192,6 +226,10 @@ IMPORT_SAVE = _obj(
 LIST_WORLDS = _obj(
     {
         "include_drafts": F(S.Bool(), required=False, default=False),
+        "audience": F(S.Enum("male", "female", "any"), required=False, default="any", desc="受众分池：male 男性向（排除女性向男主包）/ female 女性向（优先男主与双性适配包）/ any 不限"),
+        "sample": F(S.Nullable(S.Int(1, 10)), required=False, default=None, desc="跨时代与地域打散抽取 N 个候选世界（如开局抽 5 个供选）"),
+        "exclude_world_ids": F(S.List(S.Id(), max_items=50, unique=True), required=False, default=[], desc="换一批重随时排除已展示过的世界 ID"),
+        "seed": F(S.Nullable(S.Int(1, 999999)), required=False, default=None, desc="sample 抽样随机种子（省略时每次随机抽新的一批）"),
         "query": F(
             S.Nullable(S.Str(1, 40)),
             required=False,
@@ -248,6 +286,7 @@ SET_PREFERENCES = _obj(
         inner_view=F(S.Bool(), required=False),
         assistant=F(S.Bool(), required=False),
         offscreen_simulation=F(S.Bool(), required=False),
+        smart_pacing=F(S.Bool(), required=False, desc=SMART_PACING_DESC),
         person=F(S.Enum(*ST.PERSONS), required=False),
         npc_gender_preference=F(S.Enum(*ST.NPC_GENDER_PREFERENCES), required=False),
         pace=F(S.Enum(*ST.PACES), required=False, desc=PACE_DESC),
@@ -263,4 +302,22 @@ STATUS = _obj(
         "level": F(S.Enum("brief", "detail", "debug"), required=False, default="brief", desc="brief 六行 / detail 状态+ / debug 调试"),
     },
     "status",
+)
+
+TIMELINE = _obj(
+    {
+        "session_id": F(SESSION_ID, desc="当前所在的故事线 ID"),
+        "action": F(
+            S.Enum("list", "fork", "compare"),
+            required=False,
+            default="list",
+            desc="list 查看故事线分支树与可回溯的命运锚点 / fork 从锚点或历史回合分叉新平行线 / compare 对比两条平行故事线",
+        ),
+        "request_id": F(S.Nullable(S.RequestId()), required=False, default=None, desc="action 为 fork 时必填（幂等创建平行分支，原主线完整保留）"),
+        "milestone_id": F(S.Nullable(S.Id()), required=False, default=None, desc="action 为 fork 时可选：要回溯分叉的命运锚点 ID（与 turn 二选一）"),
+        "turn": F(S.Nullable(S.Int(1, 1000000)), required=False, default=None, desc="action 为 fork 时可选：要回溯分叉的历史回合号（与 milestone_id 二选一）"),
+        "other_session_id": F(S.Nullable(SESSION_ID), required=False, default=None, desc="action 为 compare 时可选：要对比的另一条平行故事线 ID（省略时自动选取最近的关联分支）"),
+        "label": F(S.Nullable(S.Str(1, 40)), required=False, default=None, desc="action 为 fork 时可选：给新平行故事线起的简短备注"),
+    },
+    "timeline",
 )

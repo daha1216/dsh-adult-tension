@@ -15,6 +15,20 @@ from .errors import INVALID_INPUT, AppError, detail
 
 MAX_DEPTH = 64  # real inputs nest under 10 levels
 SURROGATE_ESCAPE = re.compile(r"\\u[dD][89a-fA-F]")
+_OUTER_FENCE_RE = re.compile(r"^\s*```(?:[jJ][sS][oO][nN])?(?:[ \t]*\r?\n|\s+)([\s\S]*?)\s*```\s*$")
+
+
+def _strip_outer_fence(text):
+    stripped = text.strip()
+    if not (stripped.startswith("```") and stripped.endswith("```")):
+        return text
+    match = _OUTER_FENCE_RE.match(text)
+    if match is None:
+        return text
+    inner = match.group(1).strip()
+    if inner and inner[0] in "{[":
+        return match.group(1)
+    return text
 
 
 class DupDict(dict):
@@ -57,6 +71,8 @@ def decode_bytes(raw, source="input"):
 def loads_strict(text, source="input"):
     """Parse JSON text into plain dicts and lists; raise INVALID_INPUT on
     syntax errors, duplicate keys and the shapes described above."""
+    if source != "导入文件":
+        text = _strip_outer_fence(text)
     found_dups = []
 
     def hook(pairs):

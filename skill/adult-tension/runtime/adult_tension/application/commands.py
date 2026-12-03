@@ -58,12 +58,14 @@ _register("my-worlds", APP + "service", "my_worlds", "none", "read", "玩家保�
 _register("delete-world", APP + "service", "delete_world", "required", "create", "删除保存的世界（需要 confirm: true）", spec="DELETE_WORLD")
 _register("list-sessions", APP + "service", "list_sessions", "optional", "read", "最近的会话（续玩、恢复）", spec="LIST_SESSIONS")
 _register("export-save", APP + "service", "export_save", "required", "read", "把会话或存档导出为文件（带完整性校验值）", spec="EXPORT_SAVE")
+_register("export-report", APP + "service", "export_report", "required", "read", "导出纯离线暗流关系图谱与一键打码长图战报（.html）", spec="EXPORT_REPORT")
 _register("import-save", APP + "service", "import_save", "required", "create", "导入导出文件，得到一个新会话（可同时写入存档槽）", spec="IMPORT_SAVE")
 _register("set-boundary", APP + "service", "set_boundary", "required", "session_write", "登记或撤销硬边界", spec="SET_BOUNDARY")
 _register("set-safety", APP + "service", "set_safety", "required", "session_write", "暂停、恢复、换个场景", spec="SET_SAFETY")
-_register("set-preferences", APP + "service", "set_preferences", "required", "session_write", "内心可见、叙事助手、离屏推演、语态、人称、配对偏好、节奏、尺度", spec="SET_PREFERENCES")
+_register("set-preferences", APP + "service", "set_preferences", "required", "session_write", "内心可见、叙事助手、离屏推演、智能松紧、语态、人称、配对偏好、节奏、尺度", spec="SET_PREFERENCES")
 _register("guide", APP + "guide", "run", "optional", "read", "新玩家的游玩指南（“怎么玩”）：固定文字，原样转述", spec="GUIDE")
 _register("status", APP + "service", "status", "required", "read", "状态：brief 六行 / detail 状态+ / debug 调试", spec="STATUS")
+_register("timeline", APP + "service", "timeline", "required", "create", "平行时间线故事树：查看命运锚点、分叉平行新线、对比两条故事线", spec="TIMELINE")
 _register(
     "verify-content",
     APP + "verify",

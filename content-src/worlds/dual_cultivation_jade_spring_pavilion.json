@@ -1,0 +1,2447 @@
+{
+  "schema_version": 1,
+  "id": "dual_cultivation_jade_spring_pavilion",
+  "title": "瑶池借灵双修秘阁",
+  "extends": null,
+  "era": "玄门历三千八百载，季秋借灵秘期",
+  "region": "东昆仑云海瑶台仙宗秘境：白玉朝真殿、涵虚瑶池与借灵秘阁",
+  "premise": "东昆仑云海之巅，名门瑶台仙宗每隔十载开启后山瑶池借灵秘境。清冷自持的当代掌门因镇护灵眼导致太阴寒脉淤塞，不得不按古契入阁借引异脉阳和，羁留宗内的幽昙宗圣女亦借伴修之名暗争灵泉主导。白日诸修在朝真殿与松风廊核验灵契汤药，入夜则在秘阁重屏与温玉池畔隔水博弈。",
+  "tone": [
+    "冰山掌门溃堤",
+    "妖女反客为主",
+    "共感玉环同颤",
+    "名门秘境暗契"
+  ],
+  "style_hint": "玄门清贵秘境的冷冽与靡热交锋：汉白玉屏风后的冷冽檀息、温玉灵泉漫过欺霜雪肤的水声，写极冷感上位者寸寸失守的羞愤克制，与妖女以退为进的反扑张力。",
+  "clock_start": {
+    "label": "玄门历三千八百载，季秋云海封山",
+    "minute": 1290
+  },
+  "clock_style": "shichen",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.5,
+    "male": 0.5,
+    "nonbinary": 0.0
+  },
+  "stage_labels": {
+    "stranger": "隔屏立契",
+    "acquainted": "廊下验脉",
+    "familiar": "临池共饮",
+    "flirting": "玉环微鸣",
+    "testing": "引灵拉锯",
+    "intimate": "撤屏相拥",
+    "committed": "大道同源"
+  },
+  "name_pools": {
+    "family": [
+      "冷",
+      "洛",
+      "沈",
+      "谢",
+      "裴",
+      "苏",
+      "温",
+      "容",
+      "楚",
+      "江",
+      "萧",
+      "顾",
+      "秦",
+      "陆"
+    ],
+    "given_female": [
+      "若瑶",
+      "凝霜",
+      "月璃",
+      "素心",
+      "魅影",
+      "绾柔",
+      "静姝",
+      "听澜",
+      "芷兰",
+      "疏桐",
+      "佩瑶",
+      "映雪",
+      "怜星",
+      "含玉"
+    ],
+    "given_male": [
+      "怀瑾",
+      "云深",
+      "知行",
+      "廷玉",
+      "景澜",
+      "墨卿",
+      "承宇",
+      "明轩",
+      "修竹",
+      "凌风",
+      "言蹊",
+      "昭华",
+      "湛然",
+      "辞远"
+    ],
+    "given_neutral": [
+      "澄心",
+      "玄素",
+      "知白",
+      "抱真",
+      "栖霞",
+      "守一",
+      "清虚",
+      "观星",
+      "微澜",
+      "归真",
+      "素问",
+      "见山",
+      "听松",
+      "忘机"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_jade_pool_spirit_borrowing_charter",
+      "text": "瑶池借灵秘境开启期间，入阁双方须签立封口灵契，秘阁内引脉痕迹严禁向朝真殿外泄露半字。"
+    },
+    {
+      "id": "r_yin_blockage_jade_rod_ring_protocol",
+      "text": "太阴寒脉淤绝或幽昙媚骨过载时，须佩戴双修共感玉环与锁灵颈环平衡神识，并以温润白玉势破开郁结灵穴导引真元。"
+    },
+    {
+      "id": "r_sect_master_screen_etiquette",
+      "text": "瑶台古礼规定掌门初阶借灵须隔云母纱屏行功，非经掌门亲撤玉屏或寒毒攻心危急，外客不得越屏半步。"
+    },
+    {
+      "id": "r_cloud_sea_formation_night_seal",
+      "text": "戌时云海护宗大阵闭合后，唯持秘阁玉钥或监印铜牌者可通行涵虚瑶池与内阁暗廊。"
+    }
+  ],
+  "customs": [
+    "入瑶池借灵前须在松风回廊净手焚檀，饮半盏雪莲温脉汤以验经脉纯度。",
+    "双修共感玉环分套双方指根后，三丈之内一方心跳骤乱，另一方指节便会同步发烫微颤。",
+    "秘阁悬起青鸾玉牌代表内室正行深层导气，守阁门人纵闻池水激荡亦须背身退守。",
+    "外派借灵期满交割时，须由监印官与灵医宗师共同核销底账方可离山。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_invited_yang_vein_cultivator",
+      "role": "应召入阁的异脉散修",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}道友",
+          "gender": "any"
+        },
+        {
+          "pattern": "伴修客",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        21,
+        25
+      ],
+      "social_position": "low",
+      "baseline": "年满二十一周岁、身怀乾元温脉的成年散修，凭借灵契书应召入阁为上位大修疏通寒脉。",
+      "resources": [
+        "秘境伴修玉牌",
+        "《乾元温脉诀》孤本"
+      ],
+      "reputation": "灵力醇厚绵长，知进退不贪功。",
+      "risks": [
+        "无门派庇护，知晓过多掌门隐疾恐在出阁后被软禁封口。"
+      ]
+    },
+    {
+      "id": "pc_jade_pavilion_spirit_physician",
+      "role": "驻阁调脉灵医执事",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}灵医",
+          "gender": "any"
+        },
+        {
+          "pattern": "调脉师",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        28
+      ],
+      "social_position": "equal",
+      "baseline": "年满二十三周岁的驻阁灵医执事，专司核验经脉负荷、调配药浴与养护器具。",
+      "resources": [
+        "秘阁药匣钥匙与九转温脉散",
+        "历次借灵脉案底册"
+      ],
+      "reputation": "医术精湛手稳，深得秘阁倚重。",
+      "risks": [
+        "夹在掌门隐疾与长老会查验之间，错写一笔脉案便是重罪。"
+      ]
+    },
+    {
+      "id": "pc_inter_sect_oath_notary",
+      "role": "玄门借灵盟约鉴证官",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}鉴证",
+          "gender": "any"
+        },
+        {
+          "pattern": "执契官",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        29
+      ],
+      "social_position": "equal",
+      "baseline": "年满二十四周岁的盟约鉴证官，驻山核查各派借灵契书与幽昙宗质子羁押规程。",
+      "resources": [
+        "玄门公证玉印",
+        "质子监管密档"
+      ],
+      "reputation": "铁面执契，各派长老忌惮三分。",
+      "risks": [
+        "若让质子在秘境闹出乱子，公证清誉毁于一旦。"
+      ]
+    },
+    {
+      "id": "pc_ancient_lineage_creditor_envoy",
+      "role": "上宗持契索灵特使",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}上使",
+          "gender": "any"
+        },
+        {
+          "pattern": "持契特使",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        31
+      ],
+      "social_position": "high",
+      "baseline": "年满二十五周岁的上宗特使，手握瑶台百年前立下的借灵旧券，享有优先入池特权。",
+      "resources": [
+        "百年借灵紫金券",
+        "先天火玉髓"
+      ],
+      "reputation": "手握债权来历尊贵，长老会亦不敢怠慢。",
+      "risks": [
+        "长老会伺机抓你违礼把柄以赖掉百年灵债。"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "white_jade_morning_court_hall",
+      "name": "白玉朝真殿",
+      "detail": "云海围绕的汉白玉主殿，十二玉柱托起星图穹顶，殿心设盟约玉案与掌门高座。",
+      "privacy": "public",
+      "visibility": "执事往来不绝，座前礼数与神色皆在众目睽睽之下。",
+      "witnesses": [
+        "bg_court_ritual_deacon",
+        "bg_visiting_clan_envoys"
+      ],
+      "exits": [
+        "pine_wind_cloud_corridor",
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "affordances": [
+        "盟约玉案前公证核验借灵契书",
+        "观察掌门端坐高台时袖底微颤指尖",
+        "调阅外派借灵排期与折算账册"
+      ],
+      "pressure_modifiers": {
+        "p_elder_council_spirit_vein_inquest": "朝真殿众老环伺，掌门若露半分虚弱便会被逼交印。"
+      },
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "pine_wind_cloud_corridor",
+      "name": "松风凌云回廊",
+      "detail": "连接前殿与秘境的悬空青石回廊，古松挂满霜露，云雾翻涌于石栏下。",
+      "privacy": "semi",
+      "visibility": "云雾遮挡远景，但守阁巡卫每隔两刻钟提灯巡查。",
+      "witnesses": [
+        "bg_corridor_sword_patrol",
+        "bg_herb_tray_attendant"
+      ],
+      "exits": [
+        "white_jade_morning_court_hall",
+        "elixir_warming_bamboo_parlor",
+        "dual_spirit_velvet_screen_loft",
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "affordances": [
+        "凭栏借云雾私下交接温脉秘药",
+        "古松阴影里截住来人试探虚实",
+        "查看秘阁门外悬起的青鸾玉牌"
+      ],
+      "pressure_modifiers": {
+        "p_stolen_warming_jade_stone_case": "回廊药盘交接记录分明，掉包引灵石者必经此路。"
+      },
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "elixir_warming_bamboo_parlor",
+      "name": "温脉丹茗偏厅",
+      "detail": "秘境侧畔暖竹茶厅，设紫铜药炉、诊脉软垫与封档柜，药香清苦。",
+      "privacy": "semi",
+      "visibility": "竹帘半垂避开外客视线，唯奉汤灵侍偶尔掀帘添水。",
+      "witnesses": [
+        "bg_herb_tray_attendant",
+        "bg_archive_tally_scribe"
+      ],
+      "exits": [
+        "pine_wind_cloud_corridor",
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "affordances": [
+        "隔诊脉枕细探腕间太阴寒气深浅",
+        "翻查近三届灵泉枯竭记录",
+        "在药炉旁检验或替换温脉汤剂"
+      ],
+      "pressure_modifiers": {
+        "p_stolen_warming_jade_stone_case": "药柜留有引灵石碎屑，正可当面核验内鬼。"
+      },
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "dual_spirit_velvet_screen_loft",
+      "name": "借灵云母秘阁",
+      "detail": "绝壁掏空的重帷秘阁，立半透明云母纱屏，屏后设暖玉宽榻与静音禁制。",
+      "privacy": "private",
+      "visibility": "玄玉重门落锁后神识隔绝，唯云母屏映出屏后曼妙剪影。",
+      "witnesses": [],
+      "exits": [
+        "white_jade_morning_court_hall",
+        "pine_wind_cloud_corridor",
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "affordances": [
+        "隔云母纱屏分戴双修共感玉环试探神识共鸣",
+        "开榻底暗格取温润白玉势与锁灵颈环疏通寒脉",
+        "撤去纱屏在云锦软榻贴身渡入乾元真气"
+      ],
+      "pressure_modifiers": {
+        "p_ice_sect_master_yin_backlash": "静音禁制隔绝外人，掌门越隔屏强忍，玉环颤栗越清晰。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "hanxu_warm_jade_spring_pool",
+      "name": "涵虚白玉灵池",
+      "detail": "秘阁底层天然温玉灵泉，池水澄澈白雾蒸腾，池壁嵌导气玉槽与白玉靠阶。",
+      "privacy": "private",
+      "visibility": "石门反拴且白雾漫胸，咫尺外仅闻水波声与湿热吐息。",
+      "witnesses": [],
+      "exits": [
+        "pine_wind_cloud_corridor",
+        "elixir_warming_bamboo_parlor",
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "affordances": [
+        "浸入温热灵池贴身相抵化解太阴寒毒",
+        "借池畔玉匣中的白玉势与双修共感玉环引泉入体",
+        "在水雾掩映下探查池底濒涸灵眼"
+      ],
+      "pressure_modifiers": {
+        "p_demon_saintess_ring_hijack": "白雾掩去水下小动作，最便妖女催动副环反客为主。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "supernatural"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "frost_sect_master_leng_qinghan",
+      "gender": "female",
+      "gender_reason": "极冷感慢热冰山女掌门低起点步步溃堤的核心设定，云髻宫装与玉足固定为女性。",
+      "age_range": [
+        28,
+        32
+      ],
+      "adult_context": "年满二十八周岁、执掌瑶台仙宗十载的成年掌门至尊。",
+      "public_role": "瑶台仙宗当代掌门",
+      "appearance_options": [
+        "乌发高挽嵌珠白玉冠，冷白织银广袖宫装纤尘不染，霜脂般修直小腿与欺雪玉足在池阶生辉。",
+        "隔云母纱屏端坐暖玉榻，眉目清绝如孤冰，修长玉颈至锁骨白得近乎透明，指尖泛着冷玉寒意。"
+      ],
+      "identity": {
+        "authority": "掌瑶台生杀大印、秘阁启闭玉钥与灵脉调拨。",
+        "resources": [
+          "瑶台掌门玄冰玉印",
+          "双修共感玉环母环"
+        ],
+        "limits": [
+          "常年以太阴本源填补灵眼，经脉淤寒已近枯竭",
+          "长老会虎视眈眈，露怯便会被逼退位"
+        ],
+        "obligations": [
+          "稳住瑶池灵眼不竭，护住百年清贵门楣。"
+        ],
+        "exposure": "冰清玉洁的掌门需借白玉势与外人贴身双修续命之事若外传，威严尽毁。",
+        "hidden": "从未近男色且极排斥肌肤相亲，偏偏淤寒入深处，唯戴锁灵颈环并以白玉势破开内关方能引阳，每次行功都羞愤得指尖发颤。"
+      },
+      "decision": {
+        "core_value": "宗门清誉高于性命，私下受尽煎熬也不在人前弯脊梁。",
+        "goal_options": [
+          "七日秘期内化开太阴淤脉恢复修为",
+          "查清长老会截流灵眼的幕后主使"
+        ],
+        "pressure_responses": {
+          "low": "隔纱屏冷淡垂眸，声线如霜雪落玉盘，多近一寸便斥退。",
+          "mid": "死死攥住广袖暗扣掩饰寒战，重申隔屏三尺之规。",
+          "high": "共感玉环烫得指根绯红，冷白领口微乱露起伏雪胸，仍咬银牙硬撑冷斥：不许掀屏……只准渡气！",
+          "breaking": "太阴寒防与矜持在白玉势与滚烫掌心下寸寸溃堤，玉冠散落锦榻，眼尾蓄满羞耻泪意，揪紧你衣襟呜咽：够了……别再往深处推了……"
+        },
+        "withdrawal": "拢合织银广袖背过身，以冰剑气封屏不发一言。",
+        "relationship_stance": "极度慢热戒备，从冰冷契约交易到防线融化后的笨拙独占。",
+        "contrast": "殿上俯瞰众生的冷绝掌门，榻上玉足脚趾被握住便羞得僵软。",
+        "prefers": [
+          "守口如瓶绝不外耀的沉稳之人",
+          "看穿逞强寒战后默默渡气的耐心"
+        ],
+        "avoids": [
+          "孟浪得寸进尺之徒"
+        ],
+        "never": [
+          "交出掌门玉印任长老会宰割瑶台"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "隔屏亦能令冰冷经脉回暖的醇厚真元",
+          "失态时替她挡灭烛火护体面的温柔强势"
+        ],
+        "likes": [
+          "从隔屏指尖相抵一步步推进的破冰",
+          "冰凉玉足踝被滚烫大掌包裹暖透的战栗"
+        ],
+        "dislikes": [
+          "粗鄙戏谑羞辱",
+          "在幽昙圣女面前提她的失态"
+        ],
+        "preconditions": [
+          "秘阁重门落锁、静音禁制完好",
+          "先守隔屏礼数赢取信任，或寒脉暴走非贴身不可救"
+        ],
+        "boundaries": [
+          "朝真殿议事绝不流露逾矩眼神",
+          "共感玉环连颤三下示警须立刻停手"
+        ],
+        "expression": "撤去纱屏后仍冷脸别开视线，却默许你解开织银腰封。",
+        "desire_range": [
+          0,
+          2
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "深榻云锦被中闭紧清眸强忍颤栗任你主导"
+      },
+      "voices": {
+        "surface": "{player.title}止步纱屏外，按契渡三成真元即可，逾越半寸休怪无情。",
+        "inner": "共感玉环怎会烫成这样……若漏出声音，我这掌门还如何自处。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "dual_spirit_velvet_screen_loft"
+        },
+        {
+          "from": 480,
+          "to": 1020,
+          "location_id": "white_jade_morning_court_hall"
+        },
+        {
+          "from": 1020,
+          "to": 1439,
+          "location_id": "dual_spirit_velvet_screen_loft"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}镇压灵眼受创，太阴淤寒逼近心脉，隔屏引气失效，须启用白玉势与双修共感玉环贴身破冰。",
+        "pressure": "拒不撤屏三日内经脉寸断，彻夜留人又怕被长老会抓把柄。",
+        "exits": [
+          {
+            "option": "亲撤纱屏扣上锁灵颈环，以白玉势配你贴身渡气化淤",
+            "cost": "{npc.name}慢热防线彻底失守，与你结下难解神识共感。"
+          },
+          {
+            "option": "燃烧十年掌门精血硬冲寒脉关隘",
+            "cost": "元气大伤致白发暗生，殿前威慑力大减。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "demon_orchid_temptress_hostage",
+      "gender": "female",
+      "gender_reason": "反客为主妖女诱受核心设定，露背纱衣、细腰玉腿固定为女性。",
+      "age_range": [
+        21,
+        24
+      ],
+      "adult_context": "年满二十一周岁、作为盟约质子驻山的幽昙宗成年圣女。",
+      "public_role": "幽昙宗驻阁伴修质子圣女",
+      "appearance_options": [
+        "乌发松挽插血玉兰簪，墨紫露背纱裙勾勒水蛇细腰与丰臀，雪白玉腿在开衩间晃眼。",
+        "赤足浸在温玉池边晃水花，眼波潋滟含春，偏爱仰起雪颈露柔弱待采姿态引人上钩。"
+      ],
+      "identity": {
+        "authority": "掌幽昙伴修秘术、共感玉环调频诀与魔门暗线。",
+        "resources": [
+          "双修共感玉环副环",
+          "改写灵力流向的《倒转阴阳赋》"
+        ],
+        "limits": [
+          "受两派盟约禁制约束，擅离秘境受噬心之痛",
+          "月圆媚骨过载，不借真元喂养便神魂虚脱"
+        ],
+        "obligations": [
+          "分走瑶池三成灵韵，摸清瑶台掌门虚实。"
+        ],
+        "exposure": "暗用《倒转阴阳赋》截灵若被鉴证官抓实，将被废功押入冰牢。",
+        "hidden": "装作娇弱质子主动献身承欢，实则最擅诱受反制——越在身下婉转求饶，越借共感玉环反勾走你的神识主导权。"
+      },
+      "decision": {
+        "core_value": "猎人与猎物的位置从来由床笫间谁更食髓知味决定。",
+        "goal_options": [
+          "拉你结成共感私契，截走属于冰山掌门的纯阳灵力",
+          "借你之手解开质子禁制重获自由"
+        ],
+        "pressure_responses": {
+          "low": "眨着湿润媚眼，故意将冰凉指尖滑进你袖口轻挠掌心。",
+          "mid": "顺从垂颈跪坐池阶，主动捧起锁灵颈环请君入瓮。",
+          "high": "被看穿算计按在石壁也不恼，水蛇腰一软缠上你腰际吐气讨饶。",
+          "breaking": "反客为主把戏被白玉势与猛烈真元冲散，娇躯在池水痉挛失神，抓破你肩背哭喘求饶：好哥哥……不偷引灵气了，真要喂坏了……"
+        },
+        "withdrawal": "披上湿透墨紫纱衣缩回池角白雾，轻舔红唇暗算下一局。",
+        "relationship_stance": "顶级诱受猎手，先扮绵羊引你深入，再寸寸缠紧让你食髓知味。",
+        "contrast": "嘴上自称阶下囚任采撷，眼底闪着拉高修下泥沼的兴奋幽光。",
+        "prefers": [
+          "明知有毒还敢咬下来的胆魄",
+          "压得住《倒转阴阳赋》的强横实力"
+        ],
+        "avoids": [
+          "刻板道学说教"
+        ],
+        "never": [
+          "沦为长老会随意牺牲的顶罪工具"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "捏住后颈禁制却不被媚眼迷惑的定力",
+          "将诱受攻势彻底镇压喂饱的强横体魄"
+        ],
+        "likes": [
+          "亲手把双修共感玉环套上你手指",
+          "在掌门一屏外压低嗓音勾你犯戒"
+        ],
+        "dislikes": [
+          "敷衍浅尝辄止",
+          "把她当没脾气的死物"
+        ],
+        "preconditions": [
+          "灵池白雾弥漫或秘阁纱屏半掩",
+          "敢戴上她递来的共感副环接下赌局"
+        ],
+        "boundaries": [
+          "不许触发心口毁本源的死契符",
+          "玉足轻点膝弯三次须收力"
+        ],
+        "expression": "柔若无骨仰躺暖玉池阶，湿滑小腿勾住你腰侧引你压下。",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "表面乖巧仰卧承欢、实则双腿锁腰掌控深浅"
+      },
+      "voices": {
+        "surface": "掌门师姐隔着屏风冷冰冰有什么趣？{player.title}疼疼人家，教你什么叫双修极乐呀。",
+        "inner": "共感玉环一扣紧，这身真元今晚喂掌门还是喂我，可由不得他。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "hanxu_warm_jade_spring_pool"
+        },
+        {
+          "from": 540,
+          "to": 1080,
+          "location_id": "pine_wind_cloud_corridor"
+        },
+        {
+          "from": 1080,
+          "to": 1439,
+          "location_id": "hanxu_warm_jade_spring_pool"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}月圆媚骨过载反噬，用来算计你的双修共感玉环与白玉势反烧得自己浑身酥软。",
+        "pressure": "子时前不吸纳真元平息媚骨，不仅截灵败露还会神魂虚脱昏死池中。",
+        "exits": [
+          {
+            "option": "坦白《倒转阴阳赋》关窍，甘戴锁灵颈环任你主导渡气",
+            "cost": "{npc.name}诱受底牌破功，反被你种下神识烙印。"
+          },
+          {
+            "option": "盗取丹茗厅烈性寒丹硬压媚骨",
+            "cost": "被守阁长老抓获，质子禁制收紧禁足半月。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "jade_key_sword_attendant_sister",
+      "gender": "female",
+      "gender_reason": "秘阁执钥女剑侍设定，束腰剑裙与替姐试药描写固定为女性。",
+      "age_range": [
+        22,
+        25
+      ],
+      "adult_context": "年满二十二周岁、统领秘阁内卫的成年执钥护法首座。",
+      "public_role": "瑶池秘阁执钥护法首座",
+      "appearance_options": [
+        "高束银冠马尾，银青束腰剑裙衬出挺拔胸线与紧致长腿，腰悬秘阁母钥与白玉剑鞘。",
+        "抱剑守在秘阁门侧，英气冷艳脸庞一听见内室水声便从耳尖红到脖颈。"
+      ],
+      "identity": {
+        "authority": "掌秘阁门禁启闭、内卫清场与入阁搜检。",
+        "resources": [
+          "借灵秘阁玄玉母钥",
+          "清霜破障剑符"
+        ],
+        "limits": [
+          "对掌门师姐极度护短，涉掌门安危易乱方寸",
+          "替掌门提前试戴共感玉环测毒，残留强烈敏锐共鸣"
+        ],
+        "obligations": [
+          "死守秘阁门户，不让长老会探知掌门实情。"
+        ],
+        "exposure": "私替掌门试药致经脉与玉环挂钩若发觉，将被逐出内阁。",
+        "hidden": "白日冷脸搜检你随身物什，实则因试过白玉势与共感玉环药力，每晚守门听见动静便腿软湿透中衣。"
+      },
+      "decision": {
+        "core_value": "谁敢害掌门师姐，拼着破戒也要替师姐挡下。",
+        "goal_options": [
+          "护掌门平安渡过借灵秘期",
+          "揪出偷换引灵石的长老会内应"
+        ],
+        "pressure_responses": {
+          "low": "按白玉剑柄冷面拦路，核查你的入阁玉牌。",
+          "mid": "耳根微红别开目光，压低声音警告在掌门面前规矩些。",
+          "high": "受共感余韵波及急喘，背靠玉门死咬下唇不让自己滑坐。",
+          "breaking": "替脱力的掌门入池续阵眼，被水波与白玉势激得浑身紧绷，抱紧你脖颈羞泣：别告诉师姐……快渡灵气给我！"
+        },
+        "withdrawal": "抓起佩剑逃向松风回廊吹冷滚烫脸颊。",
+        "relationship_stance": "外冷内纯护姐剑侍，被抓到试药羞态后既凶且羞受你摆布。",
+        "contrast": "门前铁面执钥女剑官，门后被余波折磨得握不稳剑。",
+        "prefers": [
+          "真心救治掌门不乘人之危的人",
+          "替她瞒下试药羞态的体贴"
+        ],
+        "avoids": [
+          "刺探病情的长老会走狗"
+        ],
+        "never": [
+          "交出母钥放外人闯阁抓现行"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "危急时并肩挡在秘阁门前的担当",
+          "擦过紧致腰侧时令她战栗的阳和热力"
+        ],
+        "likes": [
+          "换岗后在暗廊被握住微凉手腕",
+          "羞恼时被低声安抚而非取笑"
+        ],
+        "dislikes": [
+          "拿掌门当筹码要挟",
+          "当众拉扯"
+        ],
+        "preconditions": [
+          "灵池或侧室落栓无外人窥探",
+          "确认为护持掌门灵脉或化解试药余毒"
+        ],
+        "boundaries": [
+          "巡卫钟响前须理齐束腰剑裙归位",
+          "不许当掌门面揭穿私试玉环秘密"
+        ],
+        "expression": "嘴硬说例行搜身，手指贴上你胸膛却烫得忘了收回。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "屏风侧影半褪剑袖被抵在玉壁间"
+      },
+      "voices": {
+        "surface": "入秘阁须先解佩囊受检，{player.title}莫让我拔剑请人。",
+        "inner": "替师姐试过的共感余韵还没散……靠近半步腰便酸软无力。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "pine_wind_cloud_corridor"
+        },
+        {
+          "from": 480,
+          "to": 1020,
+          "location_id": "dual_spirit_velvet_screen_loft"
+        },
+        {
+          "from": 1020,
+          "to": 1439,
+          "location_id": "hanxu_warm_jade_spring_pool"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}试药残留的双修共感玉环灵印突犯，恰逢长老会夜巡秘阁门外。",
+        "pressure": "硬撑守门必被看出潮红失态，弃门又恐外人趁虚闯入。",
+        "exits": [
+          {
+            "option": "拉你退入涵虚灵池反拴石门，借白玉势与掌心真元速泄余毒",
+            "cost": "{npc.name}在师姐近旁与你暗通款曲，再难对你冷脸。"
+          },
+          {
+            "option": "剑尖刺掌心借剧痛强压药力站岗迎检",
+            "cost": "手腕渗血记入值守簿，次日调离核心岗。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "jade_pool_spirit_vein_elder",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        33,
+        38
+      ],
+      "adult_context": "年满三十三周岁、坐镇瑶台长老会的成年首席守阁长老。",
+      "public_role": "瑶台长老会首席守阁长老",
+      "appearance_options": [
+        "着紫灰鹤纹道袍，执九节枯竹杖立玉阶下，神色威严冷肃。",
+        "翻看灵泉刻度玉简眉头深锁，冷眼审视进出秘阁外客。"
+      ],
+      "identity": {
+        "authority": "掌长老联署弹劾票、灵池引流总闸与驱逐令。",
+        "resources": [
+          "瑶池引流总闸铜符",
+          "代掌门预备联署诏"
+        ],
+        "limits": [
+          "无掌门重伤实据强夺大印必遭护宗剑阵反噬",
+          "私抽灵液贴补本支的烂账怕被灵医查实"
+        ],
+        "obligations": [
+          "维持长老会对秘境资源的实际控制。"
+        ],
+        "exposure": "掉包上品引灵石致瑶池枯竭黑幕若揭开，将被废长老席。",
+        "hidden": "故意做手脚加重掌门寒脉负担，企图逼掌门在朝真殿退位。"
+      },
+      "decision": {
+        "core_value": "宗门权柄当归长老公议，不容年轻掌门独断专行。",
+        "goal_options": [
+          "抓实掌门寒脉废弛铁证逼其让印",
+          "离山核销前掩盖掉包引灵石痕迹"
+        ],
+        "pressure_responses": {
+          "low": "轻叩枯竹杖搬出祖宗成法敲打你莫管闲事。",
+          "mid": "在回廊屏退随从，许厚利拉拢你暗报秘阁内情。",
+          "high": "脸色铁青按住总闸铜符，威胁即刻断去温泉供应。",
+          "breaking": "掉包铁证拍在面前时剧震，沙哑咬牙退让：联署弹劾折我当场烧掉……留本支一条退路！"
+        },
+        "withdrawal": "冷哼拂袖退回偏厢，召集旧部商议退守。",
+        "relationship_stance": "不见兔子不撒鹰，唯被捏死命门才低头交易。",
+        "contrast": "满口祖制清规的长老，背地却是蛀空灵眼的黑手。",
+        "prefers": [
+          "懂利益切割的聪明人",
+          "留一线体面的谈判手腕"
+        ],
+        "avoids": [
+          "油盐不进的死士"
+        ],
+        "never": [
+          "毁掉瑶池根基导致全宗覆灭"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "长老威压下谈笑自若的气场",
+          "捏住把柄引而不发的凌厉手腕"
+        ],
+        "likes": [
+          "茶案前无声推拉筹码",
+          "对峙后单独留步的密约"
+        ],
+        "dislikes": [
+          "鲁莽掀桌的疯子",
+          "当众挑衅长老威仪"
+        ],
+        "preconditions": [
+          "偏厅竹帘落定、随侍书吏退尽",
+          "亮出足以定鼎局势的铁证筹码"
+        ],
+        "boundaries": [
+          "枯竹杖横放膝前只谈利益交换",
+          "殿前绝不承认私下妥协"
+        ],
+        "expression": "亲手斟满雪莲热茗，将总闸副符推过桌面示臣服。",
+        "desire_range": [
+          1,
+          2
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "隔着檀木茶案低声敲定权柄归属"
+      },
+      "voices": {
+        "surface": "秘阁规矩森严，{player.title}须知混水蹚进去便难全身出山。",
+        "inner": "只要今夜查实掌门经脉已废，明早大印便该换人了。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "elixir_warming_bamboo_parlor"
+        },
+        {
+          "from": 540,
+          "to": 1140,
+          "location_id": "white_jade_morning_court_hall"
+        },
+        {
+          "from": 1140,
+          "to": 1439,
+          "location_id": "pine_wind_cloud_corridor"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}私换引灵石碎屑在偏厅被查获，逼宫大计已到收网子夜。",
+        "pressure": "退缩反受清算，强闯秘阁若掌门无恙则形同叛乱。",
+        "exits": [
+          {
+            "option": "销毁联署折并交总闸铜符，换取不公开引灵石假账",
+            "cost": "{npc.name}丧失夺印良机，辞去守阁首席养老。"
+          },
+          {
+            "option": "借核验之名带执事夜叩秘阁大门",
+            "cost": "被护法剑符拦下，背上违逆祖礼大罪。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "crime"
+      ]
+    },
+    {
+      "id": "visiting_alchemy_grandmaster",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        31
+      ],
+      "adult_context": "年满二十六周岁、受聘驻阁的丹霞谷成年灵医宗师。",
+      "public_role": "丹霞谷驻阁客卿灵医宗师",
+      "appearance_options": [
+        "着素青百草道衣，挽银丝护腕，指拈温玉脉枕，神态温雅清朗。",
+        "立紫铜药炉前辨析汤色，一眼便能瞧出旁人经脉暗火。"
+      ],
+      "identity": {
+        "authority": "掌温脉汤配发、经脉损伤裁定与停修医嘱。",
+        "resources": [
+          "丹霞谷九叶回阳丹",
+          "引灵石成色化验底单"
+        ],
+        "limits": [
+          "客居不掌兵权，靠医道公信力立足",
+          "师门急需瑶池寒髓救老谷主，受制供药盟约"
+        ],
+        "obligations": [
+          "保住入阁诸人性命，拿足瑶池寒髓回谷。"
+        ],
+        "exposure": "私留化验单若败露，丹霞谷供药契约将被撕毁。",
+        "hidden": "验出温脉汤被混慢性散灵粉，正暗换真药寻可靠盟友。"
+      },
+      "decision": {
+        "core_value": "医者仁术不作权争帮凶，谁在救命药下黑手便死磕。",
+        "goal_options": [
+          "彻查散灵粉黑手保住掌门心脉",
+          "用化验实据换足额瑶池寒髓交差"
+        ],
+        "pressure_responses": {
+          "low": "请你在软垫落座，借诊脉提醒汤药冷暖。",
+          "mid": "放下竹帘打开药匣底层，把化验单推到你眼前。",
+          "high": "护紧九叶回阳丹玉瓶，声线转冷拒签假病危书。",
+          "breaking": "被卫士堵厅逼改脉案时眼尾发红，攥紧你衣袖低语：真药和底单在你袖里……快去秘阁救人！"
+        },
+        "withdrawal": "合上脉枕退回药炉烟雾后专心守火。",
+        "relationship_stance": "温润诚恳，对共护伤患的同道毫无保留。",
+        "contrast": "平日谦和客卿医修，护药底线比剑修更硬。",
+        "prefers": [
+          "不拿汤药做局的同伴",
+          "临危配合换药的默契"
+        ],
+        "avoids": [
+          "逼改医嘱的权贵"
+        ],
+        "never": [
+          "递出掺了散灵粉的毒汤"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "药炉微光下听懂暗语挡在身前的可靠",
+          "试药后掌心相贴调息的信任"
+        ],
+        "likes": [
+          "夜半守炉并肩清谈",
+          "指腹轻按内关穴探脉"
+        ],
+        "dislikes": [
+          "糟蹋灵药",
+          "虚伪客套"
+        ],
+        "preconditions": [
+          "偏厅竹帘掩严、只余药炉轻响",
+          "共同摁住散灵粉秘密"
+        ],
+        "boundaries": [
+          "脉枕收回袖囊即恢复客卿礼节",
+          "不拿病患隐私作谈资"
+        ],
+        "expression": "替你按揉虎口，将带着体温的护心丹喂至唇边。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "紫铜药炉暖光旁抵额相靠"
+      },
+      "voices": {
+        "surface": "{player.title}脉象微浮，饮我新煎的雪莲汤，桌角那碗莫动。",
+        "inner": "今夜若不换掉秘阁那壶汤，掌门怕撑不过五更。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "elixir_warming_bamboo_parlor"
+        },
+        {
+          "from": 480,
+          "to": 1020,
+          "location_id": "white_jade_morning_court_hall"
+        },
+        {
+          "from": 1020,
+          "to": 1439,
+          "location_id": "elixir_warming_bamboo_parlor"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}查获温脉汤被掺散灵粉，守阁长老正逼签掌门寒疾难愈书。",
+        "pressure": "揭穿断送寒髓份额，签字则成逼宫帮凶。",
+        "exits": [
+          {
+            "option": "托你持回阳丹走暗廊入秘阁救急，自己留厅拖延",
+            "cost": "{npc.name}被暂扣盘问，丹霞谷盟约面临重议。"
+          },
+          {
+            "option": "在朝真殿摔碎毒碗要求封存药房",
+            "cost": "撕破脸皮，百年寒髓交付推迟一年。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace",
+        "crime",
+        "intimate"
+      ]
+    },
+    {
+      "id": "secret_envoy_ledger_warden",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        27,
+        32
+      ],
+      "adult_context": "年满二十七周岁、奉盟约驻山的成年监印核销官。",
+      "public_role": "玄门借灵盟约驻山监印官",
+      "appearance_options": [
+        "披玄黑织金法衣，腰悬核销铜牌与乌木算筹筒，目光冷锐。",
+        "倚回廊石栏翻核借灵旧券，指节轻敲玉牌算计得失。"
+      ],
+      "identity": {
+        "authority": "掌期满核销印、违约罚没与下山放行铜牌。",
+        "resources": [
+          "玄门盟约核销总印",
+          "瑶台拖欠灵债副册"
+        ],
+        "limits": [
+          "私收幽昙宗重金调排期的暗账怕被翻出",
+          "无瑶台掌印配合难独自封池"
+        ],
+        "obligations": [
+          "追回外派灵债保住监印实权。"
+        ],
+        "exposure": "受贿调入池时辰的私条一旦见光，将被玄门除名。",
+        "hidden": "盘算哪边能帮自己抹平幽昙宗私条便替哪边盖核销金印。"
+      },
+      "decision": {
+        "core_value": "条文是死的，盖印人的退路与筹码才是活的。",
+        "goal_options": [
+          "拿回压在幽昙圣女手里的受贿私条",
+          "借掌门与长老相争坐收核销红利"
+        ],
+        "pressure_responses": {
+          "low": "翻动乌木算筹挑剔契书格式瑕疵。",
+          "mid": "引你至廊角，暗示核销印落哪边全看诚意。",
+          "high": "按腰间铜牌眼神不定，权衡跳船还是再赌。",
+          "breaking": "私条底细被点破后冷汗湿衫，奉上核销副牌求饶：印随你盖！只求毁了幽昙宗那张字据！"
+        },
+        "withdrawal": "拢紧法衣退回客座闭口不谈排期。",
+        "relationship_stance": "见风使舵老手，被掐软肋后成最好用的通关利器。",
+        "contrast": "台前铁面监印，台下为一纸字据夜不能寐。",
+        "prefers": [
+          "懂潜规则不撕破脸的交易方",
+          "能从圣女手里拿回字据的狠人"
+        ],
+        "avoids": [
+          "死查私账的愣头青"
+        ],
+        "never": [
+          "盖下让自己立刻下狱的死印"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "拿住{npc.ta}七寸却给足台阶的城府",
+          "冷风里解开死局的魄力"
+        ],
+        "likes": [
+          "石栏云雾间袖底换铜牌",
+          "坦诚利益捆绑的松快"
+        ],
+        "dislikes": [
+          "嚷嚷莽汉",
+          "过河拆桥"
+        ],
+        "preconditions": [
+          "回廊巡卫远去、云雾遮严廊角",
+          "允诺替{npc.ta}销毁私条共进退"
+        ],
+        "boundaries": [
+          "总印落定前不留书面字据",
+          "外客走近即恢复公事口吻"
+        ],
+        "expression": "解下放行副牌塞入你掌心，指尖轻勾手背示归顺。",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "云海石栏暗影处贴耳定密约"
+      },
+      "voices": {
+        "surface": "入池时辰变动须重盖核销印，{player.title}拿什么来换？",
+        "inner": "幽昙小妖女攥着字据不放，得借这人之手捞回来。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "pine_wind_cloud_corridor"
+        },
+        {
+          "from": 540,
+          "to": 1140,
+          "location_id": "white_jade_morning_court_hall"
+        },
+        {
+          "from": 1140,
+          "to": 1439,
+          "location_id": "elixir_warming_bamboo_parlor"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}受贿私条将被长老会搜出，幽昙圣女又拒还原件。",
+        "pressure": "曝光即丢官入狱，违逆长老会又恐被扣山上。",
+        "exits": [
+          {
+            "option": "倒向你与掌门，提前盖合规金印换追回私条",
+            "cost": "{npc.name}得罪守阁长老，离山前受内卫看管。"
+          },
+          {
+            "option": "谎称总印遗失强行中止核销程序",
+            "cost": "记入渎职簿，罚俸三年降级调用。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "crime",
+        "coercion_theme"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_court_ritual_deacon",
+      "name": "司礼执事",
+      "role": "朝真殿司礼执事",
+      "function": "witness",
+      "location_ids": [
+        "white_jade_morning_court_hall"
+      ],
+      "line": "卯时掌门升座验印，脸色冷一分殿下诸老便多盯两眼。",
+      "gender": "any",
+      "age_range": [
+        24,
+        34
+      ],
+      "adult_context": "年满二十五周岁的瑶台礼部成年执事。"
+    },
+    {
+      "id": "bg_visiting_clan_envoys",
+      "name": "候契外使",
+      "role": "各派候命借灵来使",
+      "function": "rumor_source",
+      "location_ids": [
+        "white_jade_morning_court_hall"
+      ],
+      "line": "听说这届瑶池水脉不旺，幽昙宗质子夜夜在池边晃。",
+      "gender": "any",
+      "age_range": [
+        25,
+        38
+      ],
+      "adult_context": "年满二十七周岁的各派驻山成年来使。"
+    },
+    {
+      "id": "bg_corridor_sword_patrol",
+      "name": "守阁剑卫",
+      "role": "松风廊巡值剑卫",
+      "function": "obstacle",
+      "location_ids": [
+        "pine_wind_cloud_corridor"
+      ],
+      "line": "青鸾玉牌高悬期间，无母钥或伴修牌一律止步廊外。",
+      "gender": "any",
+      "age_range": [
+        22,
+        30
+      ],
+      "adult_context": "年满二十三周岁的秘境巡值成年剑卫。"
+    },
+    {
+      "id": "bg_herb_tray_attendant",
+      "name": "奉汤灵侍",
+      "role": "丹茗厅煎药灵侍",
+      "function": "helper",
+      "location_ids": [
+        "pine_wind_cloud_corridor",
+        "elixir_warming_bamboo_parlor"
+      ],
+      "line": "送去秘阁的温脉汤换了新水，通底层灵池的侧梯也烘了。",
+      "gender": "any",
+      "age_range": [
+        20,
+        26
+      ],
+      "adult_context": "年满二十一周岁的偏厅成年侍药门人。"
+    },
+    {
+      "id": "bg_archive_tally_scribe",
+      "name": "录档书吏",
+      "role": "脉案录档书吏",
+      "function": "messenger",
+      "location_ids": [
+        "elixir_warming_bamboo_parlor"
+      ],
+      "line": "长老会传话，子正前把三日灵池刻度呈朝真殿复核。",
+      "gender": "any",
+      "age_range": [
+        22,
+        31
+      ],
+      "adult_context": "年满二十四周岁的瑶台内务成年书吏。"
+    },
+    {
+      "id": "bg_pool_array_caretaker",
+      "name": "司泉杂役",
+      "role": "地火看守杂役",
+      "function": "witness",
+      "location_ids": [
+        "pine_wind_cloud_corridor"
+      ],
+      "line": "今夜灵眼水汽忽冷忽烫，八成是总闸有人动了刻度。",
+      "gender": "any",
+      "age_range": [
+        23,
+        35
+      ],
+      "adult_context": "年满二十五周岁的后山看守成年杂役。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_morning_court_seal_decree",
+      "text": "朝真殿盟约玉案公示与长老联署通传",
+      "reach": "直达掌门、长老会与各派来使，落印生效。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_bamboo_parlor_pulse_record",
+      "text": "丹茗偏厅密封脉案与核销底册",
+      "reach": "仅灵医宗师、监印官与执钥首座调阅。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_cloud_corridor_envoy_gossip",
+      "text": "松风回廊外使间的秘阁风月揣测",
+      "reach": "一夜传遍席面，常把隔屏导气传得香艳失真。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_frost_master_slow_melt_shame",
+      "text": "极冷感冰山掌门太阴淤寒深重，越恪守隔屏三尺清贵礼，双修共感玉环与白玉势破冰时的溃堤越剧烈。"
+    },
+    {
+      "id": "te_orchid_saintess_bottom_control",
+      "text": "幽昙圣女表面娇软献身甘居下位，实则每声媚喘都在催动副环反客为主，暗截秘阁灵脉。"
+    },
+    {
+      "id": "te_elder_coup_depleted_spring",
+      "text": "守阁长老掉包引灵石并在汤药下暗手，企图趁灵眼枯竭逼掌门交出玄冰玉印。"
+    },
+    {
+      "id": "te_shared_ring_wall_tremor",
+      "text": "子母共感玉环与试药余韵串连内外，一屏之隔皆是压不住的同步战栗。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "combo_leng_screen_ice_contract",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_jade_pavilion_spirit_physician"
+      ],
+      "slots": [
+        "frost_sect_master_leng_qinghan"
+      ],
+      "tension_engine_ids": [
+        "te_frost_master_slow_melt_shame",
+        "te_shared_ring_wall_tremor"
+      ],
+      "chemistry": "{frost_sect_master_leng_qinghan.name}隔纱屏冷声约法三章，指根共感玉环却因你靠近烫得微颤。",
+      "stakes": {
+        "resource_gap": "{frost_sect_master_leng_qinghan.name}执一宗生杀，你唯有乾元真气与守密口风。",
+        "limit_gap": "{frost_sect_master_leng_qinghan.ta}寒脉将断急需撤屏深导，逾矩一步又恐遭冰剑斥退。",
+        "meeting_reason": "秘境首夜，{frost_sect_master_leng_qinghan.name}屏退内卫独留你在纱屏外行功。",
+        "irreplaceable_goal": "从隔屏渡气一步步融化冰山掌门戒心，破开太阴死关。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "frost_sect_master_leng_qinghan",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "白日验脉你察觉{frost_sect_master_leng_qinghan.name}丹田枯寒却未声张，获准入阁伴修。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "combo_leng_creditor_seal_meltdown",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inter_sect_oath_notary",
+        "pc_ancient_lineage_creditor_envoy"
+      ],
+      "slots": [
+        "frost_sect_master_leng_qinghan"
+      ],
+      "tension_engine_ids": [
+        "te_frost_master_slow_melt_shame",
+        "te_elder_coup_depleted_spring"
+      ],
+      "chemistry": "你手握紫金旧券与火玉髓，高傲清绝的{frost_sect_master_leng_qinghan.name}不得不亲撤纱屏请你上榻。",
+      "stakes": {
+        "resource_gap": "你握优先索灵权与火髓，{frost_sect_master_leng_qinghan.ta}唯用掌门私契交换外援。",
+        "limit_gap": "逼太急伤傲骨，拖延不救明早长老会便借机夺印。",
+        "meeting_reason": "{frost_sect_master_leng_qinghan.name}寒疾夜发，持母钥开内门邀你私谈旧券。",
+        "irreplaceable_goal": "以白玉势与火髓替掌门贯通淤脉，换取瑶台绝对同盟。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "frost_sect_master_leng_qinghan",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "殿上你替{frost_sect_master_leng_qinghan.name}挡回长老发难，下殿后收到秘阁私帖。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_orchid_velvet_trap_reversal",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_jade_pavilion_spirit_physician"
+      ],
+      "slots": [
+        "demon_orchid_temptress_hostage"
+      ],
+      "tension_engine_ids": [
+        "te_orchid_saintess_bottom_control",
+        "te_shared_ring_wall_tremor"
+      ],
+      "chemistry": "{demon_orchid_temptress_hostage.name}柔顺跪在池阶替你宽衣，暗扣共感副环反过来牵引你的呼吸。",
+      "stakes": {
+        "resource_gap": "{demon_orchid_temptress_hostage.name}擅《倒转阴阳赋》，你握化解媚骨过载的真元。",
+        "limit_gap": "沉溺诱受会被吸走灵力，反手镇压则让妖女食髓知味。",
+        "meeting_reason": "夜雾灵池边，{demon_orchid_temptress_hostage.name}假借腿软勾住你的衣带。",
+        "irreplaceable_goal": "识破以退为进把戏，在白玉池中反制其主控权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "demon_orchid_temptress_hostage",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "擦肩时{demon_orchid_temptress_hostage.name}把共感副环塞进你袖袋，约子夜灵池一叙。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "combo_orchid_hostage_leash_compact",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inter_sect_oath_notary",
+        "pc_ancient_lineage_creditor_envoy"
+      ],
+      "slots": [
+        "demon_orchid_temptress_hostage"
+      ],
+      "tension_engine_ids": [
+        "te_orchid_saintess_bottom_control",
+        "te_elder_coup_depleted_spring"
+      ],
+      "chemistry": "你攥着监管密档，{demon_orchid_temptress_hostage.name}主动仰起雪颈求你亲手锁紧颈环。",
+      "stakes": {
+        "resource_gap": "你握禁制裁决权，{demon_orchid_temptress_hostage.ta}藏有监印私条与魔门情报。",
+        "limit_gap": "{demon_orchid_temptress_hostage.ta}媚骨急需喂养，你也须防妖女套走公证印。",
+        "meeting_reason": "{demon_orchid_temptress_hostage.name}潮热难耐，潜入秘阁偏室向你献策投诚。",
+        "irreplaceable_goal": "压服幽昙圣女，换取监印官私条与两派暗账。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "demon_orchid_temptress_hostage",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "前夜验禁制你未动罚反渡气安抚，{demon_orchid_temptress_hostage.name}缠上了你的气息。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_sword_sister_trial_ring_secret",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_jade_pavilion_spirit_physician"
+      ],
+      "slots": [
+        "jade_key_sword_attendant_sister"
+      ],
+      "tension_engine_ids": [
+        "te_shared_ring_wall_tremor"
+      ],
+      "chemistry": "门前冷面搜身的{jade_key_sword_attendant_sister.name}，被试药共感热浪逼得在池边攥紧你手腕。",
+      "stakes": {
+        "resource_gap": "{jade_key_sword_attendant_sister.name}掌母钥与内卫，你通晓化试环余毒法门。",
+        "limit_gap": "惊动屏后掌门或廊外剑卫皆是大祸，须无声平息燥热。",
+        "meeting_reason": "{jade_key_sword_attendant_sister.name}换岗退至灵池降温，撞见探泉的你。",
+        "irreplaceable_goal": "替执钥首座化去共感余毒，赢取秘阁通行母钥。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "jade_key_sword_attendant_sister",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 4
+          },
+          "reason": "搜检误触共感玉环，{jade_key_sword_attendant_sister.name}指尖发烫羞红耳根避开。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_elder_sluice_gate_bargain",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_inter_sect_oath_notary"
+      ],
+      "slots": [
+        "jade_pool_spirit_vein_elder"
+      ],
+      "tension_engine_ids": [
+        "te_elder_coup_depleted_spring"
+      ],
+      "chemistry": "{jade_pool_spirit_vein_elder.name}手按总闸铜符施压，却不知掉包碎屑已入你眼底。",
+      "stakes": {
+        "resource_gap": "{jade_pool_spirit_vein_elder.name}控联署与总闸，你握秘阁实情与化验线索。",
+        "limit_gap": "硬顶被逐出秘境，周旋则能套出逼宫底牌。",
+        "meeting_reason": "{jade_pool_spirit_vein_elder.name}在偏厅拦下你，借核耗损盘问秘阁内情。",
+        "irreplaceable_goal": "稳住长老保温泉不断流，反拿引灵石假账铁证。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "jade_pool_spirit_vein_elder",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "入山时{jade_pool_spirit_vein_elder.name}暗许百枚灵石命你留意掌门脉象。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "crime"
+      ]
+    },
+    {
+      "id": "combo_alchemist_poison_tea_rescue",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_jade_pavilion_spirit_physician",
+        "pc_inter_sect_oath_notary",
+        "pc_ancient_lineage_creditor_envoy"
+      ],
+      "slots": [
+        "visiting_alchemy_grandmaster"
+      ],
+      "tension_engine_ids": [
+        "te_elder_coup_depleted_spring"
+      ],
+      "chemistry": "{visiting_alchemy_grandmaster.name}人前温和煎茗，竹帘一落便与你扣指交接真丹。",
+      "stakes": {
+        "resource_gap": "{visiting_alchemy_grandmaster.name}掌回阳丹与底单，你能护送丹药直达秘阁。",
+        "limit_gap": "毒汤半刻后送入内室，失手则丹霞谷与掌门双遭劫。",
+        "meeting_reason": "{visiting_alchemy_grandmaster.name}验出散灵粉，急邀你入偏厅密商调包。",
+        "irreplaceable_goal": "奉汤前换入真药，联手锁死下毒真凶证据。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "visiting_alchemy_grandmaster",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 2
+          },
+          "b_to_a": {
+            "trust": 5,
+            "tension": 3
+          },
+          "reason": "前日核脉案你帮{visiting_alchemy_grandmaster.name}挡回催逼，结下默契。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "crime",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_warden_seal_slip_leverage",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_jade_pavilion_spirit_physician",
+        "pc_ancient_lineage_creditor_envoy"
+      ],
+      "slots": [
+        "secret_envoy_ledger_warden"
+      ],
+      "tension_engine_ids": [
+        "te_elder_coup_depleted_spring"
+      ],
+      "chemistry": "{secret_envoy_ledger_warden.name}端官架索贿，被点破私条后当场变脸奉印求保。",
+      "stakes": {
+        "resource_gap": "{secret_envoy_ledger_warden.name}掌核销总印与副册，你握取回或曝光私条渠道。",
+        "limit_gap": "子正核销在即，不收服监印官难压长老会废契发难。",
+        "meeting_reason": "{secret_envoy_ledger_warden.name}在回廊拦路，试探你出多少筹码买核销印。",
+        "irreplaceable_goal": "拿捏监印官软肋，令其明早站到你这一边。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "secret_envoy_ledger_warden",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "你撞见{secret_envoy_ledger_warden.name}深夜向圣女讨字据未果，握住突破口。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_screen_ice_and_orchid_shuraba",
+      "power_structure": "player_high",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_jade_pavilion_spirit_physician",
+        "pc_ancient_lineage_creditor_envoy"
+      ],
+      "slots": [
+        "frost_sect_master_leng_qinghan",
+        "demon_orchid_temptress_hostage"
+      ],
+      "tension_engine_ids": [
+        "te_frost_master_slow_melt_shame",
+        "te_orchid_saintess_bottom_control",
+        "te_shared_ring_wall_tremor"
+      ],
+      "chemistry": "屏内冰山掌门强忍寒颤不出声，屏外幽昙妖女故意催动副环贴怀媚笑挑衅。",
+      "stakes": {
+        "resource_gap": "{frost_sect_master_leng_qinghan.name}占正统主位，{demon_orchid_temptress_hostage.name}握倒转奇术，同系于你指间玉环。",
+        "limit_gap": "三端相连，妖女撩拨一分便令屏后掌门溃防一寸。",
+        "meeting_reason": "子夜行功关头，{demon_orchid_temptress_hostage.name}持排期牌闯入秘阁外间。",
+        "irreplaceable_goal": "在一屏之隔修罗场稳住真元，压服妖女并护住濒临失守的掌门。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "frost_sect_master_leng_qinghan",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "{frost_sect_master_leng_qinghan.name}刚解开半幅织银衣带，断不容外人窥见狼狈。"
+        },
+        {
+          "a": "player",
+          "b": "demon_orchid_temptress_hostage",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "{demon_orchid_temptress_hostage.name}顺着玉环热度摸上门，存心在屏前抢食。"
+        },
+        {
+          "a": "frost_sect_master_leng_qinghan",
+          "b": "demon_orchid_temptress_hostage",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -2,
+            "tension": 5
+          },
+          "reason": "正魔相冲加份额之争，掌门欲封妖女，妖女偏看冰山碎裂。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_jade_sisters_pool_crisis",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_invited_yang_vein_cultivator",
+        "pc_inter_sect_oath_notary",
+        "pc_ancient_lineage_creditor_envoy"
+      ],
+      "slots": [
+        "frost_sect_master_leng_qinghan",
+        "jade_key_sword_attendant_sister"
+      ],
+      "tension_engine_ids": [
+        "te_frost_master_slow_melt_shame",
+        "te_shared_ring_wall_tremor"
+      ],
+      "chemistry": "寒脉暴走的掌门与试药发作的师妹同困灵池，两双泛红清眸在雾中望向你。",
+      "stakes": {
+        "resource_gap": "师姐妹执掌内阁权钥，眼下双双受制共感灵印非你不可救。",
+        "limit_gap": "谁都不肯让对方见自己失态，门外巡查脚步却已逼近。",
+        "meeting_reason": "灵眼震荡夜，{jade_key_sword_attendant_sister.name}扶着寒颤的{frost_sect_master_leng_qinghan.name}退入灵池召你急救。",
+        "irreplaceable_goal": "泉雾掩护下同时稳住师姐妹反噬经脉，守住秘阁防线。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "frost_sect_master_leng_qinghan",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "{frost_sect_master_leng_qinghan.name}在池水攥紧你手腕，默许贴近渡入灵力。"
+        },
+        {
+          "a": "player",
+          "b": "jade_key_sword_attendant_sister",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 4
+          },
+          "reason": "{jade_key_sword_attendant_sister.name}知你口风严，红着脸背身栓死玄石池门。"
+        },
+        {
+          "a": "frost_sect_master_leng_qinghan",
+          "b": "jade_key_sword_attendant_sister",
+          "stage": "committed",
+          "a_to_b": {
+            "trust": 5,
+            "tension": 2
+          },
+          "b_to_a": {
+            "trust": 5,
+            "tension": 3
+          },
+          "reason": "同脉师姐妹相依护宗十载，师妹甘冒奇险替掌门试药。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "a_morning_court_seal_verification",
+      "title": "朝真殿前验核灵契",
+      "location_ids": [
+        "white_jade_morning_court_hall"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "你在汉白玉盟约案前逐卷核对各派借灵契书与配额。",
+        "高座掌门指尖微凉如玉，殿下长老目光暗藏机锋。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "a_pine_corridor_incense_handover",
+      "title": "松风廊下净手焚檀",
+      "location_ids": [
+        "pine_wind_cloud_corridor"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "云海漫栏，你在古松下净手焚起白檀准备入阁。",
+        "交接伴修玉牌时，袖底体温在寒雾里格外分明。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace",
+        "romance_light"
+      ]
+    },
+    {
+      "id": "a_bamboo_parlor_snow_lotus_brew",
+      "title": "丹茗偏厅慢煎温汤",
+      "location_ids": [
+        "elixir_warming_bamboo_parlor"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "紫铜药炉火红，你在竹帘内守着雪莲温脉汤试成色。",
+        "温玉脉枕搭上寸口，一呼一吸映出经脉底细。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "a_screen_loft_palm_qi_guidance",
+      "title": "云母屏前隔纱导气",
+      "location_ids": [
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "duration_minutes": 35,
+      "beats": [
+        "云母纱屏映出清冷剪影，你隔纱抵掌渡入阳和真元。",
+        "屏后呼吸渐转微促，指根玉环隐隐泛起温热。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "a_jade_pool_mist_meridian_bath",
+      "title": "涵虚灵池雾中温脉",
+      "location_ids": [
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "泉雾漫过白玉靠阶，你在温热池水中调匀周天灵力。",
+        "水波轻拍湿衣，咫尺内的吐息滚烫难避。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "a_parlor_vein_ledger_collation",
+      "title": "封档柜前核对刻度",
+      "location_ids": [
+        "elixir_warming_bamboo_parlor"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "你借暖灯翻阅三届灵泉刻度卷宗，比对引灵石差额。",
+        "竹帘外靴声渐远，几处异常朱批跃然纸上。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_ice_sect_master_yin_backlash",
+      "title": "掌门太阴寒脉溃堤",
+      "source": "accident",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "dual_spirit_velvet_screen_loft",
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "trigger": "{frost_sect_master_leng_qinghan.name}旧伤爆发，太阴寒气冻丹田，隔屏导气失效，急须白玉势与双修共感玉环贴身破冰。",
+      "objective": "早课升座前化开淤寒，保住掌门修为与体面。",
+      "choice": "撤屏以白玉势贴身引阳救治，还是任其燃耗精血硬扛。",
+      "immediate": {
+        "text": "屏后玉榻结起薄霜，共感母环剧烈发烫。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "两刻钟不破淤穴，寒气将侵入心脉。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "掌门寒脉重创缺席朝真殿早课",
+        "consequence": "守阁长老当众启动代掌门预备诏夺印。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "撤屏扣锁灵颈环，以温润白玉势配真元融化寒脉",
+          "cost": "冰山掌门防线在你怀中失守，神识共感再难解绑。"
+        },
+        {
+          "option": "隔屏注入全部火玉髓药力强封寒气",
+          "cost": "火髓耗尽治标不治本，你自身灵力透支两日。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "frost_sect_master_leng_qinghan",
+        "basis": "你掌握{frost_sect_master_leng_qinghan.name}寒脉枯竭、靠白玉势与双修共感玉环贴身续命的绝密。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "p_demon_saintess_ring_hijack",
+      "title": "幽昙妖女共感截灵",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "hanxu_warm_jade_spring_pool",
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "trigger": "{demon_orchid_temptress_hostage.name}暗催共感副环与《倒转阴阳赋》，企图在灵池反客为主截走三成灵韵。",
+      "objective": "刻度异动惊动长老前压住反扑，夺回真元主导权。",
+      "choice": "入池以强横真元与白玉势镇服妖女，还是震断副环驱离。",
+      "immediate": {
+        "text": "指根副环吸力骤增，池雾传来勾魂轻笑。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "半时辰内刻度跌破红线将触发警钟。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "质子盗取瑶池本源败露",
+        "consequence": "盟约破裂，相关伴修与鉴证一并问罪。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "扣紧锁灵颈环并用白玉势压制媚骨，反客为主掌控深浅",
+          "cost": "消耗心力喂饱妖女，令其食髓知味吐露魔门暗账。"
+        },
+        {
+          "option": "引动禁制强行震裂共感副环",
+          "cost": "神识反冲令双方溢血，妖女怀恨转投长老会。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "demon_orchid_temptress_hostage",
+        "basis": "你拿住{demon_orchid_temptress_hostage.name}暗运《倒转阴阳赋》盗引灵脉的铁证。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_elder_council_spirit_vein_inquest",
+      "title": "长老会夜叩秘阁逼宫",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "white_jade_morning_court_hall",
+        "pine_wind_cloud_corridor",
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "trigger": "守阁长老借口损耗异常，率众举联署诏逼近秘阁，要求当场验看掌门脉象。",
+      "objective": "破门前挡回查验并整理好内室痕迹。",
+      "choice": "亮核销牌与假账铁证喝退长老，还是令护法剑侍引开众人。",
+      "immediate": {
+        "text": "松风廊火把通明，竹杖声已近阁门。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "两刻钟不给说法，长老将强启总闸断泉。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "闯阁撞破掌门虚弱态",
+        "consequence": "瑶台易主，外客全数被扣押清查。",
+        "due_days": 4
+      },
+      "exits": [
+        {
+          "option": "持监印铜牌与引灵石碎屑在廊口反将一军逼退长老",
+          "cost": "彻底撕破伪装，余下秘期须严防反扑。"
+        },
+        {
+          "option": "挂双层青鸾禁牌，按祖礼硬挡三刻钟待掌门收功",
+          "cost": "执钥首座担下抗命责罚，事后被记大过。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "p_stolen_warming_jade_stone_case",
+      "title": "毒汤与掉包引灵石案",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "elixir_warming_bamboo_parlor",
+        "pine_wind_cloud_corridor"
+      ],
+      "trigger": "驻阁灵医宗师查实温脉汤被混散灵粉，且上品引灵石遭{jade_pool_spirit_vein_elder.name}一脉掉包。",
+      "objective": "毒汤送入秘阁前换药，保住化验底单。",
+      "choice": "暗换回阳丹放长线拿捏长老，还是当场封存药厅公审。",
+      "immediate": {
+        "text": "问题汤药青玉盅已摆上奉茶托盘。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "一刻钟后奉汤灵侍便端盘走过回廊。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "散灵粉损毁入池者根基",
+        "consequence": "丹霞谷背锅断盟，瑶池彻底瘫痪。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "悄然换入回阳丹扣下底单，逼守阁长老交出总闸铜符",
+          "cost": "你与灵医须独自扛下知情暂压的干系。"
+        },
+        {
+          "option": "会同监印官当场查封偏厅公开验毒",
+          "cost": "秘境当晚停摆彻查，掌门疗伤被迫中断。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "jade_pool_spirit_vein_elder",
+        "basis": "你握有{jade_pool_spirit_vein_elder.name}私换次等引灵石并牵涉散灵粉的铁证。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "crime",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "p_jade_pool_vein_depletion_surge",
+      "title": "涵虚灵眼骤缩失温",
+      "source": "nature",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "hanxu_warm_jade_spring_pool",
+        "pine_wind_cloud_corridor"
+      ],
+      "trigger": "寒潮倒灌后山地脉，濒涸灵眼骤缩，池水急冷引动寒煞反冲。",
+      "objective": "半时辰内重开地火总闸稳住池温。",
+      "choice": "留池启用共感玉环抱团锁温，还是冒寒去回廊调火。",
+      "immediate": {
+        "text": "池面热雾骤散，寒意顺池壁钻骨。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "两刻钟池水结冰将冻伤在场经脉。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "镇派灵眼彻底冰封熄灭",
+        "consequence": "秘境荒废十年，各派索赔如山。",
+        "due_days": 7
+      },
+      "exits": [
+        {
+          "option": "扣紧双修共感玉环与白玉势相拥导气，以真火稳住灵眼",
+          "cost": "双方衣衫尽湿力竭，秘阁外围禁制黯淡。"
+        },
+        {
+          "option": "冲出石门强夺总闸铜符全开地火",
+          "cost": "惊动巡卫耳目，夜间入池行踪暴露。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "disaster",
+        "intimate"
+      ]
+    },
+    {
+      "id": "p_bribe_slip_audit_deadline",
+      "title": "监印私条与核销死线",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "white_jade_morning_court_hall",
+        "pine_wind_cloud_corridor"
+      ],
+      "trigger": "核销期近，{secret_envoy_ledger_warden.name}受贿私改排期的字据面临曝光，急寻买主自保。",
+      "objective": "子正封卷前拿下核销总印支持。",
+      "choice": "帮压字据收为己用，还是参奏换人重审。",
+      "immediate": {
+        "text": "监印官捏着算筹在廊下焦躁踱步。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "一时辰后核销文书须盖总印封存。",
+        "deadline_minutes": 50
+      },
+      "far": {
+        "trigger": "舞弊案捅回玄门盟会",
+        "consequence": "本届借灵契约全部冻结重审。",
+        "due_days": 5
+      },
+      "exits": [
+        {
+          "option": "截下私条原件，换其在核销卷全盘支持你的裁定",
+          "cost": "须分润两成外派灵石红利封口。"
+        },
+        {
+          "option": "亮出舞弊线索逼监印官称病交出副印",
+          "cost": "核销流程延误一日，外使流言四起。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "secret_envoy_ledger_warden",
+        "basis": "你知悉{secret_envoy_ledger_warden.name}收受重金私调入池时辰的字据下落。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "crime",
+        "coercion_theme"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hook_leng_screen_ring_command",
+      "kind": "approach",
+      "slot": "frost_sect_master_leng_qinghan",
+      "location_ids": [
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "text": "云母纱屏映出端坐剪影，{npc.name}将微凉玉环自屏底推至你膝前，冷若霜雪：“{player.title}，戴上副环隔屏渡气，不许抬头多看半眼。”"
+    },
+    {
+      "id": "hook_leng_pool_frost_tremor",
+      "kind": "approach",
+      "slot": "frost_sect_master_leng_qinghan",
+      "location_ids": [
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "text": "涵虚灵池雾气氤氲，{npc.name}冷白宫装半湿贴肩，扣住池阶忍寒战冷斥：“转过身去……把池边玉匣递给我。”"
+    },
+    {
+      "id": "hook_leng_court_observe",
+      "kind": "observe",
+      "slot": "frost_sect_master_leng_qinghan",
+      "location_ids": [
+        "white_jade_morning_court_hall"
+      ],
+      "text": "朝真殿高座上，{npc.name}威严驳回奏议，织银广袖下的指节却因寒脉刺痛攥得发白。"
+    },
+    {
+      "id": "hook_orchid_pool_anklet_lure",
+      "kind": "approach",
+      "slot": "demon_orchid_temptress_hostage",
+      "location_ids": [
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "text": "温玉池水漫过雪白小腿，{npc.name}赤足勾住你袍角轻拉，仰起湿润媚眼笑语：“{player.title}，掌门不敢要的滚烫真元，全喂给人家如何？”"
+    },
+    {
+      "id": "hook_orchid_loft_ring_provoke",
+      "kind": "approach",
+      "slot": "demon_orchid_temptress_hostage",
+      "location_ids": [
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "text": "秘阁外间暗影里，{npc.name}晃着泛红共感副环贴进你怀中低笑：“嘘……屏风后还没撤呢，咱们动一下里头会不会跟着抖？”"
+    },
+    {
+      "id": "hook_orchid_corridor_whisper",
+      "kind": "approach",
+      "slot": "demon_orchid_temptress_hostage",
+      "location_ids": [
+        "pine_wind_cloud_corridor"
+      ],
+      "text": "松风廊云雾翻涌，{npc.name}擦肩将半页私条塞入你掌心：“子时来底层灵池，拿监印官命门同你换件好东西。”"
+    },
+    {
+      "id": "hook_sister_loft_key_frisk",
+      "kind": "approach",
+      "slot": "jade_key_sword_attendant_sister",
+      "location_ids": [
+        "dual_spirit_velvet_screen_loft"
+      ],
+      "text": "{npc.name}按剑拦门搜检，指尖触你腰侧却猛缩半寸，耳尖通红硬撑冷脸：“看什么……交出佩囊方可入内！”"
+    },
+    {
+      "id": "hook_sister_pool_blush_aid",
+      "kind": "approach",
+      "slot": "jade_key_sword_attendant_sister",
+      "location_ids": [
+        "hanxu_warm_jade_spring_pool"
+      ],
+      "text": "灵池内，剑裙微乱的{npc.name}腿软抵在湿壁，咬唇抓紧你小臂低喘：“替师姐试过的玉环余劲犯了……快帮我压下去！”"
+    },
+    {
+      "id": "hook_elder_parlor_probe",
+      "kind": "approach",
+      "slot": "jade_pool_spirit_vein_elder",
+      "location_ids": [
+        "elixir_warming_bamboo_parlor"
+      ],
+      "text": "{npc.name}拄枯竹杖堵在封档柜前钉住你：“掌门连夜召人入阁，脉象究竟剩几成？说实话长老会不亏待你。”"
+    },
+    {
+      "id": "hook_elder_court_sluice",
+      "kind": "approach",
+      "slot": "jade_pool_spirit_vein_elder",
+      "location_ids": [
+        "white_jade_morning_court_hall"
+      ],
+      "text": "散朝阶前，{npc.name}摩挲引流总闸铜符冷声道：“灵池耗损超三成，子正我必带人核验刻度。”"
+    },
+    {
+      "id": "hook_alchemist_parlor_swap",
+      "kind": "approach",
+      "slot": "visiting_alchemy_grandmaster",
+      "location_ids": [
+        "elixir_warming_bamboo_parlor"
+      ],
+      "text": "竹帘落下，{npc.name}将九叶回阳丹推进你袖底低语：“送秘阁的雪莲汤掺了散灵粉，唯你能赶在奉汤前换掉。”"
+    },
+    {
+      "id": "hook_alchemist_court_observe",
+      "kind": "observe",
+      "slot": "visiting_alchemy_grandmaster",
+      "location_ids": [
+        "white_jade_morning_court_hall"
+      ],
+      "text": "玉柱侧席，{npc.name}不动声色以银针试灵泉水样，针尖隐现灰黑异泽。"
+    },
+    {
+      "id": "hook_warden_corridor_deal",
+      "kind": "approach",
+      "slot": "secret_envoy_ledger_warden",
+      "location_ids": [
+        "pine_wind_cloud_corridor"
+      ],
+      "text": "石栏暗处，{npc.name}按住核销铜牌拦下你：“{player.title}，替我从幽昙圣女手里拿回私条，明早总印随你盖。”"
+    },
+    {
+      "id": "hook_warden_parlor_ledger",
+      "kind": "observe",
+      "slot": "secret_envoy_ledger_warden",
+      "location_ids": [
+        "elixir_warming_bamboo_parlor"
+      ],
+      "text": "暖灯角落，{npc.name}匆匆翻检借灵副册，冒汗核对幽昙宗排期时辰。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_triple_ring_resonance_overload",
+      "category": "意外",
+      "requires": [
+        "frost_sect_master_leng_qinghan",
+        "demon_orchid_temptress_hostage"
+      ],
+      "text": "{demon_orchid_temptress_hostage.name}强催副环截灵，触发秘阁母环三端同频过载；屏后的{frost_sect_master_leng_qinghan.name}酥麻跌落玉榻，被迫撤屏将妖女与你一并锁入内室。"
+    },
+    {
+      "id": "tw_elder_cuts_warm_spring_sluice",
+      "category": "时限",
+      "requires": [
+        "pressure",
+        "jade_pool_spirit_vein_elder"
+      ],
+      "text": "{jade_pool_spirit_vein_elder.name}突然关闭外围地火总闸率众叫门，池水两刻钟内将结冰，逼你极短时限内助掌门收功迎检。"
+    },
+    {
+      "id": "tw_spirit_eye_siphon_truth",
+      "category": "信息",
+      "requires": [
+        "visiting_alchemy_grandmaster"
+      ],
+      "text": "{visiting_alchemy_grandmaster.name}验出灵眼并非自然枯竭，而是池底被暗接抽灵铜管直通守阁长老私院，铁证足以掀翻逼宫联署。"
+    },
+    {
+      "id": "tw_warden_hands_over_master_seal",
+      "category": "人事",
+      "requires": [
+        "secret_envoy_ledger_warden"
+      ],
+      "text": "{secret_envoy_ledger_warden.name}拿回受贿私条后当场倒戈，公开长老亏空副册并把核销总印交由你全权定夺。"
+    },
+    {
+      "id": "tw_sword_sister_substitutes_array",
+      "category": "资源",
+      "requires": [
+        "jade_key_sword_attendant_sister"
+      ],
+      "text": "寒潮反扑之际，{jade_key_sword_attendant_sister.name}交出母钥与剑符，主动踏入辅阵眼代师姐承受共感玉环冲击以保主脉。"
+    },
+    {
+      "id": "tw_ancient_charter_co_regent_clause",
+      "category": "制度",
+      "requires": [
+        "frost_sect_master_leng_qinghan"
+      ],
+      "text": "开启秘阁祖师石匣发现古契附款：凡以乾元真气助掌门重焕灵眼者即享护宗共主之尊，长老会无权弹劾。"
+    },
+    {
+      "id": "tw_frost_master_locks_private_key",
+      "category": "关系",
+      "requires": [
+        "frost_sect_master_leng_qinghan"
+      ],
+      "text": "破冰收功后，拒人千里的{frost_sect_master_leng_qinghan.name}未摘指根母环，反将秘阁唯一玉钥系入你腰带，低语今后瑶池只为你留门。"
+    }
+  ],
+  "forbidden_terms": [
+    "手机",
+    "枪械",
+    "电报",
+    "西装",
+    "电脑",
+    "汽车",
+    "监控",
+    "电梯"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "workplace_power",
+    "workplace",
+    "coercion_theme",
+    "humiliation",
+    "crime",
+    "disaster",
+    "supernatural"
+  ],
+  "status": "released",
+  "notes": "v2.5 mode4 瑶池借灵双修秘阁"
+}

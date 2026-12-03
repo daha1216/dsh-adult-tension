@@ -173,6 +173,7 @@ def run(ctx, payload):
         "fast_path": fast_path,
         "skill_version": SKILL_VERSION,
         "content_version": content_version,
+        "python_exe": os.path.abspath(sys.executable) if sys.executable else "",
         "skill_root": ctx.skill_root,
         "data_dir": ctx.data_dir,
         "data_dir_source": ctx.data_dir_source,

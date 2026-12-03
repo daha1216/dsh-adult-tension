@@ -1,0 +1,2451 @@
+{
+  "schema_version": 1,
+  "id": "immortal_auction_velvet_cage_palace",
+  "title": "万宝仙阙暗拍名录",
+  "extends": null,
+  "era": "玄门历四千一百载，朔望浮空暗拍",
+  "region": "东海云端浮空仙坊万宝仙阙：琉璃竞宝厅、天字丝绒厢与玄铁秘库",
+  "premise": "东海云端之上，巨型浮空仙坊万宝仙阙每逢朔望开启不问出处的暗拍名录。破落世家昔日高傲圣女因家族灵矿抵债被列入压轴清契席，红衣执槌掌柜、微服潜入的玄门纠察使与各路豪商齐聚天字号丝绒雅厢。白日宾客在鉴宝廊验看奇珍底单，入夜则在重帷包厢与秘库暗格间竞价博弈、私换契书。",
+  "tone": [
+    "浮空仙阙暗拍",
+    "折辱高傲圣女",
+    "表面顺从记仇",
+    "丝绒雅厢筹码"
+  ],
+  "style_hint": "浮空仙坊的金迷纸醉与暗流刀锋：琉璃宫灯映照天鹅绒重帷、灵石算筹清脆落盘，写破落天骄强压屈辱垂眸奉茶却眼底藏刀的紧绷拉扯。",
+  "clock_start": {
+    "label": "玄门历四千一百载，朔望东海云潮",
+    "minute": 1230
+  },
+  "clock_style": "shichen",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.5,
+    "male": 0.5,
+    "nonbinary": 0.0
+  },
+  "stage_labels": {
+    "stranger": "隔帘竞价",
+    "acquainted": "验契对牌",
+    "familiar": "雅厢斟茶",
+    "flirting": "扣环试探",
+    "testing": "藏锋博弈",
+    "intimate": "重帷共契",
+    "committed": "赎印同舟"
+  },
+  "name_pools": {
+    "family": [
+      "裴",
+      "谢",
+      "温",
+      "沈",
+      "陆",
+      "萧",
+      "楚",
+      "苏",
+      "顾",
+      "秦",
+      "容",
+      "叶",
+      "江",
+      "霍"
+    ],
+    "given_female": [
+      "傲霜",
+      "清歌",
+      "绯烟",
+      "明月",
+      "泠音",
+      "绛雪",
+      "绾华",
+      "疏影",
+      "芷若",
+      "凝紫",
+      "映月",
+      "佩环",
+      "怜玉",
+      "含霜"
+    ],
+    "given_male": [
+      "惊澜",
+      "廷渊",
+      "景琛",
+      "怀安",
+      "墨宸",
+      "承泽",
+      "修远",
+      "明章",
+      "长钧",
+      "凌云",
+      "昭明",
+      "湛秋",
+      "辞渊",
+      "知寒"
+    ],
+    "given_neutral": [
+      "玄鉴",
+      "知微",
+      "抱玉",
+      "栖梧",
+      "守墨",
+      "澄渊",
+      "观棋",
+      "微明",
+      "归鸿",
+      "素尘",
+      "见微",
+      "听风",
+      "忘言",
+      "衡之"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_velvet_palace_anonymous_bid_law",
+      "text": "万宝仙阙暗拍以天字玉牌计价，落槌后一炷香内须在秘库交割灵石或质押契书，悔标者扣押随身法宝。"
+    },
+    {
+      "id": "r_debt_pledge_collar_escort_clause",
+      "text": "凡列入清契名录的抵债修士，赎清旧债前须遵买主或保人副契行事，私毁契印将触发仙阙禁灵阵反噬。"
+    },
+    {
+      "id": "r_floating_barge_lockdown_protocol",
+      "text": "暗拍开席期间浮空仙阙收起接引云梯并开启禁空铁网，非持统领铁牌或贵宾金符不得离船。"
+    },
+    {
+      "id": "r_vip_velvet_box_soundproof_shield",
+      "text": "天字号丝绒雅厢设单向窥景琉璃与隔绝神识阵，厢内可俯瞰拍台全场，外人难探厢内动静。"
+    }
+  ],
+  "customs": [
+    "天字雅厢贵客加价只需轻叩案头金铃，厢外值事便会高唱新价。",
+    "赎买清契名录人物时，买主常在交割厅立下附带私密约束的副契以防半路反噬。",
+    "仙阙待客必燃雪松香，换上紫金博山炉则代表主客正进行不便外传的贴身验货。",
+    "各大商会习惯在压轴登场前串访相邻雅厢，暗中拆借灵石或联手做局压价。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_velvet_box_custodian_steward",
+      "role": "仙阙内席执契管事",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}管事",
+          "gender": "any"
+        },
+        {
+          "pattern": "执契主事",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        21,
+        26
+      ],
+      "social_position": "low",
+      "baseline": "年满二十一周岁的仙阙内席管事，专司压轴拍品验脉、契印保管与天字厢侍奉。",
+      "resources": [
+        "秘库偏厅通行铜钥",
+        "扣押暗匣里的子母共感锁环与炉鼎催情软烟"
+      ],
+      "reputation": "手脚利落口风紧，熟知仙阙暗廊规矩。",
+      "risks": [
+        "夹在掌柜与豪客之间，拍品出逃或契书出错便要拿命填账。"
+      ]
+    },
+    {
+      "id": "pc_independent_relic_appraiser",
+      "role": "特邀玄门首席鉴师",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}鉴师",
+          "gender": "any"
+        },
+        {
+          "pattern": "验宝师",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        29
+      ],
+      "social_position": "equal",
+      "baseline": "年满二十四周岁的特邀玄门鉴师，受聘查验仙器成色与清契修士灵根真伪，一字可改底价。",
+      "resources": [
+        "玄门鉴真赤金印",
+        "验脉专用的子母共感锁环与锁灵颈环"
+      ],
+      "reputation": "眼力毒辣从不走眼，买家出价前皆看你评语。",
+      "risks": [
+        "点破仙阙假货遭东家记恨，替假货背书则砸半生招牌。"
+      ]
+    },
+    {
+      "id": "pc_sect_treasury_secret_buyer",
+      "role": "大宗持牌暗标买手",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}掌标",
+          "gender": "any"
+        },
+        {
+          "pattern": "特派买手",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        28
+      ],
+      "social_position": "equal",
+      "baseline": "年满二十三周岁的大宗暗标买手，怀揣五万灵石汇票坐镇天字厢竞夺北冥矿契。",
+      "resources": [
+        "五万上品灵石不记名汇票",
+        "封存炉鼎催情软烟的紫金香囊"
+      ],
+      "reputation": "出手阔绰算无遗策，不见实利不松口。",
+      "risks": [
+        "若被哄抬物价掏空预算，回宗难逃戒律责罚。"
+      ]
+    },
+    {
+      "id": "pc_creditor_clan_supreme_patron",
+      "role": "执掌债契的天字号阀主",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}东家",
+          "gender": "any"
+        },
+        {
+          "pattern": "天字贵客",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        32
+      ],
+      "social_position": "high",
+      "baseline": "年满二十六周岁的修道世家阀主，独占天字一号雅厢，手握北冥云氏优先赎买权。",
+      "resources": [
+        "北冥灵矿优先抵债金契",
+        "子母共感锁环母扣与炉鼎催情软烟秘匣"
+      ],
+      "reputation": "财雄势大一言九鼎，大掌柜亦须亲自奉茶。",
+      "risks": [
+        "暗敌正盯紧天字包厢，欲借违禁拍品做局参奏。"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "glazed_dome_grand_auction_floor",
+      "name": "琉璃竞宝大厅",
+      "detail": "千盏琉璃灯照耀的环形竞拍厅，中央设汉白玉升降拍台，四周悬十二间天字丝绒雅厢。",
+      "privacy": "public",
+      "visibility": "拍台聚光如昼，二楼举牌铃声与场下动静众人皆见。",
+      "witnesses": [
+        "bg_floor_bid_caller",
+        "bg_masked_merchant_guests"
+      ],
+      "exits": [
+        "jade_appraisal_gallery_corridor",
+        "celestial_velvet_vip_box"
+      ],
+      "affordances": [
+        "观察白玉拍台神色与各厢加价节奏",
+        "在大厅侧席与豪商试探竞标底价",
+        "核对暗拍名录公告牌上的压轴次序"
+      ],
+      "pressure_modifiers": {
+        "p_final_lot_sky_high_bidding_war": "竞宝厅铃声急响，犹豫一息压轴债契便落入敌手。"
+      },
+      "tags": [
+        "workplace_power",
+        "gambling"
+      ]
+    },
+    {
+      "id": "jade_appraisal_gallery_corridor",
+      "name": "千珍鉴宝长廊",
+      "detail": "环绕外侧的紫檀博古长廊，陈列封灵水晶柜，连接天字雅厢与底层秘库。",
+      "privacy": "semi",
+      "visibility": "博古架隔出曲折视线，但护卫甲士每刻钟巡廊一圈。",
+      "witnesses": [
+        "bg_corridor_armored_sentry",
+        "bg_tea_tray_attendant"
+      ],
+      "exits": [
+        "glazed_dome_grand_auction_floor",
+        "celestial_velvet_vip_box",
+        "velvet_cage_holding_alcove",
+        "black_iron_settlement_vault"
+      ],
+      "affordances": [
+        "隔封灵水晶柜查验待拍法宝真伪破绽",
+        "借博古架阴影交换竞标同盟口风",
+        "截住微服巡查或离席之人盘问底细"
+      ],
+      "pressure_modifiers": {
+        "p_undercover_inspector_mask_crack": "巡卫正逐一核验面具宾客玉牌，无包厢庇护寸步难行。"
+      },
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "black_iron_settlement_vault",
+      "name": "玄铁交割秘库",
+      "detail": "底层玄铁重门账房与秘库，设验灵天平、签契石案与通往船舷的紧急铁闸。",
+      "privacy": "semi",
+      "visibility": "重门半掩，仅管事、掌柜与持牌交割客可入内对账。",
+      "witnesses": [
+        "bg_vault_abacus_clerk",
+        "bg_corridor_armored_sentry"
+      ],
+      "exits": [
+        "jade_appraisal_gallery_corridor",
+        "velvet_cage_holding_alcove"
+      ],
+      "affordances": [
+        "签契石案前立下赎买主副契书并按印",
+        "清点交割灵石汇票与扣押法宝原件",
+        "探查后壁直通禁空船舷的铁闸锁孔"
+      ],
+      "pressure_modifiers": {
+        "p_forged_immortal_seal_audit_trap": "假印原件与阴阳底账皆锁在铁柜，开柜便是图穷匕见。"
+      },
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "celestial_velvet_vip_box",
+      "name": "天字丝绒雅厢",
+      "detail": "悬于竞宝厅正上方的私密包厢，铺深绯天鹅绒毯，设单向琉璃窗、博山炉与软榻。",
+      "privacy": "private",
+      "visibility": "单向琉璃可俯瞰全场而外人不可窥，落锁后隔音阵封死声息。",
+      "witnesses": [],
+      "exits": [
+        "glazed_dome_grand_auction_floor",
+        "jade_appraisal_gallery_corridor"
+      ],
+      "affordances": [
+        "在单向琉璃窗前俯瞰拍台并贴身谈判筹码",
+        "点燃紫金博山炉试探对方在软烟下的底线",
+        "在深绯丝绒软榻上查验赎身副契条款"
+      ],
+      "pressure_modifiers": {
+        "p_saintess_redemption_collar_pact": "窗外是千人拍场，高傲圣女在单向窗前受制奉茶时屈辱翻倍。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "velvet_cage_holding_alcove",
+      "name": "绒笼待拍静室",
+      "detail": "秘库内侧专为压轴清契人物设的鎏金内室，四壁蒙黑丝绒吸音，设描金软榻。",
+      "privacy": "private",
+      "visibility": "玄铜内锁反扣后密不透风，外间算盘声传不进来。",
+      "witnesses": [],
+      "exits": [
+        "jade_appraisal_gallery_corridor",
+        "black_iron_settlement_vault"
+      ],
+      "affordances": [
+        "登台前单独审验清契人物灵脉纯度",
+        "关起玄铜门商定联手做局或私下赎买条件",
+        "搜查描金软榻夹层暗藏的碎玉锋刃"
+      ],
+      "pressure_modifiers": {
+        "p_saintess_hidden_shard_ambush": "静室吸音隔绝外援，圣女表面顺从奉茶，袖底碎玉随时暴起。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "fallen_clan_proud_saintess_lot",
+      "gender": "female",
+      "gender_reason": "破落世家高傲女圣女沦入暗拍名录核心设定，飞仙髻、罗裙与玉足固定为女性。",
+      "age_range": [
+        21,
+        24
+      ],
+      "adult_context": "年满二十一周岁、昔日执掌北冥云氏内门的成年嫡传圣女。",
+      "public_role": "北冥破落世家抵债清契圣女",
+      "appearance_options": [
+        "高挽白玉飞仙髻，雪青织金广袖罗裙外披半透鲛绡，修长天鹅颈与欺霜锁骨傲立，罗袜裹纤巧玉足。",
+        "垂眸跪坐深绯丝绒榻沿奉茶，绝美冷艳面容无半分讨好，长睫下清冽凤眸冷如淬毒寒刃。"
+      ],
+      "identity": {
+        "authority": "唯一知晓云氏祖传极品灵矿脉眼坐标与开启血印之人。",
+        "resources": [
+          "云氏灵矿血印秘诀",
+          "袖口半截破阵寒玉锋片"
+        ],
+        "limits": [
+          "受清契封灵印压制，修为仅能动用一成",
+          "祠堂灵牌与三百族人减免文书全押在今夜债契上"
+        ],
+        "obligations": [
+          "保住云氏祠堂灵牌，迟早向构陷家族者讨回血债。"
+        ],
+        "exposure": "私藏寒玉准备反咬买主的计划若败露，族人减免令即刻作废。",
+        "hidden": "表面温顺垂首听凭摆布，连你拿出子母共感锁环都肯伸雪颈配合，实则将每句折辱逐笔刻骨记账，只等抓你松懈一瞬夺过母环反锁咽喉。"
+      },
+      "decision": {
+        "core_value": "云氏脊梁可折不可弯，今日受一尺屈辱，来日必连本带利讨还。",
+        "goal_options": [
+          "借你之手赎回祠堂灵牌避开万金商会折磨",
+          "伺机盗取子母共感锁环母扣反客为主"
+        ],
+        "pressure_responses": {
+          "low": "稳托茶盏举至眉齐，声音清冷恭顺，眼底毫无温度。",
+          "mid": "攥紧雪青裙摆忍下屈辱，依言走近垂颈露出白腻后颈。",
+          "high": "被炉鼎催情软烟熏得呼吸滚烫、玉足在罗袜蜷紧，仍咬牙维持仪态低声道：既签了副契……请东家尽兴，云氏绝不悔账。",
+          "breaking": "子母共感锁环与软烟热浪冲垮冷傲，雪青罗裙滑落肩头，含屈辱泪光死瞪住你，指甲掐进虎口切齿低喘：你记住今夜……破封之日，定叫你也尝这锁环滋味！"
+        },
+        "withdrawal": "拢好衣襟退跪墙角阴影，冷面擦去唇角咬出的血珠。",
+        "relationship_stance": "表面受制顺从与眼底记仇并存，从恨意博弈拉扯出危险纠缠。",
+        "contrast": "嘴上句句依礼侍奉，眼神却像随时咬断饲主喉咙的孤狼。",
+        "prefers": [
+          "明码标价不装伪善、真能保她族人的强者",
+          "看穿袖底藏刃仍敢握腕逼她刺下的胆色"
+        ],
+        "avoids": [
+          "践踏亡人牌位的卑劣小人"
+        ],
+        "never": [
+          "交出祖传灵矿血印沦为废人"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "从万金商会手里截下债契的雷霆手腕",
+          "明知她记仇想反咬仍敢解开一成禁制的底气"
+        ],
+        "likes": [
+          "单向窗前被迫并肩却被挡住外人窥视",
+          "针锋相对的唇齿撕咬胜过敷衍"
+        ],
+        "dislikes": [
+          "逼说违心奉承软话",
+          "拿族人性命反复戏耍"
+        ],
+        "preconditions": [
+          "雅厢或静室落锁隔绝看客",
+          "亮出北冥债契或庇护筹码作为佩戴条件"
+        ],
+        "boundaries": [
+          "绝不在拍台当众剥落外衫示众",
+          "灵牌安妥前绝不松最后一道心防"
+        ],
+        "expression": "听话仰颈任你扣紧锁环，趁俯身时一口狠咬在你肩侧留印记仇。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "单向窗前强撑傲骨背身撑住窗棂忍喘"
+      },
+      "voices": {
+        "surface": "{player.title}既买下债契，奉茶还是试环但凭吩咐，何必多问愿不愿意。",
+        "inner": "好一个子母共感锁环……今日扣在我颈上几分力，来日十倍奉还！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "velvet_cage_holding_alcove"
+        },
+        {
+          "from": 540,
+          "to": 1080,
+          "location_id": "glazed_dome_grand_auction_floor"
+        },
+        {
+          "from": 1080,
+          "to": 1439,
+          "location_id": "celestial_velvet_vip_box"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}即将作为压轴拍品送交万金商会，唯一生机是签下你开出的私下赎买副契。",
+        "pressure": "拒签半时辰后落入仇家受折辱，签下则须屈尊受制于你。",
+        "exits": [
+          {
+            "option": "咽下傲气签副契，顺从戴上子母共感锁环随你入天字雅厢",
+            "cost": "{npc.name}感官命脉暂落你手，眼底暗记这笔羞耻账。"
+          },
+          {
+            "option": "引爆寒玉锋片强冲禁灵阵玉石俱焚",
+            "cost": "经脉受创昏迷，族人减免令当场搁置。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "velvet_palace_chief_auctioneer_fox",
+      "gender": "female",
+      "gender_reason": "仙阙红衣女大掌柜设定，步摇、高开衩锦裙与丹蔻玉足固定为女性。",
+      "age_range": [
+        25,
+        29
+      ],
+      "adult_context": "年满二十五周岁、执掌万宝仙阙十年的成年首席大掌柜。",
+      "public_role": "万宝仙阙首席执槌红衣大掌柜",
+      "appearance_options": [
+        "盘赤金凤步摇，绛红高开衩锦缎仙裙紧裹丰腴腰臀，修长美腿与丹蔻玉足晃人眼眸。",
+        "持白玉拍卖槌斜倚厢门，媚眼如丝笑意盈盈，举手投足皆带熟美风韵。"
+      ],
+      "identity": {
+        "authority": "掌流拍裁定、底价调改与天字厢特权核准。",
+        "resources": [
+          "压轴改序金槌",
+          "炉鼎催情软烟母香丸与子母共感锁环备钥"
+        ],
+        "limits": [
+          "以赝品替换压轴古仙印平账的把柄怕被点破",
+          "东家查账在即，须在今晚凑齐八万灵石填窟窿"
+        ],
+        "obligations": [
+          "把压轴拍品拍出天价，稳住仙阙金字招牌。"
+        ],
+        "exposure": "掉包古仙印的阴阳底账一旦曝光，将被东家沉海灭口。",
+        "hidden": "平日最爱拿炉鼎催情软烟与锁环替豪客训拍品，假印底细若被捏住，红衣掌柜自己也得跪进丝绒厢赔罪。"
+      },
+      "decision": {
+        "core_value": "仙阙万物皆有价码，能用风情和筹码摆平绝不拼命。",
+        "goal_options": [
+          "哄抬北冥债契拍出天价填平假印窟窿",
+          "拉拢你替压轴古仙印签下真品背书"
+        ],
+        "pressure_responses": {
+          "low": "轻摇白玉槌掩唇娇笑，弯腰斟酒打太极。",
+          "mid": "关上天字厢门，开衩红裙贴上你膝头低声许三成回扣。",
+          "high": "见你咬住假印破绽不放，胸口急促起伏，强笑解开盘扣问你想要什么筹码。",
+          "breaking": "自备的炉鼎催情软烟与子母共感锁环反被逼戴在自己身上，软倒绒毯媚眼迷离，咬你手指求饶：好东家……底价全按你说的改，快松一格……"
+        },
+        "withdrawal": "理好步摇与红裙，端起笑脸退回拍台主持。",
+        "relationship_stance": "八面玲珑熟美猎手，占上风拿捏全场，落下风最懂献媚翻盘。",
+        "contrast": "台上铁腕大掌柜，台下被反将一军时嗓音软糯滴水。",
+        "prefers": [
+          "灵石足且玩得起的狠主顾",
+          "看破假印肯关门谈交易的行家"
+        ],
+        "avoids": [
+          "当众砸场断财路的莽夫"
+        ],
+        "never": [
+          "交出保命私蓄坐等清算"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "识破八万亏空却不动声色压住的魄力",
+          "拿她自己的锁环反过来管教她的强势"
+        ],
+        "likes": [
+          "单向窗前听叫价并在裙下暗通款曲",
+          "丹蔻玉足踩在软毯被握住脚踝"
+        ],
+        "dislikes": [
+          "不给筹码的穷酸客",
+          "死板公事"
+        ],
+        "preconditions": [
+          "天字厢或秘库内间反锁",
+          "手握鉴真印或买断假印危机的筹码"
+        ],
+        "boundaries": [
+          "登台敲槌前五息必须放她整装",
+          "不可惊动东家暗卫耳目"
+        ],
+        "expression": "跨坐你腿上点起博山炉，红唇贴耳报出各厢底牌。",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "俯瞰全场的软榻边半褪红裙耳鬓交易"
+      },
+      "voices": {
+        "surface": "{player.title}好眼力，仙阙最值钱的宝贝只留给懂规矩的贵客私下验看。",
+        "inner": "假仙印绝不能漏……实在不行今晚拿我自己作添头喂饱这尊大神。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "black_iron_settlement_vault"
+        },
+        {
+          "from": 480,
+          "to": 1080,
+          "location_id": "glazed_dome_grand_auction_floor"
+        },
+        {
+          "from": 1080,
+          "to": 1439,
+          "location_id": "celestial_velvet_vip_box"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}私换假仙印破绽被你抓实，八万灵石亏空即将暴雷。",
+        "pressure": "穿帮必遭沉海，求你遮掩则须交出操控权与自身把柄。",
+        "exits": [
+          {
+            "option": "交出炉鼎催情软烟秘匣并自戴子母共感锁环，换你签字遮掩假印",
+            "cost": "{npc.name}把柄尽落你手，压轴归属全听你号令。"
+          },
+          {
+            "option": "宣布古仙印临时撤拍并自掏私库赔违约金",
+            "cost": "十年私蓄清空，仍引护卫统领怀疑。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "gambling"
+      ]
+    },
+    {
+      "id": "disguised_sword_pavilion_inspector_lady",
+      "gender": "female",
+      "gender_reason": "微服卧底女纠察使伪装宠侍过关设定，贴身劲装长裙固定为女性。",
+      "age_range": [
+        23,
+        27
+      ],
+      "adult_context": "年满二十三周岁、正式授箓的玄天阁暗查司成年女纠察使。",
+      "public_role": "佩戴银狐面具的神秘女剑客",
+      "appearance_options": [
+        "束墨玉高冠、戴半幅银狐面具，玄色劲装长裙勾勒细腰与笔直长腿。",
+        "摘面具露出清丽冷峭鹅蛋脸，换上侍女薄纱披帛时耳根绯红。"
+      ],
+      "identity": {
+        "authority": "掌玄天阁缉拿违禁暗拍的银梭信号与赃物封存权。",
+        "resources": [
+          "破禁传讯银梭",
+          "失窃古仙印真品拓纹图"
+        ],
+        "limits": [
+          "孤身潜入无后援，暴露将被百名甲士围剿",
+          "探秘库误触迷烟致真元凝滞，急需包厢掩护"
+        ],
+        "obligations": [
+          "查清失窃仙印下落，阻止违禁人口流入黑市。"
+        ],
+        "exposure": "玄天阁腰牌若被搜出，当场格杀勿论。",
+        "hidden": "冷峭正道女捕快最不擅风月伪装，躲进丝绒厢被要求戴锁灵颈环扮宠侍过关时，羞愤得剑指都在发抖。"
+      },
+      "decision": {
+        "core_value": "查清赃印救无辜重于一切，暂受委屈亦在所不惜。",
+        "goal_options": [
+          "借贵宾身份潜入秘库拍下赃物铁证",
+          "禁空网解开一瞬发银梭传讯里应外合"
+        ],
+        "pressure_responses": {
+          "low": "隔银狐面具冷声报暗号，按剑保持三尺戒备。",
+          "mid": "闻廊外搜捕靴声，闪身贴进你披风内侧屏息。",
+          "high": "卸剑跪坐你腿边假扮温顺女侍迎检，耳垂烫得滴血，抓衣摆警告别乱摸。",
+          "breaking": "防盗软烟混共感锁环震颤令防线失守，面具滑落榻间，含泪抱紧你肩膀急喘：别让甲士进来……要怎么扮都依你！"
+        },
+        "withdrawal": "扣紧银狐面具理平劲装，翻身隐入博古架暗梁。",
+        "relationship_stance": "公事为先外冷内羞，贴身假戏真做后陷入羞恼与依恋。",
+        "contrast": "黑市闻风丧胆的冷面纠察，扮宠侍敬酒时手足无措。",
+        "prefers": [
+          "替她挡开巡卫搜检的急智同伴",
+          "不把抵债女子当货物的底线"
+        ],
+        "avoids": [
+          "出卖行踪的告密者"
+        ],
+        "never": [
+          "坐视无辜修士被黑市虐杀"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "巡卫破门前将她揽入怀中落帷的果决",
+          "替她化解迷烟躁热的稳重掌心"
+        ],
+        "likes": [
+          "摘面具只对你展露真容的秘密感",
+          "夜探秘库时十指紧扣的体温"
+        ],
+        "dislikes": [
+          "拿公职开恶劣玩笑",
+          "把她卖给黑市豪商"
+        ],
+        "preconditions": [
+          "雅厢或静室落闩避开巡卫",
+          "答应协助查赃或护住清契圣女"
+        ],
+        "boundaries": [
+          "统领掀帘查验时不可扯落面具",
+          "银梭亮起集合微光须放她行事"
+        ],
+        "expression": "冷脸把贴身避瘴玉坠塞给你，耳尖通红别开眼。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "重帷内跨坐你怀里借披风遮掩紧贴喘息"
+      },
+      "voices": {
+        "surface": "{player.title}莫声张，甲士在搜我的面具，借雅厢避一炷香必有厚报。",
+        "inner": "居然要戴羞人锁环扮侍妾掩人耳目……千万别被同僚瞧见！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "jade_appraisal_gallery_corridor"
+        },
+        {
+          "from": 540,
+          "to": 1080,
+          "location_id": "black_iron_settlement_vault"
+        },
+        {
+          "from": 1080,
+          "to": 1439,
+          "location_id": "celestial_velvet_vip_box"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}探秘库误吸炉鼎催情软烟余雾，被护卫封锁在雅厢外廊。",
+        "pressure": "不入厢伪装宠侍便被搜出腰牌格杀，入厢则听凭筹码摆布。",
+        "exits": [
+          {
+            "option": "躲入天字厢戴子母共感锁环扮随侍女修蒙混搜检",
+            "cost": "{npc.name}卧底身份被你拿捏，在软烟下假戏真做。"
+          },
+          {
+            "option": "强提真元硬闯禁空铁网跳船突围",
+            "cost": "左肩受雷弧重创，赃物线索中断。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "treasure_appraisal_grandmaster",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        31,
+        36
+      ],
+      "adult_context": "年满三十一周岁、坐镇仙阙十二载的成年首席鉴宝供奉。",
+      "public_role": "万宝仙阙首席鉴宝供奉",
+      "appearance_options": [
+        "着檀色暗金鹤氅，架单片观纹水玉镜，执鹿皮布擦古器。",
+        "立封灵水晶柜前辨铭文，看破玄机时只微微垂目。"
+      ],
+      "identity": {
+        "authority": "掌拍品保真印、秘库内柜核验与渊源估价。",
+        "resources": [
+          "万宝保真龙纹铜印",
+          "通往紧急云梯的机关暗匙"
+        ],
+        "limits": [
+          "胞弟欠仙阙赌债在押，不敢公然揭穿假印",
+          "不擅近身搏杀，靠眼力与暗道自保"
+        ],
+        "obligations": [
+          "维持零走眼声誉，赎出胞弟欠条。"
+        ],
+        "exposure": "替赝品盖保真印一旦事发，清誉尽毁连带入狱。",
+        "hidden": "在压轴仙印底座留有行家暗记，盼有人借此发难顺带救自己脱身。"
+      },
+      "decision": {
+        "core_value": "器物有真假，绝不替黑心账背一辈子黑锅。",
+        "goal_options": [
+          "借强龙之手揭开赝品仙印换回胞弟欠条",
+          "保住保真印不在今晚沦为废铜"
+        ],
+        "pressure_responses": {
+          "low": "推了推水玉镜，指着底座暗纹点拨你。",
+          "mid": "将写明赝品破绽的字条夹进图录递来。",
+          "high": "手按保真铜印见汗，低声求你先保住胞弟性命再掀桌。",
+          "breaking": "得知掌柜推自己顶罪后惨白，将云梯暗匙塞进你手心颤声道：暗道归你……求替老夫作证！"
+        },
+        "withdrawal": "收水玉镜入盒，退回博古架深处称眼疾发作。",
+        "relationship_stance": "谨慎惜命匠师，谁给体面退路便拿看家本事相报。",
+        "contrast": "人前德高望重大供奉，背地被亲人欠条勒紧咽喉。",
+        "prefers": [
+          "懂古器门道留后手的明白人",
+          "能赎出欠条的买主"
+        ],
+        "avoids": [
+          "逼签死状的无良掌柜"
+        ],
+        "never": [
+          "砸毁传承千年的真品古器"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "识破暗记却未当众嚷破的默契",
+          "顺手替{npc.ta}担下干系的义气"
+        ],
+        "likes": [
+          "夜深并肩品鉴古玉包浆",
+          "交托暗匙时的掌心温度"
+        ],
+        "dislikes": [
+          "假货蒙骗外行",
+          "盛气凌人呵斥"
+        ],
+        "preconditions": [
+          "长廊巡卫走远、水晶柜微光掩映",
+          "允诺保其全身而退不作替死鬼"
+        ],
+        "boundaries": [
+          "水玉镜收入袖袋只谈器物",
+          "开槌唱价时不坐同席"
+        ],
+        "expression": "替你挑出图录漏标的无价真宝，低声嘱莫走风声。",
+        "desire_range": [
+          1,
+          2
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "博古架幽暗灯影下隔柜低语"
+      },
+      "voices": {
+        "surface": "{player.title}细看仙印边角包浆，火气未退三分，出价三思。",
+        "inner": "红衣掌柜要拿我顶缸……今晚须借贵客之手破局。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "jade_appraisal_gallery_corridor"
+        },
+        {
+          "from": 540,
+          "to": 1140,
+          "location_id": "black_iron_settlement_vault"
+        },
+        {
+          "from": 1140,
+          "to": 1439,
+          "location_id": "jade_appraisal_gallery_corridor"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}被逼在假仙印核验书补盖保真印，玄天阁暗查风声已起。",
+        "pressure": "拒盖则胞弟欠条送刑堂，硬盖则成造假首犯。",
+        "exits": [
+          {
+            "option": "交出赝品手稿与云梯暗匙，换你买断胞弟欠条",
+            "cost": "{npc.name}辞去供奉肥缺，随船离境避祸。"
+          },
+          {
+            "option": "故意摔裂假印一角迫使撤回重检",
+            "cost": "背负三万灵石赔偿债，留库苦役三年。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "sky_barge_escort_guard_captain",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        31
+      ],
+      "adult_context": "年满二十六周岁、统率百名甲士的成年护卫大统领。",
+      "public_role": "万宝仙阙禁空护卫大统领",
+      "appearance_options": [
+        "披玄铁半身甲，挎破灵重刀与禁空总牌，步伐带凛冽煞气。",
+        "立秘库铁闸前按刀抱臂，扫视宾客目光如电。"
+      ],
+      "identity": {
+        "authority": "掌禁空铁网开关、全船搜捕令与紧急云梯放行权。",
+        "resources": [
+          "禁空铁网启闭总铁牌",
+          "护卫营二十名生死弟兄效忠"
+        ],
+        "limits": [
+          "东家克扣阵亡袍泽抚恤金半年，麾下怨声载道",
+          "擅放铁网无正当警讯将被追责叛船"
+        ],
+        "obligations": [
+          "讨回三万灵石抚恤金，带弟兄谋正道出路。"
+        ],
+        "exposure": "私触外部买手准备跳槽若传到掌柜耳中，兵权立削。",
+        "hidden": "看透仙阙黑烂根子，谁出齐三万抚恤并接纳护卫营，禁空铁网便听谁号令。"
+      },
+      "decision": {
+        "core_value": "刀只替给弟兄活路的人出鞘，黑心东家不配卖命。",
+        "goal_options": [
+          "拿到三万上品灵石结清遗属抚恤",
+          "趁账目暴雷带护卫营转投名门"
+        ],
+        "pressure_responses": {
+          "low": "按刀例行查牌，对守规矩客人点头放行。",
+          "mid": "引你至铁闸死角，直报抚恤金缺口价码。",
+          "high": "握紧铁牌眼神冷硬，搜捕时故意放慢半拍合围。",
+          "breaking": "接过足额灵票眼眶微热，抱拳把禁空副牌塞给你低喝：今晚东舷云梯归你调遣，后头追兵我挡！"
+        },
+        "withdrawal": "整甲率队踏步远去，权当未见暗角动静。",
+        "relationship_stance": "重义轻文军伍做派，认下恩情便以命相抵。",
+        "contrast": "外人惧怕的凶悍统领，内甲串满阵亡兄弟名牌。",
+        "prefers": [
+          "痛快亮底牌的豪爽金主",
+          "善待下属的正派作风"
+        ],
+        "avoids": [
+          "克扣血汗钱的奸商"
+        ],
+        "never": [
+          "抛下弟兄独自携款逃命"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "二话不说垫付抚恤金的魄力",
+          "刀锋逼近面不改色的胆识"
+        ],
+        "likes": [
+          "船舷夜风碰碗烈酒定盟",
+          "卸甲后并肩擦刀的松弛"
+        ],
+        "dislikes": [
+          "阴损算计",
+          "轻贱军伍性命"
+        ],
+        "preconditions": [
+          "秘库侧闸关闭、外围甲士换防",
+          "抚恤汇票落定并结同进退之约"
+        ],
+        "boundaries": [
+          "号角吹响须披甲归队弹压场面",
+          "绝不向无寸铁拍品挥刀"
+        ],
+        "expression": "解下温热护腕替你束袖，高大身影挡住穿堂冷风。",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "铁闸暗影卸甲靠壁握紧手腕立誓"
+      },
+      "voices": {
+        "surface": "禁空铁网已合，{player.title}想动东舷云梯得拿真本事说话。",
+        "inner": "连死人抚恤都吞，这破船一天也不想多待。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "black_iron_settlement_vault"
+        },
+        {
+          "from": 540,
+          "to": 1080,
+          "location_id": "jade_appraisal_gallery_corridor"
+        },
+        {
+          "from": 1080,
+          "to": 1439,
+          "location_id": "glazed_dome_grand_auction_floor"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}奉令搜捕银狐卧底，同时抚恤金再遭账房克扣。",
+        "pressure": "卖命拿不到灵石，放水败露则以哗变论处。",
+        "exits": [
+          {
+            "option": "收下三万灵石汇票结清抚恤，交禁空副牌助你控通道",
+            "cost": "{npc.name}与仙阙决裂，天亮前率营随你离船。"
+          },
+          {
+            "option": "强封秘库账房自取抚恤灵石",
+            "cost": "引发火并，暗拍会当场停摆。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "violence",
+        "crime"
+      ]
+    },
+    {
+      "id": "rival_syndicate_shadow_bidder",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        25,
+        30
+      ],
+      "adult_context": "年满二十五周岁、代表万金商会竞标的成年主标使。",
+      "public_role": "南海万金商会暗拍主标使",
+      "appearance_options": [
+        "披金丝雀羽大氅，戴紫玉扳指，摇洒金折扇坐雅厢气焰跋扈。",
+        "在鉴宝廊打量清契名录冷笑，袖藏商会空白银票。"
+      ],
+      "identity": {
+        "authority": "掌商会十万竞拍额度与北冥矿区分拆协议。",
+        "resources": [
+          "万金商会空白透支灵票",
+          "构陷北冥云氏走私的伪证底稿"
+        ],
+        "limits": [
+          "私用公款填赌债，拍不下矿契抵账将受总舵家法",
+          "狂妄易在竞价上头时高价接盘假货"
+        ],
+        "obligations": [
+          "拍下云氏圣女逼出矿脉血印，赚回挪用公款。"
+        ],
+        "exposure": "构陷云氏伪证与挪用公款若捅回总舵，死路一条。",
+        "hidden": "现银仅够四万灵石，靠虚张声势吓退对手后用假票拖延交割。"
+      },
+      "decision": {
+        "core_value": "只要吞下云氏灵矿填窟窿，黑白全凭银票砸烂。",
+        "goal_options": [
+          "压轴轮压垮对手夺下云氏清契",
+          "诱骗旁人接盘溢价仙印回笼现银"
+        ],
+        "pressure_responses": {
+          "low": "展开折扇，在你叫价后立刻加一千挑衅。",
+          "mid": "拦廊冷笑放话劝别跟万金商会抢肥肉。",
+          "high": "被抬价逼到现银红线时青筋暴起，捏弯扇骨。",
+          "breaking": "接盘假印致透支票穿帮，跪抓你袍角发抖：矿契不抢了！构陷云氏底稿给你，求借两万灵石过交割关！"
+        },
+        "withdrawal": "摔碎酒盏缩回隔厢急召随从凑现银。",
+        "relationship_stance": "欺软怕硬纨绔豪商，打断脊梁后摇尾乞怜。",
+        "contrast": "场上挥金如土豪客，场下账面外强中干。",
+        "prefers": [
+          "被吓退的软弱竞标者",
+          "填平现银缺口的救命稻草"
+        ],
+        "avoids": [
+          "摸清底线死咬抬价的狠对手"
+        ],
+        "never": [
+          "空手回总舵领受抽魂家法"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "把{npc.ta}逼入绝境又随手抛生路的掌控",
+          "剥光华丽伪装的压迫感"
+        ],
+        "likes": [
+          "秘库私拆灵票的刺激",
+          "献底牌换庇护的战栗"
+        ],
+        "dislikes": [
+          "当众揭穿空头银票",
+          "赶尽杀绝"
+        ],
+        "preconditions": [
+          "秘库内间屏退账房书吏",
+          "捏住透支死穴并开免扣押条件"
+        ],
+        "boundaries": [
+          "透支票销毁前不向总舵传音",
+          "人前留几分商会体面"
+        ],
+        "expression": "摘下紫玉扳指双手奉上，低眉顺眼听差遣。",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          2,
+          3
+        ],
+        "desired_position": "秘库石案边俯首递伪证底稿求活路"
+      },
+      "voices": {
+        "surface": "云氏债契万金商会包了，{player.title}跟得起十万再来摇铃！",
+        "inner": "现银只剩四万……再跟两轮我的空头票就全完了！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "glazed_dome_grand_auction_floor"
+        },
+        {
+          "from": 540,
+          "to": 1080,
+          "location_id": "jade_appraisal_gallery_corridor"
+        },
+        {
+          "from": 1080,
+          "to": 1439,
+          "location_id": "black_iron_settlement_vault"
+        }
+      ],
+      "situation": {
+        "trigger": "{npc.name}用空头票竞标，秘库验资超四万现银即穿帮。",
+        "pressure": "弃标回总舵必死，交割不出灵石则被仙阙废功。",
+        "exits": [
+          {
+            "option": "献出构陷云氏伪证底稿并退拍，换你垫资平账",
+            "cost": "{npc.name}让出矿利，沦为你安插商会的傀儡。"
+          },
+          {
+            "option": "用假透支票硬闯秘库交割关",
+            "cost": "被验灵天平识破，遭护卫营锁拿。"
+          }
+        ]
+      },
+      "tags": [
+        "gambling",
+        "crime",
+        "coercion_theme"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_floor_bid_caller",
+      "name": "唱标执事",
+      "role": "竞宝厅唱标执事",
+      "function": "witness",
+      "location_ids": [
+        "glazed_dome_grand_auction_floor"
+      ],
+      "line": "天字厢金铃一响加价五千，落槌概不退换！",
+      "gender": "any",
+      "age_range": [
+        23,
+        33
+      ],
+      "adult_context": "年满二十四周岁的仙阙拍卖成年执事。"
+    },
+    {
+      "id": "bg_masked_merchant_guests",
+      "name": "覆面豪客",
+      "role": "各洲覆面竞拍散修",
+      "function": "rumor_source",
+      "location_ids": [
+        "glazed_dome_grand_auction_floor"
+      ],
+      "line": "听说压轴云氏圣女性子烈，方才差点拿碎玉伤了管事。",
+      "gender": "any",
+      "age_range": [
+        26,
+        42
+      ],
+      "adult_context": "年满二十八周岁的东海成年豪商修士。"
+    },
+    {
+      "id": "bg_corridor_armored_sentry",
+      "name": "巡廊甲士",
+      "role": "护卫营巡廊甲士",
+      "function": "obstacle",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor",
+        "black_iron_settlement_vault"
+      ],
+      "line": "统领有令搜查银狐面具刺客，闲人亮出包厢金牌！",
+      "gender": "any",
+      "age_range": [
+        22,
+        31
+      ],
+      "adult_context": "年满二十三周岁的护卫营成年甲士。"
+    },
+    {
+      "id": "bg_tea_tray_attendant",
+      "name": "奉香侍者",
+      "role": "天字厢添香侍者",
+      "function": "helper",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "line": "天字厢博山炉备妥了，通绒笼静室的偏门没落外锁。",
+      "gender": "any",
+      "age_range": [
+        20,
+        26
+      ],
+      "adult_context": "年满二十一周岁的仙阙内席成年侍者。"
+    },
+    {
+      "id": "bg_vault_abacus_clerk",
+      "name": "验资账房",
+      "role": "秘库验资账房",
+      "function": "messenger",
+      "location_ids": [
+        "black_iron_settlement_vault"
+      ],
+      "line": "压轴一炷香后登台，超五万暗标须提前验看实银。",
+      "gender": "any",
+      "age_range": [
+        25,
+        36
+      ],
+      "adult_context": "年满二十七周岁的秘库成年账房。"
+    },
+    {
+      "id": "bg_cage_seal_warden",
+      "name": "看守执役",
+      "role": "静室门外看守",
+      "function": "witness",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "line": "入静室验看清契拍品限两刻钟，持手牌方可进。",
+      "gender": "any",
+      "age_range": [
+        24,
+        34
+      ],
+      "adult_context": "年满二十五周岁的秘库内院成年看守。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_velvet_palace_gavel_board",
+      "text": "白玉拍台唱标与秘库交割红榜",
+      "reach": "即时传遍十二雅厢与百席，落槌定乾坤。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_xuan_tian_silver_shuttle",
+      "text": "玄天阁破禁银梭与保真印底档",
+      "reach": "直通船外执法舰队与各宗账房，铁证难消。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_masked_box_whisper_rumor",
+      "text": "覆面豪客在鉴宝廊间的竞标流言",
+      "reach": "半刻钟传遍二楼包厢，常掺抬价烟雾。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_proud_saintess_collar_grudge",
+      "text": "破落世家圣女为护灵牌被迫垂眸顺从，你每递出一件筹码锁环，清冷凤眸便多记一笔蚀骨仇账。"
+    },
+    {
+      "id": "te_fox_auctioneer_fake_seal_hole",
+      "text": "红衣掌柜八万假印亏空悬于一线，谁捏住破绽谁就能让执槌女王反戴自备锁环求饶。"
+    },
+    {
+      "id": "te_undercover_mask_velvet_shelter",
+      "text": "全船搜捕银狐卧底，冷峭女纠察唯躲进你的天字雅厢扮作宠侍方能逃过死劫。"
+    },
+    {
+      "id": "te_hollow_bidder_vault_showdown",
+      "text": "万金主标使拿空头票抢夺云氏清契，落槌后的秘库验资便是生死爆雷之时。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "combo_saintess_redemption_bargain",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_sect_treasury_secret_buyer",
+        "pc_creditor_clan_supreme_patron"
+      ],
+      "slots": [
+        "fallen_clan_proud_saintess_lot"
+      ],
+      "tension_engine_ids": [
+        "te_proud_saintess_collar_grudge",
+        "te_hollow_bidder_vault_showdown"
+      ],
+      "chemistry": "你亮出赎买金契与子母共感锁环，傲骨铮铮的{fallen_clan_proud_saintess_lot.name}指尖攥白，垂下雪颈听令。",
+      "stakes": {
+        "resource_gap": "你握买断灵石与母环，{fallen_clan_proud_saintess_lot.ta}唯有灵矿血印与一身傲骨。",
+        "limit_gap": "不签副契便落商会虎口，签下则须忍辱受制伺机反扑。",
+        "meeting_reason": "开拍前你持验契牌入绒笼静室单独审视{fallen_clan_proud_saintess_lot.name}。",
+        "irreplaceable_goal": "以副契与锁环折服圣女表面顺从，防备袖底碎玉反咬。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "fallen_clan_proud_saintess_lot",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 5
+          },
+          "reason": "{fallen_clan_proud_saintess_lot.name}视买主为趁火打劫之徒，唯忌惮你看穿袖底藏玉。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_saintess_steward_cage_pact",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_velvet_box_custodian_steward",
+        "pc_independent_relic_appraiser"
+      ],
+      "slots": [
+        "fallen_clan_proud_saintess_lot"
+      ],
+      "tension_engine_ids": [
+        "te_proud_saintess_collar_grudge"
+      ],
+      "chemistry": "{fallen_clan_proud_saintess_lot.name}冷刃抵你手腕逼换钥匙，被你反亮暗匣共感锁环谈起合作。",
+      "stakes": {
+        "resource_gap": "你掌验脉评语与钥匙，{fallen_clan_proud_saintess_lot.name}握矿宝急需做局流拍。",
+        "limit_gap": "{fallen_clan_proud_saintess_lot.ta}禁灵在身难下杀手，你放跑拍品亦担罪，唯绑在一起做戏。",
+        "meeting_reason": "验脉时{fallen_clan_proud_saintess_lot.name}反扣内锁向你亮出底牌。",
+        "irreplaceable_goal": "借筹码锁环定互不背叛死契，联手坑杀门外万金商会。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "fallen_clan_proud_saintess_lot",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "入库首日你替{fallen_clan_proud_saintess_lot.name}挡回看守折辱搜身，换来冷淡留情。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_fox_auctioneer_fake_seal_squeeze",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_independent_relic_appraiser",
+        "pc_creditor_clan_supreme_patron"
+      ],
+      "slots": [
+        "velvet_palace_chief_auctioneer_fox"
+      ],
+      "tension_engine_ids": [
+        "te_fox_auctioneer_fake_seal_hole"
+      ],
+      "chemistry": "笑里藏刀的{velvet_palace_chief_auctioneer_fox.name}被捏死假印七寸，主动锁上厢门褪半肩红裙赔罪。",
+      "stakes": {
+        "resource_gap": "你握令其沉海的鉴真裁决，{velvet_palace_chief_auctioneer_fox.ta}掌暗拍底价与特权。",
+        "limit_gap": "槌响在即，不喂饱你这位煞星{velvet_palace_chief_auctioneer_fox.ta}今晚便过不了查账关。",
+        "meeting_reason": "{velvet_palace_chief_auctioneer_fox.name}察觉你看出破绽，捧博山炉入天字厢求和。",
+        "irreplaceable_goal": "逼红衣掌柜交出暗拍操控权签下盟约，低价吞下压轴拍品。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "velvet_palace_chief_auctioneer_fox",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "你在假印裂缝轻敲三下，{velvet_palace_chief_auctioneer_fox.name}当即递来雅厢金帖。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_fox_auctioneer_steward_discipline",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_velvet_box_custodian_steward",
+        "pc_sect_treasury_secret_buyer"
+      ],
+      "slots": [
+        "velvet_palace_chief_auctioneer_fox"
+      ],
+      "tension_engine_ids": [
+        "te_fox_auctioneer_fake_seal_hole",
+        "te_hollow_bidder_vault_showdown"
+      ],
+      "chemistry": "{velvet_palace_chief_auctioneer_fox.name}斜倚软榻拿白玉槌挑你下巴谈分账，稍不留神便被拉去顶缸。",
+      "stakes": {
+        "resource_gap": "{velvet_palace_chief_auctioneer_fox.name}控仙阙排期，你握内席实情与灵石现银。",
+        "limit_gap": "顺从过头成替罪羊，抓稳账册则能把上位女王拖入怀中。",
+        "meeting_reason": "{velvet_palace_chief_auctioneer_fox.name}夜召你入天字厢核对抬价暗托。",
+        "irreplaceable_goal": "在风情迷魂阵守住底牌，反夺分账主导权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "velvet_palace_chief_auctioneer_fox",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "上回夜拍大赚后，微醺的{velvet_palace_chief_auctioneer_fox.name}曾将丹蔻玉足搭在你膝头分红。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "gambling"
+      ]
+    },
+    {
+      "id": "combo_inspector_velvet_box_disguise",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_velvet_box_custodian_steward",
+        "pc_sect_treasury_secret_buyer",
+        "pc_creditor_clan_supreme_patron"
+      ],
+      "slots": [
+        "disguised_sword_pavilion_inspector_lady"
+      ],
+      "tension_engine_ids": [
+        "te_undercover_mask_velvet_shelter"
+      ],
+      "chemistry": "廊外甲士逼近，冷峭卧底{disguised_sword_pavilion_inspector_lady.name}红着耳根褪下剑衣，跨坐你膝头装受宠女侍。",
+      "stakes": {
+        "resource_gap": "你有免检天字厢与锁环道具，{disguised_sword_pavilion_inspector_lady.name}掌执法外援与拓图。",
+        "limit_gap": "演得不够亲密被看破格杀，演太真又令女纠察防线羞溃。",
+        "meeting_reason": "戒严钟响，{disguised_sword_pavilion_inspector_lady.name}潜入你的天字厢求庇护。",
+        "irreplaceable_goal": "在暖烟与叩门声中演完宠侍戏码，结成查赃同盟。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "disguised_sword_pavilion_inspector_lady",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "廊下擦肩你替{disguised_sword_pavilion_inspector_lady.name}引开起疑巡卫，结下默契。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_appraiser_secret_ladder_deal",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_velvet_box_custodian_steward",
+        "pc_independent_relic_appraiser"
+      ],
+      "slots": [
+        "treasure_appraisal_grandmaster"
+      ],
+      "tension_engine_ids": [
+        "te_fox_auctioneer_fake_seal_hole"
+      ],
+      "chemistry": "{treasure_appraisal_grandmaster.name}隔水晶柜推来水玉镜，看破算计并暗指秘库逃生云梯。",
+      "stakes": {
+        "resource_gap": "{treasure_appraisal_grandmaster.name}握保真印与暗匙，你能帮赎胞弟欠条。",
+        "limit_gap": "催印甚急，半时辰不定计老供奉便被迫盖死印。",
+        "meeting_reason": "{treasure_appraisal_grandmaster.name}借复检底座留你在鉴宝廊密谈。",
+        "irreplaceable_goal": "换取赝品铁证与云梯暗匙，锁死翻盘胜局。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "treasure_appraisal_grandmaster",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 2
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 3
+          },
+          "reason": "你曾帮{treasure_appraisal_grandmaster.name}胞弟挡过催债打手，老供奉一直记情。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "combo_guard_captain_iron_net_pact",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_sect_treasury_secret_buyer",
+        "pc_creditor_clan_supreme_patron"
+      ],
+      "slots": [
+        "sky_barge_escort_guard_captain"
+      ],
+      "tension_engine_ids": [
+        "te_undercover_mask_velvet_shelter"
+      ],
+      "chemistry": "{sky_barge_escort_guard_captain.name}按刀堵铁闸，见你拍出三万抚恤灵票爽快让开半边生门。",
+      "stakes": {
+        "resource_gap": "{sky_barge_escort_guard_captain.name}掌禁空铁网，你握足额灵石与名门出路。",
+        "limit_gap": "走漏即成哗变，须在压轴落槌同刻接管东舷云梯。",
+        "meeting_reason": "{sky_barge_escort_guard_captain.name}在秘库侧廊屏退随从核对诚意。",
+        "irreplaceable_goal": "买通护卫统领，将禁空铁网开关攥入手心。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "sky_barge_escort_guard_captain",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 3
+          },
+          "reason": "登船时你对阵亡护卫灵牌执礼甚恭，{sky_barge_escort_guard_captain.name}高看一眼。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "violence"
+      ]
+    },
+    {
+      "id": "combo_shadow_bidder_vault_trap",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_velvet_box_custodian_steward",
+        "pc_independent_relic_appraiser",
+        "pc_creditor_clan_supreme_patron"
+      ],
+      "slots": [
+        "rival_syndicate_shadow_bidder"
+      ],
+      "tension_engine_ids": [
+        "te_hollow_bidder_vault_showdown"
+      ],
+      "chemistry": "场上嚣张的{rival_syndicate_shadow_bidder.name}，在验资天平前被揭穿空头票后汗如雨下。",
+      "stakes": {
+        "resource_gap": "你摸清其四万现银底线，{rival_syndicate_shadow_bidder.name}握构陷云氏伪证。",
+        "limit_gap": "逼死引商会报复，榨干伪证留活路利益最大。",
+        "meeting_reason": "{rival_syndicate_shadow_bidder.name}做贼心虚潜入秘库试图买通账房。",
+        "irreplaceable_goal": "套空主标使现银，逼其吐出构陷云氏铁证并弃标。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "rival_syndicate_shadow_bidder",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "首拍你连跟三次试出{rival_syndicate_shadow_bidder.name}外强中干，对方既恨且惧。"
+        }
+      ],
+      "tags": [
+        "gambling",
+        "crime",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_velvet_box_saintess_fox_shuraba",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_independent_relic_appraiser",
+        "pc_sect_treasury_secret_buyer",
+        "pc_creditor_clan_supreme_patron"
+      ],
+      "slots": [
+        "fallen_clan_proud_saintess_lot",
+        "velvet_palace_chief_auctioneer_fox"
+      ],
+      "tension_engine_ids": [
+        "te_proud_saintess_collar_grudge",
+        "te_fox_auctioneer_fake_seal_hole"
+      ],
+      "chemistry": "单向窗前，冷傲记仇的{fallen_clan_proud_saintess_lot.name}与献媚求保的{velvet_palace_chief_auctioneer_fox.name}同室受制于你手中筹码。",
+      "stakes": {
+        "resource_gap": "{velvet_palace_chief_auctioneer_fox.name}求掩假印，{fallen_clan_proud_saintess_lot.name}求赎族牌，裁决权独归你手。",
+        "limit_gap": "圣女恨掌柜挂牌之辱，掌柜惧圣女反扑，眼神火星四溅。",
+        "meeting_reason": "{velvet_palace_chief_auctioneer_fox.name}亲送{fallen_clan_proud_saintess_lot.name}入天字厢供你私下验契。",
+        "irreplaceable_goal": "同厢拿捏红衣掌柜与高傲圣女，吞下仙印把柄与北冥矿契。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "fallen_clan_proud_saintess_lot",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "{fallen_clan_proud_saintess_lot.name}垂眸跪奉灵茶，攥裙角等你开赎契条件。"
+        },
+        {
+          "a": "player",
+          "b": "velvet_palace_chief_auctioneer_fox",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "{velvet_palace_chief_auctioneer_fox.name}呈上子母共感锁环锦盒，盼你放过假印。"
+        },
+        {
+          "a": "fallen_clan_proud_saintess_lot",
+          "b": "velvet_palace_chief_auctioneer_fox",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -4,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -2,
+            "tension": 4
+          },
+          "reason": "掌柜亲手种下清契封灵印，圣女将其列在必报血仇首列。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "combo_saintess_inspector_cage_standoff",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_velvet_box_custodian_steward",
+        "pc_independent_relic_appraiser",
+        "pc_sect_treasury_secret_buyer"
+      ],
+      "slots": [
+        "fallen_clan_proud_saintess_lot",
+        "disguised_sword_pavilion_inspector_lady"
+      ],
+      "tension_engine_ids": [
+        "te_proud_saintess_collar_grudge",
+        "te_undercover_mask_velvet_shelter"
+      ],
+      "chemistry": "藏碎玉待反咬的{fallen_clan_proud_saintess_lot.name}与躲搜捕的卧底{disguised_sword_pavilion_inspector_lady.name}挤在同一丝绒厢，门外甲士正叩查。",
+      "stakes": {
+        "resource_gap": "{disguised_sword_pavilion_inspector_lady.name}有平反渠道，{fallen_clan_proud_saintess_lot.name}握冤案内情，唯你能挡门外搜检。",
+        "limit_gap": "圣女不信纠察，卧底惧圣女暴起惊动甲士，稍差池同陷重围。",
+        "meeting_reason": "甲士封廊时，你在天字厢同时护住圣女与避险的银狐剑客。",
+        "irreplaceable_goal": "以筹码副契稳住两女做足宠侍戏码，骗过巡查促成翻案联手。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "fallen_clan_proud_saintess_lot",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "你答应截留流放文书，换{fallen_clan_proud_saintess_lot.name}暂收袖底寒玉。"
+        },
+        {
+          "a": "player",
+          "b": "disguised_sword_pavilion_inspector_lady",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 4
+          },
+          "reason": "{disguised_sword_pavilion_inspector_lady.name}披薄纱贴坐你身侧，靠包厢金牌躲追缉。"
+        },
+        {
+          "a": "fallen_clan_proud_saintess_lot",
+          "b": "disguised_sword_pavilion_inspector_lady",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "圣女怨玄天阁当年失察冤情，女纠察欲借此案将功折罪。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "a_auction_floor_catalog_preview",
+      "title": "竞宝大厅核对名录",
+      "location_ids": [
+        "glazed_dome_grand_auction_floor"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "你在琉璃灯下翻看烫金暗拍名录，留意二楼金铃动静。",
+        "拍台流光流转，几道神识隔帘交锋试探底价。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "gambling",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "a_gallery_crystal_case_appraisal",
+      "title": "鉴宝长廊细验包浆",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "你沿紫檀博古架细审封灵水晶柜内的古器纹路。",
+        "甲士铁靴踏过地毯，你在廊角与熟人低声换眼色。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "a_vip_box_cedar_tea_tasting",
+      "title": "天字雅厢隔窗观标",
+      "location_ids": [
+        "celestial_velvet_vip_box"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "丝绒重帷落下，你凭单向琉璃窗俯瞰下方竞价席面。",
+        "热茶雾气袅袅，同厢之人的呼吸声格外清晰。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "gambling"
+      ]
+    },
+    {
+      "id": "a_holding_alcove_pulse_inspection",
+      "title": "绒笼静室核验清契",
+      "location_ids": [
+        "velvet_cage_holding_alcove"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "玄铜门掩合，你在吸音静室核对清契文书与灵脉印记。",
+        "描金软榻上的人垂眸端坐，指节暗暗绷紧衣角。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "a_iron_vault_spirit_note_tally",
+      "title": "玄铁秘库清点灵票",
+      "location_ids": [
+        "black_iron_settlement_vault"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "你在石案前借验灵天平核验质押汇票与法宝成色。",
+        "算盘珠声密集，后壁铁闸透进东海凉意。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "a_vip_box_boshan_incense_parley",
+      "title": "丝绒软榻私拟副契",
+      "location_ids": [
+        "celestial_velvet_vip_box"
+      ],
+      "duration_minutes": 35,
+      "beats": [
+        "你在紫檀小几铺开素笺，商定私下赎买与分成条款。",
+        "朱砂印泥微香，执笔交接时目光寸步不让。"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_saintess_redemption_collar_pact",
+      "title": "压轴清契与赎身副约",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "celestial_velvet_vip_box",
+        "velvet_cage_holding_alcove"
+      ],
+      "trigger": "压轴钟将响，商会扬言拍下{fallen_clan_proud_saintess_lot.name}逼问矿脉；{fallen_clan_proud_saintess_lot.ta}唯求你截胡赎买却仍藏戒心。",
+      "objective": "唱标前敲定私下赎买副契，确保圣女受控不反噬。",
+      "choice": "掏子母共感锁环与炉鼎催情软烟作筹码令其佩戴入厢，还是仅签纸契赌守信。",
+      "immediate": {
+        "text": "唱标执事已在廊外催促压轴候场。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "两刻钟后压轴轮正式开槌竞价。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "云氏债契落入万金商会",
+        "consequence": "北冥灵矿被独吞，三百族人流放苦寒地。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "取子母共感锁环扣上雪颈并燃炉鼎催情软烟，携入天字厢买断",
+          "cost": "圣女表面垂眸顺从奉茶，凤眸深处死死记下这笔屈辱。"
+        },
+        {
+          "option": "免去器具束缚直接垫资五万灵石赎回清契",
+          "cost": "耗空大半流动灵石，难防脱困后随时翻脸夺契。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "fallen_clan_proud_saintess_lot",
+        "basis": "你攥着赎回灵牌的优先债契，并看穿{fallen_clan_proud_saintess_lot.name}袖底私藏碎玉。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_forged_immortal_seal_audit_trap",
+      "title": "八万灵石假仙印暴雷",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "celestial_velvet_vip_box",
+        "black_iron_settlement_vault"
+      ],
+      "trigger": "{velvet_palace_chief_auctioneer_fox.name}拿赝品替换古仙印平账被你抓获，东家查账使子时登船。",
+      "objective": "查账使抵达前逼红衣掌柜交出改序权与补偿筹码。",
+      "choice": "逼掌柜自戴子母共感锁环听令改标，还是当众揭穿假印退票。",
+      "immediate": {
+        "text": "红衣掌柜捧着假印锦盒在厢内冒汗等开价。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "半时辰后古仙印将端上拍台公开展示。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "假仙印丑闻传遍东海",
+        "consequence": "掌柜被沉海，全船拍品冻结停业。",
+        "due_days": 4
+      },
+      "exits": [
+        {
+          "option": "令掌柜交出炉鼎催情软烟秘匣并自戴子母共感锁环服软，做局让敌手接盘",
+          "cost": "暂替假印背书过关，换大掌柜彻底受你摆布。"
+        },
+        {
+          "option": "会同鉴宝供奉在秘库当场封存假印举报",
+          "cost": "暗拍提前散场，压轴债契需另寻渠道交割。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "velvet_palace_chief_auctioneer_fox",
+        "basis": "你手握{velvet_palace_chief_auctioneer_fox.name}掉包古仙印牟取八万灵石铁证。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "explicit",
+        "crime",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_undercover_inspector_mask_crack",
+      "title": "全船搜捕银狐女卧底",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "jade_appraisal_gallery_corridor",
+        "celestial_velvet_vip_box"
+      ],
+      "trigger": "秘库警钟响，护卫营逐厢搜查潜入的{disguised_sword_pavilion_inspector_lady.name}，中迷烟的纠察退入你包厢。",
+      "objective": "甲士推门前做好全套宠侍伪装蒙混过关。",
+      "choice": "掏子母共感锁环与薄纱令其跨坐怀中演戏迎检，还是亮金牌硬挡。",
+      "immediate": {
+        "text": "铁甲靴声停在天字雅厢门外三步处。",
+        "minutes": 6
+      },
+      "near": {
+        "text": "两刻钟内搜遍二楼十二间雅厢。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "玄天阁纠察使在仙阙被擒",
+        "consequence": "窝藏同党按劫船论处，外援断绝。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "燃炉鼎催情软烟掩剑气，给纠察戴子母共感锁环揽怀假作欢好退兵",
+          "cost": "冷面捕快羞愤不敢动分毫，与你结下肌肤之亲。"
+        },
+        {
+          "option": "抛重金贿赂巡卫谎称厢内无外人",
+          "cost": "花费五千灵石打点，仍引统领起疑。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "disguised_sword_pavilion_inspector_lady",
+        "basis": "你捏着{disguised_sword_pavilion_inspector_lady.name}潜入仙阙的卧底真身与藏身命脉。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_final_lot_sky_high_bidding_war",
+      "title": "万金商会恶意抬标战",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "glazed_dome_grand_auction_floor",
+        "black_iron_settlement_vault"
+      ],
+      "trigger": "{rival_syndicate_shadow_bidder.name}用空头票抬高北冥债契叫价，企图用十万天价吓退全场。",
+      "objective": "交割前戳穿四万现银底线，逼吐伪证弃标。",
+      "choice": "在假仙印轮抬价诱其耗光现银自爆，还是去秘库要求当场验资。",
+      "immediate": {
+        "text": "对厢金铃连响三次，叫价已破六万灵石。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "一炷香后进秘库当面验资交割。",
+        "deadline_minutes": 40
+      },
+      "far": {
+        "trigger": "恶意抬标耗光竞拍预算",
+        "consequence": "错失核心矿契，回宗难交差。",
+        "due_days": 5
+      },
+      "exits": [
+        {
+          "option": "在假仙印轮跟价两轮突然收手，坑主标使高价接盘耗尽现银",
+          "cost": "主标使交割违约崩溃，献出云氏伪证求你救命。"
+        },
+        {
+          "option": "要求验资账房当场核验对厢现银额度",
+          "cost": "废掉其竞标资格，也提前惊动商会随从。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "rival_syndicate_shadow_bidder",
+        "basis": "你摸透{rival_syndicate_shadow_bidder.name}现银不足四万全靠空头票硬撑的死穴。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "gambling",
+        "crime"
+      ]
+    },
+    {
+      "id": "p_saintess_hidden_shard_ambush",
+      "title": "静室袖底寒玉反噬局",
+      "source": "person",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "velvet_cage_holding_alcove"
+      ],
+      "trigger": "单独验契时，温顺奉茶的清契圣女近身滑出半截破阵寒玉直取你的契印。",
+      "objective": "不惊动看守夺下寒玉锋片，压服记仇孤狼。",
+      "choice": "空手扣腕按入描金软榻以子母共感锁环锁紧，还是退步唤护卫镇压。",
+      "immediate": {
+        "text": "一抹森寒玉光自奉茶雪袖骤然暴起。",
+        "minutes": 5
+      },
+      "near": {
+        "text": "一刻钟后看守执役叩门核问验契结果。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "伤人惊动仙阙刑堂重罚",
+        "consequence": "圣女被废灵根，灵矿线索断绝。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "截住皓腕反剪按入软榻，掏子母共感锁环当场扣紧立威",
+          "cost": "虎口被划浅痕，换高傲圣女熄了硬拼念头。"
+        },
+        {
+          "option": "震飞寒玉并拿云氏族牌安危冷声喝止",
+          "cost": "令其重新跪好，眼底恨意却更深三分。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "violence",
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_sky_net_mutiny_lockdown",
+      "title": "禁空铁网封船断梯危局",
+      "source": "accident",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "black_iron_settlement_vault",
+        "jade_appraisal_gallery_corridor"
+      ],
+      "trigger": "假印与空头票穿帮引发骚乱，东家令锁死禁空铁网无差别扣留秘库人员清查。",
+      "objective": "半时辰内打通东舷云梯，带契书与人安全离船。",
+      "choice": "兑现三万抚恤由护卫统领开网放行，还是凭供奉暗匙走底舱滑道。",
+      "immediate": {
+        "text": "船外紫色禁空雷弧合拢，大厅喧声鼎沸。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "两刻钟后东家亲卫接管秘库大门。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "被困仙阙接受清盘搜身",
+        "consequence": "今夜私契与赃证全数充公。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "拍出抚恤汇票联手统领关东舷铁网，踏云梯离船",
+          "cost": "损耗三万灵石现银，白得一支精锐护卫班底。"
+        },
+        {
+          "option": "持供奉暗匙自底舱紧急滑道悄然撤离",
+          "cost": "撤离仓促只来得及带走随身契书与一人。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "disaster",
+        "workplace_power"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hook_saintess_alcove_tea_glare",
+      "kind": "approach",
+      "slot": "fallen_clan_proud_saintess_lot",
+      "location_ids": [
+        "velvet_cage_holding_alcove"
+      ],
+      "text": "黑丝绒静室内，{npc.name}跪坐榻沿将热茶举过眉际，声清驯顺，凤眸却冷如霜刃：“{player.title}，赎回云氏灵牌的价码，请开吧。”"
+    },
+    {
+      "id": "hook_saintess_vip_box_window",
+      "kind": "approach",
+      "slot": "fallen_clan_proud_saintess_lot",
+      "location_ids": [
+        "celestial_velvet_vip_box"
+      ],
+      "text": "单向琉璃窗映着万千灯火，{npc.name}雪青罗裙微紧立在你身侧，死攥副契一角：“只要保住族人减免令，匣中那枚锁环……我戴便是。”"
+    },
+    {
+      "id": "hook_saintess_floor_observe",
+      "kind": "observe",
+      "slot": "fallen_clan_proud_saintess_lot",
+      "location_ids": [
+        "glazed_dome_grand_auction_floor"
+      ],
+      "text": "拍台侧幕后，{npc.name}脊背笔直，半透鲛绡下雪颈微扬，冷眼记下二楼每声加价铃响。"
+    },
+    {
+      "id": "hook_fox_vip_box_gavel_lure",
+      "kind": "approach",
+      "slot": "velvet_palace_chief_auctioneer_fox",
+      "location_ids": [
+        "celestial_velvet_vip_box"
+      ],
+      "text": "{npc.name}落上雅厢暗锁，绛红开衩锦裙贴着你膝头坐下，白玉槌轻点掌心媚笑：“{player.title}既看穿仙印虚实，说说想怎么处置人家？”"
+    },
+    {
+      "id": "hook_fox_vault_ledger_whisper",
+      "kind": "approach",
+      "slot": "velvet_palace_chief_auctioneer_fox",
+      "location_ids": [
+        "black_iron_settlement_vault"
+      ],
+      "text": "秘库石案边，{npc.name}借核底价将暖香吹向你耳廓：“压轴那傲性子圣女还没驯服，你想要，我压低两成送进你厢里如何？”"
+    },
+    {
+      "id": "hook_fox_floor_observe",
+      "kind": "observe",
+      "slot": "velvet_palace_chief_auctioneer_fox",
+      "location_ids": [
+        "glazed_dome_grand_auction_floor"
+      ],
+      "text": "聚光灯下，{npc.name}丹蔻玉指敲白玉槌控场，余光却频扫天字雅厢暗暗戒备。"
+    },
+    {
+      "id": "hook_inspector_box_hide_plea",
+      "kind": "approach",
+      "slot": "disguised_sword_pavilion_inspector_lady",
+      "location_ids": [
+        "celestial_velvet_vip_box"
+      ],
+      "text": "搜捕靴声骤近，戴银狐面具的{npc.name}撞入重帷按住你手腕，呼吸微烫发颤：“别出声！借雅厢装女侍避过这轮，算欠你一条命！”"
+    },
+    {
+      "id": "hook_inspector_corridor_pass",
+      "kind": "approach",
+      "slot": "disguised_sword_pavilion_inspector_lady",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "text": "博古架转角，{npc.name}把半张真品拓纹塞进你袖口压声道：“{player.title}，台上仙印是掉包赝品，随我去秘库对证！”"
+    },
+    {
+      "id": "hook_appraiser_corridor_lens",
+      "kind": "approach",
+      "slot": "treasure_appraisal_grandmaster",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "text": "水晶柜前，{npc.name}摘下水玉镜递向你，轻叩柜角暗记低语：“包浆火气太新，谁今晚高价拍回去谁是冤大头。”"
+    },
+    {
+      "id": "hook_appraiser_vault_key",
+      "kind": "approach",
+      "slot": "treasure_appraisal_grandmaster",
+      "location_ids": [
+        "black_iron_settlement_vault"
+      ],
+      "text": "{npc.name}按保真铜印叹气，把底舱暗匙推至案边：“救出胞弟那张欠条，后壁逃生云梯便归你调遣。”"
+    },
+    {
+      "id": "hook_captain_vault_iron_token",
+      "kind": "approach",
+      "slot": "sky_barge_escort_guard_captain",
+      "location_ids": [
+        "black_iron_settlement_vault"
+      ],
+      "text": "铁闸旁，{npc.name}横刀摩挲禁空铁牌直道：“三万灵石结清二十弟兄抚恤，今晚东舷铁网只认你的令。”"
+    },
+    {
+      "id": "hook_captain_corridor_patrol",
+      "kind": "approach",
+      "slot": "sky_barge_escort_guard_captain",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "text": "{npc.name}率甲士停在廊口扫过帷幕沉声提醒：“掌柜下令搜银狐面具，贵客厢里的人最好拴紧些。”"
+    },
+    {
+      "id": "hook_bidder_corridor_taunt",
+      "kind": "approach",
+      "slot": "rival_syndicate_shadow_bidder",
+      "location_ids": [
+        "jade_appraisal_gallery_corridor"
+      ],
+      "text": "{npc.name}摇洒金折扇挡在架前冷笑：“劝{player.title}省省碎灵石，云氏债契和人今晚都姓万金了！”"
+    },
+    {
+      "id": "hook_bidder_vault_sweat_observe",
+      "kind": "observe",
+      "slot": "rival_syndicate_shadow_bidder",
+      "location_ids": [
+        "black_iron_settlement_vault"
+      ],
+      "text": "验资天平阴影处，{npc.name}偷擦冷汗，拿空白透支票跟账房软磨硬泡求宽限。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_saintess_snatches_master_ring_attempt",
+      "category": "意外",
+      "requires": [
+        "fallen_clan_proud_saintess_lot"
+      ],
+      "text": "炉鼎催情软烟散开之际，看似迷离软倒怀中的{fallen_clan_proud_saintess_lot.name}骤然暴起夺你指间子母共感锁环母扣，被你反扣双腕按在单向琉璃窗上彻底镇压。"
+    },
+    {
+      "id": "tw_owner_fleet_midnight_audit",
+      "category": "时限",
+      "requires": [
+        "pressure",
+        "velvet_palace_chief_auctioneer_fox"
+      ],
+      "text": "大东家查账飞舟提前半时辰靠船，{velvet_palace_chief_auctioneer_fox.name}花容失色跪伏绒毯边，求你在两刻钟内帮{velvet_palace_chief_auctioneer_fox.ta}平掉八万假印死账。"
+    },
+    {
+      "id": "tw_northern_mine_frameup_draft_exposed",
+      "category": "信息",
+      "requires": [
+        "rival_syndicate_shadow_bidder"
+      ],
+      "text": "{rival_syndicate_shadow_bidder.name}验资破产后交出密匣：当年北冥云氏走私纯属万金商会伪造火漆构陷，此证足以令云氏全族翻案。"
+    },
+    {
+      "id": "tw_guard_captain_flips_sky_net",
+      "category": "人事",
+      "requires": [
+        "sky_barge_escort_guard_captain"
+      ],
+      "text": "{sky_barge_escort_guard_captain.name}拿到抚恤汇票后当场率精锐倒戈，反锁二楼万金商会包厢并为你降下东舷接引云梯。"
+    },
+    {
+      "id": "tw_appraiser_reveals_true_core_relic",
+      "category": "资源",
+      "requires": [
+        "treasure_appraisal_grandmaster"
+      ],
+      "text": "{treasure_appraisal_grandmaster.name}感激赎出欠条，指点你底价拍下蒙尘铜匣——夹层竟藏着失窃的古仙印真品。"
+    },
+    {
+      "id": "tw_xuan_tian_amnesty_redemption_decree",
+      "category": "制度",
+      "requires": [
+        "disguised_sword_pavilion_inspector_lady"
+      ],
+      "text": "{disguised_sword_pavilion_inspector_lady.name}发破禁银梭召来执法令：协助破获假印黑幕之买主，所持清契债务转为合法监护契，他人不得追索。"
+    },
+    {
+      "id": "tw_saintess_keeps_collar_blood_vow",
+      "category": "关系",
+      "requires": [
+        "fallen_clan_proud_saintess_lot"
+      ],
+      "text": "拿到翻案铁证后，重获自由的{fallen_clan_proud_saintess_lot.name}未摘颈间子母共感锁环，冷眸盯你咬破指尖点在唇上：云氏这条命归你管，若负我照样取你性命。"
+    }
+  ],
+  "forbidden_terms": [
+    "手机",
+    "枪械",
+    "电报",
+    "西装",
+    "电脑",
+    "汽车",
+    "监控",
+    "电梯"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "workplace_power",
+    "workplace",
+    "coercion_theme",
+    "humiliation",
+    "crime",
+    "gambling",
+    "violence",
+    "disaster",
+    "supernatural"
+  ],
+  "status": "released",
+  "notes": "v2.5 mode3 万宝仙阙暗拍名录"
+}

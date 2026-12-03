@@ -1,0 +1,2400 @@
+{
+  "schema_version": 1,
+  "id": "imperial_prison_guard_commander",
+  "title": "诏狱暗室镇抚使的私印交易",
+  "extends": null,
+  "era": "大明万历年间京师寒冬",
+  "region": "京师北镇抚司诏狱值房、钦案架阁库与暗室耳房",
+  "premise": "万历三十六年冬，科道弹劾案牵连朝野，密卷连夜移交北镇抚司诏狱。掌印镇抚使独握放行私印，值房炭盆彻夜不熄；涉案亲眷、核卷经历、内廷特使与医官同困深衙，五更早朝前的一方紫泥私印足以定人生死。",
+  "tone": [
+    "飞鱼服暗纹",
+    "紫泥私印",
+    "烛影博弈",
+    "冷指与滚烫掌心",
+    "性命筹码"
+  ],
+  "style_hint": "写透飞鱼服金线摩挲、炭盆松香、微凉墨玉扳指与滚烫掌心的反差；上位者越冷戾自持，被筹码逼近软肋时喉结滚动与哑声失控越具张力。",
+  "clock_start": {
+    "label": "万历三十六年，大雪初霁",
+    "minute": 1290
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.4,
+    "male": 0.6,
+    "nonbinary": 0.0
+  },
+  "stage_labels": {
+    "stranger": "隔案审视",
+    "acquainted": "验牌盘道",
+    "familiar": "暗室留灯",
+    "flirting": "披风抵肩",
+    "testing": "私印压腕",
+    "intimate": "帐暖共谋",
+    "committed": "生死同契"
+  },
+  "name_pools": {
+    "family": [
+      "裴",
+      "陆",
+      "萧",
+      "谢",
+      "沈",
+      "顾",
+      "贺",
+      "闻",
+      "纪",
+      "周",
+      "严",
+      "戚",
+      "崔",
+      "薛",
+      "霍",
+      "虞"
+    ],
+    "given_female": [
+      "微",
+      "清",
+      "霜",
+      "岚",
+      "翎",
+      "昭",
+      "寒",
+      "素",
+      "凝",
+      "蘅",
+      "月",
+      "瑶"
+    ],
+    "given_male": [
+      "渊",
+      "烈",
+      "铮",
+      "朔",
+      "锋",
+      "赫",
+      "钧",
+      "沉",
+      "枭",
+      "崇",
+      "凛",
+      "珩"
+    ],
+    "given_neutral": [
+      "青",
+      "尘",
+      "舟",
+      "玄",
+      "枢",
+      "默",
+      "沧",
+      "澈",
+      "衡",
+      "羽",
+      "幽",
+      "叙"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "小{family}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      },
+      {
+        "pattern": "{family}公子",
+        "gender": "male"
+      },
+      {
+        "pattern": "{family}小姐",
+        "gender": "female"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_seal_release_tally",
+      "text": "诏狱五更前封衙，提调人犯、抹除附卷姓名或放行出狱，均须加盖掌印镇抚使紫泥私印并与前堂木牌勘合。"
+    },
+    {
+      "id": "r_night_search_decree",
+      "text": "入值房与架阁库须解外佩兵刃，镇抚使与掌刑官有权以搜检密信为名贴身查验衣袖腰封。"
+    },
+    {
+      "id": "r_confession_dawn_memorial",
+      "text": "五更鼓响前未盖印封存的口供草卷直送司礼监，私下涂改痕迹一经比对即按同党论处。"
+    },
+    {
+      "id": "r_brazier_incense_curfew",
+      "text": "暗室耳房设双层空心青砖隔绝声响，值房屏风外挂出玄铁腰牌时，廊下番子非奉传召不得推门。"
+    }
+  ],
+  "customs": [
+    "堂上递密折须压在镇纸铜尺下推过案桌，指尖相触往往意味着私下另有交易。",
+    "寒夜湿冷彻骨，上位者若解下烘暖的飞鱼服大氅披在来人肩头，便是默许不走公堂刑章。",
+    "铜鹤炉改焚龙涎暖香时，代表掌印官正闭门处置不入正册的私密筹码。",
+    "更夫在暗廊敲两短一长竹梆，提醒距五更早朝封卷仅余最后一个时辰。"
+  ],
+  "forbidden_terms": [
+    "手机",
+    "电脑",
+    "监控",
+    "汽车",
+    "电梯",
+    "手枪",
+    "子弹",
+    "西装",
+    "修道",
+    "飞剑",
+    "基因",
+    "霓虹"
+  ],
+  "player_identities": [
+    {
+      "id": "pi_implicated_heir",
+      "role": "涉案待勘的世家少主",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}少主",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        20,
+        28
+      ],
+      "social_position": "low",
+      "baseline": "你出身受弹劾案牵连的清流世家，未入正册便被密提至值房，须在五更封卷前换取除名私印。",
+      "resources": [
+        "半枚开启江南盐引暗账的羊脂玉鱼符",
+        "袖袋暗藏的一盒宫制催情龙涎香膏与丝绸蒙眼带"
+      ],
+      "reputation": "勋贵圈里气度矜贵却突遭横祸的世家继承人。",
+      "risks": [
+        "五更前未能将家族名字从附卷抹去，天亮便会沦为正式钦犯抄家。"
+      ]
+    },
+    {
+      "id": "pi_censorate_registrar",
+      "role": "奉敕核卷的都察院经历",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}经历",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}大人",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        32
+      ],
+      "social_position": "equal",
+      "baseline": "你奉命连夜入北司核对供词，手握合勘关防，却见挚友姓名列在密捕单上。",
+      "resources": [
+        "都察院合勘关防铜印与勘误朱笔",
+        "从赃物箱暂扣的玄铁锁腕链（嵌软革腕扣）与丝绸蒙眼带"
+      ],
+      "reputation": "言官衙门里铁齿铜牙、不畏缇骑威势的年轻干员。",
+      "risks": [
+        "若被北司抓到私改附卷或包庇涉案人，会被反扣同党罪名就地羁押。"
+      ]
+    },
+    {
+      "id": "pi_imperial_physician",
+      "role": "奉召入衙的太医院御医",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}御医",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}医官",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        35
+      ],
+      "social_position": "equal",
+      "baseline": "你深夜奉召入狱，替镇抚使压制旧年寒毒并为待勘重臣诊脉，一纸脉案可决提审缓急。",
+      "resources": [
+        "太医院金针囊与暂压经脉寒毒的温阳丹丸",
+        "药箱夹层封存的催情龙涎香膏与软革腕扣"
+      ],
+      "reputation": "宫苑内外皆知脉术精湛、口风严密的青年御医。",
+      "risks": [
+        "识破了镇抚使隐瞒寒毒复发的命门，稍有不慎便会被留衙封口。"
+      ]
+    },
+    {
+      "id": "pi_palace_envoy",
+      "role": "持密旨监审的内廷特使",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}特使",
+          "gender": "any"
+        },
+        {
+          "pattern": "监审大人",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        36
+      ],
+      "social_position": "high",
+      "baseline": "你持御前双龙牙牌督办钦案，可调阅私印底簿，亦能密奏参倒越权缇骑。",
+      "resources": [
+        "御前双龙勘合牙牌与密奏火漆筒",
+        "内库赐下供密室试探的玄铁锁腕链（配软皮腕扣）与白玉势"
+      ],
+      "reputation": "深得圣眷、喜怒不形于色的御前近臣。",
+      "risks": [
+        "内廷各派紧盯你的复命折子，一旦走漏私情便会万劫不复。"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_warden_front_hall",
+      "name": "北司签押前堂",
+      "detail": "高悬黑漆匾额的签押公堂，两列炭盆照亮青砖，公案摆满待核对的木牌勘合与签筒。",
+      "privacy": "public",
+      "visibility": "校尉书吏往来递文，堂上交谈尽落众人眼中。",
+      "witnesses": [
+        "bg_gate_corporal",
+        "bg_tally_clerk"
+      ],
+      "exits": [
+        "loc_commander_duty_room",
+        "loc_dossier_vault",
+        "loc_stone_corridor"
+      ],
+      "affordances": [
+        "公案上成排的出狱木牌勘合",
+        "烧得噼啪作响的兽首红泥炭盆",
+        "当众核验官凭腰牌的签押簿"
+      ],
+      "pressure_modifiers": {
+        "p_seal_warrant_bargain": "前堂校尉已备好火漆封袋，只等值房送出盖印勘合。"
+      },
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "loc_commander_duty_room",
+      "name": "镇抚使值房",
+      "detail": "与公堂一门之隔的深阔值房，紫檀大案搁着镇抚使紫泥私印与绣春刀，云母屏风后设铺着玄狐裘的暖阁软榻。",
+      "privacy": "private",
+      "visibility": "落栓遮屏后外堂不闻声息，唯烛影映窗。",
+      "witnesses": [],
+      "exits": [
+        "loc_warden_front_hall",
+        "loc_secret_ear_chamber",
+        "loc_dossier_vault"
+      ],
+      "affordances": [
+        "紫檀案头浸满紫泥的镇抚使私印",
+        "屏风后铺着厚实玄狐裘的暖阁软榻",
+        "挂在衣架上带松木冷香的绯金飞鱼服大氅"
+      ],
+      "pressure_modifiers": {
+        "p_seal_warrant_bargain": "紫泥印盒敞在案角，压在绣春刀鞘底下。",
+        "p_arrow_poison_fever": "铜鹤炉暖香熏腾，屏风后压抑的呼吸比平日乱了数分。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "loc_secret_ear_chamber",
+      "name": "诏狱暗室耳房",
+      "detail": "由值房博古架暗门通入的双层青砖密室，墙嵌乌钢挂环，楠木箱封存着抄没的秘戏器物与密信。",
+      "privacy": "private",
+      "visibility": "四壁空心青砖吞尽低喘与链响，仅靠壁龛一盏孤灯照明。",
+      "witnesses": [],
+      "exits": [
+        "loc_commander_duty_room",
+        "loc_stone_corridor"
+      ],
+      "affordances": [
+        "楠木证物暗箱与铜锁抽屉",
+        "嵌在青砖墙壁上的乌钢扣环与窄榻",
+        "壁龛旁温着药酒与净手帕的铜盆"
+      ],
+      "pressure_modifiers": {
+        "p_qianhu_blackmail_snatch": "暗门外偶有巡廊靴声擦过，密室狭小得呼吸相闻。"
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "loc_dossier_vault",
+      "name": "钦案架阁库",
+      "detail": "樟木高架直抵梁顶的机密卷宗库，黄绫封套按天干排布，梯架窄巷仅容两人侧身交错。",
+      "privacy": "semi",
+      "visibility": "高架蔽目，外排书吏只见架底袍角。",
+      "witnesses": [
+        "bg_vault_scribe",
+        "bg_incense_attendant"
+      ],
+      "exits": [
+        "loc_warden_front_hall",
+        "loc_commander_duty_room",
+        "loc_stone_corridor"
+      ],
+      "affordances": [
+        "高耸遮光的天干字号樟木书架死角",
+        "封存原始弹劾附卷的黄绫木匣",
+        "核对笔迹与红印的松烟墨台"
+      ],
+      "pressure_modifiers": {
+        "p_missing_ledger_page": "丙字架第三格留着刚被抽换附页的细微折痕。"
+      },
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "loc_stone_corridor",
+      "name": "石阶暗廊",
+      "detail": "连接地面衙堂与监舍的幽深青石暗廊，壁挂羊角灯，寒风顺排水槽倒灌，转角设避风值更龛。",
+      "privacy": "semi",
+      "visibility": "转角值更龛藏暗处，听得清石阶每步靴声。",
+      "witnesses": [
+        "bg_night_watchman",
+        "bg_prison_cook"
+      ],
+      "exits": [
+        "loc_warden_front_hall",
+        "loc_secret_ear_chamber",
+        "loc_dossier_vault"
+      ],
+      "affordances": [
+        "暗影重重的转角避风值更龛",
+        "挂在石壁上的羊角防风提灯",
+        "通往侧门水道铁栅的暗槽观察口"
+      ],
+      "pressure_modifiers": {},
+      "tags": [
+        "workplace"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "tpl_commander",
+      "gender": "male",
+      "gender_reason": "权倾朝野的北镇抚司头牌男指挥使，飞鱼服宽肩窄腰、滚动喉结与微凉扳指贴肤审讯构成核心男性张力。",
+      "age_range": [
+        27,
+        33
+      ],
+      "adult_context": "年满二十七岁、执掌北镇抚司诏狱生杀大权的从三品镇抚使。",
+      "public_role": "北镇抚司掌印镇抚使",
+      "appearance_options": [
+        "身量修长挺拔，大红织金飞鱼服衬出宽肩窄腰，外披玄色重锦大氅；眉骨锋利深邃，拇指摩挲寒凉墨玉扳指，垂眸睨人时极具压迫感。",
+        "解开飞鱼服领口暗金盘扣，紧实胸膛与冷硬锁骨半隐阴影；烛光映着绷紧的下颌线与缓慢滚动的喉结，修长指节青筋分明。"
+      ],
+      "identity": {
+        "authority": "独掌诏狱提审、刑讯豁免、附卷除名与五更放行勘合的紫泥私印。",
+        "resources": [
+          "随身北镇抚司紫泥私印与空白放行勘合",
+          "暗匣收缴的玄铁锁腕链（嵌软革腕扣）与丝绸蒙眼带"
+        ],
+        "limits": [
+          "早年箭毒寒症每逢大雪入夜噬骨发作，极耗内息",
+          "内廷与言官紧盯此案，明面账目不能留破绽"
+        ],
+        "obligations": [
+          "五更早朝前交出平息朝议的主犯供状"
+        ],
+        "exposure": "寒毒发作时右手短暂痉挛，且暗中扣下了涉案名单末页。",
+        "hidden": "表面拿你逼问底牌，实则初见便动了私心，想借风雪夜将你锁进飞鱼服与软榻之下。"
+      },
+      "decision": {
+        "core_value": "权柄与想要的人都必须攥在自己掌心，绝不假手旁人。",
+        "goal_options": [
+          "以私印为饵逼你踏进值房屏风后谈条件",
+          "借搜检撕开你的防备，探清你真正效忠哪一方",
+          "压下寒毒异样，五更前将案卷与你一并料理干净"
+        ],
+        "pressure_responses": {
+          "low": "端坐紫檀案后慢转墨玉扳指，冷淡视线从你唇角寸寸扫过。",
+          "mid": "起身将你逼至屏风死角，玄色大氅兜头罩下隔绝寒气，低沉嗓音贴耳审问。",
+          "high": "寒毒与欲火交攻下下颌绷紧，微凉指节死扣你手腕，滚烫掌心却失控贴上你后腰。",
+          "breaking": "被你拿捏寒毒或扣上腕链筹码时冷血假面崩裂，滚烫鼻息埋进你颈窝沙哑低喘着要你负责。"
+        },
+        "withdrawal": "背身扣好飞鱼服领扣，指节死抵案角压平呼吸，冷声命外堂不许靠近。",
+        "relationship_stance": "居高临下的捕食者，越欣赏你顶着威压不折腰的骨气，越想亲手试探你的极限。",
+        "contrast": "朝堂闻风丧胆的冷血活阎王，披风下却用滚烫胸膛替你挡住整夜风寒。",
+        "prefers": [
+          "危局里敢直视他眼睛讨价还价的聪明人",
+          "只对他一人展露的脆弱或驯服"
+        ],
+        "avoids": [
+          "哭哭啼啼毫无筹码的庸人",
+          "背地向政敌暗送秋波的墙头草"
+        ],
+        "never": [
+          "把已经护进自己披风底下的人交出去顶罪。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "你在刀鞘与私印威压下强作镇定、耳尖泛红的倔强模样",
+          "你胆敢触碰他滚动的喉结或反拿筹码逼他低头的挑衅"
+        ],
+        "likes": [
+          "用宽大飞鱼服披风把你裹在怀里抵上桌沿",
+          "微凉墨玉扳指蹭过你发烫的唇瓣与颈侧脉搏"
+        ],
+        "dislikes": [
+          "敷衍虚假的场面奉承",
+          "亲近中途提起旁人名字"
+        ],
+        "preconditions": [
+          "值房落栓隔绝耳目，私印交易摆上台面之时",
+          "寒毒发作体温失衡，或被筹码彻底勾起占有欲后"
+        ],
+        "boundaries": [
+          "公堂外人跟前维持掌印官威严",
+          "绝不容第三人窥见你在他怀里失神"
+        ],
+        "expression": "单手扣住你后颈按向剧烈起伏的胸膛，喉结贴着你耳廓滚动，低哑发烫：“私印就在案上……拿什么换，做给本官看。”",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "独掌你生死去留与枕边呼吸的唯一同谋"
+      },
+      "voices": {
+        "surface": "“{player.title}夜闯北镇抚司求本官高抬贵手，总不会只带了一张空口白牙的嘴？”",
+        "inner": "指腕这么细，偏敢往本官刀口上撞……进了这间值房，由不得你全身而退。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 420,
+          "location_id": "loc_commander_duty_room"
+        },
+        {
+          "from": 421,
+          "to": 960,
+          "location_id": "loc_warden_front_hall"
+        },
+        {
+          "from": 961,
+          "to": 1200,
+          "location_id": "loc_dossier_vault"
+        },
+        {
+          "from": 1201,
+          "to": 1439,
+          "location_id": "loc_commander_duty_room"
+        }
+      ],
+      "situation": {
+        "trigger": "司礼监连夜催缴主犯供词，关键盐引暗账不翼而飞，旧年寒毒偏在今夜反噬。",
+        "pressure": "五更前若交不出铁证或泄露寒毒虚实，政敌便会借机夺走掌印大权。",
+        "exits": [
+          {
+            "option": "与你达成暗室私印交易，换取暗账线索并压下附卷名单",
+            "cost": "私印留痕与你彻底绑死，败露须同担欺君重罪"
+          },
+          {
+            "option": "强行封衙彻夜搜检所有在场官员与涉案亲眷",
+            "cost": "激化言官与内廷矛盾，引来明早御前联名弹劾"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "tpl_qianhu",
+      "gender": "male",
+      "gender_reason": "桀骜狠辣的锦衣卫掌刑男千户，玄青束腰劲装、刀疤眉骨与狂犬式觊觎构成双男张力。",
+      "age_range": [
+        25,
+        30
+      ],
+      "adult_context": "年满二十五岁、统领诏狱刑房与夜巡缇骑的正五品掌刑千户。",
+      "public_role": "北镇抚司掌刑千户",
+      "appearance_options": [
+        "玄青曳撒被宽牛皮革带勒出精悍窄腰，肩背紧绷如猎豹；左眉尾一道浅淡刀痕，笑时露出一截犬齿，眼神野性难驯。",
+        "半解护腕露出一截带旧伤的结实小臂，指间抛玩重门铁钥，俯身逼近时带着风雪与烈酒混杂的灼人热气。"
+      ],
+      "identity": {
+        "authority": "执掌诏狱内外重门铁钥、夜巡番子调遣与入室搜检实权。",
+        "resources": [
+          "通行各道铁栅的子母铜钥与暗哨调令",
+          "抄自藩王秘匣的催情龙涎香膏与白玉势"
+        ],
+        "limits": [
+          "品级受制于镇抚使，无权单独签发最终放行勘合",
+          "私扣秘匣的把柄一旦曝光便难逃北司家法"
+        ],
+        "obligations": [
+          "看守钦案重犯至五更移交，严防私逃夹带"
+        ],
+        "exposure": "私自扣留了抄家秘匣中的秘药器物与半页盐商贿银底单。",
+        "hidden": "早想在暗室抢先把你拢进怀里，看冷面掌印官为你失态动怒。"
+      },
+      "decision": {
+        "core_value": "诏狱里规矩是死的，抢到手里的筹码和人才是真的。",
+        "goal_options": [
+          "截胡你的求生筹码，逼你绕开镇抚使跟自己交易",
+          "在耳房制造独处契机，试探你与掌印官的深浅",
+          "抹平秘匣亏空账目保住实权"
+        ],
+        "pressure_responses": {
+          "low": "斜倚门框颠着铁钥轻嗤，肆无忌惮打量你的神色。",
+          "mid": "长腿一迈堵死暗廊去路，单手撑在你耳侧青砖压低声音开价。",
+          "high": "被点破私藏底单时凶光骤闪，反手扣住你手腕拖进暗影，呼吸粗重滚烫。",
+          "breaking": "被你用腕链或香膏反过来驯服拿捏时，凶狠化作滚烫痴迷，单膝抵在榻边任你扯住衣领喘息。"
+        },
+        "withdrawal": "舌尖顶腮低骂一声，甩下备用腰牌转身隐入风雪暗廊。",
+        "relationship_stance": "盯着猎物却甘愿为你倒戈的恶犬，你越敢使唤他，他越上瘾。",
+        "contrast": "番子跟前凶名赫赫的煞星，被你指尖擦过下颌时却会僵住脊背屏住呼吸。",
+        "prefers": [
+          "敢拿他当刀使、连镇抚使都敢算计的狠角色",
+          "暗处不加掩饰的体温纠缠与交易"
+        ],
+        "avoids": [
+          "满口道理的酸腐书生",
+          "呼来喝去却不敢付代价的蠢货"
+        ],
+        "never": [
+          "在巡夜番子面前让你被人折辱带走。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "你在双雄之间游走周旋、半点不落下风的危险美感",
+          "你扯住他革带仰头命令他闭嘴听话的强势气场"
+        ],
+        "likes": [
+          "滚烫大掌托起你抵在耳房木壁上",
+          "在掌印官一墙之隔处咬着你耳垂压低喘息"
+        ],
+        "dislikes": [
+          "被当成无足轻重的跑腿喽啰",
+          "拿掌印官压他一头"
+        ],
+        "preconditions": [
+          "暗室避开巡卫，双方把柄与筹码拍定之后",
+          "与镇抚使争锋吃味、急于烙下专属痕迹时"
+        ],
+        "boundaries": [
+          "绝不拿你的真名去内廷邀功",
+          "不在前堂暴露你私携的筹码"
+        ],
+        "expression": "糙热虎口卡住你下巴迫你抬头，犬齿轻磨唇珠，低笑沙哑：“求那位冷面阎王有什么趣？{player.title}疼疼属下，钥匙归你。”",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "替你守门递刀、夜里讨足本钱的贴身恶犬"
+      },
+      "voices": {
+        "surface": "“深更半夜往值房钻，{player.title}就不怕被那位掌印大人连皮带骨吞了？”",
+        "inner": "镇抚使看这人的眼神可不清白……偏要在落印前先尝尝是什么滋味。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 420,
+          "location_id": "loc_secret_ear_chamber"
+        },
+        {
+          "from": 421,
+          "to": 960,
+          "location_id": "loc_warden_front_hall"
+        },
+        {
+          "from": 961,
+          "to": 1260,
+          "location_id": "loc_stone_corridor"
+        },
+        {
+          "from": 1261,
+          "to": 1439,
+          "location_id": "loc_secret_ear_chamber"
+        }
+      ],
+      "situation": {
+        "trigger": "架阁库清点证物发现少了一只秘匣，镇抚使已起疑准备彻查刑房账目。",
+        "pressure": "天亮前若不能抹平秘匣亏空，掌刑官乌纱与性命都将不保。",
+        "exits": [
+          {
+            "option": "暗中放行你查阅密卷，换取你替他遮掩秘匣去向",
+            "cost": "把私调番子的把柄交到你手里任凭驱策"
+          },
+          {
+            "option": "抢先抓捕外衙随从，将亏空栽赃成夜盗卷宗",
+            "cost": "一旦被镇抚使审出破绽，当场便受家法重责"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "violence"
+      ]
+    },
+    {
+      "id": "tpl_scholar_prisoner",
+      "gender": "male",
+      "gender_reason": "待勘受困的清流男少卿，雪白中衣、修长骨节与高岭之花在暗室筹码下寸寸失守的破碎感。",
+      "age_range": [
+        28,
+        34
+      ],
+      "adult_context": "年满二十八岁、曾任大理寺右少卿的涉案清流重臣。",
+      "public_role": "待勘羁押的清流少卿",
+      "appearance_options": [
+        "褪去官袍只着雪白素绫中衣，墨发半束垂落苍白颈侧；腕骨清隽分明，身处暗室仍脊背笔直如孤松。",
+        "素白衣襟微乱，清冷凤眸因羞愤与潮热泛起薄红水雾，薄唇死抿成线，修长手指攥紧膝头青筋隐现。"
+      ],
+      "identity": {
+        "authority": "熟稔盐引案幕后主使脉络，一言可定数十位官员清白。",
+        "resources": [
+          "默记于心的江南盐课真账与密信暗语",
+          "城门外门生故旧接应的信物玉佩"
+        ],
+        "limits": [
+          "暂押暗室耳房待勘，未得私印寸步难出北司",
+          "生性洁癖清傲，难耐诏狱阴私感官逼迫"
+        ],
+        "obligations": [
+          "死保恩师一脉家眷不被牵连流放"
+        ],
+        "exposure": "曾私下替恩师销毁过半封未呈递的密疏手稿。",
+        "hidden": "平素端方守礼不近声色，唯独对你怀有压抑经年的情愫，越在你面前受制越羞耻难当。"
+      },
+      "decision": {
+        "core_value": "宁折风骨不污清名——偏偏在你面前连最后一点清高都守不住。",
+        "goal_options": [
+          "劝你尽早离衙，莫为救他踏进锦衣卫圈套",
+          "保住恩师底线的前提下与你交换盐账真凭",
+          "死撑清流风骨，不肯在暗室露出半分失态喘息"
+        ],
+        "pressure_responses": {
+          "low": "垂眸端坐矮榻整理衣袖，嗓音清润克制地剖析朝局利害。",
+          "mid": "你靠近探看腕间伤痕时耳廓倏红，偏过头低声请你自重。",
+          "high": "被逼在保恩师与受制戴器物间抉择时指尖剧颤，喉结滚动咬牙不吭声。",
+          "breaking": "被蒙上双眼或受香膏潮热侵袭时防线溃决，额头抵着你肩膀压抑低喘，手指死勾住你衣带不放。"
+        },
+        "withdrawal": "拉起素白外衫拢紧锁骨红痕，面朝青砖闭目调息。",
+        "relationship_stance": "嘴上推拒你涉险相救，身体却在每次贴近时诚实向你倾斜。",
+        "contrast": "满朝称颂的端方玉面君子，暗室烛下却为你咬破下唇、呼吸染满羞耻潮意。",
+        "prefers": [
+          "懂他弦外之音、不揭穿狼狈的体贴举动",
+          "危机中坚定握住他冰凉指尖的温度"
+        ],
+        "avoids": [
+          "拿恩师家眷肆意折辱的酷吏行径",
+          "将暗室荒唐公之于众"
+        ],
+        "never": [
+          "为苟全性命攀咬无辜同僚与你。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "你孤身闯入暗室护他或拿捏他的决绝胆魄",
+          "你贴近他泛红耳廓拆穿口是心非时的温热吐息"
+        ],
+        "likes": [
+          "隔着衣袖被你抚平紧绷的指节与手腕",
+          "黑暗中听你在耳边低语“看着我，别忍着”"
+        ],
+        "dislikes": [
+          "旁人窥视下的轻慢调笑",
+          "不顾体面的粗暴折辱"
+        ],
+        "preconditions": [
+          "暗室重门紧闭、恩师安危与筹码绑在一起时",
+          "清冷自持被器物或你的紧逼冲垮的瞬间"
+        ],
+        "boundaries": [
+          "绝不容外人听见暗室动静",
+          "出狱后朝堂上仍装作清白旧识"
+        ],
+        "expression": "微凉修长的手颤抖覆上你手背，清眸湿红，哑不成调：“别看我这副模样……{player.call}，若非是你，我宁死不应。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "朝堂克制守礼、暗夜唯独向你俯首的知己"
+      },
+      "voices": {
+        "surface": "“诏狱虎狼之地，{player.title}何苦涉险见戴罪之人……请退后半步。”",
+        "inner": "炭火分明不旺，为何你指尖碰上手腕，连心口都烫得发慌……"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 1439,
+          "location_id": "loc_secret_ear_chamber"
+        }
+      ],
+      "situation": {
+        "trigger": "刑房限五更前画押，否则便将催情龙涎香膏与丝绸蒙眼带用进暗室逼供。",
+        "pressure": "不画押则恩师家眷受审，画押则清流覆没。",
+        "exits": [
+          {
+            "option": "将盐账托付给你，配合你在暗室演受审假象瞒过耳目",
+            "cost": "须由你亲手系上丝绸蒙眼带与腕链留痕，清白界限尽碎"
+          },
+          {
+            "option": "咬指写血书托外官带出北司直呈御前",
+            "cost": "堂口一旦被搜出，送信人与自身都将当场受重刑"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "tpl_archivist",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        35
+      ],
+      "adult_context": "年满二十六岁、在北镇抚司架阁库任职八年的掌卷主簿。",
+      "public_role": "北司架阁库掌卷主簿",
+      "appearance_options": [
+        "深青贴里官袍纤尘不染，乌木簪束发利落，护腕沾着松烟墨香，目光沉静敏锐。",
+        "提白纱宫灯立在樟木高架阴影间，修长手指按住黄绫卷匣铜锁，神色莫测。"
+      ],
+      "identity": {
+        "authority": "负责钦案原始卷宗编号、用印底簿登记与附卷出入核销。",
+        "resources": [
+          "记录历次紫泥私印去向的架阁库暗册",
+          "无痕揭开火漆封泥的温水熏蒸秘法"
+        ],
+        "limits": [
+          "品秩低微，正面对抗掌印官或千户毫无胜算"
+        ],
+        "obligations": [
+          "确保五更封箱前正副卷宗页数严丝合缝"
+        ],
+        "exposure": "昨夜受托抽换过丙字架一页附卷抄本。",
+        "hidden": "手里藏着镇抚使与千户违规调卷的双重底单，待价而沽保胞弟平安。"
+      },
+      "decision": {
+        "core_value": "深衙活命不靠忠心，靠攥着别人不敢烧的账。",
+        "goal_options": [
+          "借核卷抹除胞弟牵涉的那行小字",
+          "用私印底簿与你交换庇护承诺"
+        ],
+        "pressure_responses": {
+          "low": "捧着号簿公事公办核对签牌，滴水不漏挡回试探。",
+          "mid": "引你入高架死角吹熄半盏灯，压低声音亮出条件。",
+          "high": "听闻突击清点丙字架时指尖发凉，攥紧你衣袖商议对策。",
+          "breaking": "抽换抄本被你拆穿后防线失守，跌靠书架仰头任你搜走怀中暗册。"
+        },
+        "withdrawal": "退回墨台研墨，垂帘不言。",
+        "relationship_stance": "审时度势的盟友，给足筹码便向你彻底敞开。",
+        "contrast": "人前木讷文吏，暗处却是算清全衙把柄的操盘手。",
+        "prefers": [
+          "守信重诺、行事干净利落的合作者"
+        ],
+        "avoids": [
+          "过河拆桥的酷吏"
+        ],
+        "never": [
+          "交出关系胞弟性命的江南书信原件。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "看穿卷宗破绽却顺手替{npc.ta}遮掩的默契",
+          "窄巷错身时沉稳笃定的掌控气度"
+        ],
+        "likes": [
+          "高架死角借微光贴近核对字迹的呼吸交错",
+          "温热掌心包裹住常年握笔微凉的指节"
+        ],
+        "dislikes": [
+          "拿官威强压的轻蔑口吻"
+        ],
+        "preconditions": [
+          "书架深处避开视线、交换核心把柄之后"
+        ],
+        "boundaries": [
+          "前堂绝不露私相授受痕迹"
+        ],
+        "expression": "吹灭纸捻在高架暗影贴近你胸前低语：“底簿归你，架阁库哪格最背人，我也只带{player.title}去。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "共享密档与暗夜体温的幕后同盟"
+      },
+      "voices": {
+        "surface": "“架阁库见牌调卷，{player.title}要查哪宗，请按号簿签押。”",
+        "inner": "丙字架缺页瞒不住这人，不如卖个人情。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "loc_dossier_vault"
+        },
+        {
+          "from": 481,
+          "to": 1020,
+          "location_id": "loc_warden_front_hall"
+        },
+        {
+          "from": 1021,
+          "to": 1439,
+          "location_id": "loc_dossier_vault"
+        }
+      ],
+      "situation": {
+        "trigger": "外衙点名调阅丙字架原件，抽换出去的真迹尚未归位。",
+        "pressure": "当堂验出纸张新旧不一，私换钦卷便是立斩重罪。",
+        "exits": [
+          {
+            "option": "借你的掩护潜入值房取回真迹重新封缄",
+            "cost": "交出架阁库暗册秘密，往后受你节制"
+          },
+          {
+            "option": "打翻炭盆熏焦外匣伪造火烛损毁意外",
+            "cost": "受杖责革俸处分并引起镇抚使深疑"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "tpl_physician",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        29,
+        38
+      ],
+      "adult_context": "年满二十九岁、常驻北镇抚司诊验伤情的资深医官。",
+      "public_role": "诏狱常驻值夜医官",
+      "appearance_options": [
+        "素净黛蓝交领医衫，腰悬青玉药葫芦，指腹留着捻针薄茧，眉眼淡漠。",
+        "挽起宽袖在铜盆边净手，手腕沾着水珠与苦冽艾草香，神情幽邃。"
+      ],
+      "identity": {
+        "authority": "独掌人犯停刑保命脉案与长官伤病诊籍签字权。",
+        "resources": [
+          "令人脉象暂呈假死态的闭脉散与金针",
+          "镇抚使压制箭毒寒症的私密脉案"
+        ],
+        "limits": [
+          "受诏狱保密禁令所限，无特批不得擅离北司"
+        ],
+        "obligations": [
+          "确保钦案要犯五更前不断气"
+        ],
+        "exposure": "曾替暗室重臣偷换止痛汤药并隐瞒实情。",
+        "hidden": "深知镇抚使寒毒入里，正筹谋一张脱身出衙的恩赦文书。"
+      },
+      "decision": {
+        "core_value": "救人伤人只在一针之间，先保住值得救的命。",
+        "goal_options": [
+          "借诊脉替暗室受困者传递口信药丸",
+          "用镇抚使脉案秘密与你换离衙门路"
+        ],
+        "pressure_responses": {
+          "low": "指尖搭脉凝神细听，用平稳医嘱挡开盘问。",
+          "mid": "借艾烟掩护拉你入值更龛，低声告知脉象实情。",
+          "high": "药箱开检前将违禁药包塞进你掌心重重一按。",
+          "breaking": "私换汤药被你抓现行时呼吸骤紧，靠着药柜垂睫任你开条件。"
+        },
+        "withdrawal": "收好针囊退至墙角煎药。",
+        "relationship_stance": "外冷内热的同路人，确认你非嗜血酷吏便倾力相护。",
+        "contrast": "看似清冷疏离的医官，贴身施针渡气时指尖烫得惊人。",
+        "prefers": [
+          "惜命重情、懂医道分寸的人"
+        ],
+        "avoids": [
+          "逼医官造假害命的阴狠之徒"
+        ],
+        "never": [
+          "亲手调配致人暴毙的绝命毒药。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "险境里替旁人留生机的孤勇",
+          "任由{npc.ta}按脉施针时毫无防备的信任"
+        ],
+        "likes": [
+          "诊脉搭腕滑入掌心十指相扣",
+          "药香里贴耳听你压低呼吸"
+        ],
+        "dislikes": [
+          "糟蹋药材的粗暴举动"
+        ],
+        "preconditions": [
+          "压制寒气需闭门宽衣、四下无人之时"
+        ],
+        "boundaries": [
+          "外廊叩门前必须收针整衣"
+        ],
+        "expression": "温热掌心揉按你后颈风池穴，清苦药香萦绕：“脉跳得这么急……别动，今夜我替你守着。”",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "乱局里互托性命与体温的枕边医者"
+      },
+      "voices": {
+        "surface": "“风寒最忌动怒，{player.title}伸出手腕，容下官先诊一脉。”",
+        "inner": "浑水太深，偏见这人涉险难袖手旁观。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "loc_stone_corridor"
+        },
+        {
+          "from": 541,
+          "to": 1140,
+          "location_id": "loc_warden_front_hall"
+        },
+        {
+          "from": 1141,
+          "to": 1439,
+          "location_id": "loc_commander_duty_room"
+        }
+      ],
+      "situation": {
+        "trigger": "千户勒令出具重臣暴病预备脉案，私换汤药的药渣还在铜盆底。",
+        "pressure": "拒签遭刑房报复，签字则成谋害朝臣的替罪羊。",
+        "exits": [
+          {
+            "option": "联合你销毁药渣并借寒毒诊疗扣住值房主导权",
+            "cost": "交出镇抚使脉案底稿，与你彻底捆绑"
+          },
+          {
+            "option": "服少量闭脉散自导急症晕厥拖过五更",
+            "cost": "元气大伤且失去今夜暗室看护权"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "tpl_night_warden",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        24,
+        32
+      ],
+      "adult_context": "年满二十四岁、世袭军户出身的诏狱巡夜百户。",
+      "public_role": "执掌门禁的巡夜百户",
+      "appearance_options": [
+        "玄色暗甲短打，牛皮护腕紧实利落，腰悬巡夜铜牌与雁翎刀，身姿矫健。",
+        "提羊角灯立在石阶转角，肩落细雪，抬眸望来时眼神专注克制。"
+      ],
+      "identity": {
+        "authority": "统管石阶暗廊、侧门水道铁栅与值更梆子的轮换巡防。",
+        "resources": [
+          "侧门水道铁栅开启机括口诀",
+          "巡夜番子换岗空档时刻表"
+        ],
+        "limits": [
+          "夹在镇抚使与千户两派之间，哪边都得罪不起"
+        ],
+        "obligations": [
+          "每半个时辰巡查铁门封条防囚脱逃"
+        ],
+        "exposure": "私调了一班巡卫路线，替转角留出半刻钟盲区。",
+        "hidden": "念及旧恩早备好干净斗篷与侧门火牌，只看你敢不敢信。"
+      },
+      "decision": {
+        "core_value": "锦衣卫差事归朝廷，心底情义只给认准的人。",
+        "goal_options": [
+          "不惊动前堂哨卫护你在各房间周旋",
+          "查清暗廊私传密信之人免背黑锅"
+        ],
+        "pressure_responses": {
+          "low": "按刀抱拳行礼，借验牌动作挡住后方番子视线。",
+          "mid": "挂低提灯把你护进值更龛背风处低声报信。",
+          "high": "上方追查换岗空档时独自扛下盘问，手背青筋微跳。",
+          "breaking": "当你将筹码压上要求开侧门时呼吸乱了分寸，单膝点地听凭差遣。"
+        },
+        "withdrawal": "拉低帽檐退入暗影把风。",
+        "relationship_stance": "沉默守分寸的护卫者，你一句信任便愿冒杀头风险。",
+        "contrast": "外人眼里铁面门神，独处递热汤前都要先用指腹试温。",
+        "prefers": [
+          "危难时仍待下属以礼的人"
+        ],
+        "avoids": [
+          "草菅人命的权贵纨绔"
+        ],
+        "never": [
+          "向刑房出卖托付给自己的求救信物。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "深衙里唯有你记得唤{npc.ta}名字而非职务",
+          "躲进{npc.ta}披风内侧借光看信的亲昵距离"
+        ],
+        "likes": [
+          "狭窄值更龛用温热身躯替你隔开冷砖",
+          "隔着牛皮护腕被你轻勾指节道谢"
+        ],
+        "dislikes": [
+          "把真心相护当廉价筹码挥霍"
+        ],
+        "preconditions": [
+          "换岗盲区四下无人、并肩躲避耳目之时"
+        ],
+        "boundaries": [
+          "番子走近三丈内立刻恢复上下级仪态"
+        ],
+        "expression": "解下烘暖披风裹紧你肩背，指腹擦过你微凉脸颊：“外头雪大，暗廊没人，{player.title}靠着我暖一暖。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "为你执刀守夜、随时接应的暗影亲卫"
+      },
+      "voices": {
+        "surface": "“夜深石滑，{player.title}随属下走内侧，莫惊动外堂巡哨。”",
+        "inner": "铁栅机括已松，这人开口我便担罪。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 660,
+          "location_id": "loc_stone_corridor"
+        },
+        {
+          "from": 661,
+          "to": 1140,
+          "location_id": "loc_dossier_vault"
+        },
+        {
+          "from": 1141,
+          "to": 1439,
+          "location_id": "loc_stone_corridor"
+        }
+      ],
+      "situation": {
+        "trigger": "千户与镇抚使先后密令盯死对方，水道铁栅刚留出松动痕迹。",
+        "pressure": "五更验锁前不抹平痕迹或选定主子，两头清算必死无疑。",
+        "exits": [
+          {
+            "option": "彻底倒向你，交出换岗时刻表配合调虎离山",
+            "cost": "一旦事败须独自背下门禁失察重责"
+          },
+          {
+            "option": "锁死水道铁栅并向上官如实禀报异动",
+            "cost": "亲手断绝退路，违背心中旧义"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_gate_corporal",
+      "role": "守门总旗",
+      "function": "obstacle",
+      "location_ids": [
+        "loc_warden_front_hall"
+      ],
+      "line": "{npc.name}按绣春刀立在堂口，逐一核对出入木牌火印。",
+      "gender": "any",
+      "age_range": [
+        26,
+        40
+      ],
+      "adult_context": "年满二十六岁的北镇抚司守门总旗。"
+    },
+    {
+      "id": "bg_tally_clerk",
+      "role": "签押书吏",
+      "function": "witness",
+      "location_ids": [
+        "loc_warden_front_hall"
+      ],
+      "line": "{npc.name}伏案疾书号簿，余光悄悄记下谁进了值房。",
+      "gender": "any",
+      "age_range": [
+        24,
+        38
+      ],
+      "adult_context": "年满二十四岁的签押房在册书吏。"
+    },
+    {
+      "id": "bg_vault_scribe",
+      "role": "录卷小吏",
+      "function": "rumor_source",
+      "location_ids": [
+        "loc_dossier_vault"
+      ],
+      "line": "{npc.name}抱旧档走过书架外排，低声嘀咕今夜值房焚起了龙涎香。",
+      "gender": "any",
+      "age_range": [
+        22,
+        32
+      ],
+      "adult_context": "年满二十二岁的架阁库录卷文吏。"
+    },
+    {
+      "id": "bg_incense_attendant",
+      "role": "添炭杂役",
+      "function": "helper",
+      "location_ids": [
+        "loc_dossier_vault",
+        "loc_warden_front_hall"
+      ],
+      "line": "{npc.name}挑炭篓穿过廊下，借添火提醒前堂刚换了生面孔番子。",
+      "gender": "any",
+      "age_range": [
+        30,
+        50
+      ],
+      "adult_context": "年满三十岁的北司老杂役。"
+    },
+    {
+      "id": "bg_night_watchman",
+      "role": "巡廊番子",
+      "function": "messenger",
+      "location_ids": [
+        "loc_stone_corridor"
+      ],
+      "line": "{npc.name}敲竹梆走下石阶，高声通传司礼监快马已在街口候旨催卷。",
+      "gender": "any",
+      "age_range": [
+        23,
+        35
+      ],
+      "adult_context": "年满二十三岁的诏狱夜巡番子。"
+    },
+    {
+      "id": "bg_prison_cook",
+      "role": "送汤厨役",
+      "function": "helper",
+      "location_ids": [
+        "loc_stone_corridor"
+      ],
+      "line": "{npc.name}提姜汤食盒候在转角，见贵人衣角便识趣低头避让。",
+      "gender": "any",
+      "age_range": [
+        28,
+        45
+      ],
+      "adult_context": "年满二十八岁的北司伙房厨役。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_tally_register",
+      "text": "签押前堂的用印号簿与调卷木牌",
+      "reach": "半个时辰内直达镇抚使与掌卷主簿案头",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_corridor_whisper",
+      "text": "添炭杂役与夜巡番子换岗时的耳语闲话",
+      "reach": "一炷香传遍前堂与暗廊，细节越传越暧昧走样",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_private_seal_monopoly",
+      "text": "五更前唯一能抹名放行的紫泥私印就在镇抚使贴身处，求印每一步都须近身博弈。"
+    },
+    {
+      "id": "te_wall_thin_secrecy",
+      "text": "值房暖阁与前堂仅隔一门，门外校尉环伺，门内急促喘息或链响都须死压喉间。"
+    },
+    {
+      "id": "te_dual_hound_rivalry",
+      "text": "镇抚使与掌刑千户面和心不合，谁嗅到你在另一人处留下的痕迹都会激起更凶狠争夺。"
+    },
+    {
+      "id": "te_mutual_hostage_ledger",
+      "text": "盐引真账、寒毒命门与违规秘匣彼此咬合，谁先亮出筹码器物谁就能翻转尊卑。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "c_commander_npc_high",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "slots": [
+        "tpl_commander"
+      ],
+      "tension_engine_ids": [
+        "te_private_seal_monopoly",
+        "te_wall_thin_secrecy"
+      ],
+      "chemistry": "{tpl_commander.name}独坐值房掌控生死私印，飞鱼服披风下的每次逼近都带着危险占有欲。",
+      "stakes": {
+        "resource_gap": "{tpl_commander.name}握紫泥私印与全衙缇骑，你只能靠暗账或贴身筹码撬开生机。",
+        "limit_gap": "你受五更封卷所困，{tpl_commander.name}被隐秘寒毒与政敌环伺牵制。",
+        "meeting_reason": "钦案连夜移交诏狱，你孤身踏入值房求一方除名私印。",
+        "irreplaceable_goal": "五更前让{tpl_commander.name}亲手盖下放行印信。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_commander",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "你携秘闻夜叩值房，{tpl_commander.name}早对你的胆色起了兴致。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "c_commander_player_high",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_commander"
+      ],
+      "tension_engine_ids": [
+        "te_private_seal_monopoly",
+        "te_mutual_hostage_ledger"
+      ],
+      "chemistry": "你握有督查权柄或撞破{tpl_commander.name}强撑的箭毒寒症，反将这位冷戾掌印官抵回屏风后听你开价。",
+      "stakes": {
+        "resource_gap": "你手握参奏凭据与缓毒良方，{tpl_commander.name}被迫交出值房主动权。",
+        "limit_gap": "{tpl_commander.name}寒毒发作不敢惊动外堂，你须借私印办妥私托之事。",
+        "meeting_reason": "风雪夜督查卷宗，你在值房撞破{tpl_commander.name}寒症发作的虚实。",
+        "irreplaceable_goal": "逼高傲的{tpl_commander.name}卸下防备，亲手为你盖印封档。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_commander",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "朝会数次交锋，今夜你反客为主捏住了{tpl_commander.name}的命门。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "c_qianhu_switchable",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_qianhu"
+      ],
+      "tension_engine_ids": [
+        "te_dual_hound_rivalry",
+        "te_mutual_hostage_ledger"
+      ],
+      "chemistry": "{tpl_qianhu.name}晃着铁钥在暗室讨价还价，看似凶悍，一旦被抓私扣秘匣把柄又瞬间化身听令恶犬。",
+      "stakes": {
+        "resource_gap": "{tpl_qianhu.name}控铁门与番子，你捏着令{tpl_qianhu.ta}乌纱落地的亏空线索。",
+        "limit_gap": "你急需绕开前堂出入密室，{tpl_qianhu.name}急于天亮前填平秘匣缺口。",
+        "meeting_reason": "夜探耳房途中，你与转移私扣证物的{tpl_qianhu.name}撞个正着。",
+        "irreplaceable_goal": "压制{tpl_qianhu.name}交出子母铁钥，打通暗室通道。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_qianhu",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "{tpl_qianhu.name}觊觎你多时，互抓软肋后气氛越发焦灼。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "c_scholar_player_high",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_scholar_prisoner"
+      ],
+      "tension_engine_ids": [
+        "te_wall_thin_secrecy",
+        "te_mutual_hostage_ledger"
+      ],
+      "chemistry": "清冷孤傲的{tpl_scholar_prisoner.name}困于耳房，唯有你能保其恩师家眷，清贵风骨在你的贴身筹码前寸寸动摇。",
+      "stakes": {
+        "resource_gap": "你有出入斡旋之权，{tpl_scholar_prisoner.name}除满腹真账外身陷囹圄。",
+        "limit_gap": "{tpl_scholar_prisoner.name}宁死不向酷吏折腰，唯独对你开出的私密条件无法狠心拒绝。",
+        "meeting_reason": "你屏退番子进入暗室耳房，探视{tpl_scholar_prisoner.name}。",
+        "irreplaceable_goal": "拿到{tpl_scholar_prisoner.name}口中盐引真账并护其五更前不定罪。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_scholar_prisoner",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "琼林宴数面之缘，{tpl_scholar_prisoner.name}一直将情意深埋心底。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "c_archivist_equal",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_archivist"
+      ],
+      "tension_engine_ids": [
+        "te_private_seal_monopoly",
+        "te_mutual_hostage_ledger"
+      ],
+      "chemistry": "高架隔绝外排灯火，你与掌密档的{tpl_archivist.name}在窄巷彼此试探，每页交割都贴着呼吸。",
+      "stakes": {
+        "resource_gap": "{tpl_archivist.name}熟知私印底簿与拆封法，你握有替其胞弟脱罪的渠道。",
+        "limit_gap": "双方都不敢惊动校尉，须在封库前无痕办妥卷宗置换。",
+        "meeting_reason": "你夜入架阁库查附卷，恰逢{tpl_archivist.name}修补丙字架缺口。",
+        "irreplaceable_goal": "联手改换关键附卷页码并抹平用印记录。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_archivist",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 3
+          },
+          "reason": "此前调阅旧档早有默契，深知彼此嘴严手稳。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "c_physician_switchable",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_physician"
+      ],
+      "tension_engine_ids": [
+        "te_wall_thin_secrecy",
+        "te_mutual_hostage_ledger"
+      ],
+      "chemistry": "药香与炭火交织，你与{tpl_physician.name}因一纸真假脉案互相牵制，搭脉指尖随时令主导权易手。",
+      "stakes": {
+        "resource_gap": "{tpl_physician.name}控假死汤药与长官病历，你决定私换汤药是否曝光。",
+        "limit_gap": "门禁森严，两人唯有互做掩护才能在天亮前全身而退。",
+        "meeting_reason": "借寒夜复诊核伤之机，你与{tpl_physician.name}在屏风后核对脉案。",
+        "irreplaceable_goal": "拿到左右提审时机的关键脉案与保命药剂。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_physician",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "往日问诊相交，{tpl_physician.name}对你的处境颇多回护。"
+        }
+      ],
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "c_warden_npc_high",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "slots": [
+        "tpl_night_warden"
+      ],
+      "tension_engine_ids": [
+        "te_wall_thin_secrecy",
+        "te_dual_hound_rivalry"
+      ],
+      "chemistry": "暗廊风雪倒灌，{tpl_night_warden.name}按刀守死唯一避搜盲区，你在披风暗影里试探旧恩深浅。",
+      "stakes": {
+        "resource_gap": "{tpl_night_warden.name}执掌门禁火牌与水道铁栅，你身怀忌讳信物无处藏身。",
+        "limit_gap": "你受前堂搜检逼迫，{tpl_night_warden.name}则在军令与旧义间摇摆。",
+        "meeting_reason": "前堂突传搜身令，你退入石阶暗廊被巡哨的{tpl_night_warden.name}截住。",
+        "irreplaceable_goal": "说服{tpl_night_warden.name}替你隐瞒行踪并留出侧门退路。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_night_warden",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "昔年一饭旧恩未敢明言，重逢于诏狱更添顾忌。"
+        }
+      ],
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "c_warden_player_high",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_night_warden"
+      ],
+      "tension_engine_ids": [
+        "te_wall_thin_secrecy",
+        "te_dual_hound_rivalry"
+      ],
+      "chemistry": "{tpl_night_warden.name}私调巡哨留出的破绽落入你眼底，在值更龛内单膝听令愿押性命替你开锁。",
+      "stakes": {
+        "resource_gap": "你手握上官调令与裁夺权，{tpl_night_warden.name}掌换岗盲区与铁栅机括。",
+        "limit_gap": "{tpl_night_warden.name}私松铁栅已无退路，须仰仗你的权势庇护善后。",
+        "meeting_reason": "巡夜梆声刚落，你在转角拦住单独查哨的{tpl_night_warden.name}。",
+        "irreplaceable_goal": "锁定五更前无人察觉的水道退路与暗廊通行权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_night_warden",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "{tpl_night_warden.name}深衙见你涉险，早已暗下决心护你周全。"
+        }
+      ],
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "c_dual_male_rivalry",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_commander",
+        "tpl_qianhu"
+      ],
+      "tension_engine_ids": [
+        "te_private_seal_monopoly",
+        "te_dual_hound_rivalry"
+      ],
+      "chemistry": "{tpl_commander.name}与{tpl_qianhu.name}针锋相对，一个攥私印护你入氅，一个扣铁钥截路，双男视线同时锁死你。",
+      "stakes": {
+        "resource_gap": "{tpl_commander.name}握最终紫泥私印，{tpl_qianhu.name}控铁门与秘匣，你握着破局筹码。",
+        "limit_gap": "两人互防对方抓越权实据，独占你须瞒过另一人。",
+        "meeting_reason": "{tpl_qianhu.name}借口禀报门禁闯入值房外间，撞见正与{tpl_commander.name}密谈的你。",
+        "irreplaceable_goal": "在双雄倾轧夹缝里借力打力，同时拿下私印与铁门通行权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_commander",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 5
+          },
+          "reason": "{tpl_commander.name}察觉下属觊觎于你，占有欲彻底激起。"
+        },
+        {
+          "a": "player",
+          "b": "tpl_qianhu",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "{tpl_qianhu.name}隔着半扇屏风向你递去挑衅眼神。"
+        },
+        {
+          "a": "tpl_commander",
+          "b": "tpl_qianhu",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": -2,
+            "tension": 4
+          },
+          "reason": "掌印与刑房夺权积怨已深，今夜更因你剑拔弩张。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "c_commander_archivist_trio",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_commander",
+        "tpl_archivist"
+      ],
+      "tension_engine_ids": [
+        "te_private_seal_monopoly",
+        "te_wall_thin_secrecy"
+      ],
+      "chemistry": "{tpl_commander.name}提灯夜巡架阁库，{tpl_archivist.name}捧底簿屏息侍立，一明一暗的目光将翻检附卷的你堵在书架深处。",
+      "stakes": {
+        "resource_gap": "{tpl_commander.name}掌生杀私印，{tpl_archivist.name}掌编号底册，你须在两人眼皮下保住名字。",
+        "limit_gap": "{tpl_archivist.name}怕换卷败露不敢声张，{tpl_commander.name}借查卷试探你的真底牌。",
+        "meeting_reason": "封箱前最后清点架阁库，三人在丙字高架窄巷不期而遇。",
+        "irreplaceable_goal": "稳住{tpl_archivist.name}口风，说服{tpl_commander.name}放过异常附卷。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_commander",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 4
+          },
+          "reason": "{tpl_commander.name}看破你在卷匣边的小动作却未当场喝破。"
+        },
+        {
+          "a": "player",
+          "b": "tpl_archivist",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 3
+          },
+          "reason": "你们方才交换过眼神，互替对方瞒着半桩私事。"
+        },
+        {
+          "a": "tpl_commander",
+          "b": "tpl_archivist",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 4
+          },
+          "reason": "上官威压深重，主簿大气也不敢多喘。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "da_brazier_ink_thaw",
+      "title": "值房炭盆烘暖冻墨",
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_warden_front_hall"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "大雪封窗，紫檀案头的紫泥印色冻涩，须移至红泥炭盆边细细烘软。",
+        "火光映红衣袍金线，对方顺手将温苦茶推到你手边，指节擦过杯沿。",
+        "松香升起，问对间彼此呼吸在屏风暖影里渐近。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1260,
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "da_cloak_shelter_draft",
+      "title": "石廊避风核验火牌",
+      "location_ids": [
+        "loc_stone_corridor",
+        "loc_secret_ear_chamber"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "穿堂寒风卷雪沫灌进暗廊，两人退入背风处护住摇晃的羊角提灯。",
+        "沉重氅衣半拢过来挡开冷风，温热胸膛气息混着冷香压在肩侧。",
+        "核对完腰牌字号，谁都没急着迈出狭窄暗影。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "da_vault_seal_collation",
+      "title": "樟木高架提灯对卷",
+      "location_ids": [
+        "loc_dossier_vault",
+        "loc_warden_front_hall"
+      ],
+      "duration_minutes": 35,
+      "beats": [
+        "顺天干木梯取下黄绫旧档，白纱提灯照亮纸页上的朱砂圈点。",
+        "窄巷仅容侧身并立，翻页时衣袖与护腕屡屡相贴。",
+        "外排脚步渐远，书架深处留下一段心照不宣的低语空档。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1230,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "da_pulse_warming_moxa",
+      "title": "屏风后温灸祛除寒气",
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_secret_ear_chamber"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "陈年艾绒在铜熏球燃起，苦暖药烟驱散诏狱渗骨的阴湿寒意。",
+        "解开袖口护腕探查脉门，微凉腕骨在温热指腹下轻轻一颤。",
+        "屏风外梆声隐约，换药动作染上几分难言紧绷。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "da_blade_oiling_vigil",
+      "title": "擦拭绣春刀守夜待旦",
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_stone_corridor"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "鹿皮蘸丁香刀油，顺着绣春刀雪亮血槽寸寸拭去寒霜。",
+        "刀身如镜映出并肩两道身影，清冽花香冲淡肃杀之气。",
+        "收刀入鞘轻响，话题悄然转到五更后的去留私计。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "da_midnight_ginger_broth",
+      "title": "耳房分饮驱寒热姜汤",
+      "location_ids": [
+        "loc_secret_ear_chamber",
+        "loc_dossier_vault"
+      ],
+      "duration_minutes": 20,
+      "beats": [
+        "伙房送来的老姜汤冒着白气，粗瓷碗壁烫得指尖发麻。",
+        "幽闭小室分饮半碗热汤，辛辣暖意顺喉咙烧到耳根。",
+        "放下空碗指尖相碰，寒夜戒备悄然松动一角。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1380,
+      "tags": [
+        "intimate"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_seal_warrant_bargain",
+      "title": "五更封卷与紫泥私印",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_warden_front_hall"
+      ],
+      "trigger": "司礼监快马抵衙催缴副卷，紫泥私印盒就压在镇抚使掌下。",
+      "objective": "五更封袋前说服掌印官盖下放行勘合，抹去牵连之名。",
+      "choice": "应下屏风后的贴身筹码条件换私印，还是冒险盗印硬闯前堂？",
+      "immediate": {
+        "text": "校尉捧火漆封袋候在门外，频频叩门催问。",
+        "minutes": 15
+      },
+      "near": {
+        "text": "五更鼓响前未盖印除名，附卷将直送司礼监。",
+        "deadline_minutes": 60
+      },
+      "far": {
+        "trigger": "名字随早朝奏本呈上御案",
+        "consequence": "涉案亲友全数收押重刑拷问，再无翻案余地。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "退入屏风后戴上丝绸蒙眼带或玄铁锁腕链与软革腕扣换紫泥私印落纸",
+          "cost": "腕间红痕尽落掌印官眼中，从此被食髓知味"
+        },
+        {
+          "option": "亮出盐引真账与镇抚使结政治死盟，共同改写主犯供词",
+          "cost": "私章留在密卷底档，生死与北司彻底绑死"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power",
+        "coercion_theme"
+      ],
+      "leverage": {
+        "holder": "tpl_commander",
+        "subject": "player",
+        "basis": "{tpl_commander.name}独掌抹除附卷姓名与放行出衙的紫泥私印"
+      }
+    },
+    {
+      "id": "p_arrow_poison_fever",
+      "title": "寒毒反噬与隔门耳目",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_stone_corridor"
+      ],
+      "trigger": "大雪引动镇抚使旧年箭毒，右手微颤的破绽被你当场撞破。",
+      "objective": "门外察觉异样前压住经脉寒颤，借机夺回值房定价权。",
+      "choice": "动用温热香膏助其压毒换重诺，还是借此要挟逼其退让？",
+      "immediate": {
+        "text": "镇抚使额渗冷汗，门外核卷官正要求推门核对印信。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "半个时辰内不疏通寒气，右臂痉挛将无法握笔签押。",
+        "deadline_minutes": 45
+      },
+      "far": {
+        "trigger": "掌印官旧疾重创传进内廷",
+        "consequence": "政敌趁虚夺印，今夜所有北司私下承诺作废。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "反锁内门用催情龙涎香膏搓热掌心贴肤推开经脉逼其欠下人情",
+          "cost": "催情药力在暖阁蔓延，上位者失控反扑将你抵进狐裘"
+        },
+        {
+          "option": "替其挡回门外查问并代笔批红，换取空白放行木牌",
+          "cost": "外衙对你的立场起疑，将你记上风闻观察名单"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1310,
+      "tags": [
+        "intimate",
+        "explicit",
+        "substance"
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "tpl_commander",
+        "basis": "你当场撞见{tpl_commander.name}隐瞒朝廷的箭毒寒症虚实"
+      }
+    },
+    {
+      "id": "p_qianhu_blackmail_snatch",
+      "title": "秘匣亏空与铁门截胡",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_secret_ear_chamber",
+        "loc_stone_corridor"
+      ],
+      "trigger": "掌刑千户堵住耳房出口，要拿私扣秘匣与铁钥同你做买卖。",
+      "objective": "巡卫换岗回廊前稳住千户，保住密信不被搜走。",
+      "choice": "拿秘匣亏空反拿捏千户交钥，还是应下试戴筹码换倒戈？",
+      "immediate": {
+        "text": "耳房重门落栓，千户靴尖已抵住你退后的衣摆。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "两刻钟后总旗带队清点楠木箱，谁在房内谁担干系。",
+        "deadline_minutes": 40
+      },
+      "far": {
+        "trigger": "千户将你的夹带之物呈交前堂邀功",
+        "consequence": "你被扣上私通钦犯重罪，彻底失去斡旋资格。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "反扣玄铁锁腕链与软革腕扣锁住{tpl_qianhu.name}手腕，拿黑账逼{tpl_qianhu.ta}交钥",
+          "cost": "撩起这头恶犬的嗜虐执念，往后暗处独处都会被{tpl_qianhu.ta}纠缠"
+        },
+        {
+          "option": "答应替{tpl_qianhu.ta}在架阁库抹去缺单，换子母铁钥与暗哨掩护",
+          "cost": "须潜入架阁库改动底册，多背一重舞弊风险"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1300,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "tpl_qianhu",
+        "basis": "你握有{tpl_qianhu.name}私扣藩王秘匣与贿银底单的实据"
+      }
+    },
+    {
+      "id": "p_scholar_chain_secret",
+      "title": "血书供状与暗室留痕",
+      "source": "person",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_secret_ear_chamber",
+        "loc_commander_duty_room"
+      ],
+      "trigger": "待勘少卿拒签构陷供状，刑房备好逼供香炉准备动私刑。",
+      "objective": "刑房动手前做出瞒过查验的受审假象，套出盐引真账。",
+      "choice": "亲手布置蒙眼与香膏假象护下少卿，还是去前堂搬律例阻拦？",
+      "immediate": {
+        "text": "门外番子催问进展，矮几上的供状仍是空白。",
+        "minutes": 15
+      },
+      "near": {
+        "text": "三刻钟内交不出供词或验伤记录，掌刑官将亲自接管。",
+        "deadline_minutes": 45
+      },
+      "far": {
+        "trigger": "清流重臣重刑折损或被迫攀咬",
+        "consequence": "盐引真账沉没，受牵连各家再无洗清之机。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "点起微量催情龙涎香膏、系上丝绸蒙眼带伪造脱力现场瞒过查验",
+          "cost": "少卿在药香与蒙眼下溃防，抓着你衣袖留下一夜潮热纠缠"
+        },
+        {
+          "option": "请值夜医官出具急症昏厥脉案，强行中止今夜提审",
+          "cost": "耗尽医官停刑额度，引来上官次日亲自复核"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation"
+      ],
+      "leverage": null
+    },
+    {
+      "id": "p_censor_joint_audit",
+      "title": "堂口双检与夹带密条",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_warden_front_hall",
+        "loc_dossier_vault"
+      ],
+      "trigger": "前堂与架阁库启动封箱前双衙互检，随身衣袖面临当堂盘查。",
+      "objective": "互检轮到跟前之前藏妥敏感筹码或拿到免检手令。",
+      "choice": "退入内室应下试探条件换免检令，还是借高架盲区暂封旧匣？",
+      "immediate": {
+        "text": "守门总旗按号簿点名，搜检托盘正一步步移向近前。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "两刻钟内完不成清白验放，滞留人员一律隔离候审。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "私携密信或器物在公堂托盘曝光",
+        "consequence": "两衙争相拿你开刀立威，罪加一等。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "拉掌权者退入内侧，以佩戴丝绸蒙眼带试探筹码换取免检手令",
+          "cost": "免检特权让你瞬间成为全堂瞩目的私宠焦点"
+        },
+        {
+          "option": "借高架盲区将密件暂封入已验讫的旧档火漆匣内",
+          "cost": "明早开库前须设法二次取回，稍有差池便遗落库中"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1275,
+      "tags": [
+        "workplace_power",
+        "crime"
+      ],
+      "leverage": null
+    },
+    {
+      "id": "p_missing_ledger_page",
+      "title": "丙字缺页与换岗死限",
+      "source": "rumor",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_dossier_vault",
+        "loc_stone_corridor"
+      ],
+      "trigger": "架阁库传出丙字钦卷缺页风声，暗廊随即增派双岗暗哨。",
+      "objective": "封库清点落槌前补齐缺页逻辑，打通暗廊退路。",
+      "choice": "联手知情人做平账册，还是制造灯火惊扰重排卷匣？",
+      "immediate": {
+        "text": "录卷小吏捧总目逐格核数，距丙字第三格仅剩两排。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "半个时辰内对不上页数，北司将敲惊堂钟全衙戒严。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "全衙戒严彻查所有经手人笔迹",
+        "consequence": "私调记录浮出水面，牵出一连串清洗。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "躲入避风值更龛核对字迹，用随身筹码换取备用抄本补页",
+          "cost": "欠下贴身人情债，后续行动须共享消息"
+        },
+        {
+          "option": "在暗廊制造灯火惊扰引开书吏，趁乱重排天干编号",
+          "cost": "暗廊巡防翻倍，下半夜出入更加凶险"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "workplace",
+        "crime"
+      ],
+      "leverage": null
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_commander_cloak_approach",
+      "kind": "approach",
+      "slot": "tpl_commander",
+      "location_ids": [
+        "loc_commander_duty_room"
+      ],
+      "text": "{tpl_commander.name}合上紫泥印盒，解下飞鱼服大氅兜头拢住你肩背，微凉扳指挑起你下颌：“{player.title}想要这方私印，先说拿什么来抵。”"
+    },
+    {
+      "id": "hk_commander_desk_approach",
+      "kind": "approach",
+      "slot": "tpl_commander",
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_warden_front_hall"
+      ],
+      "text": "{tpl_commander.name}以绣春刀鞘按住你伸向卷宗的手背，胸膛压近桌沿，喉结滚动低哑道：“五更前本官说了算——进屏风后谈？”"
+    },
+    {
+      "id": "hk_commander_vault_observe",
+      "kind": "observe",
+      "slot": "tpl_commander",
+      "location_ids": [
+        "loc_dossier_vault"
+      ],
+      "text": "高架暗影里，{tpl_commander.name}右手死抵案角压抑寒颤，目光却锁死刚踏入库房的你。"
+    },
+    {
+      "id": "hk_qianhu_keys_approach",
+      "kind": "approach",
+      "slot": "tpl_qianhu",
+      "location_ids": [
+        "loc_secret_ear_chamber",
+        "loc_stone_corridor"
+      ],
+      "text": "{tpl_qianhu.name}长腿堵住窄道，转着铜钥俯身贴耳低笑：“{player.title}求那位冷面阎王，不如先看看属下匣里的筹码？”"
+    },
+    {
+      "id": "hk_qianhu_box_approach",
+      "kind": "approach",
+      "slot": "tpl_qianhu",
+      "location_ids": [
+        "loc_secret_ear_chamber"
+      ],
+      "text": "{tpl_qianhu.name}扣上暗门木栓，拍了拍未开锁的楠木秘匣，灼热鼻息擦过你鬓角：“替我遮住亏空，今夜哪扇门都替你开。”"
+    },
+    {
+      "id": "hk_scholar_sleeve_approach",
+      "kind": "approach",
+      "slot": "tpl_scholar_prisoner",
+      "location_ids": [
+        "loc_secret_ear_chamber"
+      ],
+      "text": "{tpl_scholar_prisoner.name}昏灯下猛地抬眸，冰凉修长指尖攥住你衣袖一角，耳廓微红低哑道：“{player.call}怎可入此险地……快退到我身后。”"
+    },
+    {
+      "id": "hk_scholar_confession_request",
+      "kind": "request",
+      "slot": "tpl_scholar_prisoner",
+      "location_ids": [
+        "loc_secret_ear_chamber"
+      ],
+      "text": "{tpl_scholar_prisoner.name}按住空白供状，清冷眸光映烛火望住你：“盐账真凭我只信你，只是瞒过番子还须你亲自动手布置。”"
+    },
+    {
+      "id": "hk_archivist_lantern_approach",
+      "kind": "approach",
+      "slot": "tpl_archivist",
+      "location_ids": [
+        "loc_dossier_vault"
+      ],
+      "text": "{tpl_archivist.name}吹暗宫灯拉你进丙字高架死角，指尖点住底簿轻声道：“书吏走远了，{player.title}想改哪一笔，现在开价。”"
+    },
+    {
+      "id": "hk_archivist_tally_approach",
+      "kind": "approach",
+      "slot": "tpl_archivist",
+      "location_ids": [
+        "loc_warden_front_hall",
+        "loc_dossier_vault"
+      ],
+      "text": "交接卷匣一瞬，{tpl_archivist.name}借宽袖将半枚火漆签条塞进你掌心，指腹在你手心极轻划了两个字。"
+    },
+    {
+      "id": "hk_physician_pulse_approach",
+      "kind": "approach",
+      "slot": "tpl_physician",
+      "location_ids": [
+        "loc_commander_duty_room",
+        "loc_stone_corridor"
+      ],
+      "text": "{tpl_physician.name}借诊脉搭上你手腕，温热指腹按住内关穴贴近低语：“脉案怎么写看今夜局势，你先交底在哪边？”"
+    },
+    {
+      "id": "hk_physician_chest_accident",
+      "kind": "accident",
+      "slot": "tpl_physician",
+      "location_ids": [
+        "loc_warden_front_hall",
+        "loc_commander_duty_room"
+      ],
+      "text": "风雪掀帘撞翻炭钳，{tpl_physician.name}扶住你腰侧避开火星，药箱暗层露出一卷掌印官隐疾旧脉帖。"
+    },
+    {
+      "id": "hk_warden_nook_approach",
+      "kind": "approach",
+      "slot": "tpl_night_warden",
+      "location_ids": [
+        "loc_stone_corridor"
+      ],
+      "text": "{tpl_night_warden.name}在转角伸手将你护进值更龛，披风隔绝哨卫视线，低声急语：“前头搜身，{player.title}忌讳之物先交我收着。”"
+    },
+    {
+      "id": "hk_warden_gate_approach",
+      "kind": "approach",
+      "slot": "tpl_night_warden",
+      "location_ids": [
+        "loc_stone_corridor",
+        "loc_secret_ear_chamber"
+      ],
+      "text": "{tpl_night_warden.name}按雁翎刀停在你身前半步，目光沉静滚烫：“换岗空档只剩一刻钟，你点头，铁栅机括我替你开。”"
+    },
+    {
+      "id": "hk_warden_hall_observe",
+      "kind": "observe",
+      "slot": "tpl_night_warden",
+      "location_ids": [
+        "loc_warden_front_hall"
+      ],
+      "text": "炭火明灭间，{tpl_night_warden.name}借交接巡更签牌不动声色拨开了指向你的搜检木牌。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_double_seal_ink",
+      "category": "制度",
+      "requires": [
+        "tpl_commander"
+      ],
+      "text": "{tpl_commander.name}翻开印盒底层亮出子母暗记：普通木牌难出大城，唯加盖与玄铁锁腕链嵌皮腕扣同锁的副印，五更缇骑才放行。"
+    },
+    {
+      "id": "tw_qianhu_confiscation_swap",
+      "category": "资源",
+      "requires": [
+        "tpl_qianhu"
+      ],
+      "text": "楠木箱露缝，{tpl_qianhu.name}私藏的催情龙涎香膏与丝绸蒙眼带底下，竟压着本该烧毁的盐商行贿真账原页。"
+    },
+    {
+      "id": "tw_scholar_fake_faint",
+      "category": "关系",
+      "requires": [
+        "tpl_scholar_prisoner",
+        "tpl_physician"
+      ],
+      "text": "{tpl_physician.name}号脉后神色骤变：{tpl_scholar_prisoner.name}早服下半剂闭脉散预备以死保人，唯有在暖室贴身推宫活血才能逼出药力。"
+    },
+    {
+      "id": "tw_archivist_double_ledger",
+      "category": "人事",
+      "requires": [
+        "tpl_archivist",
+        "tpl_qianhu"
+      ],
+      "text": "{tpl_archivist.name}核对笔迹当场揭穿：昨夜重金托人抽换丙字架附卷的买主并非钦犯家眷，正是想借刀夺印的{tpl_qianhu.name}。"
+    },
+    {
+      "id": "tw_early_drum_decree",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "宫门急报早朝提前，司礼监收卷铁骑提前两刻钟抵街口，封袋时限骤减。"
+    },
+    {
+      "id": "tw_incense_censer_spill",
+      "category": "意外",
+      "requires": [
+        "tpl_commander"
+      ],
+      "text": "外堂拍门声震落铜鹤炉盖，混有催情龙涎香膏的暖烟瞬间弥漫屏风内侧，{tpl_commander.name}扣住你手腕的力道陡然失控收紧。"
+    },
+    {
+      "id": "tw_secret_passage_witness",
+      "category": "信息",
+      "requires": [
+        "tpl_night_warden",
+        "tpl_qianhu"
+      ],
+      "text": "{tpl_night_warden.name}截获排水槽里的蜡丸密信，证实{tpl_qianhu.name}已在水道外埋伏暗哨，专等携未盖副印私卷者出衙时人赃并获。"
+    }
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "workplace",
+    "workplace_power",
+    "coercion_theme",
+    "humiliation",
+    "substance",
+    "violence",
+    "crime"
+  ],
+  "status": "released",
+  "notes": ""
+}

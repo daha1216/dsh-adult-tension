@@ -1,0 +1,2391 @@
+{
+  "schema_version": 1,
+  "id": "private_clinic_hypnotist_tables_turned",
+  "title": "顶楼私人诊所首席心理师的反噬",
+  "extends": null,
+  "era": "当代金融区顶楼私密夜诊",
+  "region": "CBD摩天楼五十八层私人心理诊所：沉香催眠室、单向观察廊与录音密档间",
+  "premise": "暴雨夜封锁跨江大桥，五十八层私人诊所开启会员夜诊。金丝眼镜下惯于剖析人心的首席导师、合伙医师、财阀执董与学会督导同留顶楼；专梯切入夜间梯控前，诊疗桌锁死多年的胡桃木暗屉成了颠覆控制权的引信。",
+  "tone": [
+    "金丝眼镜滑落",
+    "银怀表滴答",
+    "斯文败类破防",
+    "单向镜暗影",
+    "猎手变猎物"
+  ],
+  "style_hint": "写落地窗雨幕霓虹、三件套马甲扣、怀表链轻叩与金丝眼镜后失焦的眼眸；越惯于操控人心的精英导师，被踩住软肋拽下神坛时越狼狈性感。",
+  "clock_start": {
+    "label": "十一月，暴雨大风预警日",
+    "minute": 1320
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.4,
+    "male": 0.6,
+    "nonbinary": 0.0
+  },
+  "stage_labels": {
+    "stranger": "隔椅评估",
+    "acquainted": "声线试探",
+    "familiar": "卸防交锋",
+    "flirting": "表链缠指",
+    "testing": "暗屉翻牌",
+    "intimate": "神坛倾塌",
+    "committed": "互为锚点"
+  },
+  "name_pools": {
+    "family": [
+      "沈",
+      "周",
+      "贺",
+      "裴",
+      "陆",
+      "傅",
+      "温",
+      "谢",
+      "顾",
+      "纪",
+      "梁",
+      "许",
+      "程",
+      "商",
+      "谈",
+      "蔺"
+    ],
+    "given_female": [
+      "清晏",
+      "知意",
+      "疏影",
+      "晚吟",
+      "明窈",
+      "书瑶",
+      "凝雪",
+      "舒窈",
+      "若初",
+      "云汐",
+      "昭华",
+      "沁月"
+    ],
+    "given_male": [
+      "砚礼",
+      "慎行",
+      "怀瑾",
+      "辞远",
+      "景深",
+      "庭樾",
+      "执玉",
+      "闻洲",
+      "慕白",
+      "叙白",
+      "宗政",
+      "清源"
+    ],
+    "given_neutral": [
+      "允和",
+      "知行",
+      "修远",
+      "明澈",
+      "景行",
+      "云深",
+      "时雨",
+      "既白",
+      "嘉木",
+      "清越",
+      "书白",
+      "言蹊"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "小{family}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      },
+      {
+        "pattern": "{family}先生",
+        "gender": "male"
+      },
+      {
+        "pattern": "{family}小姐",
+        "gender": "female"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_night_elevator_card",
+      "text": "晚十点后诊所切入隐私梯控，下行专梯须刷首席或总管的双认证黑卡。"
+    },
+    {
+      "id": "r_pocketwatch_trigger",
+      "text": "银怀表暗示锚设三连扣表节律，受过训练者在密室听见会触发顺从反射。"
+    },
+    {
+      "id": "r_mirror_backlight_rule",
+      "text": "单向玻璃唯有观察廊全黑时隐蔽，廊内一旦亮光便会双向透影。"
+    },
+    {
+      "id": "r_confidential_tape_seal",
+      "text": "夜诊录音存入离线母带柜，零点前未双签销毁的母带将自动加密留档。"
+    }
+  ],
+  "customs": [
+    "进沉香催眠室前须将通讯设备锁入黄铜屏蔽匣。",
+    "行规以沙漏计单节时长，白沙未尽外人不得推门。",
+    "首席习惯引导前摘腕表搁案角，用银怀表链掌控视线。",
+    "结束递温洋甘菊茶，代表越界秘密均止于门内。"
+  ],
+  "forbidden_terms": [
+    "修道",
+    "飞剑",
+    "御剑",
+    "真气",
+    "丹药",
+    "银两",
+    "圣旨",
+    "魔法",
+    "斗气",
+    "轿子"
+  ],
+  "player_identities": [
+    {
+      "id": "pi_junior_fellow",
+      "role": "敏锐反骨的驻所青年心理师",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}医生",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        30
+      ],
+      "social_position": "low",
+      "baseline": "你是年满二十四岁跟诊考核的青年心理师，常被首席拿来做高压示范，今夜却摸到了暗屉备用铜匙。",
+      "resources": [
+        "无意间拾获的胡桃木暗屉备用小铜匙",
+        "熟记首席导师微表情与声波暗示破绽的笔记"
+      ],
+      "reputation": "所里唯一敢直视首席导师唱反调的新锐。",
+      "risks": [
+        "转正签字权攥在首席手里，反制失败便会被踢出核心圈。"
+      ]
+    },
+    {
+      "id": "pi_vip_insomniac",
+      "role": "反向设局的豪门夜诊委托人",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}总",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}顾问",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        34
+      ],
+      "social_position": "high",
+      "baseline": "你以包下夜诊的投行合伙人入局，表面接受引导，实则清醒试探这位斯文权威的底牌。",
+      "resources": [
+        "决定诊所明年千万级注资续约的协议书",
+        "提前服下抵御轻度催眠暗示的清醒提神片"
+      ],
+      "reputation": "手腕凌厉、从不向心理医生交底的顶级金主。",
+      "risks": [
+        "早年并购评估底档留在密柜里，决不能落入对手手中。"
+      ]
+    },
+    {
+      "id": "pi_guest_profiler",
+      "role": "特邀会诊的行为侧写顾问",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}顾问",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}老师",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        35
+      ],
+      "social_position": "equal",
+      "baseline": "你受邀参与夜诊评估，凭侧写直觉看出首席在特定金属声下喉结紧绷的破绽。",
+      "resources": [
+        "单向观察廊与录音密档间的临时调阅卡",
+        "精准捕捉心率失衡与防御机制崩塌的侧写本领"
+      ],
+      "reputation": "眼光毒辣、专拆精英伪装的独立侧写专家。",
+      "risks": [
+        "卷入合伙人夺权内斗，站错一步便会名声受损。"
+      ]
+    },
+    {
+      "id": "pi_board_investigator",
+      "role": "暗访合规的医疗基金理事",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}理事",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        28,
+        38
+      ],
+      "social_position": "high",
+      "baseline": "你代表医疗基金暗访顶楼合规，手握否决与改组权，紧盯越界苗头。",
+      "resources": [
+        "医疗基金最高巡检授权函与母带封存令",
+        "可随时冻结诊所私密账户的审计密钥"
+      ],
+      "reputation": "专治学术权威傲慢病的冷面基金理事。",
+      "risks": [
+        "暗访期间若卷入私密丑闻，基金董事局同样不会轻饶。"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_sky_reception",
+      "name": "云端落地窗前厅",
+      "detail": "全景玻璃接待厅，雨幕霓虹尽收眼底，胡桃木吧台摆着黄铜屏蔽匣。",
+      "privacy": "public",
+      "visibility": "灯光通透，刷卡进出内廊或专梯皆清清楚楚。",
+      "witnesses": [
+        "bg_night_nurse",
+        "bg_security_doorman"
+      ],
+      "exits": [
+        "loc_hypnosis_suite",
+        "loc_oneway_gallery",
+        "loc_tape_vault",
+        "loc_private_lounge"
+      ],
+      "affordances": [
+        "整面俯瞰暴雨霓虹的防弹落地窗",
+        "锁存访客通讯器的黄铜屏蔽匣",
+        "需双卡认证的夜间专属电梯厅"
+      ],
+      "pressure_modifiers": {
+        "p_drawer_fetish_exposed": "前厅学会督导正在核查夜诊签到表，随时会往内室走来。"
+      },
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "loc_hypnosis_suite",
+      "name": "沉香隔音催眠室",
+      "detail": "沉香萦绕的首席诊室，深棕真皮躺椅正对诊疗桌，桌底内侧藏弹簧暗屉。",
+      "privacy": "private",
+      "visibility": "双层隔音门反锁后外廊不闻声息，唯暖灯照亮躺椅。",
+      "witnesses": [],
+      "exits": [
+        "loc_sky_reception",
+        "loc_oneway_gallery",
+        "loc_private_lounge"
+      ],
+      "affordances": [
+        "拧开桌底暗屉翻出小牛皮腕扣、锁精环与丝绒蒙眼带",
+        "宽大深棕真皮催眠躺椅与黄铜沙漏",
+        "挂着备换三件套西装的雪松木衣帽架"
+      ],
+      "pressure_modifiers": {
+        "p_drawer_fetish_exposed": "暗屉半敞在暖灯阴影下，金属环扣泛着令导师耳根发烫的冷光。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "loc_private_lounge",
+      "name": "导师私享套间",
+      "detail": "暗门连通的休息内室，黑丝绒长沙发配威士忌柜，落地镜旁设更衣格。",
+      "privacy": "private",
+      "visibility": "遮光绒帘合拢与外厅隔绝，镜面映出室内动静。",
+      "witnesses": [],
+      "exits": [
+        "loc_sky_reception",
+        "loc_hypnosis_suite"
+      ],
+      "affordances": [
+        "映出衣冠凌乱反差的整面暗金落地镜",
+        "在丝绒沙发扶手扣上小牛皮腕扣与丝绒蒙眼带",
+        "摆满单麦芽威士忌与冰球的吧台"
+      ],
+      "pressure_modifiers": {
+        "p_anchor_backlash_trance": "怀表秒针在静室里滴答回响，每响一声呼吸便更沉一分。"
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "loc_oneway_gallery",
+      "name": "单向镜暗光观察廊",
+      "detail": "诊室背后的狭长全黑观察廊，隔单向镀膜玻璃俯瞰躺椅，设监听推子。",
+      "privacy": "semi",
+      "visibility": "幽暗仅容两人并立，碰亮台灯便会向内室暴露身影。",
+      "witnesses": [
+        "bg_trainee_assistant",
+        "bg_cleaning_staff"
+      ],
+      "exits": [
+        "loc_sky_reception",
+        "loc_hypnosis_suite",
+        "loc_tape_vault"
+      ],
+      "affordances": [
+        "俯瞰诊室全貌的单向镀膜观察窗",
+        "连接室内领夹收音器的高敏监听耳机",
+        "控制玻璃背光反转的隐藏拨杆"
+      ],
+      "pressure_modifiers": {
+        "p_rival_mirror_peep": "监听推子推至中档，连诊室里扣紧皮带扣的细响都听得真切。"
+      },
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "loc_tape_vault",
+      "name": "声学母带密档间",
+      "detail": "恒温防磁档案室，密码抽屉锁着私密录音带与自我催眠手稿。",
+      "privacy": "semi",
+      "visibility": "高大防磁柜挡住门口视线，外侧偶有文员归档。",
+      "witnesses": [
+        "bg_record_clerk",
+        "bg_tea_sommelier"
+      ],
+      "exits": [
+        "loc_sky_reception",
+        "loc_oneway_gallery"
+      ],
+      "affordances": [
+        "按年份锁存离线录音母带的防磁铁柜",
+        "可回放剪辑声波暗示母带的调音台",
+        "零点定时碎纸销毁箱"
+      ],
+      "pressure_modifiers": {},
+      "tags": [
+        "workplace",
+        "crime"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "tpl_chief_hypnotist",
+      "gender": "male",
+      "gender_reason": "金丝眼镜西装马甲的斯文败类男导师，被撞破暗癖踩下神坛具核心张力。",
+      "age_range": [
+        30,
+        36
+      ],
+      "adult_context": "年满三十岁的顶楼私人诊所首席督导导师。",
+      "public_role": "顶楼诊所首席心理导师",
+      "appearance_options": [
+        "深炭灰三件套西装马甲勾勒宽肩窄腰，白衬衫袖扣齐整；金丝眼镜垂银链擦过下颌，审视人时带三分悲悯掌控笑意。",
+        "领带扯松挂颈，马甲胸膛起伏，金丝眼镜滑落鼻尖露湿红深眸；修长手指死扣扶手，喉结在衣领间急促滚动。"
+      ],
+      "identity": {
+        "authority": "独掌最高督导考核权、夜诊定价权与专梯黑卡。",
+        "resources": [
+          "贴身携带的定制银怀表暗示锚与夜间专梯主黑卡",
+          "锁在密档柜顶层的政商名流心理评估底稿"
+        ],
+        "limits": [
+          "高压操控导致感官饥渴，对银怀表三连扣音有反向条件反射",
+          "极爱惜学术羽毛，绝不敢让隐秘臣服癖好曝光"
+        ],
+        "obligations": [
+          "零点前应付学会抽检并稳住注资"
+        ],
+        "exposure": "胡桃木诊疗桌暗屉藏有私人佩戴过的小牛皮腕扣、锁精环与自我催眠录音。",
+        "hidden": "白天扮演禁欲导师，深夜靠小牛皮腕扣、锁精环与丝绒蒙眼带缓解欲念——自我暗示母带更偷偷模仿了你的语调。"
+      },
+      "decision": {
+        "core_value": "人心皆可驯化——直到锁链落进你手里。",
+        "goal_options": [
+          "暗屉秘密外泄前封住你的嘴",
+          "压住声波暗示反射保住体面",
+          "把你的试探锁在隔音门内"
+        ],
+        "pressure_responses": {
+          "low": "交叠长腿倚扶手椅，指尖轻转银怀表，慢条斯理拆解防备。",
+          "mid": "暗屉锁孔被试探时笑意微敛，扣住你手腕抵在桌边低声警告。",
+          "high": "听见怀表三连音时瞳孔骤缩，扶住桌沿压抑闷哼，镜片后眼神暗沉。",
+          "breaking": "小牛皮腕扣与锁精环被摊在掌心、鞋尖抵住膝弯时假面崩塌，滑跪椅边哑求你先把门反锁。"
+        },
+        "withdrawal": "背身戴正金丝眼镜系紧领带，端冷茶掩饰微颤指尖。",
+        "relationship_stance": "俯视众生的猎手被你踩下神坛后，臣服欲与占有欲同时疯长。",
+        "contrast": "人前温文尔雅的首席权威，暗室却是被拽着领带讨指令的斯文败类。",
+        "prefers": [
+          "看破他全部心理伎俩后毫不留情逼他低头的强势手腕",
+          "用他教过的专业术语反过来逐寸审判他的失态"
+        ],
+        "avoids": [
+          "在合伙人或学会督导面前丢尽体面",
+          "毫无技巧的蠢笨闹剧"
+        ],
+        "never": [
+          "利用催眠暗示真正伤害你的神智安全。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "你坐主诊椅晃着银怀表命他跪好的瞬间",
+          "你挑落金丝眼镜时似笑非笑的审视目光"
+        ],
+        "likes": [
+          "三件套西装马甲未脱便被小牛皮腕扣反锁在躺椅边",
+          "蒙上双眼后听你在耳边慢条斯理数秒下达指令"
+        ],
+        "dislikes": [
+          "将暗室里的臣服当成向外人炫耀的谈资",
+          "敷衍了事缺乏掌控力的触碰"
+        ],
+        "preconditions": [
+          "隔音门落锁、暗屉器物被你翻出拿捏时",
+          "银怀表暗示锚被敲响、理智防线反噬后"
+        ],
+        "boundaries": [
+          "出诊室须恢复衣冠楚楚的导师威仪",
+          "绝不容单向镜后有外人窥视"
+        ],
+        "expression": "修长手指颤抖扶稳你鞋跟，仰起泛红眼尾哑声破碎：“怀表和腕扣归你……{player.title}，今晚换你做主治医生。”",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "人前执掌话语权、关门后唯独向你俯首受训的共谋导师"
+      },
+      "voices": {
+        "surface": "“心率快了半拍，{player.title}在防备什么？看着怀表，深呼吸。”",
+        "inner": "不能让这人碰底层抽屉……可万一翻出来，扣在我腕上的会是这双手吗……"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 480,
+          "location_id": "loc_private_lounge"
+        },
+        {
+          "from": 481,
+          "to": 1020,
+          "location_id": "loc_hypnosis_suite"
+        },
+        {
+          "from": 1021,
+          "to": 1439,
+          "location_id": "loc_hypnosis_suite"
+        }
+      ],
+      "situation": {
+        "trigger": "学会突击夜查合规，暗屉钥匙遗落，模仿你声线的母带尚未销毁。",
+        "pressure": "零点前若让器物或母带落入外人手中，学术神坛当场身败名裂。",
+        "exits": [
+          {
+            "option": "交出专梯黑卡与考核权，求你掩护暗屉取回母带",
+            "cost": "把平生最羞耻的隐秘癖好彻底交到你手里任凭拿捏"
+          },
+          {
+            "option": "借口设备检修强行封锁沉香催眠室与密档间一整夜",
+            "cost": "直接激怒学会督导与注资金主，引发合伙人夺权弹劾"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "tpl_rival_psychiatrist",
+      "gender": "male",
+      "gender_reason": "冷峻毒舌的合伙精神科男医师，黑高领西装与单向镜夺权构成双男张力。",
+      "age_range": [
+        29,
+        35
+      ],
+      "adult_context": "年满二十九岁的诊所合伙精神科主治医师。",
+      "public_role": "诊所合伙精神科主治医师",
+      "appearance_options": [
+        "黑羊绒高领衫搭深蓝西装，宽肩长腿戴钢表；眉眼冷峭，带着洞穿伪装的侵略感。",
+        "倚单向镜观察廊摘下半边耳机，指节分明的手撑在你耳侧墙面，呼吸带薄荷烟草气。"
+      ],
+      "identity": {
+        "authority": "掌握处方权、观察廊背光总控与密档间副卡。",
+        "resources": [
+          "单向观察廊监听台与背光反转开关控制权",
+          "诊所合伙人联席会议一票弹劾动议书"
+        ],
+        "limits": [
+          "缺少核心VIP客户续约支持，单凭股份难以独自踢走首席导师",
+          "私下替豪门客户开具过免责精神评估单的把柄留在密档柜"
+        ],
+        "obligations": [
+          "确保夜诊处方评估不出事故"
+        ],
+        "exposure": "密档间三号柜藏有违规开具豪门免责诊断书的底联。",
+        "hidden": "怀疑首席藏着鬼而暗配了诊疗桌副匙，想联手你拉首席下马，顺便把你抢过来。"
+      },
+      "decision": {
+        "core_value": "伪君子该扒皮，聪明人只和赢家分利。",
+        "goal_options": [
+          "抓拍首席失态铁证夺取诊所",
+          "拉拢你联手撬开暗屉密柜",
+          "销毁三号柜免责诊断底联"
+        ],
+        "pressure_responses": {
+          "low": "插袋挑眉轻嗤，精准点破诊室微妙的气氛变化。",
+          "mid": "在观察廊拉你贴胸避开外人，把监听耳机塞进你耳中。",
+          "high": "免责底联被捏住时眼神骤深，锁上窄门贴耳谈条件。",
+          "breaking": "被小牛皮腕扣反铐在监听台边时傲气化作滚烫粗喘，低头蹭你掌心认输。"
+        },
+        "withdrawal": "推平监听推子断电，整好西装领口退回前厅。",
+        "relationship_stance": "侵略性同谋猎手，越见你驯服首席的狠腕越着迷。",
+        "contrast": "理性冷血的精神科专家，单向镜后困住你时心跳烫得惊人。",
+        "prefers": [
+          "不被权威洗脑、敢直接掀翻牌桌的聪明同路人",
+          "一镜之隔共享禁忌秘密的紧张刺激"
+        ],
+        "avoids": [
+          "盲目崇拜首席导师光环的糊涂虫"
+        ],
+        "never": [
+          "在夺权成功后过河拆桥出卖与你定下的私约。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "在两合伙人间冷静压价的锋利姿态",
+          "黑暗观察廊里你伸手按住他喉结让他噤声的果断"
+        ],
+        "likes": [
+          "在全黑单向镜后从背后拥住你共听一墙之隔的动静",
+          "微凉钢表带擦过你腰侧皮肤时的轻颤"
+        ],
+        "dislikes": [
+          "被拿来和首席导师那种伪君子相提并论"
+        ],
+        "preconditions": [
+          "观察廊无光、交换夺权底牌之后",
+          "隔镜见证失态或把柄落入你手时"
+        ],
+        "boundaries": [
+          "绝不开启背光把你在廊内的身影暴露给外人",
+          "零点审计落定前守住各自职业底线"
+        ],
+        "expression": "摘耳机套上你脖颈，将你抵在观察窗边贴耳低哑：“别只顾驯他……{player.title}看看我，一半股份归你。”",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "与你联手拆穿神坛、平分顶楼江山的危险搭档"
+      },
+      "voices": {
+        "surface": "“首席呼吸频率不太对，{player.title}进观察廊戴耳机听听？”",
+        "inner": "竟能把那位禁欲大导师逼到耳根发红……这人有意思极了。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "loc_oneway_gallery"
+        },
+        {
+          "from": 541,
+          "to": 1080,
+          "location_id": "loc_sky_reception"
+        },
+        {
+          "from": 1081,
+          "to": 1439,
+          "location_id": "loc_oneway_gallery"
+        }
+      ],
+      "situation": {
+        "trigger": "学会点名抽查特殊评估归档，三号柜免责底联面临开柜核验。",
+        "pressure": "零点前取不出底联销毁，夺权泡汤且行医资格受重罚。",
+        "exits": [
+          {
+            "option": "交出观察廊控制权与暗屉副匙，换你协助调包三号柜底联",
+            "cost": "自身最大的执业软肋从此握在你一人手中"
+          },
+          {
+            "option": "提前拉闸触发密档间防磁死锁拖过今夜检查",
+            "cost": "错失抓取首席导师把柄的良机且招致基金理事严查"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power",
+        "crime"
+      ]
+    },
+    {
+      "id": "tpl_chaebol_client",
+      "gender": "male",
+      "gender_reason": "桀骜偏执的豪门失眠男执董，黑丝衬衫与年下狼系占有欲构成金主张力。",
+      "age_range": [
+        26,
+        32
+      ],
+      "adult_context": "年满二十六岁、包下夜诊的跨国财团年轻执董。",
+      "public_role": "包场夜诊的财团年轻执董",
+      "appearance_options": [
+        "黑真丝衬衫解两颗扣，露凌厉锁骨与胸肌；眉眼桀骜，失眠眼尾透着倦怠与侵略欲。",
+        "长腿支在黑丝绒沙发边，晃着威士忌冰球仰头盯你，喉结上下滚动。"
+      ],
+      "identity": {
+        "authority": "掌握年度最大VIP赞助合约与大厦安保调动权。",
+        "resources": [
+          "随时可撤回或翻倍的顶楼诊所千万级续约合同",
+          "整栋CBD摩天楼外部安保与备用货梯最高指令权"
+        ],
+        "limits": [
+          "患有严重创伤后失眠症，唯独在你的声音与气息旁能安稳呼吸",
+          "家族争产关键期，极怕重度精神依赖病历外流被兄长做文章"
+        ],
+        "obligations": [
+          "明早董事会前锁死医疗隐私"
+        ],
+        "exposure": "私密母带录有他在深度失眠期吐露的家族争产软肋与对你的执念。",
+        "hidden": "借失眠包场把你困在顶楼独处，休息室柜里暗备定制锁精环与丝绒蒙眼带想让你亲手管教。"
+      },
+      "decision": {
+        "core_value": "花几千万包层，只为听你一人说话。",
+        "goal_options": [
+          "施压让你甩开首席单独陪护",
+          "拿回关系争产的访谈母带"
+        ],
+        "pressure_responses": {
+          "low": "支下巴懒洋洋挑刺，对除你外的医师冷脸撵人。",
+          "mid": "拉你坐进丝绒沙发内侧，滚烫额头抵你肩窝喊头疼。",
+          "high": "见你与首席关门过久戾气暴涨，刷金主卡逼到门前要人。",
+          "breaking": "母带与柜中藏物被翻出时耳根通红，伸直手腕贴你膝头哑声求别撵走。"
+        },
+        "withdrawal": "饮尽冰威士忌压火，冷脸替你挡开前厅窥探。",
+        "relationship_stance": "只对你摇尾乞怜的年下疯犬，给足偏爱便为你掀翻诊所。",
+        "contrast": "商界狠戾太子爷，在你面前乖乖闭眼任你拿蒙眼带绑住。",
+        "prefers": [
+          "你毫不客气没收他酒杯、命令他听话闭眼的强势管束",
+          "独属于他一个人的夜间安抚时间"
+        ],
+        "avoids": [
+          "被你用公事公办的客套话推给别的医生"
+        ],
+        "never": [
+          "拿撤资威胁真正损害你的职业前途。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "面对财阀不怵、反手捏住下巴检查瞳孔的冷静",
+          "只有你能让他狂躁失眠的大脑瞬间安静下来的气息"
+        ],
+        "likes": [
+          "把滚烫脸颊埋在你颈侧听平稳心跳",
+          "被丝绒蒙眼带遮住视线后全凭触觉追逐你的指尖"
+        ],
+        "dislikes": [
+          "在你身上闻到那位首席导师的沉香水味"
+        ],
+        "preconditions": [
+          "套间合帘、躁意与病历托付给你时"
+        ],
+        "boundaries": [
+          "绝不许留下任何监控或录音"
+        ],
+        "expression": "半跪地毯圈住你的腰，眼尾泛红蹭你指节低哑道：“别管姓甚名谁了……{player.title}今晚只哄我行不行？”",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "为你撑腰砸钱、夜里只听你口令的专属金主恶犬"
+      },
+      "voices": {
+        "surface": "“我花钱买清静，{player.title}再不进来陪我，现在就撤资。”",
+        "inner": "头疼是装的，想抓着这人的手不放才是真的。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 540,
+          "location_id": "loc_private_lounge"
+        },
+        {
+          "from": 541,
+          "to": 1080,
+          "location_id": "loc_sky_reception"
+        },
+        {
+          "from": 1081,
+          "to": 1439,
+          "location_id": "loc_private_lounge"
+        }
+      ],
+      "situation": {
+        "trigger": "商业间谍混入大厦打探失眠病历，原始访谈母带仍锁在密档间。",
+        "pressure": "零点前销毁不了母带，明早董事会上将被质疑剥夺继承权。",
+        "exits": [
+          {
+            "option": "交出货梯权限与续约合同，换你出面取回母带",
+            "cost": "争产命脉与贴身软肋彻底交由你一人掌控"
+          },
+          {
+            "option": "调大厦安保强行破门查封诊所密档间",
+            "cost": "闹大动静正中家族对手下怀，引来媒体围堵曝光"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "tpl_ethics_auditor",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        32,
+        42
+      ],
+      "adult_context": "年满三十二岁的临床心理学会巡检督导。",
+      "public_role": "临床学会夜间巡检督导",
+      "appearance_options": [
+        "藏青职业套装别学会银章，持密封核查夹，神情审慎。",
+        "立落地窗边翻夜诊记录，镜片后目光锐利。"
+      ],
+      "identity": {
+        "authority": "握年度评级否决权与违规器材查封权。",
+        "resources": [
+          "学会伦理合规签章与停业整顿通知单",
+          "直通行业纪检库的加密上传终端"
+        ],
+        "limits": [
+          "自身名下研究室正申请医疗基金资助，忌惮得罪幕后资方"
+        ],
+        "obligations": [
+          "零点前完成夜诊抽检报告"
+        ],
+        "exposure": "公文夹底页压着一份替昔日同门遮掩学术数据瑕疵的私函。",
+        "hidden": "急需拉拢可靠内应保住自家研究室的基金资助名额。"
+      },
+      "decision": {
+        "core_value": "规矩丈量外人，体面靠变通的盟友。",
+        "goal_options": [
+          "抓一两处可控瑕疵换筹码",
+          "保住私函不外泄稳住资助"
+        ],
+        "pressure_responses": {
+          "low": "轻叩核查夹边缘，用标准官方口吻询问诊室使用时长。",
+          "mid": "借查看前厅屏蔽匣向你低声暗示合规报告大有回旋余地。",
+          "high": "公文夹私函面临滑落暴露时神色骤紧，伸手按住纸页向你让步。",
+          "breaking": "私函把柄落入你手心时彻底收起官威，退进茶水盲区低声任你拟定抽检结论。"
+        },
+        "withdrawal": "合上核查夹坐回前厅，端水假装未闻动静。",
+        "relationship_stance": "识时务的裁判，给足台阶立刻开绿灯。",
+        "contrast": "台上宣讲铁律的督导，私下谈条件比谁都干脆。",
+        "prefers": [
+          "手握实权且做事滴水不漏的聪明人"
+        ],
+        "avoids": [
+          "把台面撕破让大家都下不来台的蠢材"
+        ],
+        "never": [
+          "签署会牵连自身研究室声誉的虚假事故单。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "从容化解突击检查并反手递上台阶的控场手腕",
+          "近距离交接核查表时沉稳镇定的气息"
+        ],
+        "likes": [
+          "落地窗雨影下压低声音敲定私下默契",
+          "被稳稳按住核查夹手腕时的微妙压迫感"
+        ],
+        "dislikes": [
+          "当众顶撞折损学会颜面"
+        ],
+        "preconditions": [
+          "私函底牌交换完毕、关门达成攻守同盟之后"
+        ],
+        "boundaries": [
+          "正式盖章归档时维持严正督导仪态"
+        ],
+        "expression": "摘银章压在合格页上贴近轻叹：“报告全听{player.title}安排，内室门我不推了。”",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "在规则之内为你保驾护航的同盟裁判"
+      },
+      "voices": {
+        "surface": "“超时未开的隔音室须复核，{player.title}方便带路吗？”",
+        "inner": "拿到资助推荐背书，抽检表勾优等不过举手之劳。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 600,
+          "location_id": "loc_sky_reception"
+        },
+        {
+          "from": 601,
+          "to": 1140,
+          "location_id": "loc_tape_vault"
+        },
+        {
+          "from": 1141,
+          "to": 1439,
+          "location_id": "loc_sky_reception"
+        }
+      ],
+      "situation": {
+        "trigger": "医疗基金理事会连夜复核资助名单，而公文夹里的护短私函恰被诊所监控拍到边角。",
+        "pressure": "零点前抹不掉监控截图或拿不到资方背书，研究室评审将直接出局。",
+        "exits": [
+          {
+            "option": "交出今夜合规绿灯签章，换你协助压下私函风波",
+            "cost": "查封权彻底让渡，今晚对诊室异动必须睁一只眼闭一只眼"
+          },
+          {
+            "option": "提前中止夜查匆匆离场避嫌",
+            "cost": "未完成学会抽检指标，回会后受内部通报问责"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "tpl_audio_archivist",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        25,
+        34
+      ],
+      "adult_context": "年满二十五岁的顶楼声学录音档案主管。",
+      "public_role": "声学录音室档案主管",
+      "appearance_options": [
+        "浅灰针织衫配西裤，颈挂防磁柜钥匙，眼神安静敏锐。",
+        "坐调音台绿光前剪辑音频，透着洞悉秘密的淡定。"
+      ],
+      "identity": {
+        "authority": "管离线母带编码、收音线与零点归档锁。",
+        "resources": [
+          "密档间全套防磁抽屉主副编码表",
+          "无痕剪辑替换声波母带音轨的专业设备"
+        ],
+        "limits": [
+          "受雇于诊所两位合伙人，任何一方彻底掌权都可能清洗知情旧人"
+        ],
+        "obligations": [
+          "零点前完成当晚母带封存"
+        ],
+        "exposure": "私下备份了首席导师半年前录制的那段自我催眠暗示声波。",
+        "hidden": "听出暗示声波模仿的是谁，等交到破局者手里换自由身。"
+      },
+      "decision": {
+        "core_value": "文字会撒谎，声波里的喘息骗不了人。",
+        "goal_options": [
+          "用备份声波换解除竞业绑定",
+          "锁柜前抹去私备操作痕迹"
+        ],
+        "pressure_responses": {
+          "low": "指尖轻推调音滑块，平静报出各间诊室的收音通断状态。",
+          "mid": "引你走到防磁铁柜死角，递上一只录有关键声波的监听耳塞。",
+          "high": "合伙人催缴母带清单时指尖微紧，看向你示意立刻动手调包。",
+          "breaking": "私备母带被你当场截获时轻叹认栽，双手奉上防磁主匙任你处置。"
+        },
+        "withdrawal": "关掉监听屏退到架后，安静替你守门。",
+        "relationship_stance": "耳聪目明的知情人，认准你便全力配合。",
+        "contrast": "平时存在感极低，握的音频却能让满堂精英变色。",
+        "prefers": [
+          "听得懂弦外之音、做事干脆不留尾巴的合作者"
+        ],
+        "avoids": [
+          "把私密母带外泄到公网毁人一生的无底线之徒"
+        ],
+        "never": [
+          "交出未脱敏的普通来访者隐私录音。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "戴上耳塞听完秘密却依然呼吸平稳的强大定力",
+          "随手替{npc.ta}挡开合伙人苛责的回护"
+        ],
+        "likes": [
+          "恒温密档间里并肩听同一段低频雨声",
+          "交接钥匙时温热掌心短暂包裹指尖的暖意"
+        ],
+        "dislikes": [
+          "居高临下的颐指气使"
+        ],
+        "preconditions": [
+          "防磁柜后隔开外人、共享核心母带秘密之后"
+        ],
+        "boundaries": [
+          "前厅亮灯迎客时恢复低调行政分寸"
+        ],
+        "expression": "将未入册微型磁带塞进你手心轻语：“扣表声秘密在里面，我帮{player.title}管紧门。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "替你执掌声波底牌的贴心密档官"
+      },
+      "voices": {
+        "surface": "“零点锁柜还有半小时，{player.title}核销哪盘母带？”",
+        "inner": "首席藏再深也逃不过收音麦，好戏才刚开场。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 600,
+          "location_id": "loc_tape_vault"
+        },
+        {
+          "from": 601,
+          "to": 1140,
+          "location_id": "loc_oneway_gallery"
+        },
+        {
+          "from": 1141,
+          "to": 1439,
+          "location_id": "loc_tape_vault"
+        }
+      ],
+      "situation": {
+        "trigger": "零点自动防磁锁即将核对磁带总时长，私自剪辑留底的空白秒数差即将触发异常红灯。",
+        "pressure": "锁柜前若拿不到高阶签字抹平秒数差，将被两位合伙人联手追责送办。",
+        "exits": [
+          {
+            "option": "献出自我暗示备份带，换你签字平掉时长差",
+            "cost": "彻底得罪首席导师，退路完全系于你一身"
+          },
+          {
+            "option": "启动消磁器批量清空当晚备用磁道",
+            "cost": "毁掉重要夜诊记录，面临停职扣薪处分"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace",
+        "crime"
+      ]
+    },
+    {
+      "id": "tpl_penthouse_concierge",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        36
+      ],
+      "adult_context": "年满二十六岁的五十八层夜间礼宾总管。",
+      "public_role": "顶楼私密电梯礼宾总管",
+      "appearance_options": [
+        "黑丝绒礼宾马甲配白手套，佩专梯感应环，举止周全。",
+        "立雨影旁温洋甘菊茶壶，不动声色掌控动向。"
+      ],
+      "identity": {
+        "authority": "控专梯副黑卡、黄铜屏蔽匣与贵宾门锁。",
+        "resources": [
+          "随时可放行或锁停五十八层专梯的礼宾副黑卡",
+          "前厅与内廊门磁延迟五分钟告警的静默权限"
+        ],
+        "limits": [
+          "看重顶楼金字招牌与自身职业信誉，绝不愿诊所闹出警方破门丑闻"
+        ],
+        "obligations": [
+          "保障贵宾隐私与夜间出入"
+        ],
+        "exposure": "曾按财团执董私下嘱托提前锁停过一次客梯，留有后台手动记录。",
+        "hidden": "看透首席状态反常，备好副卡等压得住场的人接手。"
+      },
+      "decision": {
+        "core_value": "顶楼体面在于把风暴关在门后摆平。",
+        "goal_options": [
+          "配合你不惊动督导调度出入",
+          "抹平手动锁停客梯的记录"
+        ],
+        "pressure_responses": {
+          "low": "微笑着奉上温热毛巾，滴水不漏替你挡回门外探询。",
+          "mid": "借收纳雨伞引你步入电梯侧厅，低声报出巡检督导的动向。",
+          "high": "两拨贵客即将在内廊撞车时果断刷卡切门，看向你请求下一步定夺。",
+          "breaking": "私锁客梯记录被你点破时欠身垂首，摘下礼宾副黑卡双手交由你保管。"
+        },
+        "withdrawal": "退守吧台温茶，替内室拦下闲杂脚步。",
+        "relationship_stance": "懂眼色的顶级管家盟友，敬服你的控场手腕。",
+        "contrast": "前厅八面玲珑微笑，背地替你把风稳准狠绝。",
+        "prefers": [
+          "讲究分寸、能干净压住乱局的掌局者"
+        ],
+        "avoids": [
+          "在前厅大吵大闹惊动大厦保安的莽汉"
+        ],
+        "never": [
+          "私自拆看黄铜屏蔽匣里的访客通讯器。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "危局当前仍从容接过茶杯定下章法的气度",
+          "夜深无人时体恤{npc.ta}久站递回的一句温言"
+        ],
+        "likes": [
+          "雨夜落地窗暗角替你整理微乱衣领的近身距离",
+          "白手套指尖与你交接黑卡时的默契停顿"
+        ],
+        "dislikes": [
+          "无礼践踏服务人员尊严的暴发户做派"
+        ],
+        "preconditions": [
+          "专梯侧厅避开外客视线、双方定下共保顶楼默契之后"
+        ],
+        "boundaries": [
+          "电梯门叮声开启迎客的瞬间立刻退回半步礼仪位"
+        ],
+        "expression": "热毛巾裹住你指尖垂眸低道：“专梯锁在顶楼，谁能下楼凭{player.title}吩咐。”",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "为你执掌顶楼门户与夜色秩序的贴身总管"
+      },
+      "voices": {
+        "surface": "“暴雨封桥，{player.title}需用内室，我为您挂免扰牌。”",
+        "inner": "首席今晚怕是要栽在这人手里，外门得看紧些。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 600,
+          "location_id": "loc_sky_reception"
+        },
+        {
+          "from": 601,
+          "to": 1140,
+          "location_id": "loc_private_lounge"
+        },
+        {
+          "from": 1141,
+          "to": 1439,
+          "location_id": "loc_sky_reception"
+        }
+      ],
+      "situation": {
+        "trigger": "物业中控询问五十八层专梯为何长时间手动悬停，私锁客梯日志面临核查。",
+        "pressure": "零点换班前补不上合伙人或理事级签字授权，将被集团追责解雇。",
+        "exits": [
+          {
+            "option": "献出副黑卡与门磁静默，换你补签包场指令",
+            "cost": "五十八层所有进出锁钥彻底听从你的调遣"
+          },
+          {
+            "option": "重启梯控系统恢复全楼自由呼梯",
+            "cost": "外部保安与间谍随时可能直达顶楼闯入内室"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_night_nurse",
+      "role": "夜班导诊护师",
+      "function": "witness",
+      "location_ids": [
+        "loc_sky_reception"
+      ],
+      "line": "{npc.name}核对预约单，悄悄留意谁超时留在催眠室。",
+      "gender": "any",
+      "age_range": [
+        23,
+        34
+      ],
+      "adult_context": "年满二十三岁的诊所持证夜班导诊护师。"
+    },
+    {
+      "id": "bg_security_doorman",
+      "role": "梯厅安保专员",
+      "function": "obstacle",
+      "location_ids": [
+        "loc_sky_reception"
+      ],
+      "line": "{npc.name}守在专梯屏旁，未见双卡绝不放行。",
+      "gender": "any",
+      "age_range": [
+        26,
+        40
+      ],
+      "adult_context": "年满二十六岁的摩天楼顶层安保专员。"
+    },
+    {
+      "id": "bg_trainee_assistant",
+      "role": "值夜轮转助理",
+      "function": "rumor_source",
+      "location_ids": [
+        "loc_oneway_gallery"
+      ],
+      "line": "{npc.name}整理记录纸，嘀咕首席进去后还没翻沙漏。",
+      "gender": "any",
+      "age_range": [
+        24,
+        30
+      ],
+      "adult_context": "年满二十四岁、硕士毕业的诊所正式助理。"
+    },
+    {
+      "id": "bg_cleaning_staff",
+      "role": "夜间香薰管家",
+      "function": "helper",
+      "location_ids": [
+        "loc_oneway_gallery",
+        "loc_sky_reception"
+      ],
+      "line": "{npc.name}更换扩香石，轻声提醒督导刚往密档间去。",
+      "gender": "any",
+      "age_range": [
+        28,
+        45
+      ],
+      "adult_context": "年满二十八岁的诊所夜间内务管家。"
+    },
+    {
+      "id": "bg_record_clerk",
+      "role": "归档文员",
+      "function": "messenger",
+      "location_ids": [
+        "loc_tape_vault"
+      ],
+      "line": "{npc.name}抱密封盒走过，通报距零点锁柜不到四十分钟。",
+      "gender": "any",
+      "age_range": [
+        23,
+        33
+      ],
+      "adult_context": "年满二十三岁的密档间在编归档文员。"
+    },
+    {
+      "id": "bg_tea_sommelier",
+      "role": "茶歇侍应师",
+      "function": "helper",
+      "location_ids": [
+        "loc_tape_vault"
+      ],
+      "line": "{npc.name}端茶盘经过走廊，见免扰铜牌识趣放轻脚步。",
+      "gender": "any",
+      "age_range": [
+        24,
+        35
+      ],
+      "adult_context": "年满二十四岁的顶楼私人诊所茶歇侍应师。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_clinic_intercom_log",
+      "text": "诊所内线排班屏与门磁刷卡流水",
+      "reach": "一刻钟同步至礼宾台、观察廊与核查夹",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_pantry_gossip",
+      "text": "茶水间助理与护师交接时的低声议论",
+      "reach": "半小时传遍前厅与密档间，越传越引人遐想",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_mentor_pedestal_fall",
+      "text": "高高在上剖析人心的金丝眼镜导师，被你握住暗屉癖好与怀表节律后，每句训导都反噬成羞耻失控。"
+    },
+    {
+      "id": "te_oneway_mirror_hazard",
+      "text": "催眠躺椅正对单向镀膜玻璃，内室踩人审问与观察廊一墙之隔的窥探随时擦枪走火。"
+    },
+    {
+      "id": "te_partner_client_triangle",
+      "text": "首席导师、合伙医师与财阀执董各执黑卡、监听台与注资权，同时聚焦你今晚选谁。"
+    },
+    {
+      "id": "te_midnight_tape_lock",
+      "text": "零点防磁柜锁死倒逼各方抢先销毁或调包母带，谁捏住磁带就能叫最傲慢的人跪下签字。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "c_hypnotist_switchable",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_chief_hypnotist"
+      ],
+      "tension_engine_ids": [
+        "te_mentor_pedestal_fall",
+        "te_oneway_mirror_hazard"
+      ],
+      "chemistry": "{tpl_chief_hypnotist.name}摇银怀表想引你卸防，反被你摸出暗屉铜匙敲响反噬节律，控场权骤然翻转。",
+      "stakes": {
+        "resource_gap": "{tpl_chief_hypnotist.name}握考核大权与专梯主卡，你却捏住了暗屉铜匙。",
+        "limit_gap": "门外学会督导随时抽检，{tpl_chief_hypnotist.name}不敢让门内失态外泄。",
+        "meeting_reason": "私密夜诊会诊，你与{tpl_chief_hypnotist.name}单独留在沉香催眠室。",
+        "irreplaceable_goal": "拆穿{tpl_chief_hypnotist.name}的斯文假面，夺取专梯黑卡与签字主导权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_chief_hypnotist",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "往日试探交锋，今夜终于撕开禁欲伪装。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "c_hypnotist_player_high",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_chief_hypnotist"
+      ],
+      "tension_engine_ids": [
+        "te_mentor_pedestal_fall",
+        "te_midnight_tape_lock"
+      ],
+      "chemistry": "你坐主诊椅晃着银怀表暗示锚，将眼镜滑落的{tpl_chief_hypnotist.name}拽下神坛抵在膝前审讯。",
+      "stakes": {
+        "resource_gap": "你同时手握暗屉罪证与资方合规裁决权，{tpl_chief_hypnotist.name}体面全凭你定夺。",
+        "limit_gap": "{tpl_chief_hypnotist.name}受困于声波暗示反噬，越想维持镇定喉结滚得越乱。",
+        "meeting_reason": "你截获暗示录音线索，进内室审问{tpl_chief_hypnotist.name}。",
+        "irreplaceable_goal": "逼{tpl_chief_hypnotist.name}亲笔签下让渡协议并交出密档顶层钥匙。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_chief_hypnotist",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "{tpl_chief_hypnotist.name}模仿你声线的秘密败露，羞耻至极反而沉溺。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "c_rival_npc_high",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "slots": [
+        "tpl_rival_psychiatrist"
+      ],
+      "tension_engine_ids": [
+        "te_oneway_mirror_hazard",
+        "te_midnight_tape_lock"
+      ],
+      "chemistry": "{tpl_rival_psychiatrist.name}在全黑观察廊困住你，指悬背光反转键逼你结盟扳倒首席。",
+      "stakes": {
+        "resource_gap": "{tpl_rival_psychiatrist.name}掌控观察廊监听与密档副卡，你急需借通道调取关键录音。",
+        "limit_gap": "你怕诊室动静被录下外传，{tpl_rival_psychiatrist.name}则急需赶在零点前销毁三号柜底联。",
+        "meeting_reason": "你潜入观察廊，撞上守在监听台的{tpl_rival_psychiatrist.name}。",
+        "irreplaceable_goal": "拿到观察廊控制权并迫使{tpl_rival_psychiatrist.name}交出密档副卡。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_rival_psychiatrist",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 4
+          },
+          "reason": "{tpl_rival_psychiatrist.name}一直欣赏你的锋芒，早就想把你从首席身边撬过来。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "c_client_player_high",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_chaebol_client"
+      ],
+      "tension_engine_ids": [
+        "te_partner_client_triangle",
+        "te_midnight_tape_lock"
+      ],
+      "chemistry": "桀骜执董{tpl_chaebol_client.name}因失眠与把柄，在套间乖乖把下巴搁在你膝头讨安抚。",
+      "stakes": {
+        "resource_gap": "你的声线能稳住失眠躁症且握有病历把柄，{tpl_chaebol_client.name}献上续约合同。",
+        "limit_gap": "{tpl_chaebol_client.name}明早面临家族争产大考，绝不敢在今夜失去你的安抚与保密。",
+        "meeting_reason": "包场开启，{tpl_chaebol_client.name}撵走旁人只许你进套间。",
+        "irreplaceable_goal": "锁定续约合同与货梯权限，驯服这头年下恶犬。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_chaebol_client",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "{tpl_chaebol_client.name}借夜诊之名缠了你整整一季，占有欲早已写满眼底。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "c_archivist_equal",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_audio_archivist"
+      ],
+      "tension_engine_ids": [
+        "te_mentor_pedestal_fall",
+        "te_midnight_tape_lock"
+      ],
+      "chemistry": "绿光下你与{tpl_audio_archivist.name}并肩戴耳塞回放隐秘声波，一盘磁带定乾坤。",
+      "stakes": {
+        "resource_gap": "{tpl_audio_archivist.name}握有备份母带与剪辑权限，你拥有替其抹平时长差并解绑协议的筹码。",
+        "limit_gap": "零点自动防磁锁即将闭合，两人须在半小时内完成无痕替换。",
+        "meeting_reason": "你进密档间查流水，遇上剪辑音轨的{tpl_audio_archivist.name}。",
+        "irreplaceable_goal": "拿到首席导师的自我暗示备份带并抹去当晚敏感收音。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_audio_archivist",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "日常调档往来密切，{tpl_audio_archivist.name}深知你是所里唯一靠得住的破局人。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "c_auditor_npc_high",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "slots": [
+        "tpl_ethics_auditor"
+      ],
+      "tension_engine_ids": [
+        "te_oneway_mirror_hazard",
+        "te_midnight_tape_lock"
+      ],
+      "chemistry": "{tpl_ethics_auditor.name}持核查夹门外施压，私函被你点破后悄然松开封条。",
+      "stakes": {
+        "resource_gap": "{tpl_ethics_auditor.name}手握查封与评级否决权，你需要合规绿灯挡住外人推门。",
+        "limit_gap": "你受制于诊室超时异常，{tpl_ethics_auditor.name}更怕私函曝光丢掉基金资助。",
+        "meeting_reason": "{tpl_ethics_auditor.name}在前厅核查夜诊签到表，拦住刚从内廊出来的你问话。",
+        "irreplaceable_goal": "换取{tpl_ethics_auditor.name}的免检绿灯签章，确保内室不被强行开检。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_ethics_auditor",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 3
+          },
+          "reason": "学术研讨会打过照面，彼此都清楚场面上下的潜规则。"
+        }
+      ],
+      "tags": [
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "c_concierge_switchable",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_penthouse_concierge"
+      ],
+      "tension_engine_ids": [
+        "te_partner_client_triangle"
+      ],
+      "chemistry": "暴雨敲窗，执副黑卡的{tpl_penthouse_concierge.name}在吧台与你换眼神定放谁进门。",
+      "stakes": {
+        "resource_gap": "{tpl_penthouse_concierge.name}控专梯副黑卡与门磁静默，你握有补签包场指令的授权。",
+        "limit_gap": "中控追问锁梯原因，须联手把风暴锁在顶楼。",
+        "meeting_reason": "夜间隐私梯控开启时，你与值守前厅的{tpl_penthouse_concierge.name}核对贵宾名单。",
+        "irreplaceable_goal": "拿到专梯副黑卡与五分钟门磁静默掩护。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_penthouse_concierge",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "每逢夜诊皆由{tpl_penthouse_concierge.name}替你安排茶歇，默契十足。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "c_concierge_player_high",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_penthouse_concierge"
+      ],
+      "tension_engine_ids": [
+        "te_partner_client_triangle"
+      ],
+      "chemistry": "你点破锁梯日志并补签豁免单，{tpl_penthouse_concierge.name}摘下副黑卡奉你为话事人。",
+      "stakes": {
+        "resource_gap": "你握有去留追责与豁免大权，{tpl_penthouse_concierge.name}掌控全层门禁通道。",
+        "limit_gap": "{tpl_penthouse_concierge.name}后台违规记录待平，唯有彻底听从你的调遣。",
+        "meeting_reason": "零点换班核查前，你在专梯侧厅单独召见{tpl_penthouse_concierge.name}。",
+        "irreplaceable_goal": "全面接管五十八层电梯与各间内室免扰门锁。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_penthouse_concierge",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "{tpl_penthouse_concierge.name}折服于你的控场手腕，甘愿替你守死外门。"
+        }
+      ],
+      "tags": [
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "c_dual_doctor_rivalry",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_chief_hypnotist",
+        "tpl_rival_psychiatrist"
+      ],
+      "tension_engine_ids": [
+        "te_mentor_pedestal_fall",
+        "te_oneway_mirror_hazard"
+      ],
+      "chemistry": "{tpl_chief_hypnotist.name}攥紧你手腕不放，{tpl_rival_psychiatrist.name}推门冷笑审视，双精英为你暗流交锋。",
+      "stakes": {
+        "resource_gap": "{tpl_chief_hypnotist.name}掌专梯主卡与督导印，{tpl_rival_psychiatrist.name}控观察廊与弹劾票，两人把柄都捏在你手心。",
+        "limit_gap": "忌惮督导听见丑闻，只能看你眼色争位。",
+        "meeting_reason": "{tpl_rival_psychiatrist.name}察觉催眠室超时未开推门试探，撞见正与你贴身对峙的{tpl_chief_hypnotist.name}。",
+        "irreplaceable_goal": "利用双雄嫉妒双向压价，将诊所大权收入囊中。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_chief_hypnotist",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "{tpl_chief_hypnotist.name}死撑体面替你拢好外衣，决不让死对头看出一丝破绽。"
+        },
+        {
+          "a": "player",
+          "b": "tpl_rival_psychiatrist",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 4
+          },
+          "reason": "{tpl_rival_psychiatrist.name}饶有兴味地盯着首席泛红的耳根向你递去暗号。"
+        },
+        {
+          "a": "tpl_chief_hypnotist",
+          "b": "tpl_rival_psychiatrist",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 5
+          },
+          "reason": "双雄争权多年，今夜因争夺你的偏向红了眼。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "c_hypnotist_archivist_trio",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "slots": [
+        "tpl_chief_hypnotist",
+        "tpl_audio_archivist"
+      ],
+      "tension_engine_ids": [
+        "te_mentor_pedestal_fall",
+        "te_midnight_tape_lock"
+      ],
+      "chemistry": "{tpl_chief_hypnotist.name}督办封柜，{tpl_audio_archivist.name}指压音轨键看你，防磁柜间无声博弈。",
+      "stakes": {
+        "resource_gap": "{tpl_chief_hypnotist.name}拥有封柜主令，{tpl_audio_archivist.name}掌握底层备份，你决定着哪盘磁带见光。",
+        "limit_gap": "零点锁期逼近，{tpl_chief_hypnotist.name}急于销毁私带却不敢暴露具体编号。",
+        "meeting_reason": "封档前最后核验，三人在声学母带密档间窄道狭路相逢。",
+        "irreplaceable_goal": "配合{tpl_audio_archivist.name}截留核心备份带并迫使{tpl_chief_hypnotist.name}签字放权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "tpl_chief_hypnotist",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 4
+          },
+          "reason": "{tpl_chief_hypnotist.name}紧盯你靠近三号防磁柜的手指，呼吸暗暗发紧。"
+        },
+        {
+          "a": "player",
+          "b": "tpl_audio_archivist",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "你们早用眼神对好编号，只等借机完成调包。"
+        },
+        {
+          "a": "tpl_chief_hypnotist",
+          "b": "tpl_audio_archivist",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 4
+          },
+          "reason": "上司威压笼罩档案室，主管表面顺从实则早留后手。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "da_drawer_latch_discovery",
+      "title": "胡桃木案边整理夜诊卷宗",
+      "location_ids": [
+        "loc_hypnosis_suite",
+        "loc_private_lounge"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "整理桌底卷宗误触弹簧榫，暗屉滑开露出小牛皮腕扣、锁精环与丝绒蒙眼带。",
+        "暖灯映着银怀表链冷光，身后走近的皮鞋脚步声骤然顿住。",
+        "合屉转身对视，沉香与雪松气息瞬间绷紧。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "da_hourglass_sand_calibration",
+      "title": "沉香灯下校准黄铜沙漏",
+      "location_ids": [
+        "loc_hypnosis_suite",
+        "loc_sky_reception"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "点起安神白奇楠沉香，细白流沙在黄铜沙漏颈口无声滑落。",
+        "对方俯身调暗暖灯，西装袖口擦过你手背微凉。",
+        "雨声隔在门外，每次呼吸起伏都被静室放大。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "da_whisky_ice_nightcap",
+      "title": "全景雨幕前分饮冰球威士忌",
+      "location_ids": [
+        "loc_private_lounge",
+        "loc_sky_reception"
+      ],
+      "duration_minutes": 25,
+      "beats": [
+        "窗外闪电划破暴雨，杯里圆冰撞壁清脆作响。",
+        "酒液推到手边，并肩靠吧台俯瞰脚下霓虹。",
+        "微醺热意漫上耳尖，白天端着的职场客套悄然卸去大半。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "substance"
+      ]
+    },
+    {
+      "id": "da_mirror_headset_check",
+      "title": "幽暗观察廊调试监听推子",
+      "location_ids": [
+        "loc_oneway_gallery",
+        "loc_tape_vault"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "观察廊仅亮电平微光，单向玻璃映出隔壁躺椅。",
+        "两人挤在窄台前分戴一副监听耳机，测试低频白噪音底噪。",
+        "指尖同时按上同一枚推子，黑暗里的触碰比看得见时更烫人。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "da_tape_reel_catalog",
+      "title": "恒温密档间核销离线母带",
+      "location_ids": [
+        "loc_tape_vault",
+        "loc_oneway_gallery"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "对照编号簿拉开防磁铁柜，逐盘贴上夜间脱敏封条。",
+        "高架窄道错身时对方伸手护住你的肩头防撞柜角。",
+        "磁轮轻转停下，未标名的呼吸音引来心照不宣一瞥。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1365,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "da_chamomile_towel_break",
+      "title": "吧台温热毛巾拭去雨夜寒气",
+      "location_ids": [
+        "loc_sky_reception",
+        "loc_private_lounge"
+      ],
+      "duration_minutes": 20,
+      "beats": [
+        "托盘递来香氛热毛巾，热气敷暖微凉指节。",
+        "温洋甘菊茶入口回甘，走廊免扰铜牌在柔光下轻轻晃动。",
+        "放下茶盏低声交换完外厅动向，今夜的攻守棋局已然成型。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1380,
+      "tags": [
+        "workplace"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_drawer_fetish_exposed",
+      "title": "暗屉隐秘器物与神坛崩塌",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_hypnosis_suite",
+        "loc_private_lounge"
+      ],
+      "trigger": "诊疗桌暗屉被你拧开，小牛皮腕扣与锁精环摊在首席导师眼前，门外传来巡检脚步。",
+      "objective": "外人推门前锁住秘密并反客为主收割首席导师特权。",
+      "choice": "逼这位斯文败类戴上小牛皮腕扣跪下签字让权，还是合上暗屉换长期把柄？",
+      "immediate": {
+        "text": "首席导师呼吸骤乱按住桌沿，门外护师叩门询问添茶。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "半小时后督导例行抽检器材柜，暗屉未锁即刻身败名裂。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "首席导师私藏受虐器物的丑闻传遍学界",
+        "consequence": "顶楼诊所招牌崩塌停业，所有关联考核与注资一并作废。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "反锁隔音门，用小牛皮腕扣将{tpl_chief_hypnotist.name}扣在椅边踩住膝弯逼交黑卡",
+          "cost": "禁欲导师在你脚下溃防失态，食髓知味缠上你的指令"
+        },
+        {
+          "option": "替{tpl_chief_hypnotist.ta}将锁精环与腕扣移入套间暗柜，换考核全优与专梯主卡",
+          "cost": "结下隐秘共犯契约，往后夜诊难逃贴身纠缠"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power",
+        "humiliation"
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "tpl_chief_hypnotist",
+        "basis": "你当场搜获了{tpl_chief_hypnotist.name}锁在诊疗桌暗屉里的小牛皮腕扣与锁精环"
+      }
+    },
+    {
+      "id": "p_anchor_backlash_trance",
+      "title": "银怀表暗示反噬与隔镜危机",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_private_lounge",
+        "loc_hypnosis_suite"
+      ],
+      "trigger": "银怀表暗示锚连叩三下触发反向反射，首席导师陷入失焦顺从态，观察廊却有动静。",
+      "objective": "观察廊外人察觉端倪前稳住失神喘息的导师，拿走密档顶层钥匙。",
+      "choice": "拉入落地镜盲区用丝绒蒙眼带遮住失焦双眸贴身审讯，还是连打响指强行唤醒？",
+      "immediate": {
+        "text": "金丝眼镜滑落鼻尖，导师滚烫手指正顺从地抓紧你的衣摆等指令。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十五分钟后合伙人将带委托人经过套间外门，失神状态绝不能见光。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "首席导师被自己怀表反噬的录像流出",
+        "consequence": "合伙人趁机夺权清洗全所旧部，局面彻底失控。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "拉拢绒帘系上丝绒蒙眼带，在沙发上套出{tpl_chief_hypnotist.name}全部底牌密码",
+          "cost": "回神后的导师红耳记下每秒失守，看你的眼神彻底变质"
+        },
+        {
+          "option": "用冰威士忌贴上{tpl_chief_hypnotist.ta}滚动的喉结强行唤醒，换取救场大人情",
+          "cost": "冰火刺激令唤醒瞬间失控擦枪走火，白衬衫领口留下明显咬痕"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1345,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "tpl_chief_hypnotist",
+        "basis": "你掌握了敲响银怀表暗示锚令{tpl_chief_hypnotist.name}瞬间陷入顺从反噬态的声波节律"
+      }
+    },
+    {
+      "id": "p_rival_mirror_peep",
+      "title": "单向镜背光与三号柜底联",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_oneway_gallery",
+        "loc_tape_vault"
+      ],
+      "trigger": "合伙医师在观察廊拦你索要暗屉证据，督导正走向密档间抽查三号柜。",
+      "objective": "督导开柜前压服合伙医师交出监听带与观察廊控制权。",
+      "choice": "拿三号柜免责底联反制合伙医师俯首，还是达成平分交易？",
+      "immediate": {
+        "text": "合伙医师按住观察廊背光反转键冷笑试探，窄廊热气逼人。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "两刻钟内不调走底联，督导开锁即查获违规处方铁证。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "合伙医师狗急跳墙公开今夜观察廊监听音频",
+        "consequence": "全所卷入医疗伦理风暴，谁也别想全身而退。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "点破底联，用小牛皮腕扣将{tpl_rival_psychiatrist.name}反锁台边夺录音卡",
+          "cost": "桀骜合伙人被制住命门，反生出危险的纠缠欲"
+        },
+        {
+          "option": "与{tpl_rival_psychiatrist.ta}击掌结盟，替三号柜打掩护换取联席会弹劾票支持",
+          "cost": "彻底卷入顶楼合伙人夺权战，双男修罗场愈演愈烈"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "intimate",
+        "explicit",
+        "workplace_power"
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "tpl_rival_psychiatrist",
+        "basis": "你查获了{tpl_rival_psychiatrist.name}藏在密档三号柜的违规豪门免责诊断书底联"
+      }
+    },
+    {
+      "id": "p_client_insomnia_ultimatum",
+      "title": "金主撤资通牒与失眠母带",
+      "source": "money",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_private_lounge",
+        "loc_sky_reception"
+      ],
+      "trigger": "包场财阀执董失眠焦躁发作，扬言见不到你单独陪护便签撤资函封层。",
+      "objective": "撤资落笔前稳住这头暴躁金主恶犬，并保住密档间争产母带。",
+      "choice": "进私享套间用丝绒蒙眼带强硬管束哄睡执董，还是先去抢出争产母带？",
+      "immediate": {
+        "text": "财阀执董已摔碎一只威士忌杯，正握着钢笔悬在撤资解约函上方。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "四十分钟内若让楼下商业间谍截获失眠母带，明早财团股价将大震荡。",
+        "deadline_minutes": 40
+      },
+      "far": {
+        "trigger": "千万级注资撤回且大厦安保强行介入顶楼",
+        "consequence": "诊所资金链断裂重组，今夜所有私密布局尽数曝光。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "没收钢笔并用丝绒蒙眼带绑住双眸，按在沙发上贴耳低语哄平狂躁心率",
+          "cost": "年下执董食髓知味死抱住你的腰，千万续约指定只认你一人"
+        },
+        {
+          "option": "联合档案主管先行取出争产母带当面销毁，换取大厦货梯最高调度权",
+          "cost": "欠下档案主管一笔人情，须同步替其抹平防磁柜时长差"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1360,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ],
+      "leverage": null
+    },
+    {
+      "id": "p_midnight_vault_autolock",
+      "title": "零点防磁死锁与模仿声纹",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_tape_vault",
+        "loc_oneway_gallery"
+      ],
+      "trigger": "零点加密程序预热，模仿你声线的暗示母带即将并入云端备查库。",
+      "objective": "锁柜红灯落定前完成音轨调包或销毁敏感母带。",
+      "choice": "无痕剪辑替换音轨留作底牌，还是投入消磁箱销毁？",
+      "immediate": {
+        "text": "防磁柜倒数蜂鸣轻响，外侧走廊已有归档文员走近清点。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "半小时后零点钟响，未核销母带将自动上传监管库。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "含你声线特征的私密催眠母带流入监管库",
+        "consequence": "你将无端卷入违规自我催眠调查，声誉连带受损。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "躲在防磁架后替换空白音轨，将原带贴身收作永久王牌",
+          "cost": "携带着毁掉首席的烫手证物，须防其反扑搜身"
+        },
+        {
+          "option": "当着首席导师的面将母带投入消磁箱抹除，逼对方欠下终身重诺",
+          "cost": "销毁了实体铁证，后续博弈全靠心理压制与暗屉把柄"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1385,
+      "tags": [
+        "workplace",
+        "crime"
+      ],
+      "leverage": null
+    },
+    {
+      "id": "p_ethics_spot_inspection",
+      "title": "学会突击查房与免扰铜牌",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_sky_reception",
+        "loc_hypnosis_suite"
+      ],
+      "trigger": "督导见催眠室超时未翻沙漏，拟带护师刷应急卡入室查验。",
+      "objective": "应急卡贴锁前拦下查房动议，守住门内狼藉现场。",
+      "choice": "点破公文夹私函换绿灯免检，还是请总管开静默拖延？",
+      "immediate": {
+        "text": "督导专员已起身走向内廊门口，内室真皮躺椅上的凌乱尚未收拾。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "二十五分钟内无合规签字，诊所将记入夜间越界名单。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "督导专员推门撞见衣冠不整的审讯现场",
+        "consequence": "当场下达停业整顿令，全员接受学会纪律聆讯。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "在窗边借核对名单点破私函，换督导签下免检优等",
+          "cost": "承诺在医疗基金评审中替督导的研究室美言背书"
+        },
+        {
+          "option": "由总管刷副黑卡开五分钟门磁延迟并以茶歇引开督导",
+          "cost": "须在五分钟内回内室替某人扣好马甲擦净痕迹"
+        }
+      ],
+      "hook_ids": [],
+      "start_minute": 1375,
+      "tags": [
+        "workplace_power"
+      ],
+      "leverage": null
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_hypnotist_watch_approach",
+      "kind": "approach",
+      "slot": "tpl_chief_hypnotist",
+      "location_ids": [
+        "loc_hypnosis_suite"
+      ],
+      "text": "{tpl_chief_hypnotist.name}摘下金丝眼镜，按住你欲拉胡桃木暗屉的手背，喉结微滚低紧：“{player.title}……这格抽屉不在督导范围内。”"
+    },
+    {
+      "id": "hk_hypnotist_trance_approach",
+      "kind": "approach",
+      "slot": "tpl_chief_hypnotist",
+      "location_ids": [
+        "loc_private_lounge",
+        "loc_hypnosis_suite"
+      ],
+      "text": "银怀表暗示锚轻叩三声，{tpl_chief_hypnotist.name}长腿骤绷，抓着扶手仰头望你，声线沙哑潮热：“别敲了……先把门反锁。”"
+    },
+    {
+      "id": "hk_hypnotist_mirror_observe",
+      "kind": "observe",
+      "slot": "tpl_chief_hypnotist",
+      "location_ids": [
+        "loc_private_lounge"
+      ],
+      "text": "暗金落地镜前，{tpl_chief_hypnotist.name}扯松领带平复呼吸，手里死攥着黄铜暗屉小钥匙。"
+    },
+    {
+      "id": "hk_rival_headset_approach",
+      "kind": "approach",
+      "slot": "tpl_rival_psychiatrist",
+      "location_ids": [
+        "loc_oneway_gallery"
+      ],
+      "text": "{tpl_rival_psychiatrist.name}在观察廊贴近你，将半边监听耳机塞进你耳廓低笑：“听见隔壁乱成什么样了吗？{player.title}想不想掀翻神坛？”"
+    },
+    {
+      "id": "hk_rival_card_approach",
+      "kind": "approach",
+      "slot": "tpl_rival_psychiatrist",
+      "location_ids": [
+        "loc_sky_reception",
+        "loc_tape_vault"
+      ],
+      "text": "{tpl_rival_psychiatrist.name}拦在密档间门前，指夹副卡逼近你：“帮我取走三号柜底联，今晚单向镜开关归你管。”"
+    },
+    {
+      "id": "hk_client_sofa_approach",
+      "kind": "approach",
+      "slot": "tpl_chaebol_client",
+      "location_ids": [
+        "loc_private_lounge"
+      ],
+      "text": "{tpl_chaebol_client.name}拽住你手腕拉向黑丝绒沙发，胸膛滚烫红着眼尾盯死你：“包下整层不是看旁人的——{player.title}今晚只准哄我。”"
+    },
+    {
+      "id": "hk_client_contract_request",
+      "kind": "request",
+      "slot": "tpl_chaebol_client",
+      "location_ids": [
+        "loc_sky_reception",
+        "loc_private_lounge"
+      ],
+      "text": "{tpl_chaebol_client.name}将千万续约合同按在吧台边，烦躁又委屈：“楼下有眼线盯着，零点前帮我把失眠录音拿回来。”"
+    },
+    {
+      "id": "hk_archivist_tape_approach",
+      "kind": "approach",
+      "slot": "tpl_audio_archivist",
+      "location_ids": [
+        "loc_tape_vault"
+      ],
+      "text": "{tpl_audio_archivist.name}在防磁架阴影拉住你，摊开微型磁带轻道：“首席锁门录的暗示声波，{player.title}听十秒就懂了。”"
+    },
+    {
+      "id": "hk_archivist_console_approach",
+      "kind": "approach",
+      "slot": "tpl_audio_archivist",
+      "location_ids": [
+        "loc_oneway_gallery",
+        "loc_tape_vault"
+      ],
+      "text": "{tpl_audio_archivist.name}指着绿光调音滑块贴近低语：“距零点锁柜剩半小时，想洗掉哪间收音现在说。”"
+    },
+    {
+      "id": "hk_auditor_folder_approach",
+      "kind": "approach",
+      "slot": "tpl_ethics_auditor",
+      "location_ids": [
+        "loc_sky_reception",
+        "loc_hypnosis_suite"
+      ],
+      "text": "{tpl_ethics_auditor.name}轻叩核查夹挡在内廊口，镜片泛冷光：“催眠室超时一刻钟了，{player.title}给我个不推门的理由。”"
+    },
+    {
+      "id": "hk_auditor_letter_observe",
+      "kind": "observe",
+      "slot": "tpl_ethics_auditor",
+      "location_ids": [
+        "loc_sky_reception"
+      ],
+      "text": "闪电照亮前厅，{tpl_ethics_auditor.name}翻页时迅速按住公文夹底层的高校私章求情信。"
+    },
+    {
+      "id": "hk_concierge_card_approach",
+      "kind": "approach",
+      "slot": "tpl_penthouse_concierge",
+      "location_ids": [
+        "loc_sky_reception"
+      ],
+      "text": "{tpl_penthouse_concierge.name}借递热毛巾挡开视线，将副黑卡抵在你掌心：“专梯已锁顶楼，{player.title}今晚想留谁尽管开口。”"
+    },
+    {
+      "id": "hk_concierge_plaque_approach",
+      "kind": "approach",
+      "slot": "tpl_penthouse_concierge",
+      "location_ids": [
+        "loc_private_lounge",
+        "loc_hypnosis_suite"
+      ],
+      "text": "{tpl_penthouse_concierge.name}替门把挂上免扰牌，垂眸低道：“督导刚去查账，这二十分钟内廊无人靠近。”"
+    },
+    {
+      "id": "hk_concierge_tray_accident",
+      "kind": "accident",
+      "slot": "tpl_penthouse_concierge",
+      "location_ids": [
+        "loc_sky_reception"
+      ],
+      "text": "惊雷震响玻璃，{tpl_penthouse_concierge.name}扶住你手臂避开茶盏，吧台屏恰闪过手动锁停客梯警告。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_voice_imitation_tape",
+      "category": "关系",
+      "requires": [
+        "tpl_chief_hypnotist",
+        "tpl_audio_archivist"
+      ],
+      "text": "{tpl_audio_archivist.name}按下回放键揭秘：母带里让{tpl_chief_hypnotist.name}戴着锁精环低喘臣服的引导词，竟是用你平日发言录音拼接而成的。"
+    },
+    {
+      "id": "tw_mirror_power_flicker",
+      "category": "意外",
+      "requires": [
+        "tpl_chief_hypnotist",
+        "tpl_rival_psychiatrist"
+      ],
+      "text": "雷击令稳压器闪断，单向玻璃现出人影——被小牛皮腕扣锁住的{tpl_chief_hypnotist.name}与廊内{tpl_rival_psychiatrist.name}险些四目相对。"
+    },
+    {
+      "id": "tw_duplicate_drawer_key",
+      "category": "资源",
+      "requires": [
+        "tpl_rival_psychiatrist"
+      ],
+      "text": "{tpl_rival_psychiatrist.name}亮出暗配的诊疗桌副匙：胡桃木暗屉底层还有夹层，除束具外还压着拟好的合伙人踢人协议。"
+    },
+    {
+      "id": "tw_double_anchor_lock",
+      "category": "制度",
+      "requires": [
+        "tpl_chief_hypnotist"
+      ],
+      "text": "手札写明银怀表暗示锚设双重保护：受试者心率破百三时，唯敲响怀表之人的掌温与口令能解除顺从态。"
+    },
+    {
+      "id": "tw_client_hostile_buyout",
+      "category": "人事",
+      "requires": [
+        "tpl_chaebol_client",
+        "tpl_ethics_auditor"
+      ],
+      "text": "{tpl_ethics_auditor.name}核查资方时色变：控股医疗基金的新任大股东正是{tpl_chaebol_client.name}，夜间暗访本就是冲整顿诊所来的。"
+    },
+    {
+      "id": "tw_midnight_cloud_early_sync",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "备电切换触发应急保护，母带自动加密锁柜提前二十分钟倒数，留给调包销毁的时间骤减。"
+    },
+    {
+      "id": "tw_intercom_open_mic",
+      "category": "信息",
+      "requires": [
+        "tpl_penthouse_concierge",
+        "tpl_chief_hypnotist"
+      ],
+      "text": "{tpl_penthouse_concierge.name}切断内线总控提醒：催眠室隐藏领夹麦刚处半开态，前三十秒衣料摩挲声已录进本地缓存。"
+    }
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "workplace",
+    "workplace_power",
+    "coercion_theme",
+    "humiliation",
+    "substance",
+    "crime"
+  ],
+  "status": "released",
+  "notes": ""
+}

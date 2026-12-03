@@ -212,9 +212,14 @@ def advance(ctx, minutes, default=False):
     report["default"] = default
     offscreen = report.get("offscreen") or {}
     if offscreen.get("required"):
+        offscreen_newcomers = any(cid not in ctx.state["scene"]["present"] for cid in ctx.new_characters)
         # Someone introduced or promoted in this commit has no skipped time to
         # account for, wherever the skip sits in the operation list.
         offscreen["required"] = [npc for npc in offscreen["required"] if npc not in ctx.new_characters]
+        # Default +3m micro-crossing midnight only requests next-turn chapter_summary
+        # via crossed_day without rejecting for absent NPCs' long-span offscreen_beat.
+        if default and minutes < ST.SCENE_BREAK_MINUTES and not offscreen_newcomers:
+            offscreen["required"] = []
     report["preview"] = simulation.preview_payload(ctx.state, ctx.world, report)
     for npc in offscreen.get("required", []):
         if npc not in ctx.required_beats:
@@ -426,26 +431,44 @@ def op_npc_action(ctx, op, path):
     ctx.applied.append({"op": "npc_action", "npc_id": npc, "significant": op["significant"], "kind": op["kind"]})
 
 
+def _other_condition_prefix(text):
+    s = (text or "").strip()
+    for sep in ("：", ":", "·", "—", "-"):
+        pos = s.find(sep)
+        if 0 < pos <= 6:
+            return s[:pos].strip()
+    return s[:2]
+
+
 @register(
     "npc_state",
     {
-        "npc_id": F(S.Id()),
+        "npc_id": F(S.Nullable(S.Id()), required=False, default=None, desc="目标角色 ID（亦支持传 player 记录玩家自身状态；与 character_id 二选一）"),
+        "character_id": F(S.Nullable(S.Id()), required=False, default=None, desc="目标角色 ID 别名（可传 NPC 或 player）"),
         "mood": F(S.Nullable(S.Str(1, 20)), required=False, default=None),
         "add_conditions": F(S.List(CONDITION, max_items=4), required=False, default=[]),
         "remove_conditions": F(S.List(S.Enum(*ST.CONDITION_KINDS), max_items=7, unique=True), required=False, default=[]),
     },
-    "更新 NPC 的情绪与状况（醉意、睡眠、受伤、外出等）；同 kind 状况会覆盖旧记录；minutes 表示多久后自动消退",
+    "更新角色（NPC 或 player）的情绪与状况（醉意、睡眠、受伤、外出或衣冠/吻痕/随身器具等 other 持续态）；常规同 kind 状况会覆盖旧记录，other 按短前缀去重最多并存 4 条；minutes 表示多久后自动消退",
 )
 def op_npc_state(ctx, op, path):
     errs = []
-    npc = op["npc_id"]
-    if _need_character(ctx, npc, path + ".npc_id", errs, npc=True):
-        _absent_actor_ok(ctx, npc, path, errs)
+    raw_npc = op.get("npc_id")
+    raw_char = op.get("character_id")
+    if raw_npc and raw_char and raw_npc != raw_char:
+        errs.append(detail(path + ".character_id", "npc_id 与 character_id 不一致", "只填其中一个，或保持一致", INVARIANT_VIOLATION))
+    target = raw_npc or raw_char
+    field_path = path + (".character_id" if (raw_char and not raw_npc) else ".npc_id")
+    if not target:
+        errs.append(detail(path + ".npc_id", "缺少目标角色 ID", "填写 npc_id 或 character_id（可为 NPC 或 player）", INVARIANT_VIOLATION))
+    elif _need_character(ctx, target, field_path, errs, npc=False):
+        if target != ctx.state["player_id"]:
+            _absent_actor_ok(ctx, target, path, errs)
     if op["mood"] is None and not op["add_conditions"] and not op["remove_conditions"]:
         errs.append(detail(path, "没有任何变化", "至少给 mood、add_conditions、remove_conditions 之一", INVARIANT_VIOLATION))
     if not _flush(ctx, errs):
         return
-    status = ctx.state["characters"][npc]["status"]
+    status = ctx.state["characters"][target]["status"]
     old_mood = status["mood"]
     old_conditions = list(status["conditions"])
     if op["mood"] is not None:
@@ -454,15 +477,42 @@ def op_npc_state(ctx, op, path):
     status["conditions"] = [c for c in status["conditions"] if c["kind"] not in removed]
     for cond in op["add_conditions"]:
         until = CL.add_minutes(ctx.state["clock"], cond["minutes"]) if cond["minutes"] else None
-        status["conditions"] = [c for c in status["conditions"] if c["kind"] != cond["kind"]]
-        status["conditions"].append({"kind": cond["kind"], "text": cond["text"], "until": until, "since_turn": ctx.turn})
+        entry = {"kind": cond["kind"], "text": cond["text"], "until": until, "since_turn": ctx.turn}
+        if cond["kind"] == "other":
+            prefix = _other_condition_prefix(cond["text"])
+            status["conditions"] = [
+                c for c in status["conditions"] if not (c["kind"] == "other" and _other_condition_prefix(c["text"]) == prefix)
+            ]
+            status["conditions"].append(entry)
+            others = [idx for idx, c in enumerate(status["conditions"]) if c["kind"] == "other"]
+            while len(others) > 4:
+                del status["conditions"][others.pop(0)]
+                others = [idx for idx, c in enumerate(status["conditions"]) if c["kind"] == "other"]
+        else:
+            status["conditions"] = [c for c in status["conditions"] if c["kind"] != cond["kind"]]
+            status["conditions"].append(entry)
     if status["mood"] != old_mood or status["conditions"] != old_conditions:
         ctx.observable = True
-    ctx.applied.append({"op": "npc_state", "npc_id": npc, "mood": status["mood"], "conditions": [c["kind"] for c in status["conditions"]]})
+    ctx.applied.append({"op": "npc_state", "npc_id": target, "mood": status["mood"], "conditions": [c["kind"] for c in status["conditions"]]})
 
 
 # ---------------------------------------------------------------------------
 # knowledge
+
+
+def _suggest_fact_key(state, raw_key):
+    stem = raw_key
+    for sep in (".v", "_v"):
+        head, found, tail = raw_key.rpartition(sep)
+        if found and head and tail.isdigit():
+            stem = head
+            break
+    use_dot = stem.count(".") < 5 and len(stem) <= 74
+    for idx in range(2, 100):
+        cand = ("%s.v%d" % (stem, idx)) if use_dot else ("%s_v%d" % (stem[:74], idx))
+        if SS.true_fact_by_key(state, cand) is None and not FA.of(state).by_key(cand):
+            return cand
+    return "%s_new" % stem[:72]
 
 
 @register(
@@ -476,6 +526,7 @@ def op_npc_state(ctx, op, path):
         "visibility": F(S.Enum(*ST.FACT_VISIBILITY)),
         "origin": F(S.Enum(*ST.MODEL_FACT_ORIGINS)),
         "spread": F(S.Bool(), required=False, default=False),
+        "milestone": F(S.Bool(), required=False, default=False, desc="是否为关键转折/刻骨烙印事实（保底置顶永不挤掉）"),
     },
     "记录一条事实。public 在场者自动知道；private 只有 known_by；inner 是内心，只属于一个 NPC 且永不传播。误信用 truth: false + believed_by。正文里新写出、之后要继承的细节都要用它记下",
 )
@@ -570,11 +621,12 @@ def op_add_fact(ctx, op, path):
     if op["truth"] and not retcon:
         existing = SS.true_fact_by_key(state, op["key"])
         if existing is not None:
+            suggested_key = _suggest_fact_key(state, op["key"])
             errs.append(
                 detail(
                     path + ".key",
                     "同键的真事实已存在（%s：%s）" % (existing["id"], existing["text"][:30]),
-                    "有人新得知这件事用 reveal_fact；情况有变化就换一个新键",
+                    "有人新得知这件事用 reveal_fact；情况有变化就换一个新键（可直接改用：%s）" % suggested_key,
                     INVARIANT_VIOLATION,
                 )
             )
@@ -586,7 +638,7 @@ def op_add_fact(ctx, op, path):
             if cid not in known:
                 known.append(cid)
     fid = SS.next_id(state, "fact", "f")
-    state["facts"][fid] = {
+    fact_entry = {
         "id": fid,
         "key": op["key"],
         "text": op["text"],
@@ -599,6 +651,11 @@ def op_add_fact(ctx, op, path):
         "spreading": bool(op["spread"]),
         "coord": ctx.fact_coord(),
     }
+    if ctx.in_beat is None:
+        fact_entry["location_id"] = state["scene"]["location_id"]
+    if op.get("milestone"):
+        fact_entry["milestone"] = True
+    state["facts"][fid] = fact_entry
     ctx.observable = True
     ctx.applied.append({"op": "add_fact", "fact_id": fid, "key": op["key"], "origin": state["facts"][fid]["origin"], "known_by": known})
 
@@ -796,8 +853,6 @@ def op_event_create(ctx, op, path):
     used = state["counters"].setdefault("event_keys", {}).get(key, 0)
     if any(e["state"] == "pending" and e["dedupe_key"].split("#")[0] == key for e in state["events"].values()):
         errs.append(detail(path + ".dedupe_key", "已有同一去重键的未结束事件：%s" % key, "推进或结束那个事件，而不是再建一个", INVARIANT_VIOLATION))
-    elif used and not op["repeat"]:
-        errs.append(detail(path + ".dedupe_key", "去重键 %s 已被结束的事件用过" % key, "确实是重复发生时带 repeat: true", INVARIANT_VIOLATION))
     if not _flush(ctx, errs):
         return
     state["counters"]["event_keys"][key] = used + 1

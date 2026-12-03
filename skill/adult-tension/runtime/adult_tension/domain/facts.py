@@ -21,6 +21,9 @@ read-only; a commit changes a fact only through FactView.edit().
 from ..jsonio import copy
 
 RECENT_TURNS = 5
+BRIEF_MILESTONE_FLOOR = 3
+FULL_MILESTONE_FLOOR = 10
+FLASHBACK_MIN_GAP = 10
 
 
 def order(fact):
@@ -31,8 +34,8 @@ def knows(fact, cid):
     return cid in fact["known_by"] or cid in fact["believed_by"]
 
 
-def player_score(fact, present_ids, present_names, recent_turn):
-    """Relevance of a fact the player knows, for the bounded context lists."""
+def _base_player_score(fact, present_ids, present_names, recent_turn):
+    """Base relevance shared with SQLite FactSource.player_ranked."""
     head = fact["key"].split(".", 1)[0]
     score = 0
     if head in present_ids or any(name and name in fact["text"] for name in present_names):
@@ -44,8 +47,158 @@ def player_score(fact, present_ids, present_names, recent_turn):
     return score
 
 
+def player_score(fact, present_ids, present_names, recent_turn):
+    """Relevance of a fact the player knows, with milestone boost for context lists."""
+    score = _base_player_score(fact, present_ids, present_names, recent_turn)
+    if fact.get("milestone"):
+        score += 5
+    return score
+
+
+def _base_rank_key(present_ids, present_names, recent_turn):
+    return lambda f: (-_base_player_score(f, present_ids, present_names, recent_turn), -f["turn"], order(f))
+
+
 def rank_key(present_ids, present_names, recent_turn):
     return lambda f: (-player_score(f, present_ids, present_names, recent_turn), -f["turn"], order(f))
+
+
+def _known_with_milestones(state, player, present_ids, present_names, recent_turn, base_limit=32):
+    """Fetch candidate facts for context ranking without full-table decoding on SQLite."""
+    source = of(state)
+    if isinstance(source, (DictSource, FactView)):
+        return source.known_to(player)
+    fetched = {}
+    for f in source.player_ranked(player, present_ids, present_names, recent_turn, base_limit):
+        fetched[f["id"]] = f
+    for fid in (state.get("memory") or {}).get("milestone_fact_ids") or ():
+        if fid not in fetched:
+            f = source.get(fid)
+            if f is not None and knows(f, player):
+                fetched[fid] = f
+    return list(fetched.values())
+
+
+def ranked_for_context(state, player, present_ids, present_names, recent_turn, limit=None):
+    """Rank player-known facts while pinning core milestones so 60-300 turn runs
+    never crowd out key turning points:
+    - brief (limit=8): guarantees at least 3 milestones when available
+    - full (limit=30, floor=16): guarantees at least 10 milestones within top 16
+    - strict prefix invariant: ranked_for_context(..., 8) == ranked_for_context(..., 30)[:8]
+    """
+    base_cap = None if limit is None else max(limit + 12, 42)
+    known = _known_with_milestones(state, player, present_ids, present_names, recent_turn, base_cap) if base_cap else of(state).known_to(player)
+    ranked = sorted(known, key=rank_key(present_ids, present_names, recent_turn))
+    milestones = [f for f in ranked if f.get("milestone")]
+    if not milestones:
+        return ranked[:limit] if limit is not None else ranked
+
+    top3 = milestones[:BRIEF_MILESTONE_FLOOR]
+    top3_ids = {m["id"] for m in top3}
+    top10 = milestones[:FULL_MILESTONE_FLOOR]
+    top10_ids = {m["id"] for m in top10}
+
+    master = []
+    used = set()
+
+    # Phase 1: positions 0..7 (brief window = 8, milestone floor = 3)
+    for f in ranked:
+        if len(master) >= 8:
+            break
+        fid = f["id"]
+        remaining_slots = 8 - len(master)
+        missing_m3 = sum(1 for m in top3 if m["id"] not in used and m["id"] != fid)
+        if remaining_slots > missing_m3 or fid in top3_ids:
+            master.append(f)
+            used.add(fid)
+    for m in top3:
+        if len(master) < 8 and m["id"] not in used:
+            master.append(m)
+            used.add(m["id"])
+
+    # Phase 2: positions 8..15 (full degradation floor = 16, milestone floor = 10)
+    for f in ranked:
+        if len(master) >= 16:
+            break
+        fid = f["id"]
+        if fid in used:
+            continue
+        remaining_slots = 16 - len(master)
+        missing_m10 = sum(1 for m in top10 if m["id"] not in used and m["id"] != fid)
+        if remaining_slots > missing_m10 or fid in top10_ids:
+            master.append(f)
+            used.add(fid)
+    for m in top10:
+        if len(master) < 16 and m["id"] not in used:
+            master.append(m)
+            used.add(m["id"])
+
+    # Phase 3: remaining facts in natural ranked order
+    for f in ranked:
+        if f["id"] not in used:
+            master.append(f)
+            used.add(f["id"])
+
+    return master[:limit] if limit is not None else master
+
+
+def flashback_cue(state, world=None):
+    """Generate 1 Proustian sensory flashback cue when revisiting the location of,
+    or re-encountering / re-mentioning a character or token tied to, a milestone
+    fact from >= 10 turns ago."""
+    turn_no = state.get("turn", 1)
+    if turn_no <= FLASHBACK_MIN_GAP:
+        return None
+    player = state["player_id"]
+    here = state["scene"]["location_id"]
+    present_npcs = [cid for cid in state["scene"]["present"] if cid != player]
+    present_names = [state["characters"][cid]["name"] for cid in present_npcs if cid in state["characters"]]
+
+    recent_blob_parts = [state["memory"].get("open_action") or ""]
+    recent_blob_parts.extend(state["memory"].get("last_quotes") or [])
+    if state["memory"].get("turns"):
+        recent_blob_parts.append(state["memory"]["turns"][-1].get("summary") or "")
+    recent_blob = " ".join(p for p in recent_blob_parts if p)
+
+    source = of(state)
+    if isinstance(source, (DictSource, FactView)) or not (state.get("memory") or {}).get("milestone_fact_ids"):
+        cand_pool = source.known_to(player)
+    else:
+        cand_pool = [
+            f
+            for fid in (state.get("memory") or {}).get("milestone_fact_ids", ())
+            for f in (source.get(fid),)
+            if f is not None and knows(f, player)
+        ]
+    old_milestones = [
+        f
+        for f in cand_pool
+        if f.get("milestone") and f.get("truth", True) and (turn_no - f["turn"]) >= FLASHBACK_MIN_GAP
+    ]
+    if not old_milestones:
+        return None
+    old_milestones.sort(key=lambda f: (-f["turn"], order(f)))
+
+    loc_name = here
+    if world:
+        for loc in world.get("locations", []):
+            if loc["id"] == here:
+                loc_name = loc["name"]
+                break
+
+    for f in old_milestones:
+        snippet = f["text"][:36]
+        if f.get("location_id") and f["location_id"] == here:
+            return "感官闪回：重返%s，熟稔的光影与气息骤然勾回第 %d 回合烙印——「%s」，身体记忆比口头防线更早发紧。" % (loc_name, f["turn"], snippet)
+        head = f["key"].split(".", 1)[0]
+        if head in present_npcs or any(nm and nm in f["text"] for nm in present_names):
+            return "感官闪回：眼前人的呼吸与视线忽地叠上旧日烙印——「%s」，昔日失守的余温仍在暗处发烫。" % snippet
+        # Check non-present character names or >=2-char key tokens mentioned in recent text
+        if recent_blob:
+            for cid, ch in state["characters"].items():
+                if cid != player and ch.get("name") and ch["name"] in f["text"] and ch["name"] in recent_blob:
+                    return "感官闪回：话音刚触及旧事，那段刻骨记忆便翻涌上来——「%s」。" % snippet
+    return None
 
 
 class FactsAPI:
@@ -102,7 +255,7 @@ class DictSource(FactsAPI):
 
     def player_ranked(self, player, present_ids, present_names, recent_turn, limit=None, exclude=()):
         found = [f for f in self.facts.values() if knows(f, player) and f["id"] not in exclude]
-        found.sort(key=rank_key(present_ids, present_names, recent_turn))
+        found.sort(key=_base_rank_key(present_ids, present_names, recent_turn))
         return found[:limit] if limit is not None else found
 
 
@@ -171,7 +324,7 @@ class FactView(FactsAPI):
         wanted = None if limit is None else limit + len(self.changed)
         found = self.source.player_ranked(player, present_ids, present_names, recent_turn, wanted, tuple(sorted(skip)))
         found += [f for fid, f in self.changed.items() if knows(f, player) and fid not in exclude]
-        found.sort(key=rank_key(present_ids, present_names, recent_turn))
+        found.sort(key=_base_rank_key(present_ids, present_names, recent_turn))
         return found[:limit] if limit is not None else found
 
     def changed_facts(self):

@@ -15,7 +15,7 @@
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `action_mode` | 枚举：`result` / `attempt` / `rewrite` / `continue` / `wait` | 是 | result / attempt / rewrite（“其实……”）/ continue / wait |
-| `player_input` | 字符串，≤2000 字 | 是 | 玩家这一句的原话（继续时可为空字符串） |
+| `player_input` | 字符串，≤2000 字 | 否，默认 `""` | 玩家这一句的原话（可选，继续或快进时可省略，默认空字符串） |
 | `player_authorized` | 布尔 | 否，默认 `false` | 玩家本人的话授权了玩家角色的移动、承诺、交易、同意、亲密参与、持/放把柄、转折或设定修改时为 true |
 | `acts_on` | 数组（`ID`，0–8 项） 或 null | 否，默认 `null` | 玩家行动作用到的 NPC（身体、意志、财物）；attempt 不作用于任何 NPC 时写 [] |
 | `operations` | 数组（操作对象（按 `op` 区分），0–40 项） | 是 | 操作列表（可以为空数组） |
@@ -40,7 +40,7 @@
 | `exit_scene` | 角色离场 |
 | `npc_response` | NPC 对玩家尝试的五档回应（refuse / negotiate / partial / surface / genuine） |
 | `npc_action` | NPC 自主行动 |
-| `npc_state` | 更新 NPC 的情绪与状况（醉意、睡眠、受伤、外出等） |
+| `npc_state` | 更新角色（NPC 或 player）的情绪与状况（醉意、睡眠、受伤、外出或衣冠/吻痕/随身器具等 other 持续态） |
 | `add_fact` | 记录一条事实 |
 | `relationship` | 有向关系变化（from 对 to）：信任 -5..5（一个回合净变化 ≤2）、张力 0..5、亲近进程前进一个阶段或后退（阶段变化会自动同步到双向关系边） |
 | `event_create` | 创建事件（约定、截止、风声、机会、伏笔、概率事件） |
@@ -132,12 +132,13 @@ NPC 自主行动。significant: true 的重大行动（主动接近、揭发、�
 
 ## `npc_state`
 
-更新 NPC 的情绪与状况（醉意、睡眠、受伤、外出等）；同 kind 状况会覆盖旧记录；minutes 表示多久后自动消退
+更新角色（NPC 或 player）的情绪与状况（醉意、睡眠、受伤、外出或衣冠/吻痕/随身器具等 other 持续态）；常规同 kind 状况会覆盖旧记录，other 按短前缀去重最多并存 4 条；minutes 表示多久后自动消退
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `op` | 枚举：`npc_state` | 是 |  |
-| `npc_id` | `ID` | 是 |  |
+| `npc_id` | `ID` 或 null | 否，默认 `null` | 目标角色 ID（亦支持传 player 记录玩家自身状态；与 character_id 二选一） |
+| `character_id` | `ID` 或 null | 否，默认 `null` | 目标角色 ID 别名（可传 NPC 或 player） |
 | `mood` | 字符串，≤20 字 或 null | 否，默认 `null` |  |
 | `add_conditions` | 数组（对象（状况），0–4 项） | 否，默认 `[]` |  |
 | `remove_conditions` | 数组（枚举：`drunk` / `asleep` / `unconscious` / `injured` / `away` / `busy` / `other`，0–7 项） | 否，默认 `[]` |  |
@@ -165,6 +166,7 @@ NPC 自主行动。significant: true 的重大行动（主动接近、揭发、�
 | `visibility` | 枚举：`public` / `private` / `inner` | 是 |  |
 | `origin` | 枚举：`observed` / `told` / `retcon` | 是 |  |
 | `spread` | 布尔 | 否，默认 `false` |  |
+| `milestone` | 布尔 | 否，默认 `false` | 是否为关键转折/刻骨烙印事实（保底置顶永不挤掉） |
 
 ## `relationship`
 

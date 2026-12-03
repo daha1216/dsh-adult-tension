@@ -7,7 +7,7 @@
 ## 提交与修正
 
 1. 先和玩家确认：时代与地方、日常还是压力、想见到的两三个人。玩家没说的，按时代常识补齐，不要追问细节。
-2. 从文末的示例改起，写一个 JSON 对象：`"custom": true`，`id` 建议以 `custom_` 开头的小写字母、数字、下划线，避免与内置世界重名，不写 `extends`。
+2. 可写简略种子（给出 `title`、`era`、`premise`、2–3 名人物、2 个地点与 1 个钩子即可，亦可用 `"extends": "base_..."` 继承 12 套时代底包，由引擎确定性补齐缺省项并剔除撞名），或从文末示例改起写完整 JSON 对象（`"custom": true`，`id` 建议以 `custom_` 开头，避免与内置世界重名）。
 3. 直接调用 `new-game`（不先用 `verify-content` 预检，它是开发工具），输入 `{"request_id", "mode", "custom_world": {...}}`；可带 `seed`、`player`、`npc_gender_preference`、`preferences`、`excludes.content_tags`，不带 `world_query`、`my_world`、`locks.world_id`、`excludes.world_ids`、`replay`。
 4. 返回 `CONTENT_ERROR` 时，`details` 一次列出全部问题，路径以 `$.custom_world` 开头；逐条改好，换新的 `request_id` 重新提交。只有需要玩家补设定时才把问题讲给玩家。
 5. 开局后玩家说“保存世界 名字”：`save-world` 存下这一局的世界包；以后 `new-game` 带 `"my_world": "名字"`（不写 `custom_world`）再开，运行时按同样的规则重新校验。`my-worlds` 列出，`delete-world` 删除。

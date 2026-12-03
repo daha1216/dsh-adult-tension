@@ -15,10 +15,12 @@ touches no one on stage cut and counted (leverage_omitted).
 import json
 
 from ..domain import clock as CL
+from ..domain import director
 from ..domain import facts as FA
 from ..domain import opening
 from ..domain import simulation
 from ..domain import state as SS
+from ..domain import structure as ST
 from ..domain.text import binding, render
 from ..domain.turn import chapter_start
 
@@ -26,7 +28,13 @@ BRIEF_LIMIT = 6 * 1024
 FULL_LIMIT = 32 * 1024
 # size_bytes is added after fitting; its own bytes count toward the limit.
 SIZE_FIELD_RESERVE = 24
-LIMITS = {"due_soon": 10, "known_facts": 8, "recent": 3, "nearby": 5}
+LIMITS = {"due_soon": 10, "known_facts": 8, "recent": 3, "nearby": 5, "fact_keys": 16}
+
+_EXPOSURE_KEYWORDS = (
+    "衣", "裙", "衫", "领", "扣", "破损", "凌乱", "不整", "撕", "湿",
+    "吻痕", "红痕", "红印", "咬痕", "齿印", "印记", "锁骨", "腕间",
+    "器具", "跳蛋", "微震", "暗扣", "束缚", "受缚", "项圈", "尾巴", "腿环",
+)
 
 
 def size_of(obj):
@@ -69,19 +77,150 @@ def _npc_brief(state, world, cid):
 
 
 def player_facts(state, limit=None):
-    """The player's facts, most relevant first (facts.player_score): about
-    someone present, or recent. Storage answers this without reading every fact."""
+    """The player's facts, most relevant first with milestone floor protection
+    (brief floor=3, full floor=10, strict prefix invariant preserved)."""
     player = state["player_id"]
     present_ids = sorted(set(state["scene"]["present"]) - {player})
     present_names = [state["characters"][c]["name"] for c in present_ids]
-    facts = FA.of(state).player_ranked(player, present_ids, present_names, state["turn"] - FA.RECENT_TURNS, limit)
+    facts = FA.ranked_for_context(state, player, present_ids, present_names, state["turn"] - FA.RECENT_TURNS, limit)
     out = []
     for fact in facts:
         item = {"id": fact["id"], "text": fact["text"], "visibility": fact["visibility"]}
         if not fact["truth"]:
             item["believed_not_true"] = True
+        if fact.get("milestone"):
+            item["milestone"] = True
         out.append(item)
     return out
+
+
+def _active_fact_keys(state, limit=LIMITS["fact_keys"]):
+    """Active true fact keys so the model avoids colliding with existing keys."""
+    player = state["player_id"]
+    present_ids = sorted(set(state["scene"]["present"]) - {player})
+    present_names = [state["characters"][c]["name"] for c in present_ids]
+    ranked = FA.ranked_for_context(state, player, present_ids, present_names, state["turn"] - FA.RECENT_TURNS, limit * 2)
+    keys = []
+    seen = set()
+    for f in ranked:
+        if f.get("truth") and f["key"] not in seen and not f["key"].startswith(("player.", "tension.", "combo.")):
+            seen.add(f["key"])
+            keys.append(f["key"])
+            if len(keys) >= limit:
+                break
+    return keys
+
+
+def _scene_witnesses(state, location):
+    if not location:
+        return []
+    out = []
+    for wid in location.get("witnesses") or ():
+        ch = state["characters"].get(wid)
+        if ch:
+            out.append({"id": wid, "name": ch["name"], "role": ch["public_role"]})
+        else:
+            out.append({"id": wid})
+    return out
+
+
+def _exposure_cue(state, location, witnesses, nearby):
+    """Light up an exposure cue when someone on stage carries disheveled attire,
+    hickeys/marks, or concealed devices into semi/public view or around onlookers."""
+    privacy = location["privacy"] if location else "private"
+    present = state["scene"]["present"]
+    has_onlookers = privacy in ("public", "semi") or bool(witnesses) or bool(nearby) or len(present) >= 3
+    if not has_onlookers:
+        return None
+    flagged = []
+    player = state["player_id"]
+    for cid in present:
+        ch = state["characters"].get(cid)
+        if not ch:
+            continue
+        who = "你（%s）" % ch["name"] if cid == player else ch["name"]
+        hits = [
+            c["text"]
+            for c in ch["status"].get("conditions") or ()
+            if c["kind"] == "drunk" or any(kw in c["text"] for kw in _EXPOSURE_KEYWORDS)
+        ]
+        if hits:
+            flagged.append("%s身上的「%s」" % (who, "、".join(hits[:2])))
+    if not flagged:
+        return None
+    watcher = (
+        "、".join(w.get("name") or w["id"] for w in witnesses[:2])
+        if witnesses
+        else ("同场旁人" if len(present) >= 3 else "周围视线")
+    )
+    return "破绽暴露警报：%s在%s极易被%s察觉，写遮掩失措、强装镇定或旁人狐疑打量的紧绷感。" % (
+        "与".join(flagged[:2]),
+        location["name"] if location else "此处",
+        watcher,
+    )
+
+
+def _cross_currents(state, world):
+    """Compact horizontal NPC-to-NPC relations and secret asymmetry when >=2 major/supporting NPCs share the stage."""
+    player = state["player_id"]
+    present_ms = [
+        cid
+        for cid in state["scene"]["present"]
+        if cid != player and state["characters"].get(cid, {}).get("tier") in ("major", "supporting")
+    ]
+    if len(present_ms) < 2:
+        return []
+    lines = []
+    for i in range(len(present_ms)):
+        for j in range(i + 1, len(present_ms)):
+            a, b = present_ms[i], present_ms[j]
+            ea = SS.edge(state, a, b)
+            eb = SS.edge(state, b, a)
+            if not ea and not eb:
+                continue
+            ref = ea or eb
+            na, nb = state["characters"][a]["name"], state["characters"][b]["name"]
+            stage_lbl = SS.stage_label(world, ref["stage"])
+            t_ab = ea["trust"] if ea else 0
+            t_ba = eb["trust"] if eb else 0
+            ten = max(ea["tension"] if ea else 0, eb["tension"] if eb else 0)
+            reason = (ref["history"][-1]["reason"] if ref.get("history") else "")[:26]
+            lines.append(
+                "%s↔%s：%s（信任 %+d/%+d，张力 %d%s）"
+                % (na, nb, stage_lbl, t_ab, t_ba, ten, ("；%s" % reason) if reason else "")
+            )
+            if len(lines) >= 3:
+                break
+        if len(lines) >= 3:
+            break
+
+    # Secret / leverage asymmetry among onstage cast
+    onstage_all = [player] + present_ms
+    for lv in SS.active_leverage(state):
+        holders_here = {lv["holder"], lv["subject"]} & set(onstage_all)
+        if len(holders_here) >= 2:
+            unaware = [
+                state["characters"][c]["name"]
+                for c in present_ms
+                if c not in (lv["holder"], lv["subject"]) and not SS.knows(state, c, lv["basis_fact_id"])
+            ]
+            if unaware:
+                h_name = "你" if lv["holder"] == player else state["characters"][lv["holder"]]["name"]
+                s_name = "你" if lv["subject"] == player else state["characters"][lv["subject"]]["name"]
+                lines.append("暗流知情差：%s拿捏%s的把柄仍在生效，同场的%s尚不知内情" % (h_name, s_name, "、".join(unaware[:2])))
+                break
+    else:
+        for f in FA.of(state).known_to(player):
+            if f["visibility"] != "private" or not f.get("truth"):
+                continue
+            knowers_ms = [c for c in present_ms if SS.knows(state, c, f["id"])]
+            unaware_ms = [c for c in present_ms if not SS.knows(state, c, f["id"])]
+            if knowers_ms and unaware_ms:
+                k_name = state["characters"][knowers_ms[0]]["name"]
+                u_name = state["characters"][unaware_ms[0]]["name"]
+                lines.append("秘密知情差：你与%s共知「%s」，同场的%s蒙在鼓里" % (k_name, f["text"][:22], u_name))
+                break
+    return lines[:4]
 
 
 def _events(state, world, limit=None):
@@ -142,6 +281,30 @@ def _header(state, content, save=None, depth="brief"):
         for cid, char in sorted(state["characters"].items())
         if cid not in scene["present"] and char["status"]["location_id"] == scene["location_id"]
     ][: LIMITS["nearby"]]
+    witnesses = _scene_witnesses(state, location)
+    scene_block = {
+        "id": scene["id"],
+        "location_id": scene["location_id"],
+        "location": location["name"] if location else scene["location_id"],
+        "privacy": location["privacy"] if location else None,
+        "visibility": location["visibility"] if location else None,
+        "witnesses": witnesses,
+        "present": list(scene["present"]),
+    }
+    exp_cue = _exposure_cue(state, location, witnesses, nearby)
+    if exp_cue:
+        scene_block["exposure_cue"] = exp_cue
+    player_block = {
+        "name": pchar["name"],
+        "title": pchar["title"],
+        "age": pchar["age"],
+        "gender": pchar["gender"],
+        "role": pchar["public_role"],
+    }
+    if pchar["status"].get("mood"):
+        player_block["mood"] = pchar["status"]["mood"]
+    if pchar["status"].get("conditions"):
+        player_block["conditions"] = [c["text"] for c in pchar["status"]["conditions"]]
     context = {
         "depth": depth,
         "session_id": state["session_id"],
@@ -149,20 +312,8 @@ def _header(state, content, save=None, depth="brief"):
         "turn": state["turn"],
         "mode": state["mode"],
         "clock": _clock(state, world),
-        "scene": {
-            "id": scene["id"],
-            "location_id": scene["location_id"],
-            "location": location["name"] if location else scene["location_id"],
-            "privacy": location["privacy"] if location else None,
-            "present": list(scene["present"]),
-        },
-        "player": {
-            "name": pchar["name"],
-            "title": pchar["title"],
-            "age": pchar["age"],
-            "gender": pchar["gender"],
-            "role": pchar["public_role"],
-        },
+        "scene": scene_block,
+        "player": player_block,
         "present_npcs": present_npcs,
         "nearby": nearby,
         "recent": [t["summary"] for t in state["memory"]["turns"][-LIMITS["recent"] :]],
@@ -183,10 +334,27 @@ def _header(state, content, save=None, depth="brief"):
         "save": save or {"current_slot": None, "turns_since_save": 0},
         "requests": dict(state["requests"]),
     }
+    cross = _cross_currents(state, world)
+    if cross:
+        context["cross_currents"] = cross
+    dir_cues = director.build_cues(state, world)
+    if dir_cues:
+        context["director_cue"] = dir_cues
+    context["plot_hooks"] = director.build_plot_hooks(state, world)
+    fb_cue = FA.flashback_cue(state, world)
+    if fb_cue:
+        context["flashback_cue"] = fb_cue
+    f_keys = _active_fact_keys(state)
+    if f_keys:
+        context["fact_keys"] = f_keys
+    if state.get("epilogue_plaque"):
+        context["epilogue_plaque"] = state["epilogue_plaque"]
     # Style preferences appear only when the player changed them: absent means standard.
     for key in ("pace", "explicitness"):
         if state["preferences"][key] != "standard":
             context["preferences"][key] = state["preferences"][key]
+    if state["preferences"].get("smart_pacing"):
+        context["preferences"]["smart_pacing"] = True
     return context
 
 
@@ -201,10 +369,21 @@ def brief(state, content, save=None):
         # Right after a chapter closes its turns are archived; the chapter
         # summary keeps the thread until new turn summaries accumulate.
         context["last_chapter"] = chapters[-1]["summary"]
-    _fit(context, BRIEF_LIMIT, ("known_facts", "due_soon", "nearby", "scene_responses", "recent", "last_quotes"))
+    _fit(
+        context,
+        BRIEF_LIMIT,
+        ("fact_keys", "plot_hooks", "known_facts", "due_soon", "nearby", "cross_currents", "director_cue", "scene_responses", "recent", "last_quotes"),
+    )
     limit = BRIEF_LIMIT - SIZE_FIELD_RESERVE
     if context["size_bytes"] > limit:
         context.pop("size_bytes", None)
+        for opt_key in ("fact_keys", "plot_hooks", "flashback_cue", "cross_currents", "director_cue", "epilogue_plaque"):
+            if size_of(context) > limit:
+                context.pop(opt_key, None)
+        if size_of(context) > limit:
+            context["scene"].pop("exposure_cue", None)
+            context["scene"].pop("visibility", None)
+            context["scene"]["witnesses"] = []
         for npc in reversed(context["present_npcs"]):
             if size_of(context) <= limit:
                 break
@@ -256,6 +435,8 @@ def _card(state, world, char):
         }
     if char.get("intimacy"):
         card["intimacy"] = char["intimacy"]
+    if char.get("iconic_quotes"):
+        card["iconic_quotes"] = list(char["iconic_quotes"])
     edge = SS.edge(state, cid, player)
     if edge:
         card["to_player"] = {"trust": edge["trust"], "tension": edge["tension"], "stage": SS.stage_label(world, edge["stage"])}
@@ -286,6 +467,7 @@ def full(state, content, save=None):
         "style_hint": world["style_hint"],
         "rules": [r["text"] for r in world["rules"]],
         "customs": list(world["customs"]),
+        "channels": [{"id": ch["id"], "text": ch["text"], "fidelity": ch["fidelity"]} for ch in world.get("channels", [])],
     }
     if world.get("stage_labels"):
         context["world"]["stage_labels"] = world["stage_labels"]
@@ -344,6 +526,8 @@ def full(state, content, save=None):
     if state.get("pressure"):
         context["pressure"] = state["pressure"]
     context["chapters"] = [c["summary"] for c in state["memory"]["chapters"][-3:]]
+    if state["memory"].get("recent_micro_beats"):
+        context["recent_micro_beats"] = list(state["memory"]["recent_micro_beats"])
     if state["memory"].get("prologue"):
         context["prologue"] = state["memory"]["prologue"]
     if state["requests"].get("prologue"):
@@ -387,7 +571,6 @@ def commit_template(state):
                 {"op": "npc_action", "npc_id": npc, "action": "<这个 NPC 自己做了什么>"},
                 {"op": "add_fact", "key": "<小写点分键，如 %s.secret.letter>" % (npc if present else "npc"), "text": "<正文里新写出、以后要用到的细节>", "visibility": "public", "origin": "observed"},
                 {"op": "relationship", "from": npc, "to": player, "trust_delta": "<-2..2 的整数；关系没变就删掉这条>", "reason": "<为什么>"},
-                {"op": "advance_time", "minutes": 5},
             ],
         },
     )
@@ -649,16 +832,33 @@ def _full_steps(context, state):
         context.get("world", {}).pop("scene_ideas", None)
         context.pop("standby_cast", None)
 
+    def trim_director_extras():
+        context.pop("fact_keys", None)
+        context.pop("plot_hooks", None)
+        context.pop("flashback_cue", None)
+        context.pop("epilogue_plaque", None)
+
+    def drop_micro_beats_and_cues():
+        context.pop("recent_micro_beats", None)
+        context.pop("cross_currents", None)
+        if isinstance(context.get("director_cue"), list) and len(context["director_cue"]) > 1:
+            context["director_cue"] = context["director_cue"][:1]
+        context.get("scene", {}).pop("exposure_cue", None)
+
     # Far from the scene.
     yield pop_to("scene_ideas", 2, holder="world")
+    yield pop_to("recent_micro_beats", 4)
+    yield pop_to("fact_keys", 6)
     yield background_lines
     yield far_locations({here} | nearby)
     yield drop_standby_and_ideas
+    yield trim_director_extras
     yield from shrink_cards(False, _card_summary)
     yield background_elsewhere
     yield one_reason
     yield pop_to("player_facts", PLAYER_FACTS_FLOORS[0])
     yield older_chapters
+    yield drop_micro_beats_and_cues
     yield small_name_pool
     yield pop_to("customs", CUSTOMS_FLOOR, holder="world")
     yield pop_to("player_facts", PLAYER_FACTS_FLOORS[1])

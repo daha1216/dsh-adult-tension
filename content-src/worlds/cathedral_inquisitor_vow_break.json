@@ -1,0 +1,2479 @@
+{
+  "schema_version": 1,
+  "id": "cathedral_inquisitor_vow_break",
+  "title": "圣堂告解室破戒的大审判官",
+  "extends": null,
+  "era": "古典哥特神权历四一八年深秋",
+  "region": "圣卢西安大圣堂审判庭翼楼与红衣秘苑",
+  "premise": "深秋寒雨笼罩圣卢西安大圣堂，晚祷钟歇后外院落锁宵禁。宗教裁判所首席大审判官坐镇胡桃木雕花告解室核验异端秘卷，护教骑士统领率甲士巡视石拱回廊，年轻副主教、圣座稽核官与禁书掌卷官各怀鬼胎，一场围绕禁书孤本、伪造圣骨与贞洁誓约的暗战在烛影下收网。",
+  "tone": [
+    "神袍禁欲",
+    "木格引诱",
+    "破戒失控",
+    "偏执占有",
+    "哥特暗流"
+  ],
+  "style_hint": "哥特冷感与滚烫男性荷尔蒙碰撞：纯黑修身神袍裹紧的宽肩窄腰、白鹿皮手套、雕花木格后滚动的喉结与绷紧的下颌线。先写高高在上的冷斥与洁癖克制，再写理智崩断后强势禁锢与低哑粗喘。",
+  "clock_start": {
+    "label": "神权历四一八年，深秋寒雨",
+    "minute": 1320
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.35,
+    "male": 0.6,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "隔格审讯",
+    "acquainted": "烛影试探",
+    "familiar": "暗契共隐",
+    "flirting": "指节擦火",
+    "testing": "誓约濒裂",
+    "intimate": "破戒沉沦",
+    "committed": "逆神私拥"
+  },
+  "name_pools": {
+    "family": [
+      "霍恩海姆",
+      "瓦伦丁",
+      "阿什福德",
+      "蒙特福特",
+      "斯特林",
+      "克莱因",
+      "冯恩",
+      "贝尔蒙特",
+      "兰开斯特",
+      "卡文迪许",
+      "罗森博格",
+      "温彻斯特",
+      "奥尔良",
+      "圣克莱尔"
+    ],
+    "given_female": [
+      "伊芙琳",
+      "塞西莉亚",
+      "奥蕾莉亚",
+      "维罗妮卡",
+      "卡蜜拉",
+      "海伦娜",
+      "罗莎琳",
+      "格温多琳",
+      "伊莎贝拉",
+      "薇薇安",
+      "克莱尔",
+      "多萝西"
+    ],
+    "given_male": [
+      "塞巴斯",
+      "奥古斯特",
+      "卡修斯",
+      "阿德里安",
+      "洛伦佐",
+      "朱利安",
+      "康拉德",
+      "马蒂亚斯",
+      "雷蒙德",
+      "西奥多",
+      "埃德蒙",
+      "卢修斯"
+    ],
+    "given_neutral": [
+      "艾登",
+      "诺亚",
+      "席恩",
+      "卡兰",
+      "雷文",
+      "阿什",
+      "罗宾",
+      "艾弗里",
+      "瑞恩",
+      "希思",
+      "卡米尔",
+      "摩根"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "{family}",
+        "gender": "any"
+      }
+    ],
+    "order": "given_first"
+  },
+  "rules": [
+    {
+      "id": "r_confessional_seal_inviolable",
+      "text": "双侧雕花告解室落栓期间受神圣缄默印保护，门内无论何种动静，外殿甲士未经摇铃不得擅闯。"
+    },
+    {
+      "id": "r_chastity_vow_tribunal_penalty",
+      "text": "首席大审判官立有终身苦修贞洁重誓，私藏违禁画或破戒一旦坐实，即剥夺圣印移交秘密庭。"
+    },
+    {
+      "id": "r_curfew_iron_gate_seal",
+      "text": "暴雨夜十点晚祷钟停后外院生铁门下栓封闭，唯持审判官火漆手令或护教虎符者可放行。"
+    },
+    {
+      "id": "r_relic_audit_blood_wax",
+      "text": "异端赦免状与封存秘卷交接，须当事双方在羊皮卷骑缝按指印滴红火漆方生效。"
+    }
+  ],
+  "customs": [
+    "入告解室受询者跪紫绒垫，隔镂空玫瑰木格向神官低语，呼吸摩挲声纤毫毕现。",
+    "高阶神官以冷杉圣水净手佩白鹿皮手套示禁欲，唯极私密惩戒或失控时扯脱手套。",
+    "圣堂整点换银烛，蜂蜡混没药香越浓，越易掩盖内室紊乱低喘与皮革扣响。",
+    "教廷上层盛行以秘仪戒具验定力，越圣洁自居的掌权者越难容忍自己先露怯低头。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_heresy_alchemy_envoy",
+      "role": "受审异端秘药使者",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}使者",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}阁下",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        22,
+        29
+      ],
+      "social_position": "low",
+      "baseline": "因秘会熏香被传唤的成年学者，实握枢机毒案解方，借木格试探主审官紧绷底线。",
+      "resources": [
+        "平经脉灼痛的冷杉秘药原液与孤本残页",
+        "袖藏丝绒蒙眼带与银链禁欲颈环筹码"
+      ],
+      "reputation": "胆大异端调香师，一眼看穿上位者隐秘渴求。",
+      "risks": [
+        "拂晓前拿不到赦免印即移交宗教刑庭"
+      ]
+    },
+    {
+      "id": "pc_papal_secret_legatus",
+      "role": "圣座暗访钦差密使",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}钦差",
+          "gender": "any"
+        },
+        {
+          "pattern": "特使大人",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        34
+      ],
+      "social_position": "high",
+      "baseline": "奉密诏抵堂的成年钦差，掌核查贞洁誓约与圣物账大权，专验高傲审判官几分真圣洁。",
+      "resources": [
+        "盖圣座金印的空白停职诏与提审密令",
+        "乌木匣内的苦修牛皮腕扣与银链禁欲颈环"
+      ],
+      "reputation": "圣座最冷辣耳目，红衣主教亦忌三分。",
+      "risks": [
+        "单骑暗访无亲卫，密室激怒地头蛇易遭反扣"
+      ]
+    },
+    {
+      "id": "pc_patron_house_head",
+      "role": "握金契的赞助家主",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}家主",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}勋爵",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        33
+      ],
+      "social_position": "equal",
+      "baseline": "资助圣堂的贵族成年家主，攥先代遗嘱与赎罪金契，雨夜入堂索回家族古卷。",
+      "resources": [
+        "令圣堂断血的十万金盾撤资契",
+        "暗纹礼盒中的苦修牛皮腕扣与丝绒蒙眼带"
+      ],
+      "reputation": "极难取悦的名门家主，从不做亏本买卖。",
+      "risks": [
+        "家族涉异端旧档锁暗柜，曝光爵位动摇"
+      ]
+    },
+    {
+      "id": "pc_relic_appraisal_master",
+      "role": "圣物秘鉴首席鉴师",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}鉴师",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}顾问",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        35
+      ],
+      "social_position": "equal",
+      "baseline": "受雇秘苑的成年鉴伪名家，刚验出祭坛圣骨系赝品，成各方封口拉拢中心。",
+      "resources": [
+        "证圣骨系赝品的显影水与铅封拓片",
+        "开禁书库双层锁的黄铜拨针"
+      ],
+      "reputation": "眼毒手稳鉴宝名家，专拆台面假神迹。",
+      "risks": [
+        "鉴定书外流，今晚难平安出宵禁门"
+      ]
+    },
+    {
+      "id": "pc_sanctum_cipher_scribe",
+      "role": "执掌密档圣堂录事",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}录事",
+          "gender": "any"
+        },
+        {
+          "pattern": "掌案录事",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        21,
+        28
+      ],
+      "social_position": "low",
+      "baseline": "年满二十一岁的机要录事，贴身侍印信，拾获主审官枕下违禁素描与丝帕。",
+      "resources": [
+        "告解室暗栓与地下秘道全套铜钥",
+        "记高层私密忏悔的速记底簿"
+      ],
+      "reputation": "表温顺沉默、实握圣堂隐秘的文书官。",
+      "risks": [
+        "受制铁律，私藏主审官私物败露即入狱"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "confessional_oak_booth",
+      "name": "胡桃木雕花告解室",
+      "detail": "黑胡桃木双侧密闭告解室，中隔可暗滑开的镂空玫瑰木格。紫绒跪垫吸音，窄室仅容促膝相抵，浮着冷杉圣水与滚烫呼吸暗香。",
+      "privacy": "private",
+      "visibility": "木门落栓拉合红绒帘后，外界只见烛影，窥不见木格后的贴身纠缠。",
+      "witnesses": [],
+      "exits": [
+        "cathedral_nave_altar",
+        "inquisitor_penance_vestry"
+      ],
+      "affordances": [
+        "隔镂空木格伸指，慢勾开扣至喉结的黑神袍银扣",
+        "拨暗栓挤入同侧窄榻，以丝绒蒙眼带覆眼逼问罪己词",
+        "听门外甲靴踏过石板，按住青筋暴起的手背压下低喘"
+      ],
+      "pressure_modifiers": {
+        "p_confessional_portrait_blackmail": "窄室呼吸相闻，木格映素描纸边，喉结吞咽无处遁形。",
+        "p_midnight_bell_heresy_verdict": "银钟每震绒帘轻颤，赦免火漆正烫手待落。",
+        "p_twin_factions_door_standoff": "一门之隔便是按剑甲士，窄榻退无可退只能紧贴胸膛。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "inquisitor_penance_vestry",
+      "name": "审判官苦修内室",
+      "detail": "暗门直通的冷峻石室，墙悬黑银十字架，铁窄榻铺素麻单，乌木案摆火漆圣印、戒匣与卷宗，炉烬映禁欲暗影。",
+      "privacy": "private",
+      "visibility": "双层石墙隔绝翼楼声响，唯内侧暗栓可从里锁死。",
+      "witnesses": [],
+      "exits": [
+        "confessional_oak_booth",
+        "sealed_heresy_scriptorium"
+      ],
+      "affordances": [
+        "在乌木案摊赦免卷，以苦修牛皮腕扣反束双手换盖印",
+        "扯落白鹿皮手套，将上位者抵在冷石壁与炉火热浪间",
+        "开戒匣取银链禁欲颈环，在十字架阴影下核验底线"
+      ],
+      "pressure_modifiers": {
+        "p_confessional_portrait_blackmail": "窄榻枕下正是藏画暗格，罪证上案令假面龟裂。",
+        "p_papal_seal_surprise_inspection": "核查文书摊在案头，戒匣锁扣冰凉刺目。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "sealed_heresy_scriptorium",
+      "name": "地下禁书封存库",
+      "detail": "螺旋石阶深入地底的秘库，百排生铁书架锁异端孤本。银灯幽暗，漫着旧羊皮与没药苦香，暗格藏百年原档。",
+      "privacy": "private",
+      "visibility": "重重铁架成死角，石门合拢后巡逻口令传不进来。",
+      "witnesses": [
+        "bg_blind_wax_seal_keeper"
+      ],
+      "exits": [
+        "inquisitor_penance_vestry",
+        "cloister_rain_arcade"
+      ],
+      "affordances": [
+        "借高铁书架遮蔽，困对手于长案边贴身搜检密函",
+        "用黄铜拨针旋开铁柜，调阅遗嘱与假圣骨原账",
+        "在冷暗地库共享体温驱寒，销毁或改写待呈笔录"
+      ],
+      "pressure_modifiers": {
+        "p_forged_relic_audit_exposure": "铁柜锁着圣骨掉包收据，火光一照便见分晓。",
+        "p_storm_crypt_seepage_lock": "暴雨倒灌排水槽，湿寒逼两人挤上高处木台。"
+      },
+      "tags": [
+        "intimate",
+        "crime"
+      ]
+    },
+    {
+      "id": "cathedral_nave_altar",
+      "name": "圣堂银烛主祭厅",
+      "detail": "挑高哥特尖拱大殿，百支银烛摇曳，彩窗投红蓝光斑。白石祭坛供鎏金圣骨匣，长椅肃穆森严。",
+      "privacy": "public",
+      "visibility": "烛火通明回音悠长，夜巡甲士与神官随时穿行。",
+      "witnesses": [
+        "bg_zealot_halberd_guard",
+        "bg_vespers_novice_acolyte",
+        "bg_noble_widow_penitent",
+        "bg_inquisition_clerk_runner"
+      ],
+      "exits": [
+        "confessional_oak_booth",
+        "cloister_rain_arcade"
+      ],
+      "affordances": [
+        "在祭坛前宣读手令，借礼法威仪压制政敌",
+        "趁管风琴轰鸣，隔宽大礼袍袖暗交铜钥筹码",
+        "当众核验圣骨匣铅封，观察掌权者骤绷的指节"
+      ],
+      "pressure_modifiers": {
+        "p_forged_relic_audit_exposure": "银烛照亮圣骨匣，拆穿赝品必引哗变。",
+        "p_midnight_bell_heresy_verdict": "执事已捧移送文书候命，只等主审官出室签字。"
+      },
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cloister_rain_arcade",
+      "name": "彩窗石拱避雨回廊",
+      "detail": "连接主殿与后翼的半开放尖拱石廊，寒雨顺滴水兽倾泻。石柱影浓，尽头铁栅侧门通外城驿道。",
+      "privacy": "semi",
+      "visibility": "雨幕石柱投大片暗影，偶有提灯哨卫过转角。",
+      "witnesses": [
+        "bg_gatehouse_armored_sentry"
+      ],
+      "exits": [
+        "cathedral_nave_altar",
+        "sealed_heresy_scriptorium"
+      ],
+      "affordances": [
+        "隐入石柱暗影，被军用披风裹紧抵潮湿石壁谈判",
+        "隔铁栅门核对护教虎符，筹划雨夜转移路径",
+        "借雨声遮掩争执，截获往来圣座与副主教密信"
+      ],
+      "pressure_modifiers": {
+        "p_twin_factions_door_standoff": "石廊两端被神官与铁骑封堵，剑拔弩张。",
+        "p_storm_crypt_seepage_lock": "寒雨泼入拱廊，湿衣贴肤冷得指尖发颤。"
+      },
+      "tags": [
+        "workplace_power",
+        "disaster"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "chief_grand_inquisitor",
+      "gender": "male",
+      "gender_reason": "标题头牌男主“破戒的大审判官”，禁欲高洁神官在雕花木格后理智崩塌的男性荷尔蒙张力为核心卖点，固定男性。",
+      "age_range": [
+        29,
+        35
+      ],
+      "adult_context": "圣卢西安宗教裁判所首席大审判官，执掌断罪权十年的成年神权统领。",
+      "public_role": "宗教裁判所首席大审判官",
+      "appearance_options": [
+        "纯黑银十字修身神袍严丝合缝扣至喉结，宽肩窄腰长腿极具压迫感，冷白下颌线锋利紧绷，白鹿皮手套裹着青筋分明的修长指骨。",
+        "银灰微湿短发垂落冷峻眉骨，披暗银肩章长氅，灰蓝眼眸如冰刃审视罪人，唯吞咽时滚动的喉结泄出一丝压抑暗火。"
+      ],
+      "identity": {
+        "authority": "执掌异端提审、黑银火漆赦免印与七十二小时单独禁闭裁决权",
+        "resources": [
+          "首席大审判官黑银十字火漆圣印与秘库主钥",
+          "苦修乌木戒匣内的银链禁欲颈环与苦修牛皮腕扣"
+        ],
+        "limits": [
+          "立有终身贞洁苦修重誓，破戒实证外泄即交秘密庭重惩",
+          "重度洁癖与道德枷锁令他在失控边缘承受双倍羞耻煎熬"
+        ],
+        "obligations": [
+          "午夜钟响前结清异端积案并保住裁判所独立大权"
+        ],
+        "exposure": "窄榻暗格私藏着亲手描绘心仪对象的违禁炭笔素描与染香丝帕。",
+        "hidden": "寒雨夜常靠冰水与银链禁欲颈环强压滚烫妄念，越冷声训斥，越渴望被人扯开高领拖下神坛。"
+      },
+      "decision": {
+        "core_value": "神律高于众生，若注定因一人堕渊，便要将这罪魁死死锁在怀里共沉沦。",
+        "goal_options": [
+          "在告解室审明真相，抹除私藏素描的破戒痕迹",
+          "击退副主教与骑士统领染指，独占对你的羁押权"
+        ],
+        "pressure_responses": {
+          "low": "端坐木格阴影轻捻银十字念珠，嗓音冷冽指出供词破绽。",
+          "mid": "下颌线骤绷，白鹿皮手套死死扣住雕花木棱直至指节泛白。",
+          "high": "闯入同侧窄室将人抵上木壁，喉结剧烈滚动，滚烫粗重鼻息喷在耳畔哑声警告。",
+          "breaking": "高领被扯开、腕扣苦修牛皮腕扣单膝跪抵软垫，额角青筋浮现，失控攥紧你腰肢狠戾深吻。"
+        },
+        "withdrawal": "反锁苦修室泼冷水压滚烫面颊，攥着皱衣角低喘诵悔罪经。",
+        "relationship_stance": "初视你为扰乱道心的异端严防死守；防线撕开后化作寸步不让的偏执占有者。",
+        "contrast": "人前不染尘埃、衣角不许人碰的冷面圣徒，破戒后喘息粗重滚烫、占有欲疯魔入骨。",
+        "prefers": [
+          "敢隔雕花木格直视他眼底暗火、步步逼他摘手套的胆大者"
+        ],
+        "avoids": [
+          "拿神圣誓约到处宣扬的轻佻之徒"
+        ],
+        "never": [
+          "亲手将自己认定的人推上外院火刑台"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "隔镂空木格擦过他白鹿皮手套与喉结的温热指尖",
+          "捏住破戒把柄后非但不逃、反仰颈命他低头的反向驯服感"
+        ],
+        "likes": [
+          "高领银扣被慢解、滚烫掌心贴上紧绷后颈与锁骨",
+          "被丝绒蒙眼带覆眼或苦修牛皮腕扣束腕时卸下枷锁的沉溺"
+        ],
+        "dislikes": [
+          "在公开看台前被人围观私密失态"
+        ],
+        "preconditions": [
+          "告解室落栓、神圣缄默印隔绝外人耳目时",
+          "私藏素描或破戒脉搏被当面戳破、威严撑不住的瞬间"
+        ],
+        "boundaries": [
+          "走出告解室返主祭坛前须重扣黑袍顶扣维持威仪"
+        ],
+        "expression": "单手扣住你后腰按向滚烫胸膛，嗓音沙哑发颤：‘是你逼我破的戒……今晚别想离开告解室半步。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "人前执掌圣律、暗室为你折腰又将你锁死的共罪者"
+      },
+      "voices": {
+        "surface": "“跪好，手不许伸过木格。{player.title}来此是忏悔，不是试探裁判所耐性。”",
+        "inner": "指尖再进一寸就碰到喉结了……若这是神罚，让我把这渎神之人彻底吞吃入腹吧。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 240,
+          "location_id": "inquisitor_penance_vestry"
+        },
+        {
+          "from": 241,
+          "to": 1290,
+          "location_id": "cathedral_nave_altar"
+        },
+        {
+          "from": 1291,
+          "to": 1439,
+          "location_id": "confessional_oak_booth"
+        }
+      ],
+      "situation": {
+        "trigger": "钦差与铁骑同时查账，私藏素描的暗格钥匙晚祷后失踪。",
+        "pressure": "午夜前须定夺卷宗去留，防破戒罪证落入政敌之手。",
+        "exits": [
+          {
+            "option": "在苦修内室交出火漆赦免印，与握证者结成攻守同盟",
+            "cost": "终身受制私密盟约，大审判官裁量权不再纯粹"
+          },
+          {
+            "option": "戴银链禁欲颈环与丝绒蒙眼带受密室审验，换销毁素描",
+            "cost": "禁欲防线彻底崩塌，把柄与身心一并落入对方掌心"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "templar_paladin_captain",
+      "gender": "male",
+      "gender_reason": "女性向二号头牌男主“黑甲护教骑士统领”，冷硬军装胸甲与强势护短的男性荷尔蒙对比鲜明，固定男性。",
+      "age_range": [
+        27,
+        33
+      ],
+      "adult_context": "圣殿护教重骑兵团现任统领，受封圣剑勋章七年的成年高级武官。",
+      "public_role": "圣殿黑甲护教骑士统领",
+      "appearance_options": [
+        "玄黑秘银胸甲下衬紧身军礼服马甲，肩宽背阔线条凌厉，眉骨带浅剑痕，湿黑披风裹挟寒雨与铁锈烈气。",
+        "摘盔后黑发微乱，修长手指按阔剑十字护手，滚动喉结没入硬挺军领，目光灼热如狩猎孤狼。"
+      ],
+      "identity": {
+        "authority": "统率外围三百重甲卫队，执掌宵禁城门虎符与武力提审权",
+        "resources": [
+          "随时调开西侧铁栅门放行的护教军团黑铁虎符",
+          "随军鞍袋备作押解的苦修牛皮腕扣与玄铁披风"
+        ],
+        "limits": [
+          "受缄默印限制不得无故劈开落锁的告解室木门",
+          "麾下抚恤金被财政署卡扣，急需账册翻案"
+        ],
+        "obligations": [
+          "追查圣骨掉包真凶，夺回护教军团话语权"
+        ],
+        "exposure": "半月前城外暴雨夜私放过一名异端密使。",
+        "hidden": "厌透大审判官道貌岸然做派，隔门听见你受审时手背青筋暴起，恨不得劈栓把人抢进披风里。"
+      },
+      "decision": {
+        "core_value": "圣座虚文抵不过手中重剑，想护的人哪怕背叛教罪名也要抢回怀里。",
+        "goal_options": [
+          "拿到克扣军饷黑账替袍泽讨公道",
+          "夺过单独监护权，带目标冲出宵禁"
+        ],
+        "pressure_responses": {
+          "low": "环胸倚石柱，铁靴轻叩地面冷眼震慑宵小。",
+          "mid": "跨前一步挡路，宽大玄铁披风兜头罩下隔开窥探。",
+          "high": "摘战术皮手套单手撑壁圈人入胸甲阴影，嗓音紧绷发哑。",
+          "breaking": "任你拿苦修牛皮腕扣锁住持剑手腕，单膝跪地贴你掌心，眼底翻涌凶狠占有欲。"
+        },
+        "withdrawal": "退入暴雨回廊迎风按发烫颈侧，重剑杵地平复粗喘。",
+        "relationship_stance": "对官僚冷若寒铁，唯对你展现侵略性又甘愿俯首听令的护短张力。",
+        "contrast": "战场斩首不眨眼的煞神统领，被拽军装领口训话时喉结紧绷、耳根滚烫半步不退。",
+        "prefers": [
+          "危机关头冷静、敢直接拽他披风借力的聪明人"
+        ],
+        "avoids": [
+          "满口神谕却克扣军饷的虚伪神官"
+        ],
+        "never": [
+          "向腐败枢机交出信任自己的同伴"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "冰冷胸甲被温热指尖抵住推拒又拉近的体温反差",
+          "在审判官门外交换眼色、联手戏耍神权的默契"
+        ],
+        "likes": [
+          "用滚烫宽大披风将你整个裹进怀里按向石壁",
+          "喉结剑疤与紧绷腰腹隔马甲被试探时的战栗克制"
+        ],
+        "dislikes": [
+          "背地出卖盟友的暗箭"
+        ],
+        "preconditions": [
+          "石廊夜雨遮蔽视线或石室落锁独处时",
+          "私放旧账被点破、甘交虎符换贴身信赖时"
+        ],
+        "boundaries": [
+          "巡逻卫兵经过前先用披风将你严密护好不露凌乱"
+        ],
+        "expression": "滚烫大掌扣住你后颈哑声低笑：‘审判官给不了的活路我给……腕扣给你，今晚归你调遣。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "人前执剑封门、私下任你牵制缰绳的铁血统领"
+      },
+      "voices": {
+        "surface": "“外院三百重骑只认我的虎符。{player.title}想清楚，今晚跟谁走才安全。”",
+        "inner": "告解室那扇破木门隔得人心烦……再待一刻钟，我就进去把人直接扛走。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "cloister_rain_arcade"
+        },
+        {
+          "from": 301,
+          "to": 1260,
+          "location_id": "cathedral_nave_altar"
+        },
+        {
+          "from": 1261,
+          "to": 1439,
+          "location_id": "cloister_rain_arcade"
+        }
+      ],
+      "situation": {
+        "trigger": "察觉圣骨铅封异动，得知裁判所欲午夜前单独处置证人。",
+        "pressure": "既要遮掩私放旧痕，又要天亮前截获财政黑账。",
+        "exits": [
+          {
+            "option": "交护教虎符协助封翼楼，换抹平城外私放记录",
+            "cost": "违抗宵禁军规，走漏风声须独扛渎职罪"
+          },
+          {
+            "option": "自愿戴苦修牛皮腕扣交剑立誓，换秘库黑账原件",
+            "cost": "武官傲骨密室折服，命脉交由对方拿捏"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "violence"
+      ]
+    },
+    {
+      "id": "fallen_cardinal_heir",
+      "gender": "male",
+      "gender_reason": "女性向三号头牌男主“年轻副主教”，修身马甲金丝镜斯文败类贵公子形象，强化多男雄竞，固定男性。",
+      "age_range": [
+        26,
+        32
+      ],
+      "adult_context": "圣卢西安教区最年轻的实权副主教，神学院博士毕业的成年教廷贵胄。",
+      "public_role": "执掌教区外务的年轻副主教",
+      "appearance_options": [
+        "猩红刺绣披肩搭深黑修身三件套马甲，金丝单片镜链垂冷白颊侧，骨节分明的长指转着红宝石权戒。",
+        "解外袍后窄腰长腿优雅如猎豹，微卷栗发下狭长眼尾含侵略笑意，近身带着苦艾酒与玫瑰冷香。"
+      ],
+      "identity": {
+        "authority": "代管教区赎罪金库印鉴与贵族私密告解豁免权",
+        "resources": [
+          "直通城外庄园的密道马车与通关圣牒",
+          "红丝绒盒内的银链禁欲颈环与丝绒蒙眼带"
+        ],
+        "limits": [
+          "倒卖圣物填政治献金，真账曝光即身败名裂",
+          "武力不及铁骑，须在密室筹码中占先机"
+        ],
+        "obligations": [
+          "借今夜审计拉大审判官下马，接管北境宗教庭"
+        ],
+        "exposure": "半年前正是他暗雇工匠仿制了祭坛鎏金圣骨匣。",
+        "hidden": "看透神权虚伪的煽动家，更着迷在神像眼皮底下引猎物共赴背德沉沦。"
+      },
+      "decision": {
+        "core_value": "虔诚是演给蠢货的戏，握在掌心的喘息与筹码从不撒谎。",
+        "goal_options": [
+          "买断销毁假圣骨鉴定书，反手构陷裁判所失职",
+          "诱你联手设局，亲眼看禁欲大审判官失态破防"
+        ],
+        "pressure_responses": {
+          "low": "扶金丝单片镜，用温柔圣咏腔说出致命威胁。",
+          "mid": "反手关书库铁门，挑起丝绒带挡你唇前轻笑议价。",
+          "high": "假圣骨收据被捏时笑意骤冷，扯松领结困你于书架死角低喘。",
+          "breaking": "镜链滑落，被银链禁欲颈环反扣案边仍仰颈痴迷低笑，任你施为。"
+        },
+        "withdrawal": "退彩窗暗影慢饮苦艾酒，摩挲唇角回味余温。",
+        "relationship_stance": "初当活棋逗弄，反被掐七寸后生出病态炽热的臣服与征服欲。",
+        "contrast": "圣坛前悲天悯人的贵公子，暗室里呼吸带毒钩的优雅疯子。",
+        "prefers": [
+          "看穿伪善后还敢拿戒具反套他脖颈的共犯"
+        ],
+        "avoids": [
+          "死板苦修士与一惊一乍的庸人"
+        ],
+        "never": [
+          "未留后手前把真账底单白送旁人"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "禁书架后贴耳密谋渎神交易的背德快感",
+          "被拽住金丝镜链拉低身段逼视时的战栗"
+        ],
+        "likes": [
+          "用丝绒蒙眼带覆眼在黑暗中凭呼吸指温博弈",
+          "修身马甲下紧实腰线与喉结被微凉银链慢磨"
+        ],
+        "dislikes": [
+          "粗鲁叫嚷与平庸讨好"
+        ],
+        "preconditions": [
+          "秘库隔绝外人、假圣骨把柄摊开谈判时",
+          "联手算计裁判所擦枪走火时"
+        ],
+        "boundaries": [
+          "天亮登坛领祷前须整理好披肩衣领不留抓痕"
+        ],
+        "expression": "捉你的手按在剧烈起伏的马甲心口低笑：‘把柄归你，副主教今晚也归你……想怎么罚我？’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "台前唱诗、幕后与你互扣银链分食权柄的搭档"
+      },
+      "voices": {
+        "surface": "“告解室太冷硬，不如来秘库坐坐，{player.call}开什么价都好谈。”",
+        "inner": "连掉包铅封都查出来了……真想看这双手扣紧银链有多让人发疯。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 240,
+          "location_id": "sealed_heresy_scriptorium"
+        },
+        {
+          "from": 241,
+          "to": 1260,
+          "location_id": "cathedral_nave_altar"
+        },
+        {
+          "from": 1261,
+          "to": 1439,
+          "location_id": "sealed_heresy_scriptorium"
+        }
+      ],
+      "situation": {
+        "trigger": "圣座稽核与圣骨鉴伪同至，掉包旧账濒临穿帮。",
+        "pressure": "午夜封账前须拿回铅封拓片，否则派系崩盘。",
+        "exits": [
+          {
+            "option": "签庄园地契与通关圣牒，高价买断鉴定底稿",
+            "cost": "损失过半派系私产，献金链断裂"
+          },
+          {
+            "option": "在禁书库亲戴银链禁欲颈环按血印立终身附庸密约",
+            "cost": "高贵副主教沦为暗中牵线的裙下共犯"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation",
+        "crime"
+      ]
+    },
+    {
+      "id": "archivist_heresy_censor",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        28,
+        36
+      ],
+      "adult_context": "执掌地下禁书库八年的首席掌卷官，终身编纂成年学者。",
+      "public_role": "地下禁书库首席掌卷官",
+      "appearance_options": [
+        "深炭灰高领学者长袍束黑皮腰封，架细银框护目镜，指染朱砂墨痕。",
+        "提黄铜银灯立铁书架间，眉目清隽冷淡，目光精确如尺。"
+      ],
+      "identity": {
+        "authority": "掌秘库三重铁门启闭与历代审判卷宗调阅权",
+        "resources": [
+          "先代枢机亲笔密嘱原卷与圣骨入库册",
+          "无痕溶解红火漆印的炼金溶剂"
+        ],
+        "limits": [
+          "深居地库无护卫，卷入火并易成替罪羊",
+          "私抄孤本牟利，账藏第三排夹层"
+        ],
+        "obligations": [
+          "保住秘库孤本不被狂信派焚毁"
+        ],
+        "exposure": "私向城外高价出售违禁孤本抄件。",
+        "hidden": "熟读秘仪禁书，表面清心寡欲，实对窄书架贴身压制极敏感。"
+      },
+      "decision": {
+        "core_value": "神权如云烟，唯珍本与活命筹码值得拿体温换。",
+        "goal_options": [
+          "拿先代遗嘱换强援抹去私售痕",
+          "借调档拿捏在场权贵黑料"
+        ],
+        "pressure_responses": {
+          "low": "推银框护目镜，报出卷宗号与借阅死规。",
+          "mid": "合铁锁账册退抵书架，压声试探封口价。",
+          "high": "私售账亮出时呼吸骤乱，拽你入盲区。",
+          "breaking": "护目镜滑落抵冷铁架急喘，颤手奉暗格钥。"
+        },
+        "withdrawal": "躲书库深处擦镜片平息烫耳。",
+        "relationship_stance": "谁保孤本性命便向谁倾斜，难拒识破{npc.ta}渴望的强者。",
+        "contrast": "满口法典的掌卷官，腕脉耳后被擦过便绷紧失声。",
+        "prefers": [
+          "懂古卷价值、果断守密的合作者"
+        ],
+        "avoids": [
+          "喊焚书净化的狂热莽夫"
+        ],
+        "never": [
+          "亲手烧毁地库孤本真迹"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "幽暗书架窄道贴身逼视与墨香热息",
+          "看穿私抄秘密后贴耳共读的暗涌"
+        ],
+        "likes": [
+          "解皮革护腕十指交扣按羊皮案头",
+          "摘镜后失焦承受近距离呼吸掠夺"
+        ],
+        "dislikes": [
+          "撕毁古籍书页的粗暴"
+        ],
+        "preconditions": [
+          "秘库落锁、把柄与庇护当面议定时",
+          "湿冷地库贴身验火漆擦出火苗时"
+        ],
+        "boundaries": [
+          "不在主祭厅暴露私相授受"
+        ],
+        "expression": "攥你腕带进暗影喘息：‘遗嘱在暗格……锁门，今晚随你翻阅。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "掌黑料底档、书库独享温存的密友"
+      },
+      "voices": {
+        "surface": "“秘库重地，无双印令不得翻卷，请{player.title}自重。”",
+        "inner": "夹层账绝不能见光……靠太近了，心跳快盖过雨声。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "sealed_heresy_scriptorium"
+        },
+        {
+          "from": 301,
+          "to": 1200,
+          "location_id": "inquisitor_penance_vestry"
+        },
+        {
+          "from": 1201,
+          "to": 1439,
+          "location_id": "sealed_heresy_scriptorium"
+        }
+      ],
+      "situation": {
+        "trigger": "各方索调入库单，私抄暗账夹在同一铁柜。",
+        "pressure": "铁柜若被强劈，私售禁书必遭重判。",
+        "exits": [
+          {
+            "option": "献遗嘱与溶漆剂，换盟友掩护转走私账",
+            "cost": "得罪副主教派，日后仰赖新盟友"
+          },
+          {
+            "option": "签认罪具结书交对方收执，换调档掩护",
+            "cost": "性命悬于具结书，随时听候传唤"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "sacristy_apothecary_healer",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        27,
+        35
+      ],
+      "adult_context": "圣堂医务所首席调香医官，持医药金章的成年医师。",
+      "public_role": "圣堂首席调香医官",
+      "appearance_options": [
+        "素白亚麻医官衫罩墨绿披肩，悬冷杉银香球与刀匣，温润疏离。",
+        "指泛没药清苦，扣脉精准，目光带不动声色侵略感。"
+      ],
+      "identity": {
+        "authority": "掌伤势验看、暂缓提审签字与圣堂熏香调配权",
+        "resources": [
+          "暂停午夜刑讯的危重隔离手令",
+          "令神经松弛发热的安神暖香膏"
+        ],
+        "limits": [
+          "替贵胄调违禁药，底稿留暗匣",
+          "虚开隔离令被查将吊销金章"
+        ],
+        "obligations": [
+          "保关键证人性命并收回流落秘方"
+        ],
+        "exposure": "老枢机暴毙前夜，正是{npc.ta}换了炉中安神香。",
+        "hidden": "听尽苦修压抑喘息，最爱看高傲猎物在指下卸防发软。"
+      },
+      "decision": {
+        "core_value": "灵魂归神管，滚烫战栗躯壳今夜归医官发落。",
+        "goal_options": [
+          "开隔离令换归还老枢机旧案线索",
+          "密室涂暖香膏化医患为贴身共谋"
+        ],
+        "pressure_responses": {
+          "low": "晃银香球散雾，温声劝坐诊脉。",
+          "mid": "掩门按寸关，点破心率过速破绽。",
+          "high": "换香案被提指尖微顿，压声谈闭门交易。",
+          "breaking": "领口微敞抵石案急喘，哑声签隔离令。"
+        },
+        "withdrawal": "退风口收银针匣，垂眸遮暗澜。",
+        "relationship_stance": "表仁心温和，擅借诊治蚕食界限，遇强愈食髓知味。",
+        "contrast": "圣洁医官外壳下，摩挲脉搏锁骨手法最勾魂。",
+        "prefers": [
+          "险境中眼神锋利、敢拿脉门对赌的人"
+        ],
+        "avoids": [
+          "拿教条压人的庸官"
+        ],
+        "never": [
+          "在签保人身上留不可逆残伤"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "验伤隔薄衣感受骤绷战栗起伏",
+          "把柄被捏反十指紧扣的张力"
+        ],
+        "likes": [
+          "蘸暖香膏慢揉风池穴与腕内侧",
+          "领口微解受烫热鼻息贴颈试探"
+        ],
+        "dislikes": [
+          "打翻药匣惊动守卫"
+        ],
+        "preconditions": [
+          "验伤屏退左右、烛火半暗时",
+          "交换封口承诺贴身取暖时"
+        ],
+        "boundaries": [
+          "召卫兵前须打理好药香衣褶"
+        ],
+        "expression": "温指滑入袖口低语：‘脉乱成这样……令我签，今晚贴身看护。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "握暂缓金令、暗夜抚战栗的专属医官"
+      },
+      "voices": {
+        "surface": "“寒气入骨，{player.title}心率太快，进内室验脉再谈。”",
+        "inner": "连炉灰都查过……扣身边慢调，好过放出去乱说。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 240,
+          "location_id": "inquisitor_penance_vestry"
+        },
+        {
+          "from": 241,
+          "to": 1280,
+          "location_id": "cathedral_nave_altar"
+        },
+        {
+          "from": 1281,
+          "to": 1439,
+          "location_id": "cloister_rain_arcade"
+        }
+      ],
+      "situation": {
+        "trigger": "老枢机旧物重现，换香痕面临败露。",
+        "pressure": "天亮复核前须拿回香灰化验单。",
+        "exits": [
+          {
+            "option": "开危重隔离令助脱困，换焚香灰底单",
+            "cost": "得罪主审派，医官中立金身告破"
+          },
+          {
+            "option": "交暖香膏与底稿作押，结荣辱私盟",
+            "cost": "行医金章与自由皆系对方一念"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "substance",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "inquisition_treasury_auditor",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        30,
+        39
+      ],
+      "adult_context": "圣座财政署特别稽核官，执业十二年的成年审计官。",
+      "public_role": "圣座赎罪券特别稽核官",
+      "appearance_options": [
+        "暗青立领礼服别天平银徽，提黄铜账匣，神情冷峻。",
+        "黑长靴踏砖不乱，夹钢笔审视旁人如估资产。"
+      ],
+      "identity": {
+        "authority": "查封金库、冻赎罪金契并向圣座呈弹劾折",
+        "resources": [
+          "财政署紧急封条与北境税银总账",
+          "调外院税警封侧门的协查令"
+        ],
+        "limits": [
+          "默许银号吃贴息，私账捏在商团手",
+          "黎明前须交罪证，否则受失察罚"
+        ],
+        "obligations": [
+          "彻查十万金盾修缮款与圣骨账黑洞"
+        ],
+        "exposure": "私收银号三千金盾干股密契锁内袋。",
+        "hidden": "终日算阴私账，极渴求密室撕规则的权力拉锯。"
+      },
+      "decision": {
+        "core_value": "罪孽皆有价，付不起金盾拿贴身诚意平账。",
+        "goal_options": [
+          "揪亏空替罪羊回圣座领赏",
+          "闭门压服硬骨头并抹干股痕"
+        ],
+        "pressure_responses": {
+          "low": "敲铜账匣，冷报亏空与封门时辰。",
+          "mid": "拍封条于案角，逼近审视反应。",
+          "high": "干股被破脸色微变，落栓谈私了。",
+          "breaking": "顶扣崩开抵案急喘，颤签豁免名。"
+        },
+        "withdrawal": "退廊柱后合账匣饮冷茶压脉搏。",
+        "relationship_stance": "惯拿封条施压，遇掀桌狠人便燃征服欲。",
+        "contrast": "不通融的铁算盘，密室扣腰议价时呼吸滚烫。",
+        "prefers": [
+          "握真筹码、封条落前敢贴身豪赌者"
+        ],
+        "avoids": [
+          "哭穷无价值的蠢材"
+        ],
+        "never": [
+          "把干股底单留外人呈圣座"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "对账紧逼与夺笔指尖擦碰",
+          "官威被剥、拿公章换温存的坠落感"
+        ],
+        "likes": [
+          "立领扯松、腕扣账页旁受滚烫吐息",
+          "门外脚步过时捂唇博弈的刺激"
+        ],
+        "dislikes": [
+          "喧哗招围观的蠢行"
+        ],
+        "preconditions": [
+          "密室核账、封条与干股互锁时",
+          "死线迫近拿贴身诚意缔盟时"
+        ],
+        "boundaries": [
+          "呈圣座账册表面须无瑕"
+        ],
+        "expression": "按你手压核销印喘：‘烂账我平……门里按我规矩算利息。’",
+        "desire_range": [
+          3,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "台前掌审计、幕后分赃同眠的盟友"
+      },
+      "voices": {
+        "surface": "“十万金盾对不上账，天亮封条一贴谁也别想体面。”",
+        "inner": "暗股怎漏风……趁外头未觉先把嘴堵严。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 240,
+          "location_id": "sealed_heresy_scriptorium"
+        },
+        {
+          "from": 241,
+          "to": 1300,
+          "location_id": "cathedral_nave_altar"
+        },
+        {
+          "from": 1301,
+          "to": 1439,
+          "location_id": "inquisitor_penance_vestry"
+        }
+      ],
+      "situation": {
+        "trigger": "查圣堂账，惊觉亏空连着入股银号。",
+        "pressure": "驿马发前须拆连带账页自保。",
+        "exits": [
+          {
+            "option": "签无瑕核销单放行，换毁银号回执",
+            "cost": "背失察风险，与地方深度捆绑"
+          },
+          {
+            "option": "借复核扣证物，逼签担保附约共进退",
+            "cost": "越界留字据把柄，难全身而退"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "crime"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_zealot_halberd_guard",
+      "role": "值夜执戟狂信卫士",
+      "function": "obstacle",
+      "location_ids": [
+        "cathedral_nave_altar"
+      ],
+      "line": "{npc.name}横戟挡在侧廊：“晚祷已歇，无首席审判官火漆令或护教虎符者原地候审！”",
+      "gender": "any",
+      "age_range": [
+        24,
+        36
+      ],
+      "adult_context": "圣堂在册正式服役的成年护殿卫士。",
+      "name": null
+    },
+    {
+      "id": "bg_vespers_novice_acolyte",
+      "role": "掌灯成年侍礼执事",
+      "function": "witness",
+      "location_ids": [
+        "cathedral_nave_altar"
+      ],
+      "line": "{npc.name}捧银烛台低语：“告解室红绒帘拉了半个钟头，里头怎连半句经文都没传出来……”",
+      "gender": "any",
+      "age_range": [
+        21,
+        27
+      ],
+      "adult_context": "年满二十一岁正式受任圣职的成年执事。",
+      "name": null
+    },
+    {
+      "id": "bg_noble_widow_penitent",
+      "role": "滞留避雨的贵族香客",
+      "function": "rumor_source",
+      "location_ids": [
+        "cathedral_nave_altar"
+      ],
+      "line": "{npc.name}拢黑纱折扇低声道：“听说圣座钦差就在堂里，祭坛圣骨匣成色都要重筛呢。”",
+      "gender": "any",
+      "age_range": [
+        30,
+        45
+      ],
+      "adult_context": "城中世袭贵族出身的成年捐赠香客。",
+      "name": null
+    },
+    {
+      "id": "bg_inquisition_clerk_runner",
+      "role": "裁判所传讯文书官",
+      "function": "messenger",
+      "location_ids": [
+        "cathedral_nave_altar"
+      ],
+      "line": "{npc.name}攥加急火漆卷快步穿行：“外院驿马黎明即发，稽核署催缴最后一份核销单！”",
+      "gender": "any",
+      "age_range": [
+        23,
+        32
+      ],
+      "adult_context": "裁判所正式编制的成年传讯文书官。",
+      "name": null
+    },
+    {
+      "id": "bg_gatehouse_armored_sentry",
+      "role": "石拱门楼铁甲哨卫",
+      "function": "obstacle",
+      "location_ids": [
+        "cloister_rain_arcade"
+      ],
+      "line": "{npc.name}按剑立铁栅内侧：“暴雨冲垮东桥，统领令今夜车马进出须当面验印信！”",
+      "gender": "any",
+      "age_range": [
+        25,
+        38
+      ],
+      "adult_context": "护教兵团正式服役的成年铁甲哨卫。",
+      "name": null
+    },
+    {
+      "id": "bg_blind_wax_seal_keeper",
+      "role": "地库守印老司库",
+      "function": "helper",
+      "location_ids": [
+        "sealed_heresy_scriptorium"
+      ],
+      "line": "{npc.name}摸索温热铜炉低语：“第三排铁柜刚动过锁簧，走暗渠趁涨水前还有空当。”",
+      "gender": "any",
+      "age_range": [
+        42,
+        58
+      ],
+      "adult_context": "看守封存库二十年的正式成年司库官。",
+      "name": null
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_inquisition_wax_dispatch",
+      "text": "裁判所红火漆机要传签匣",
+      "reach": "连主祭厅与苦修内室，封泥完整时精准直达掌印者。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_papal_audit_bell_code",
+      "text": "圣堂整点银钟与提审摇铃",
+      "reach": "钟铃传遍全院回廊，宣告宵禁节点与告解室启闭指令。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_hollow_wall_organ_duct",
+      "text": "管风琴夹墙共鸣风道",
+      "reach": "风管混低音震颤，将告解室与书库的低喘锁链声扭曲外传。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_lattice_vow_erosion",
+      "text": "镂空玫瑰木格隔开神圣与罪欲，越以圣律冷斥的大审判官，在指尖擦碰与把柄逼迫下崩塌越彻底"
+    },
+    {
+      "id": "te_penance_relic_bargain",
+      "text": "赦免火漆印与黑账封口皆需贴身抵押，苦修戒具从刑器反转成驯服上位者的秘密缰绳"
+    },
+    {
+      "id": "te_sanctuary_silence_shield",
+      "text": "神圣缄默印令门外甲士不得闯入，一板之隔的巡逻脚步把密室压抑喘息逼至极限"
+    },
+    {
+      "id": "te_tripartite_custody_hunt",
+      "text": "裁判所、护教铁骑与红衣副主教争抢同一人的提审庇护权，谁先失控谁交底牌"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "cb_1_npc_high_confessional",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_heresy_alchemy_envoy",
+        "pc_sanctum_cipher_scribe",
+        "pc_relic_appraisal_master"
+      ],
+      "slots": [
+        "chief_grand_inquisitor"
+      ],
+      "tension_engine_ids": [
+        "te_lattice_vow_erosion",
+        "te_sanctuary_silence_shield"
+      ],
+      "chemistry": "告解室木栓落下，{chief_grand_inquisitor.name}黑袍端坐雕花木格对侧冷命招供；可当你贴格递出染香证物，白鹿皮手套骤然攥紧十字念珠。",
+      "stakes": {
+        "resource_gap": "{chief_grand_inquisitor.name}掌赦免圣印，你握动摇道心的私藏罪证与秘药孤本。",
+        "limit_gap": "你须午夜前拿通行令，主审官绝不容破戒失态传出木门。",
+        "meeting_reason": "晚祷后被单独传唤入胡桃木告解室闭门复核。",
+        "irreplaceable_goal": "隔雕花木格撕开{chief_grand_inquisitor.name}禁欲假面，逼盖赦免火漆印。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "chief_grand_inquisitor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "数次堂前交锋，早察觉冰刃视线落在你身上暗藏滚烫克制。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_2_player_high_vow_collar",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_papal_secret_legatus",
+        "pc_patron_house_head"
+      ],
+      "slots": [
+        "chief_grand_inquisitor"
+      ],
+      "tension_engine_ids": [
+        "te_penance_relic_bargain",
+        "te_lattice_vow_erosion"
+      ],
+      "chemistry": "你携密诏或金契反锁苦修室，把乌木戒匣推向{chief_grand_inquisitor.name}。高傲大审判官背抵冷石壁，高领下喉结剧烈起伏。",
+      "stakes": {
+        "resource_gap": "你握停职密诏或断资契居高临下，{chief_grand_inquisitor.name}被贞洁誓约软肋锁喉。",
+        "limit_gap": "你需借裁判所肃清政敌，对方宁受暗室训诫也不毁公开清誉。",
+        "meeting_reason": "借核查苦修誓约为由将{chief_grand_inquisitor.name}单独堵入内室。",
+        "irreplaceable_goal": "令{chief_grand_inquisitor.name}摘下白鹿皮手套，戴戒具向你俯首缔盟。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "chief_grand_inquisitor",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "名义核查公事，实则每次独处都在试探谁先扯开禁欲领扣。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cb_3_switchable_paladin",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_heresy_alchemy_envoy",
+        "pc_papal_secret_legatus",
+        "pc_relic_appraisal_master"
+      ],
+      "slots": [
+        "templar_paladin_captain"
+      ],
+      "tension_engine_ids": [
+        "te_tripartite_custody_hunt",
+        "te_penance_relic_bargain"
+      ],
+      "chemistry": "回廊暗影里，{templar_paladin_captain.name}玄黑披风将你困在胸甲与石壁间欲接管；你指尖点上虎符与城外私放旧账，猎手猎物瞬间易位。",
+      "stakes": {
+        "resource_gap": "{templar_paladin_captain.name}握重骑与虎符，你握军饷黑账线索及私放把柄。",
+        "limit_gap": "你需铁骑护送破宵禁，统领急需黑账翻案且难拒近身牵制。",
+        "meeting_reason": "换防间隙在避雨回廊狭路相逢当面摊牌。",
+        "irreplaceable_goal": "收服桀骜的{templar_paladin_captain.name}交出虎符与手腕主导权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "templar_paladin_captain",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "城外雨夜曾有一命相欠照拂，重逢对视便烧起暗火。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_4_equal_cardinal_wager",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_patron_house_head",
+        "pc_relic_appraisal_master",
+        "pc_papal_secret_legatus"
+      ],
+      "slots": [
+        "fallen_cardinal_heir"
+      ],
+      "tension_engine_ids": [
+        "te_penance_relic_bargain",
+        "te_tripartite_custody_hunt"
+      ],
+      "chemistry": "秘库银灯下，修身马甲的{fallen_cardinal_heir.name}晃红丝绒盒邀你共谋；你亮出假圣骨铅封拓片，逼优雅疯子把脖颈凑向掌心。",
+      "stakes": {
+        "resource_gap": "{fallen_cardinal_heir.name}掌通关圣牒与暗金，你握圣骨掉包铁证。",
+        "limit_gap": "鱼死网破双困圣堂，唯闭门赌定谁做执绳人。",
+        "meeting_reason": "借清点古卷在地下秘库屏退随从议价。",
+        "irreplaceable_goal": "拆穿{fallen_cardinal_heir.name}假面，连通关圣牒带人栓上银链。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "fallen_cardinal_heir",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "多次唇枪舌剑，彼此嗅出同类般的危险气息。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "cb_5_player_high_archivist",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_papal_secret_legatus",
+        "pc_patron_house_head",
+        "pc_relic_appraisal_master"
+      ],
+      "slots": [
+        "archivist_heresy_censor"
+      ],
+      "tension_engine_ids": [
+        "te_penance_relic_bargain",
+        "te_sanctuary_silence_shield"
+      ],
+      "chemistry": "铁书架深处，你将私售孤本账页按在{archivist_heresy_censor.name}胸前。刻板掌卷官护目镜微颤，退抵长案再无退路。",
+      "stakes": {
+        "resource_gap": "你握私售禁书实锤与庇护权，{archivist_heresy_censor.name}握先代遗嘱与溶漆剂。",
+        "limit_gap": "你需午夜前无痕换火漆，对方移交刑庭必死。",
+        "meeting_reason": "持令深入封存库抽检第三排机密铁柜。",
+        "irreplaceable_goal": "压服{archivist_heresy_censor.name}献遗嘱与溶漆剂掌控秘档。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "archivist_heresy_censor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "深夜借阅孤本暗语批注，早已试出彼此禁忌执着。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "cb_6_npc_high_auditor",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_sanctum_cipher_scribe",
+        "pc_heresy_alchemy_envoy",
+        "pc_patron_house_head"
+      ],
+      "slots": [
+        "inquisition_treasury_auditor"
+      ],
+      "tension_engine_ids": [
+        "te_penance_relic_bargain",
+        "te_sanctuary_silence_shield"
+      ],
+      "chemistry": "提黄铜账匣的{inquisition_treasury_auditor.name}反锁石室，拍查封条命你交底；而你指间正夹着银号干股密契一角。",
+      "stakes": {
+        "resource_gap": "{inquisition_treasury_auditor.name}握查封铁印与税警令，你握干股尾巴与秘钥。",
+        "limit_gap": "黎明封条落地你满盘皆输，对方亦不敢让干股传回圣座。",
+        "meeting_reason": "{inquisition_treasury_auditor.name}传你入内室核对修缮款明细。",
+        "irreplaceable_goal": "闭门反掐{inquisition_treasury_auditor.name}软肋，逼签无瑕核销单。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "inquisition_treasury_auditor",
+          "stage": "stranger",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 5
+          },
+          "reason": "初次闭门便是生死账相抵，靠近皆带审视火药味。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "cb_7_equal_healer_incense",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_heresy_alchemy_envoy",
+        "pc_relic_appraisal_master",
+        "pc_papal_secret_legatus"
+      ],
+      "slots": [
+        "sacristy_apothecary_healer"
+      ],
+      "tension_engine_ids": [
+        "te_sanctuary_silence_shield",
+        "te_penance_relic_bargain"
+      ],
+      "chemistry": "冷杉药雾漫室，{sacristy_apothecary_healer.name}按你腕脉试深浅，你轻报老枢机暴毙夜炉香配方，四目相对暗流骤沸。",
+      "stakes": {
+        "resource_gap": "{sacristy_apothecary_healer.name}握危重隔离令，你握换香化验底单与解药。",
+        "limit_gap": "你需借隔离避午夜强审，医官急需毁旧案香灰。",
+        "meeting_reason": "借雨夜受寒验脉屏退卫士单独会面。",
+        "irreplaceable_goal": "拿下{sacristy_apothecary_healer.name}隔离金令结成贴身共犯。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "sacristy_apothecary_healer",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "同通药理熏香，数次隔案试探早已心照不宣。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "substance"
+      ]
+    },
+    {
+      "id": "cb_8_switchable_healer_secret",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_sanctum_cipher_scribe",
+        "pc_heresy_alchemy_envoy",
+        "pc_patron_house_head"
+      ],
+      "slots": [
+        "sacristy_apothecary_healer"
+      ],
+      "tension_engine_ids": [
+        "te_sanctuary_silence_shield",
+        "te_tripartite_custody_hunt"
+      ],
+      "chemistry": "回廊夜雨湿衣，{sacristy_apothecary_healer.name}将你拉入内室烘衣涂香，指尖探向你袖中密档，而你反扣住{sacristy_apothecary_healer.ta}悬针皮匣。",
+      "stakes": {
+        "resource_gap": "{sacristy_apothecary_healer.name}掌医务庇护与暖香膏，你握速记底簿与暗门铜钥。",
+        "limit_gap": "巡夜卫兵将至，窄室体温交缠间主导权随时翻转。",
+        "meeting_reason": "宵禁后避开巡逻在静室暗门狭路交汇。",
+        "irreplaceable_goal": "把温润疏离的{sacristy_apothecary_healer.name}拉下水独占看护。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "sacristy_apothecary_healer",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "多次深夜递药换信，指尖默契早已越过寻常界限。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_9_npc_high_male_rivalry",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_heresy_alchemy_envoy",
+        "pc_relic_appraisal_master",
+        "pc_sanctum_cipher_scribe"
+      ],
+      "slots": [
+        "chief_grand_inquisitor",
+        "templar_paladin_captain"
+      ],
+      "tension_engine_ids": [
+        "te_tripartite_custody_hunt",
+        "te_lattice_vow_erosion"
+      ],
+      "chemistry": "{chief_grand_inquisitor.name}攥赦免印将你护在黑袍侧拒交人犯，{templar_paladin_captain.name}按剑亮虎符争羁押权——两道滚烫视线同时锁死你。",
+      "stakes": {
+        "resource_gap": "{chief_grand_inquisitor.name}掌裁决印，{templar_paladin_captain.name}掌城门铁骑，你的证词定今夜输赢。",
+        "limit_gap": "两强随时拔剑，你须在炽烈占有欲夹击下借力突围。",
+        "meeting_reason": "午夜提审交接，审判官与统领对峙争抢单独处置权。",
+        "irreplaceable_goal": "在双男雄竞修罗场挑动制衡，令双方争相献出底牌。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "chief_grand_inquisitor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "告解室暗火未熄，见旁人近你便令主审官眼底结冰。"
+        },
+        {
+          "a": "player",
+          "b": "templar_paladin_captain",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "统领视你为必护之人，绝不肯留你在审判官内室。"
+        },
+        {
+          "a": "chief_grand_inquisitor",
+          "b": "templar_paladin_captain",
+          "stage": "stranger",
+          "a_to_b": {
+            "trust": -3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 5
+          },
+          "reason": "神权与军权积怨已久，更为夺你去留寸步不让。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_10_switchable_mixed_pact",
+      "power_structure": "switchable",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_papal_secret_legatus",
+        "pc_patron_house_head",
+        "pc_relic_appraisal_master"
+      ],
+      "slots": [
+        "chief_grand_inquisitor",
+        "archivist_heresy_censor"
+      ],
+      "tension_engine_ids": [
+        "te_penance_relic_bargain",
+        "te_lattice_vow_erosion"
+      ],
+      "chemistry": "苦修室烛火摇曳，{chief_grand_inquisitor.name}按卷宗冷峙，{archivist_heresy_censor.name}捧遗嘱秘匣候立；你握核查大权居间落子。",
+      "stakes": {
+        "resource_gap": "{chief_grand_inquisitor.name}掌圣印，{archivist_heresy_censor.name}掌原档，你握定性豁免筹码。",
+        "limit_gap": "三方秘密互锁，谁先松口谁签城下之盟。",
+        "meeting_reason": "连夜调封存库原档入苦修室三方闭门对质。",
+        "irreplaceable_goal": "借两人保密需求同时拿下火漆圣印与秘库控制权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "chief_grand_inquisitor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "第三人眼皮下暗藏机锋，指尖擦碰令审判官呼吸紧绷。"
+        },
+        {
+          "a": "player",
+          "b": "archivist_heresy_censor",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "早有书库通气之谊，正等你眼神配合发难。"
+        },
+        {
+          "a": "chief_grand_inquisitor",
+          "b": "archivist_heresy_censor",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 4
+          },
+          "reason": "上下级互相提防，皆知对方藏着未入册底档。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_confessional_lattice_whisper",
+      "title": "晚祷雕花木格听忏",
+      "location_ids": [
+        "confessional_oak_booth"
+      ],
+      "duration_minutes": 60,
+      "beats": [
+        "告解室拉合红绒帘，镂空玫瑰木格透出冷杉蜂蜡香，修长黑袍剪影端坐暗处。",
+        "你在紫绒垫倾身，温热呼吸穿过雕花孔隙拂在对面手背。",
+        "对侧捻念珠脆响骤停，空气绷紧如满弓。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_vestry_wax_seal_collation",
+      "title": "苦修内室深夜核印",
+      "location_ids": [
+        "inquisitor_penance_vestry"
+      ],
+      "duration_minutes": 65,
+      "beats": [
+        "壁炉余烬映红乌木案，红火漆融在铜勺，黑银圣印搁在羊皮卷旁。",
+        "递附页时指尖擦过白鹿皮手套，热浪烘得高领下呼吸微沉。",
+        "石门紧闭隔绝风声，退半步便抵上窄榻沿。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_scriptorium_forbidden_folio",
+      "title": "地库孤本夜灯校勘",
+      "location_ids": [
+        "sealed_heresy_scriptorium"
+      ],
+      "duration_minutes": 70,
+      "beats": [
+        "封存库黄铜灯微晃，生铁书架窄道仅容侧身交错，浸满旧羊皮苦香。",
+        "同取高处木匣时衣袖擦落，胸膛与后背在盲区相贴。",
+        "石阶传来脚步，两人在阴影里同时屏息。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_altar_silver_candle_vespers",
+      "title": "主祭坛银烛巡礼",
+      "location_ids": [
+        "cathedral_nave_altar"
+      ],
+      "duration_minutes": 50,
+      "beats": [
+        "百支银烛照亮哥特高拱，鎏金圣骨匣折射冷光，管风琴余音回荡。",
+        "擦肩行礼瞬间，宽大礼袍掩护下交换审视目光。",
+        "各方掌权者垂眸，余光却不约而同追随你去向。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1260,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_cloister_rain_cloak_parley",
+      "title": "石拱回廊听雨夜谈",
+      "location_ids": [
+        "cloister_rain_arcade"
+      ],
+      "duration_minutes": 55,
+      "beats": [
+        "寒雨顺滴水兽倾泻成幕，石拱阴影隔开烛火，湿寒扑面。",
+        "带体温的厚披风半拢挡风，皮革与铁锈气息盈满鼻端。",
+        "铁栅外马蹄远去，死角只剩清晰心跳。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1305,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_vestry_incense_pulse_check",
+      "title": "冷杉熏香静室调息",
+      "location_ids": [
+        "inquisitor_penance_vestry",
+        "cloister_rain_arcade"
+      ],
+      "duration_minutes": 60,
+      "beats": [
+        "银香球吐出冷杉淡烟，温热帕子拭去鬓角雨水。",
+        "搭上手腕寸关探寒，微凉指下脉搏一下重过一下。",
+        "烛影里视线胶着，谁也没先抽回手。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "intimate"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_confessional_portrait_blackmail",
+      "title": "告解室素描破戒局",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "confessional_oak_booth",
+        "inquisitor_penance_vestry"
+      ],
+      "trigger": "{chief_grand_inquisitor.name}私藏的炭笔素描与丝帕在木格前摊开，稽核官正往翼楼逼近。",
+      "objective": "在敲响翼楼木门前敲定封口契与赦免圣印。",
+      "choice": "逼交黑银赦免印换原稿，还是命其在木格内戴银链禁欲颈环臣服立誓？",
+      "immediate": {
+        "text": "石廊脚步渐近，木格后呼吸已乱成暗火。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "半小时不落印封档，素描与卷宗一并呈秘密庭。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "破戒私藏证物曝光",
+        "consequence": "大审判官剥职入暗牢，涉事者遭狂信派清算。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "当场加盖黑银赦免圣印毁卷宗，换回素描原纸",
+          "cost": "主审官生平首次徇私，终身把柄落你手中"
+        },
+        {
+          "option": "滑开暗门让主审官在袍下扣银链禁欲颈环与苦修牛皮腕扣听命",
+          "cost": "圣洁傲骨崩塌，激发其疯魔偏执占有反噬"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "chief_grand_inquisitor",
+        "basis": "你握有{chief_grand_inquisitor.name}违贞洁重誓私绘的肖像素描与染香丝帕原物。"
+      },
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_midnight_bell_heresy_verdict",
+      "title": "子夜银钟断罪死线",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "confessional_oak_booth",
+        "cathedral_nave_altar",
+        "inquisitor_penance_vestry"
+      ],
+      "trigger": "移送文书已备妥，子夜十二响银钟前未见豁免印，外院刑车即刻提人。",
+      "objective": "子夜钟响前拿到豁免签押或危重隔离令。",
+      "choice": "割金契孤本换公文签字，还是戴丝绒蒙眼带受密室核验换私印保释？",
+      "immediate": {
+        "text": "刻漏急促，执戟卫士已守住外廊。",
+        "minutes": 15
+      },
+      "near": {
+        "text": "三十五分钟子夜钟响，逾期一律移交铁笼。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "未获豁免押入刑庭",
+        "consequence": "丧失自由与筹码，沦为派系牺牲品。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "交孤本残页或撤十万金盾索赔契，换公开签押",
+          "cost": "核心底牌当场耗尽，后续谈判失主动权"
+        },
+        {
+          "option": "入内室戴丝绒蒙眼带与苦修牛皮腕扣贴身受检换私印",
+          "cost": "感官被夺困于滚烫怀抱，留私密锁死烙印"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1345,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_forged_relic_audit_exposure",
+      "title": "祭坛假圣骨穿帮局",
+      "source": "rumor",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "sealed_heresy_scriptorium",
+        "cathedral_nave_altar"
+      ],
+      "trigger": "鎏金圣骨匣铅封被验系仿造，稽核署半小时内开匣公验。",
+      "objective": "开匣前压下拓片或用溶漆剂完成善后。",
+      "choice": "掀副主教真账引火并，还是在秘库扣银链禁欲颈环逼签买路圣牒？",
+      "immediate": {
+        "text": "祭坛围拢执事，开匣铜锤正捧上石阶。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十五分钟不善后，全员卷入渎神大案。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "假圣骨丑闻昭告全城",
+        "consequence": "教区遭圣座血洗，知情人悉数流放。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "向稽核官呈铅封拓片，换圣座证人保护",
+          "cost": "与本土派系结死仇，今夜遭暗杀围堵"
+        },
+        {
+          "option": "逼责任方戴银链禁欲颈环按血印交通关圣牒与封口金",
+          "cost": "深入渎神泥潭，须紧攥银链防恶犬反咬"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "fallen_cardinal_heir",
+        "basis": "你握有{fallen_cardinal_heir.name}仿造圣骨匣的铅封拓片与入库底单。"
+      },
+      "hook_ids": [],
+      "start_minute": 1310,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "p_twin_factions_door_standoff",
+      "title": "翼楼提审拔剑对峙",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "confessional_oak_booth",
+        "cloister_rain_arcade"
+      ],
+      "trigger": "铁骑封回廊索人，神官死守告解室门栓，剑戟出鞘寸步不让。",
+      "objective": "流血冲突前选定庇护方拿离堂凭证。",
+      "choice": "披军氅随统领闯西门，还是留告解室拿贴身筹码换审判官护送？",
+      "immediate": {
+        "text": "门外铁靴剑鸣刺耳，木栓被重重叩响。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十二分钟换防钟响，僵局未破则税警全数收押。",
+        "deadline_minutes": 22
+      },
+      "far": {
+        "trigger": "护教军与裁判所火并",
+        "consequence": "圣堂军事戒严，涉案人就地秘押。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "以苦修牛皮腕扣反锁一方作质，借披风从侧廊突围",
+          "cost": "撕破另一派脸皮，招全城通缉追索"
+        },
+        {
+          "option": "木格内达成贴身密约，凭双印令压服门外甲士",
+          "cost": "欠极深私密债，今夜休想独自脱身"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1330,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "violence"
+      ]
+    },
+    {
+      "id": "p_papal_seal_surprise_inspection",
+      "title": "圣座封库突击搜身",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "inquisitor_penance_vestry",
+        "cathedral_nave_altar"
+      ],
+      "trigger": "{inquisition_treasury_auditor.name}持铁印封出口，下令逐一搜检随身秘卷印信。",
+      "objective": "搜毕前保住贴身密函不被查抄。",
+      "choice": "点破银号干股逼放水，还是把密函连丝绒蒙眼带藏贴身内袋受检？",
+      "immediate": {
+        "text": "黄铜账匣扣开，红封条已按上外门。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "二十分钟搜毕，查出违禁件即刻锁拿。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "密函被封存入档",
+        "consequence": "底牌充公，沦为圣座立威重犯。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "贴耳报出三千金盾干股账，逼当场签免检条",
+          "cost": "与贪官结利益死结，稍慎便遭反噬"
+        },
+        {
+          "option": "隔音室内戴丝绒蒙眼带受贴身搜检，趁指尖慌乱藏底牌",
+          "cost": "贴身衣物被寸寸摸过，呼吸滚烫险擦枪走火"
+        }
+      ],
+      "leverage": {
+        "holder": "inquisition_treasury_auditor",
+        "subject": "player",
+        "basis": "{inquisition_treasury_auditor.name}执掌圣座搜检令与税警，掐住证物出入生死线。"
+      },
+      "hook_ids": [],
+      "start_minute": 1300,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_storm_crypt_seepage_lock",
+      "title": "寒雨倒灌地库闭锁",
+      "source": "nature",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "sealed_heresy_scriptorium",
+        "cloister_rain_arcade"
+      ],
+      "trigger": "暴雨冲漫暗渠倒灌封存库，防潮石门因水压自动下沉封闭。",
+      "objective": "寒水漫过底层铁柜前开闸脱困并驱散失温。",
+      "choice": "涉刺骨寒水扳侧壁水闸，还是退高台解湿袍贴肤取暖待援？",
+      "immediate": {
+        "text": "油灯吹灭大半，刺骨水花漫过靴面。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "三十分钟不排水，秘档全毁且湿寒难行。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "孤本账册泡水损毁",
+        "consequence": "追究毁档大罪，困守者百口莫辩。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "涉水摸侧壁铜轮泄洪，湿透潜入内室烘干",
+          "cost": "衣衫湿贴狼狈，易撞破内室掌权者隐秘"
+        },
+        {
+          "option": "挤高台褪湿外衫，以体温与丝绒蒙眼带裹腕护脉",
+          "cost": "肌肤相贴热息交缠，理智防线寒夜溃散"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1360,
+      "tags": [
+        "intimate",
+        "disaster"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_inquisitor_lattice_gloves",
+      "kind": "approach",
+      "slot": "chief_grand_inquisitor",
+      "location_ids": [
+        "confessional_oak_booth"
+      ],
+      "text": "雕花木格暗栓轻响，{chief_grand_inquisitor.name}白鹿皮手套穿过格窗扣住你手腕，喉结微滚嗓音冷哑：“谁准你带这东西进来的？”"
+    },
+    {
+      "id": "hk_inquisitor_vestry_seal",
+      "kind": "approach",
+      "slot": "chief_grand_inquisitor",
+      "location_ids": [
+        "inquisitor_penance_vestry",
+        "confessional_oak_booth"
+      ],
+      "text": "{chief_grand_inquisitor.name}高大黑袍逼至半步内挡死退路，滚烫鼻息压下：“想盖这枚火漆印，{player.title}拿什么向我赎罪？”"
+    },
+    {
+      "id": "hk_inquisitor_sketch_observe",
+      "kind": "observe",
+      "slot": "chief_grand_inquisitor",
+      "location_ids": [
+        "inquisitor_penance_vestry"
+      ],
+      "text": "炉光下{chief_grand_inquisitor.name}正对炭笔素描失神，闻声猛合乌木匣，紧绷下颌与泛红耳廓却未敛去。"
+    },
+    {
+      "id": "hk_paladin_cloak_pin",
+      "kind": "approach",
+      "slot": "templar_paladin_captain",
+      "location_ids": [
+        "cloister_rain_arcade",
+        "cathedral_nave_altar"
+      ],
+      "text": "{templar_paladin_captain.name}带寒雨铁锈气横步拦人，玄黑披风半拢隔绝视线：“别进裁判所——今晚我护你走，开条件。”"
+    },
+    {
+      "id": "hk_paladin_tiger_tally",
+      "kind": "approach",
+      "slot": "templar_paladin_captain",
+      "location_ids": [
+        "cloister_rain_arcade",
+        "confessional_oak_booth"
+      ],
+      "text": "{templar_paladin_captain.name}单手撑湿石壁圈你入胸甲阴影，黑铁虎符塞入你掌心：“点个头，三百铁骑归你调遣。”"
+    },
+    {
+      "id": "hk_cardinal_monocle_ribbon",
+      "kind": "approach",
+      "slot": "fallen_cardinal_heir",
+      "location_ids": [
+        "sealed_heresy_scriptorium",
+        "cathedral_nave_altar"
+      ],
+      "text": "{fallen_cardinal_heir.name}金丝镜链擦颊，长指拈红丝绒带拦你唇前低笑：“求木头审判官，不如和我做笔渎神买卖？”"
+    },
+    {
+      "id": "hk_cardinal_altar_whisper",
+      "kind": "approach",
+      "slot": "fallen_cardinal_heir",
+      "location_ids": [
+        "cathedral_nave_altar",
+        "inquisitor_penance_vestry"
+      ],
+      "text": "烛影里{fallen_cardinal_heir.name}贴近耳侧，酒息拂耳垂：“假圣骨底单在你手里吧……连这身主教袍都能押给{player.call}。”"
+    },
+    {
+      "id": "hk_archivist_shelf_trap",
+      "kind": "approach",
+      "slot": "archivist_heresy_censor",
+      "location_ids": [
+        "sealed_heresy_scriptorium",
+        "inquisitor_penance_vestry"
+      ],
+      "text": "{archivist_heresy_censor.name}提铜灯堵窄书架尽头，按住你取卷手背低语：“暗柜刚动过——找遗嘱，还是抓我把柄？”"
+    },
+    {
+      "id": "hk_archivist_wax_request",
+      "kind": "request",
+      "slot": "archivist_heresy_censor",
+      "location_ids": [
+        "sealed_heresy_scriptorium"
+      ],
+      "text": "{archivist_heresy_censor.name}退盲区攥你袖口低求：“稽核官将清库，遮住夹层抄件账，先代密卷归你处置！”"
+    },
+    {
+      "id": "hk_healer_pulse_grip",
+      "kind": "approach",
+      "slot": "sacristy_apothecary_healer",
+      "location_ids": [
+        "inquisitor_penance_vestry",
+        "cloister_rain_arcade",
+        "cathedral_nave_altar"
+      ],
+      "text": "{sacristy_apothecary_healer.name}递帕扣住你腕脉寸关，冷杉香逼近：“心跳太乱……进室签隔离令，今晚没人能提审你。”"
+    },
+    {
+      "id": "hk_healer_censer_observe",
+      "kind": "observe",
+      "slot": "sacristy_apothecary_healer",
+      "location_ids": [
+        "cloister_rain_arcade",
+        "inquisitor_penance_vestry"
+      ],
+      "text": "风口处{sacristy_apothecary_healer.name}正将紫香灰倒入雨渠，撞见你视线指尖微顿，浮起深长浅笑。"
+    },
+    {
+      "id": "hk_healer_cloak_warm",
+      "kind": "approach",
+      "slot": "sacristy_apothecary_healer",
+      "location_ids": [
+        "cloister_rain_arcade",
+        "inquisitor_penance_vestry"
+      ],
+      "text": "{sacristy_apothecary_healer.name}掩上门扉以温热掌心覆住你冰凉手背：“药膏温好了，趁卫兵换岗先替你散寒。”"
+    },
+    {
+      "id": "hk_auditor_seal_slam",
+      "kind": "approach",
+      "slot": "inquisition_treasury_auditor",
+      "location_ids": [
+        "inquisitor_penance_vestry",
+        "cathedral_nave_altar",
+        "sealed_heresy_scriptorium"
+      ],
+      "text": "{inquisition_treasury_auditor.name}把黄铜账匣重搁案角挡路，目光刮过你衣袋：“剩两刻钟封库，交出契纸关门算私账。”"
+    },
+    {
+      "id": "hk_auditor_collar_tug",
+      "kind": "approach",
+      "slot": "inquisition_treasury_auditor",
+      "location_ids": [
+        "inquisitor_penance_vestry",
+        "sealed_heresy_scriptorium"
+      ],
+      "text": "{inquisition_treasury_auditor.name}掩严石门捏空白核销单逼近：“银号风声是你放的？说吧，今晚怎样才肯闭紧嘴。”"
+    }
+  ],
+  "twists": [
+    {
+      "id": "t_inquisitor_penance_box",
+      "category": "信息",
+      "requires": [
+        "chief_grand_inquisitor"
+      ],
+      "text": "窄榻暗格弹开：除十余张描你侧影的素描，底层压着刻你缩写的银链禁欲颈环与自请卸任悔罪书——{chief_grand_inquisitor.name}早为你动摇十年道心。"
+    },
+    {
+      "id": "t_paladin_storm_door",
+      "category": "人事",
+      "requires": [
+        "templar_paladin_captain",
+        "chief_grand_inquisitor"
+      ],
+      "text": "{templar_paladin_captain.name}率骑叩剑叫阵，隔门递入通行令与苦修牛皮腕扣：限一刻钟交人归护教军接管，否则凭协查令强拆外栓！"
+    },
+    {
+      "id": "t_blood_wax_double_seal",
+      "category": "资源",
+      "requires": [
+        "chief_grand_inquisitor"
+      ],
+      "text": "最高赦免卷启用秘银火漆：须{chief_grand_inquisitor.name}摘白鹿皮手套与受保人十指相贴以体温融蜡满三分钟方显圣印。"
+    },
+    {
+      "id": "t_papal_bell_override",
+      "category": "制度",
+      "requires": [
+        "inquisition_treasury_auditor"
+      ],
+      "text": "{inquisition_treasury_auditor.name}敲响特派稽核银铃：依紧急财政法，缄默印时限缩半，十五分钟后税警逐间清点内室！"
+    },
+    {
+      "id": "t_courier_advance_depart",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "暴雨冲毁石桥，快马驿使宣布提前二十分钟启程——刻漏见底前未盖印封存的豁免状与核销单一律作废！"
+    },
+    {
+      "id": "t_cardinal_blindfold_bet",
+      "category": "关系",
+      "requires": [
+        "fallen_cardinal_heir"
+      ],
+      "text": "{fallen_cardinal_heir.name}潜入回音廊递进丝绒蒙眼带与圣骨销毁契：只要今夜把审判官或你自己留秘库半时辰，圣牒奉上。"
+    },
+    {
+      "id": "t_organ_duct_sound_leak",
+      "category": "意外",
+      "requires": [],
+      "text": "狂风令夹墙共鸣风门滑开窄缝——告解室与苦修室里压抑粗喘、银链轻撞声正顺铜管隐隐传向主祭厅琴台！"
+    }
+  ],
+  "forbidden_terms": [
+    "手机",
+    "电脑",
+    "监控摄像头",
+    "手电筒",
+    "电梯",
+    "汽车",
+    "信用卡",
+    "基因",
+    "无人机",
+    "扫码"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "violence",
+    "coercion_theme",
+    "humiliation",
+    "substance",
+    "workplace_power",
+    "crime",
+    "workplace",
+    "disaster"
+  ],
+  "status": "released",
+  "notes": ""
+}

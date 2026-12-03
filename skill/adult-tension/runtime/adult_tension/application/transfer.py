@@ -68,18 +68,18 @@ def _safe_stem(text):
     return stem
 
 
-def export_target(ctx, path, stem, overwrite):
-    """exports/<stem>-<time>.json by default; a path the user gave must be an
-    absolute .json path outside the Skill, with no '..' in it."""
+def export_target(ctx, path, stem, overwrite, ext=".json"):
+    """exports/<stem>-<time><ext> by default; a path the user gave must be an
+    absolute <ext> path outside the Skill, with no '..' in it."""
     if path is None:
         directory = os.path.join(ctx.data_dir, "exports")
         os.makedirs(directory, exist_ok=True)
         base = os.path.join(directory, "%s-%s" % (_safe_stem(stem), time.strftime("%Y%m%d-%H%M%S")))
-        target = base + ".json"
+        target = base + ext
         counter = 1
         while os.path.exists(target):
             counter += 1
-            target = "%s-%d.json" % (base, counter)
+            target = "%s-%d%s" % (base, counter, ext)
         return target
     problems = []
     if any(ord(ch) < 32 or 127 <= ord(ch) <= 159 for ch in path):
@@ -88,9 +88,9 @@ def export_target(ctx, path, stem, overwrite):
     if ".." in parts:
         problems.append(detail("$.path", "路径里不能有 ..", "给出完整的绝对路径", INVALID_INPUT))
     if not os.path.isabs(path) or (os.name == "nt" and not os.path.splitdrive(path)[0]):
-        problems.append(detail("$.path", "导出路径必须是绝对路径", "例如 D:\\备份\\港口.json；不给路径时写到数据目录的 exports/", INVALID_INPUT))
-    if not path.lower().endswith(".json"):
-        problems.append(detail("$.path", "导出文件要以 .json 结尾", None, INVALID_INPUT))
+        problems.append(detail("$.path", "导出路径必须是绝对路径", "例如 D:\\备份\\港口%s；不给路径时写到数据目录的 exports/" % ext, INVALID_INPUT))
+    if not path.lower().endswith(ext.lower()):
+        problems.append(detail("$.path", "导出文件要以 %s 结尾" % ext, None, INVALID_INPUT))
     tail_parts = re.split(r"[\\/]+", os.path.splitdrive(path)[1])
     bad_seg = next((seg for seg in tail_parts if seg and seg.split(".")[0].lower() in paths.RESERVED_NAMES), None)
     if bad_seg is not None:
@@ -109,8 +109,7 @@ def export_target(ctx, path, stem, overwrite):
     return target
 
 
-def write_file(target, doc):
-    data = dumps(doc).encode("utf-8")
+def write_bytes(target, data):
     temp = "%s.tmp-%d" % (target, os.getpid())
     try:
         with open(temp, "wb") as handle:
@@ -125,6 +124,10 @@ def write_file(target, doc):
             pass
         fail([detail("$.path", "无法写入导出文件：%s（%s）" % (target, exc.strerror or exc), "确认目录可写、磁盘空间充足且文件未被占用", INVALID_INPUT)])
     return len(data)
+
+
+def write_file(target, doc):
+    return write_bytes(target, dumps(doc).encode("utf-8"))
 
 
 # ---------------------------------------------------------------------------
@@ -215,7 +218,7 @@ def check(doc):
         state = dict(state)
     world = content["world"] if isinstance(content["world"], dict) else None
     problems.extend(_prefix(state_check.check_state(state, world), "$.session.state"))
-    problems.extend(_prefix(state_check.check_archive(archive), "$.session"))
+    problems.extend(_prefix(_check_archive_compat(archive), "$.session"))
     tags = content["tags"]
     if not isinstance(tags, list) or not all(isinstance(t, dict) and isinstance(t.get("id"), str) for t in tags):
         problems.append(detail("$.session.content.tags", "标签表格式不对", None, CONTENT_ERROR))
@@ -232,6 +235,18 @@ def check(doc):
     if problems:
         fail(problems, "导入文件有 %d 处问题，没有写入任何数据" % len(problems) if len(problems) > 1 else None)
     return state, content, archive, upgraded
+
+
+def _check_archive_compat(archive):
+    if not isinstance(archive, list):
+        return state_check.check_archive(archive)
+    adapted = []
+    for item in archive:
+        if isinstance(item, dict) and item.get("kind") == "milestone":
+            adapted.append(dict(item, kind="turn"))
+        else:
+            adapted.append(item)
+    return state_check.check_archive(adapted)
 
 
 def _prefix(problems, prefix):

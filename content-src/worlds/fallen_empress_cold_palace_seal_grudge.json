@@ -1,0 +1,2554 @@
+{
+  "schema_version": 1,
+  "id": "fallen_empress_cold_palace_seal_grudge",
+  "title": "冷宫废后的朱砂罪印",
+  "extends": null,
+  "era": "架空大雍王朝永宁三年寒冬",
+  "region": "皇城北苑冷宫“碎玉轩”与审录司暗斋",
+  "premise": "大雍永宁三年冬，曾代天子批红六载、执掌赤金凤印的铁血皇后因北境兵变案受牵连被废黜，幽禁于皇城北苑碎玉轩。旧部三十七口押在诏狱待决，新贵与监审官轮番持敕入冷宫勘问。昔日高踞丹陛的废后咬碎银牙敛起锋芒，低眉奉茶维持温顺侍奉的假象，垂眸眼底却将每寸折辱刻骨记下，借近身周旋暗布夺权杀局。",
+  "tone": [
+    "废后受制",
+    "温顺假象",
+    "刻骨记仇",
+    "宫闱强压",
+    "伺机反噬"
+  ],
+  "style_hint": "写透冷宫残破朱门、滚烫朱砂印泥贴上雪肤的刺目对比，以及昔日母仪天下的上位者屈膝侍奉时指节泛白、垂眸顺从却在眼底淬着寒刃的张力；每次强压下的隐忍配合都暗藏夺回生杀大权的算计。",
+  "clock_start": {
+    "label": "腊月廿三，北苑朔风凛冽",
+    "minute": 1260
+  },
+  "clock_style": "shichen",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.55,
+    "male": 0.4,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "隔槛宣敕",
+    "acquainted": "素衣奉茶",
+    "familiar": "验印试脉",
+    "flirting": "暗袖藏锋",
+    "testing": "执扣博弈",
+    "intimate": "忍辱同榻",
+    "committed": "共翻乾坤"
+  },
+  "name_pools": {
+    "family": [
+      "萧",
+      "谢",
+      "裴",
+      "崔",
+      "顾",
+      "沈",
+      "陆",
+      "温",
+      "桓",
+      "卢",
+      "郑",
+      "宋",
+      "韩",
+      "虞"
+    ],
+    "given_female": [
+      "令仪",
+      "昭华",
+      "清徽",
+      "徽音",
+      "明婳",
+      "静姝",
+      "疏桐",
+      "采薇",
+      "湘筠",
+      "芷柔",
+      "曼笙",
+      "佩兰"
+    ],
+    "given_male": [
+      "廷安",
+      "景行",
+      "怀谦",
+      "伯谦",
+      "承叙",
+      "敬之",
+      "修远",
+      "砚舟",
+      "季恂",
+      "沉璧",
+      "闻渡",
+      "叙白"
+    ],
+    "given_neutral": [
+      "予安",
+      "允和",
+      "栖梧",
+      "观澜",
+      "既白",
+      "酌月",
+      "未晞",
+      "归远",
+      "定波",
+      "少虞",
+      "希文",
+      "景初"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_cinnabar_guilt_seal_check",
+      "text": "朱砂验印律：废后每旬须受监审官入碎玉轩验看锁骨下的朱砂罪印与起居册；若印迹模糊或抗旨失仪，诏狱即对在押三十七名旧部动重刑。"
+    },
+    {
+      "id": "r_cold_palace_curfew_tally",
+      "text": "北苑锁钥律：戌时三刻碎玉轩外门落大铜锁，唯持钦命监审腰牌、司礼监合符或太医调药手令者可入内传唤。"
+    },
+    {
+      "id": "r_phoenix_seal_hidden_tally",
+      "text": "凤印母契谜：先帝所赐赤金凤印底座暗藏调动禁苑暗卫的半枚螭纹母契，抄宫日母契失踪，新贵与朝臣皆在逼问下落。"
+    },
+    {
+      "id": "r_remission_edict_counter_sign",
+      "text": "减等具结例：在押旧部若想免斩改戍，须拿到主审官亲笔勘合的顺服具结书与司礼监朱批大印。"
+    }
+  ],
+  "customs": [
+    "废黜居北苑者见钦差须去金钗、着素白罪衣行半礼，不得自称“本宫”。",
+    "寒冬北苑炭例减半，唯在勘问册画押温顺者可领整篓红罗炭与伤药。",
+    "诏狱提审旧部前例行送名册至碎玉轩过目，既是核验亦是诛心敲打。",
+    "内廷私下封口与押质惯用乌木筹码匣器物落锁，未得合钥不得擅解。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_inquest_tribunal_commissioner",
+      "role": "钦命勘问监审使",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}监审",
+          "gender": "any"
+        },
+        {
+          "pattern": "钦差大人",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        28,
+        37
+      ],
+      "social_position": "high",
+      "baseline": "奉密旨独掌北苑勘问与旧部减等生杀权的监审官，曾是废后批红时提拔又打压过的朝堂新锐。",
+      "resources": [
+        "锁着雕纹白玉势与玄铁金丝腕扣的乌木筹码匣",
+        "旧部三十七口减刑勘合大印"
+      ],
+      "reputation": "手腕冷厉、深谙攻心之术的御前重臣。",
+      "risks": [
+        "五更前交不出母契下落或具结书，将被新贵反参纵囚。"
+      ]
+    },
+    {
+      "id": "pc_ceremonial_seal_supervisor",
+      "role": "司礼监秉笔督印",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}督印",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}掌司",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        27,
+        36
+      ],
+      "social_position": "high",
+      "baseline": "执掌内廷朱砂御印与冷宫勘验的司礼监实权掌司，手握调换提审排期的朱笔。",
+      "resources": [
+        "司礼监验印朱砂匣与玄铁金丝腕扣副钥",
+        "内廷夜间通行合符"
+      ],
+      "reputation": "喜怒不形于色、两宫俱忌惮的内廷掌印人。",
+      "risks": [
+        "私改验印记录一旦查实，立遭诏狱反噬。"
+      ]
+    },
+    {
+      "id": "pc_imperial_guard_warden",
+      "role": "北苑宿卫统领",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}统领",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}都尉",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        33
+      ],
+      "social_position": "equal",
+      "baseline": "统管北苑禁军与审录司外围戒严的宿卫将领，扼守冷宫进出咽喉。",
+      "resources": [
+        "碎玉轩与证物库双道铜钥",
+        "禁军换岗空白腰牌"
+      ],
+      "reputation": "治军严整、刀快话少的禁苑悍将。",
+      "risks": [
+        "北苑今夜若走脱要犯或闹出命案，革职下狱。"
+      ]
+    },
+    {
+      "id": "pc_former_cabinet_remnant_envoy",
+      "role": "潜入内廷的旧部密使",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}主事",
+          "gender": "any"
+        },
+        {
+          "pattern": "暗桩记室",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        30
+      ],
+      "social_position": "low",
+      "baseline": "兵变案漏网的中书旧属，借杂役文书掩护潜入北苑，只为与旧主接上翻案暗线。",
+      "resources": [
+        "兵变伪证密折拓片",
+        "枯井暗槽联络火折"
+      ],
+      "reputation": "外朝除名的孤臣暗子。",
+      "risks": [
+        "面目一旦被新贵耳目识破，当场格杀。"
+      ]
+    },
+    {
+      "id": "pc_imperial_infirmary_physician",
+      "role": "太医署奉差医官",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}医官",
+          "gender": "any"
+        },
+        {
+          "pattern": "奉御",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        35
+      ],
+      "social_position": "equal",
+      "baseline": "奉派诊视废后寒疾并核验罪印肤痕的太医署医官，药箱可免检出入。",
+      "resources": [
+        "免检药箱与温脉膏",
+        "暂缓重刑的病危脉案签权"
+      ],
+      "reputation": "医术精湛、不涉党争的宫廷医官。",
+      "risks": [
+        "脉案遮掩过头将被贵妃一党迁怒。"
+      ]
+    },
+    {
+      "id": "pc_cold_palace_scribe_attendant",
+      "role": "冷宫起居录事",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}录事",
+          "gender": "any"
+        },
+        {
+          "pattern": "值房典书",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        22,
+        28
+      ],
+      "social_position": "low",
+      "baseline": "驻守审录司记录废后言行的小吏，每夜呈递笔录，最清楚素衣底下的暗涌。",
+      "resources": [
+        "未封缄的冷宫起居底簿",
+        "审录司地龙炭火与伤药配额"
+      ],
+      "reputation": "谨小慎微、手握笔削之权的冷宫笔吏。",
+      "risks": [
+        "漏报半句异动便是欺瞒上官之罪。"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_shattered_jade_courtyard",
+      "name": "碎玉轩荒芜前庭",
+      "detail": "枯槐覆霜的冷宫外院，断垣外立巡夜甲士，石阶前摆着领炭与核对名册的木案。",
+      "privacy": "public",
+      "visibility": "宫灯高悬，跪迎交接皆在禁军耳目注视之下。",
+      "witnesses": [
+        "bg_courtyard_patrol_halberdier",
+        "bg_charcoal_ration_eunuch"
+      ],
+      "exits": [
+        "loc_cold_palace_inner_bedchamber",
+        "loc_vermilion_inquest_side_hall",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "affordances": [
+        "借点验红罗炭篓压低声音核对提审名单",
+        "当众按宫规命人垂首奉印，试探眼底寒芒"
+      ],
+      "pressure_modifiers": {
+        "p_remnant_execution_seal_bargain": "甲叶碰撞，名册上三十七个红圈刺眼夺目。",
+        "p_consort_humiliation_visit": "仪仗映亮残阶，半点违逆便招掌嘴训斥。"
+      },
+      "tags": [
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "loc_abandoned_well_plum_corridor",
+      "name": "枯井寒梅暗廊",
+      "detail": "连碎玉轩后墙与夹道的偏僻折廊，残破漏窗掩在梅影里，松砖后藏旧朝传信槽。",
+      "privacy": "semi",
+      "visibility": "梅影遮去大半灯火，唯换岗靴声偶从廊外擦过。",
+      "witnesses": [
+        "bg_corridor_lantern_spy"
+      ],
+      "exits": [
+        "loc_shattered_jade_courtyard",
+        "loc_cold_palace_inner_bedchamber",
+        "loc_imperial_seal_censor_vault"
+      ],
+      "affordances": [
+        "在寒梅暗影里将人抵上青砖墙搜检袖中密信",
+        "隔漏窗试探底牌，把热手炉塞进冻僵掌心"
+      ],
+      "pressure_modifiers": {
+        "p_hidden_tally_body_search": "巡夜灯火将至，搜检手掌紧贴单薄素衣。",
+        "p_censor_midnight_joint_trial": "风穿漏窗呜咽，久停引人起疑。"
+      },
+      "tags": [
+        "intimate",
+        "crime"
+      ]
+    },
+    {
+      "id": "loc_cold_palace_inner_bedchamber",
+      "name": "碎玉轩素帐内寝",
+      "detail": "高丽纸糊窗的幽闭寝阁，紫檀榻仅铺薄衾，矮几搁朱砂印盒与冷茶，屏风隔出逼仄内间。",
+      "privacy": "private",
+      "visibility": "木栓内扣后外人难窥，唯孤烛映出素帐交叠人影。",
+      "witnesses": [
+        "bg_cold_palace_old_matron"
+      ],
+      "exits": [
+        "loc_shattered_jade_courtyard",
+        "loc_vermilion_inquest_side_hall",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "affordances": [
+        "借重钤锁骨朱砂罪印挑开素衣领口，细看紧咬下唇",
+        "在紫檀榻边开出庇护筹码，看昔日凤主垂眸屈膝解带",
+        "屏退外侍共披大氅取暖，耳鬓厮磨间试探母契藏处"
+      ],
+      "pressure_modifiers": {
+        "p_remnant_execution_seal_bargain": "朱砂在炭边微融，素帐里每寸顺从都淬着羞愤。",
+        "p_frostbite_fever_charcoal_cut": "冷风钻缝，唯贴紧躯体方能压住寒颤。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "loc_vermilion_inquest_side_hall",
+      "name": "审录司隔音暖斋",
+      "detail": "紧邻夹门的特设勘问暗斋，地龙燥热，乌木审案摆着朱笔、具结书与带锁乌木筹码匣。",
+      "privacy": "private",
+      "visibility": "厚棉帘与包铁木门隔绝声响，专供密审与私下交易。",
+      "witnesses": [
+        "bg_inquest_ink_clerk"
+      ],
+      "exits": [
+        "loc_shattered_jade_courtyard",
+        "loc_cold_palace_inner_bedchamber",
+        "loc_imperial_seal_censor_vault"
+      ],
+      "affordances": [
+        "拨开乌木匣亮出雕纹白玉势与玄铁金丝腕扣，作签减刑书的贴身条件",
+        "命受制之人在滚烫地龙毯奉墨侍笔，观察顺从眉眼下的杀机"
+      ],
+      "pressure_modifiers": {
+        "p_remnant_execution_seal_bargain": "减刑朱笔悬空，匣中金丝冷光映苍白指尖。",
+        "p_censor_midnight_joint_trial": "隔墙是值房，异响会引协审御史叩门。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "loc_imperial_seal_censor_vault",
+      "name": "内廷封存证物库",
+      "detail": "收缴旧宫器物的重锁密库，楠木架封存赤金凤袍、底档与带暗层的紫檀妆匣。",
+      "privacy": "private",
+      "visibility": "重门深锁无人值守，唯风灯照见架间尘影。",
+      "witnesses": [
+        "bg_vault_broom_caretaker"
+      ],
+      "exits": [
+        "loc_abandoned_well_plum_corridor",
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "affordances": [
+        "在凤袍木架死角贴身对峙，摸索紫檀妆匣夹层机关",
+        "以丝绒蒙眼绸带遮住视线才准验看密折，防暗记退路"
+      ],
+      "pressure_modifiers": {
+        "p_hidden_tally_body_search": "旧凤袍近在咫尺，昔年权柄与罪衣刺目对照。",
+        "p_consort_humiliation_visit": "伪证底稿藏架底，谁先摸到谁当场翻盘。"
+      },
+      "tags": [
+        "intimate",
+        "crime"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "deposed_empress_frost",
+      "gender": "female",
+      "gender_reason": "头牌女主为昔日铁血皇后沦落冷宫，素衣与朱砂罪印下表面温顺侍奉、眼底刻骨记仇伺机反噬，固定女性。",
+      "age_range": [
+        27,
+        33
+      ],
+      "adult_context": "大雍前中宫皇后，代批章奏六载，年满二十七岁，现幽禁碎玉轩。",
+      "public_role": "幽禁碎玉轩的废黜皇后",
+      "appearance_options": [
+        "素白罪衣松垮垂肩，乌发仅挽木簪，雪白锁骨下钤着刺目朱砂罪印；垂眸奉茶姿态温顺，抬眼刹那凤眸冷如寒刃。",
+        "素衣领口被汗与朱砂洇红，双腕束玄铁金丝腕扣贴在紫檀榻沿，咬破下唇柔声侍奉，扣榻指节却因记仇寸寸泛白。"
+      ],
+      "identity": {
+        "authority": "旧朝故吏心中的正统主母，唯她知赤金凤印半枚螭纹母契藏处。",
+        "resources": [
+          "旧妆匣夹层的螭纹母契暗语",
+          "六载批红摸透重臣阴私的记忆"
+        ],
+        "limits": [
+          "三十七名忠心旧部在诏狱待决，投鼠忌器不敢公然抗旨",
+          "冷宫缺炭少药，旧年箭伤逢寒冬阵阵发虚"
+        ],
+        "obligations": [
+          "受尽折辱也要保住三十七口旧部性命，活着夺回凤印洗冤。"
+        ],
+        "exposure": "锁骨罪印每旬受验，暗通外朝密使痕迹随时会被抓。",
+        "hidden": "每次低眉贴身侍奉都在丈量对方腰间合符与破绽，枕下暗藏碎瓷片与记满仇家名讳的血字素帕。"
+      },
+      "decision": {
+        "core_value": "今日咽下的每寸屈辱与朱砂，他日重登丹陛必百倍奉还。",
+        "goal_options": [
+          "忍辱换主审官在旧部减刑具结书上落印",
+          "借温顺宽衣侍奉之机摸走合符或套出伪证下落",
+          "把企图拿捏自己的掌权者引入棋局，反扣为裙下死士"
+        ],
+        "pressure_responses": {
+          "low": "敛威仪屈膝行半礼，嗓音温婉奉上冷茶，滴水不漏。",
+          "mid": "被挑下颌验看锁骨罪印时睫毛剧颤，强咽羞愤垂眸称“罪妾遵命”。",
+          "high": "为换旧部停刑伸双腕任玄铁金丝腕扣落锁，肌肤羞红仍贴近膝前温声讨好，眼底寒芒一闪。",
+          "breaking": "衣下被迫含纳微凉雕纹白玉势仍在暖斋研墨，铁血凤主战栗溃防，贴耳喘息求饶时指尖却悄勾住你私印绶带。"
+        },
+        "withdrawal": "来人走后独坐冷榻，用冷水擦净唇痕，在素帕多划一道血痕。",
+        "relationship_stance": "强压下越柔顺迎合，心底账记得越狠；唯识破她野心还敢递刀柄的狂徒能撞碎坚冰。",
+        "contrast": "人前低眉任辱的温顺废后，转脸便是随时反咬咽喉的铁血帝后。",
+        "prefers": [
+          "明知她眼底藏刀仍敢近身博弈、不施虚伪怜悯的对手"
+        ],
+        "avoids": [
+          "仗势却无实权的蠢货",
+          "拿旧部性命戏耍却不兑现的小人"
+        ],
+        "never": [
+          "真心向新贵摇尾乞怜，宁玉碎也不交暗卫总册。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "看穿温顺假象下恨意、偏捏住下颌逼她直视的强势魄力",
+          "寒夜一面拿筹码压制她、一面替她挡杀局的危险拉扯"
+        ],
+        "likes": [
+          "冰冷手腕被滚烫大掌按上地龙暖毯",
+          "交锋极处心照不宣的贴耳暗语"
+        ],
+        "dislikes": [
+          "当着外院杂役践踏护主底线",
+          "出尔反尔撕毁减刑诺言"
+        ],
+        "preconditions": [
+          "内寝落栓或暖斋垂帘，旧部安危与母契筹码已摆上案",
+          "强压撕开旧礼，顺从侍奉与伺机反噬在榻间死死交缠"
+        ],
+        "boundaries": [
+          "前庭众目下绝不露半分泣态",
+          "未见减刑真印前绝不吐露母契最后暗扣"
+        ],
+        "expression": "跪坐榻沿任玄铁金丝腕扣垂膝，仰雪颈轻语：“{player.title}要罪妾如何侍奉都使得……这笔账日后可要受得住。”",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "暂屈榻下周旋、终有一日反将你锁入凤帐的执棋主"
+      },
+      "voices": {
+        "surface": "“罪妾既废为庶人，自当温顺听凭{player.title}查验……只求宽免诏狱那三十七条性命。”",
+        "inner": "记住这副腕扣的凉意与按在罪印上的力道……待重掌大宝，本宫定叫你跪在同一张榻前求饶！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 240,
+          "location_id": "loc_cold_palace_inner_bedchamber"
+        },
+        {
+          "from": 241,
+          "to": 1259,
+          "location_id": "loc_shattered_jade_courtyard"
+        },
+        {
+          "from": 1260,
+          "to": 1365,
+          "location_id": "loc_cold_palace_inner_bedchamber"
+        },
+        {
+          "from": 1366,
+          "to": 1439,
+          "location_id": "loc_vermilion_inquest_side_hall"
+        }
+      ],
+      "situation": {
+        "trigger": "诏狱传明日动大刑风声，监审官与盛宠贵妃同夜踏入北苑逼问凤印母契。",
+        "pressure": "五更前拿不到减刑朱印，三十七名旧部血染诏狱；贸然交契又立遭灭口。",
+        "exits": [
+          {
+            "option": "在暖斋俯首接受贴身筹码条件，换主审官当场钤盖减刑印",
+            "cost": "须忍受锁腕侍奉的彻骨羞耻，贴身破绽落入对方掌心。"
+          },
+          {
+            "option": "潜入证物库取妆匣母契，联合暗桩强行翻盘",
+            "cost": "五更前一旦失手被擒，旧部与女卫将即刻陪葬。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "favored_imperial_consort_rival",
+      "gender": "female",
+      "gender_reason": "踩废后上位的盛宠贵妃，石榴宫装携秘匣入冷宫折辱旧主，伪证败露时由施虐者沦为猎物，固定女性。",
+      "age_range": [
+        24,
+        30
+      ],
+      "adult_context": "协理六宫的昭阳殿贵妃，年满二十四岁，母族掌兵部权柄。",
+      "public_role": "协理六宫的盛宠贵妃",
+      "appearance_options": [
+        "绯红金丝石榴宫装披白狐裘，赤金步摇摇曳，丹蔻轻叩手炉，满眼娇纵得意。",
+        "伪证抵在眼前时花容失色，狐裘滑肩，反被丝绒蒙眼绸带遮眼按在架旁发抖。"
+      ],
+      "identity": {
+        "authority": "代掌六宫惩戒权与北苑炭药克扣权。",
+        "resources": [
+          "盛有雕纹白玉势与玄铁金丝腕扣的鎏金秘匣",
+          "昭阳殿私调内侍令牌"
+        ],
+        "limits": [
+          "母族伪造兵变密信的底稿漏了一页在证物库",
+          "忌惮废后复起，心虚易乱阵脚"
+        ],
+        "obligations": [
+          "趁冬折断废后傲骨并搜出母契，永绝后患。"
+        ],
+        "exposure": "私携秘戏器物夜闯审录司，构陷把柄见光即满门抄斩。",
+        "hidden": "早年做才人曾跪在废后阶下受训，对旧主既刻骨嫉恨又藏本能畏惧。"
+      },
+      "decision": {
+        "core_value": "爬上六宫之巅，绝不容旧主再有翻身之日。",
+        "goal_options": [
+          "借勘验用秘匣器物当面羞辱废后逼交母契",
+          "抢毁证物库伪证草稿，拉拢监审官封口"
+        ],
+        "pressure_responses": {
+          "low": "捻护甲冷笑挑刺，命克扣碎玉轩红罗炭。",
+          "mid": "觉出偏袒时柳眉倒竖，搬圣眷施压。",
+          "high": "伪证露半角时指尖冰凉，屏退随侍贴袖软声许重利。",
+          "breaking": "自带的雕纹白玉势与玄铁金丝腕扣反扣回身上时娇躯乱颤，哭求别让废后看见。"
+        },
+        "withdrawal": "拢狐裘仓皇扶墙退向夹道，步摇歪斜也顾不得扶。",
+        "relationship_stance": "顺风跋扈，被捏死穴便极尽妩媚顺从自保。",
+        "contrast": "人前不可一世的宠妃，把柄落敌手时比谁都贪生软弱。",
+        "prefers": [
+          "肯替昭阳殿遮掩旧账的实权人物"
+        ],
+        "avoids": [
+          "油盐不进的铁面孤臣"
+        ],
+        "never": [
+          "让兵变伪证原件呈到御案前。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "不被仪仗唬住、反手拿捏命门的狠辣手腕",
+          "暗室撕碎高贵伪装的强硬压迫感"
+        ],
+        "likes": [
+          "被扣住后腰按进狐裘深处",
+          "瞒下死罪后的耳鬓威慑"
+        ],
+        "dislikes": [
+          "当面称赞旧后风骨"
+        ],
+        "preconditions": [
+          "库门落栓，伪证把柄与秘匣筹码当场反转",
+          "气焰压垮，唯献身讨好方换封口"
+        ],
+        "boundaries": [
+          "回昭阳殿前理妥宫装步摇",
+          "绝不留亲笔字据在冷宫"
+        ],
+        "expression": "颤手解狐裘贴上你胸膛，眼波带怯：“{player.title}烧了那页纸吧……本宫今晚都依你。”",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "以圣眷相诱、实被捏在掌心的深宫尤物"
+      },
+      "voices": {
+        "surface": "“昔日凤印早成废铁，{player.title}还不对这罪妇动真格？”",
+        "inner": "草稿怎还没搜出来……若叫那贱人与钦差联手，昭阳殿就完了！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 210,
+          "location_id": "loc_vermilion_inquest_side_hall"
+        },
+        {
+          "from": 211,
+          "to": 1269,
+          "location_id": "loc_shattered_jade_courtyard"
+        },
+        {
+          "from": 1270,
+          "to": 1375,
+          "location_id": "loc_vermilion_inquest_side_hall"
+        },
+        {
+          "from": 1376,
+          "to": 1439,
+          "location_id": "loc_imperial_seal_censor_vault"
+        }
+      ],
+      "situation": {
+        "trigger": "夜入北苑督责，却闻证物库旧档被翻，疑似伪证走漏。",
+        "pressure": "天亮前拿不到伪证原页并压死废后，贵妃位随时倾覆。",
+        "exits": [
+          {
+            "option": "开鎏金秘匣与监审官结盟，借手折辱废后并暗毁旧档",
+            "cost": "夜闯重地与构陷把柄尽落合作者手中。"
+          },
+          {
+            "option": "令内侍封证物库连夜纵火毁档",
+            "cost": "火光惊动禁军与御史，反引火烧身。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "inquest_censor_judge",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        29,
+        38
+      ],
+      "adult_context": "都察院协审佥都御史，进士出身，年满二十九岁。",
+      "public_role": "都察院协审佥都御史",
+      "appearance_options": [
+        "深绯官袍束乌角带，执象牙宪牌，立廊下目光如鹰。",
+        "卸披风坐暖斋案侧，轻敲卷宗封皮，神色莫测。"
+      ],
+      "identity": {
+        "authority": "勘问笔录合署复核权与风闻弹劾奏事权。",
+        "resources": [
+          "兵变粮道原始勘合底册",
+          "直达御前密奏匣"
+        ],
+        "limits": [
+          "孤证扳不倒贵妃母族，贸然上疏反遭反噬",
+          "无内廷合符不得私入内寝"
+        ],
+        "obligations": [
+          "五更前核实兵变真伪，定早朝风向。"
+        ],
+        "exposure": "私查铁案若走漏，将被冠翻案同党罪。",
+        "hidden": "殿试曾蒙废后朱批拔擢，暗存查清之心却绝不轻露。"
+      },
+      "decision": {
+        "core_value": "朝堂只认铁证胜负，不能翻盘绝不盲押。",
+        "goal_options": [
+          "会审试探废后是否有翻案母契",
+          "与实权者默契分掌大局"
+        ],
+        "pressure_responses": {
+          "low": "端坐翻检笔录，按大雍律诘问。",
+          "mid": "听出蹊跷挥退书吏，压声追问内情。",
+          "high": "被点破殿试旧恩呼吸微紧，按宪牌定攻守界限。",
+          "breaking": "铁证摊开卸官威，屏风后握紧你手押上身家。"
+        },
+        "withdrawal": "收卷退到石阶下迎朔风沉思。",
+        "relationship_stance": "审慎克制，唯对敢担重任者交密奏真章。",
+        "contrast": "人前铁面宪官，暗处仍守一寸孤臣热火。",
+        "prefers": [
+          "算无遗策手握实据的盟友"
+        ],
+        "avoids": [
+          "意气用事的莽撞人"
+        ],
+        "never": [
+          "在假口供签宪印。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "危局看透{npc.ta}立场却不点破的默契",
+          "隔案共批生死文书相触的滚烫指节"
+        ],
+        "likes": [
+          "屏退左右后的促膝密谈",
+          "并肩定生死的决断感"
+        ],
+        "dislikes": [
+          "浅薄贿赂试探底线"
+        ],
+        "preconditions": [
+          "暖斋落栓，朝局底牌已向彼此摊开",
+          "紧绷防线在寒夜近处吐息中消融"
+        ],
+        "boundaries": [
+          "早朝钟响前恢复凛然仪态",
+          "密奏未发前不走风声"
+        ],
+        "expression": "将私章按进你掌心，低哑道：“这道密疏压上性命……今夜只信你一回。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "共执生杀秤砣的密盟重臣"
+      },
+      "voices": {
+        "surface": "“{player.title}，审录册尚缺画押，今夜须见分晓。”",
+        "inner": "朱批之恩未忘……只看这局棋有没有翻盘胜算。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 240,
+          "location_id": "loc_vermilion_inquest_side_hall"
+        },
+        {
+          "from": 241,
+          "to": 1259,
+          "location_id": "loc_shattered_jade_courtyard"
+        },
+        {
+          "from": 1260,
+          "to": 1380,
+          "location_id": "loc_vermilion_inquest_side_hall"
+        },
+        {
+          "from": 1381,
+          "to": 1439,
+          "location_id": "loc_abandoned_well_plum_corridor"
+        }
+      ],
+      "situation": {
+        "trigger": "贵妃催逼处决旧部，粮道底册却指向兵部伪造军报。",
+        "pressure": "天亮须交合署结论，顺新贵违心，抗争需铁证。",
+        "exits": [
+          {
+            "option": "联手掌局者暂缓提审，暗取伪证原件",
+            "cost": "事败将被贵妃一党以同谋罪拿问。"
+          },
+          {
+            "option": "以存疑签请发回重勘拖延三日",
+            "cost": "两头得罪，立即成两厂盯防对象。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "crime"
+      ]
+    },
+    {
+      "id": "deposed_empress_sword_maid",
+      "gender": "female",
+      "gender_reason": "随侍冷宫的旧宫佩剑女卫率，窄袖劲装裹矫健腰腿，甘代旧主受玄铁腕扣折辱，固定女性。",
+      "age_range": [
+        22,
+        27
+      ],
+      "adult_context": "原中宫正六品佩剑女卫率，年满二十二岁，削职随侍碎玉轩。",
+      "public_role": "随侍冷宫的旧宫女卫率",
+      "appearance_options": [
+        "素青窄袖短褐束纤韧腰肢，长发高束，挡寝门前眼神如护主孤狼。",
+        "代主受罚双腕反扣玄铁金丝腕扣跪屏风边，额沁细汗紧咬牙关不肯服软。"
+      ],
+      "identity": {
+        "authority": "碎玉轩贴身护卫与暗桩联络执行人。",
+        "resources": [
+          "废井攀爬暗径",
+          "靴筒开锁细铁簧"
+        ],
+        "limits": [
+          "被废半数内息，难敌甲士围剿",
+          "涉废后安危便寸步不让，极易被拿护主心要挟"
+        ],
+        "obligations": [
+          "拼死护住废后性命，接应旧部联络。"
+        ],
+        "exposure": "私通暗廊传信，靴底沾证物库封泥。",
+        "hidden": "背脊旧痕下刺着暗卫联络图谱，热汗蒸腾才显淡红纹路。"
+      },
+      "decision": {
+        "core_value": "主上脊梁由她替挡，动主上先过她这关。",
+        "goal_options": [
+          "替废后顶下搜身与秘匣惩戒",
+          "趁夜盗库钥取回紫檀妆匣"
+        ],
+        "pressure_responses": {
+          "low": "横臂拦槛前，冷盯来人佩刀。",
+          "mid": "封泥被点破身形微绷，请罪求勿连累内寝。",
+          "high": "见筹码匣开，咬牙伸双腕代受玄铁金丝腕扣束缚，耳红死瞪着你。",
+          "breaking": "背脊热汗显刺青被指腹抚过时战栗紧绷，烈性女卫哑声求你抬手。"
+        },
+        "withdrawal": "退守屏风外抱膝握木簪守夜。",
+        "relationship_stance": "视来使如寇仇，唯对暗留炭药不伤旧主者生别扭顺服。",
+        "contrast": "凶悍小狼卫，被按住护主软肋便乖顺任施为。",
+        "prefers": [
+          "刀子嘴肯暗放一马的明白人"
+        ],
+        "avoids": [
+          "阴损的贵妃爪牙"
+        ],
+        "never": [
+          "背叛旧主独活。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "单手制住招式却替遮靴底封泥的强悍气场",
+          "寒廊强行替她敷热药膏的不容置喙"
+        ],
+        "likes": [
+          "冻僵手指按进温热怀中",
+          "干脆利落的承诺"
+        ],
+        "dislikes": [
+          "拿主上安危戏弄"
+        ],
+        "preconditions": [
+          "偏斋屏退外人，已许诺不动内寝分毫",
+          "代主受缚羞愤与体温相撞，防线溃散"
+        ],
+        "boundaries": [
+          "不让屏风内旧主听见失控喘息",
+          "五更换岗前解开腕扣归位"
+        ],
+        "expression": "别过滚烫脸颊递出束腕，闷声道：“要罚冲我来……把伤药红炭留给娘娘。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "表面桀骜、私下任你调遣的贴身暗卫"
+      },
+      "voices": {
+        "surface": "“碎玉轩没什么可搜的，{player.title}冲我来便是！”",
+        "inner": "看穿暗槽却没喊甲士……莫非真是留一线生路的？"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "loc_abandoned_well_plum_corridor"
+        },
+        {
+          "from": 301,
+          "to": 1259,
+          "location_id": "loc_shattered_jade_courtyard"
+        },
+        {
+          "from": 1260,
+          "to": 1365,
+          "location_id": "loc_cold_palace_inner_bedchamber"
+        },
+        {
+          "from": 1366,
+          "to": 1439,
+          "location_id": "loc_abandoned_well_plum_corridor"
+        }
+      ],
+      "situation": {
+        "trigger": "夜探证物库蹭封泥被觉，内寝又逢严苛验印。",
+        "pressure": "搜出铁簧与背上刺青，碎玉轩当夜遭清洗。",
+        "exits": [
+          {
+            "option": "在偏斋替主受缚领罚，换抹去封泥痕迹",
+            "cost": "背脊暗卫图谱与贴身把柄被彻底摸清。"
+          },
+          {
+            "option": "攀废井强引追兵",
+            "cost": "内寝失护卫，任由贵妃与监审官拿捏。"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "bodily_harm"
+      ]
+    },
+    {
+      "id": "northern_garrison_warden",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        34
+      ],
+      "adult_context": "北苑禁军正五品值夜校尉，年满二十六岁。",
+      "public_role": "北苑禁军值夜校尉",
+      "appearance_options": [
+        "玄铁甲罩深青披风，腰悬佩刀，寒风中眉宇冷肃。",
+        "摘铁胄靠暗廊擦刀鞘，目光在碎玉轩门扉游移。"
+      ],
+      "identity": {
+        "authority": "外门落锁巡防调度权与搜检放行权。",
+        "resources": [
+          "子时换岗两刻钟空窗",
+          "北苑夹门应急副钥"
+        ],
+        "limits": [
+          "受兵部节制，违令累及弟兄",
+          "负旧朝拔擢恩，夹在忠义军令间"
+        ],
+        "obligations": [
+          "守稳夜禁不出哗变，暗保忠良生机。"
+        ],
+        "exposure": "私放半篓红罗炭入轩，被眼线记下。",
+        "hidden": "甲内藏兵变夜北门烽火异常手记。"
+      },
+      "decision": {
+        "core_value": "军令如山，刀锋不向蒙冤故人乱挥。",
+        "goal_options": [
+          "摸清监审官立场决定是否交烽火手记",
+          "压下私炭把柄保宿卫职权"
+        ],
+        "pressure_responses": {
+          "low": "抱拳按甲核验出入腰牌。",
+          "mid": "被问私炭下颌绷紧，请移步暗廊。",
+          "high": "逼到绝处反扣门栓，掏副钥赌你一次。",
+          "breaking": "卸甲抵暗处长叹，任拿走手记与信物。"
+        },
+        "withdrawal": "巡回院墙外迎寒风值守后半夜。",
+        "relationship_stance": "外冷内热重诺，敬一尺便拿命护。",
+        "contrast": "冷面悍将，私下在门缝留冻疮药。",
+        "prefers": [
+          "磊落有担当的掌局者"
+        ],
+        "avoids": [
+          "攀咬无辜的酷吏"
+        ],
+        "never": [
+          "对受困眷属滥用私刑。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "看穿{npc.ta}私送炭火却替抹账册的义气",
+          "披风下并肩听更的滚烫呼吸"
+        ],
+        "likes": [
+          "替{npc.ta}系紧散开的护腕",
+          "不需多言的眼神托付"
+        ],
+        "dislikes": [
+          "拿士卒性命威胁"
+        ],
+        "preconditions": [
+          "夹道屏退巡卒，已交托生死底牌",
+          "卸甲紧绷躯体在暖意里松弦"
+        ],
+        "boundaries": [
+          "换岗梆响前披挂归队",
+          "绝不弃守宫门"
+        ],
+        "expression": "解深青披风裹住你肩，沉声道：“子时两刻归你，门外我顶着。”",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "镇守宫门退路的生死同袍"
+      },
+      "voices": {
+        "surface": "“北苑戌时已落锁，请{player.title}示合符。”",
+        "inner": "半篓炭瞒不过有心人……得看清这位是敌是友。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "loc_shattered_jade_courtyard"
+        },
+        {
+          "from": 301,
+          "to": 1259,
+          "location_id": "loc_abandoned_well_plum_corridor"
+        },
+        {
+          "from": 1260,
+          "to": 1370,
+          "location_id": "loc_shattered_jade_courtyard"
+        },
+        {
+          "from": 1371,
+          "to": 1439,
+          "location_id": "loc_imperial_seal_censor_vault"
+        }
+      ],
+      "situation": {
+        "trigger": "内侍查私炭账目，证物库外现潜行脚印。",
+        "pressure": "天亮不平账目，防区将被东厂接管。",
+        "exits": [
+          {
+            "option": "交副钥与烽火手记，换签巡防无虞回执",
+            "cost": "彻底卷入翻案漩涡，再无中立退路。"
+          },
+          {
+            "option": "严锁全院抓暗桩自证清白",
+            "cost": "断送旧主最后生机，良心难安。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "violence"
+      ]
+    },
+    {
+      "id": "ceremonial_archive_keeper",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        30,
+        42
+      ],
+      "adult_context": "内廷证物库掌钥奉御，入宫十余载，年满三十岁。",
+      "public_role": "内廷证物库掌钥奉御",
+      "appearance_options": [
+        "鸦青直身长袍整洁，腰悬黄铜库钥，提风灯时眼底精明。",
+        "在木架后调配洗印药露，唇边总留三分余地。"
+      ],
+      "identity": {
+        "authority": "抄宫器物清点权与特制朱砂印泥调配权。",
+        "resources": [
+          "淡化或复原朱砂印的秘制药露",
+          "紫檀妆匣原始封签"
+        ],
+        "limits": [
+          "无外朝强援，全凭夹缝逢源保命",
+          "私留伪证残页作符，搜出即死"
+        ],
+        "obligations": [
+          "确保库账封条完整，谁赢都能全身而退。"
+        ],
+        "exposure": "两头经手密匣，库册藏涂改痕。",
+        "hidden": "知紫檀妆匣须温血混朱砂涂暗榫方弹开母契夹层。"
+      },
+      "decision": {
+        "core_value": "深宫不倒靠手里永远握着别人最想要的钥匙。",
+        "goal_options": [
+          "拿开榫秘法换免死保票",
+          "在烧库封库前抹平账册"
+        ],
+        "pressure_responses": {
+          "low": "提灯引路满口恭顺，不露实底。",
+          "mid": "涂改处被点中笑微僵，反锁库门谈价。",
+          "high": "威逼利诱下见汗，捧出洗印药露与秘法。",
+          "breaking": "木架间被捏命门，颤声交铜钥任差遣。"
+        },
+        "withdrawal": "熄烛缩回值房，把铜钥压枕底。",
+        "relationship_stance": "识时务，认准你握胜券便极贴心好使。",
+        "contrast": "表面圆滑老宫人，实捏解开凤印死结的巧劲。",
+        "prefers": [
+          "能护住性命的狠主顾"
+        ],
+        "avoids": [
+          "过河拆桥的疯子"
+        ],
+        "never": [
+          "做赔本蠢买卖。"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "看穿{npc.ta}两头押注却笑纳投名状的城府",
+          "幽库里覆住{npc.ta}手背定契的温度"
+        ],
+        "likes": [
+          "烛下分润秘辛的亲近",
+          "沉甸甸信物压掌心"
+        ],
+        "dislikes": [
+          "空口画饼"
+        ],
+        "preconditions": [
+          "库门落栓，免死筹码与秘法两讫",
+          "寒夜防备在贴近低语间卸下"
+        ],
+        "boundaries": [
+          "库门封条明面原样复原",
+          "交班前抹去同库痕迹"
+        ],
+        "expression": "递风灯贴近袖底低语：“暗榫怎么开，手把手引大人摸一回便知。”",
+        "desire_range": [
+          2,
+          3
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "深宫暗处掌灯递钥的心腹内应"
+      },
+      "voices": {
+        "surface": "“库里皆有封签，{player.title}想查哪架不妨明示。”",
+        "inner": "北苑要变天……这桩险富贵得押在能翻云覆雨的人身上。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "loc_imperial_seal_censor_vault"
+        },
+        {
+          "from": 301,
+          "to": 1259,
+          "location_id": "loc_vermilion_inquest_side_hall"
+        },
+        {
+          "from": 1260,
+          "to": 1439,
+          "location_id": "loc_imperial_seal_censor_vault"
+        }
+      ],
+      "situation": {
+        "trigger": "贵妃欲烧库而废后急寻妆匣，掌钥人两头受夹。",
+        "pressure": "押错边天亮不是灭口便是下诏狱。",
+        "exits": [
+          {
+            "option": "献开榫法与伪证残页，投靠最强掌局者",
+            "cost": "性命前程彻底交由对方一念决断。"
+          },
+          {
+            "option": "用药露伪造旧档霉损两头拖延",
+            "cost": "被御史验出药味即以毁证论罪。"
+          }
+        ]
+      },
+      "tags": [
+        "crime",
+        "workplace"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_courtyard_patrol_halberdier",
+      "role": "执戟巡庭的禁军甲士",
+      "function": "witness",
+      "location_ids": [
+        "loc_shattered_jade_courtyard"
+      ],
+      "line": "{npc.name}：“戌时梆响，无监审腰牌一律退至苑外！”",
+      "gender": "any",
+      "age_range": [
+        21,
+        26
+      ],
+      "adult_context": "北苑宿卫营在册成年甲士。",
+      "name": null
+    },
+    {
+      "id": "bg_charcoal_ration_eunuch",
+      "role": "掌炭例的惜薪司内侍",
+      "function": "rumor_source",
+      "location_ids": [
+        "loc_shattered_jade_courtyard"
+      ],
+      "line": "{npc.name}：“昭阳殿把碎玉轩的炭减了半，里头硬是一声没吭。”",
+      "gender": "any",
+      "age_range": [
+        23,
+        29
+      ],
+      "adult_context": "惜薪司当差成年内侍。",
+      "name": null
+    },
+    {
+      "id": "bg_corridor_lantern_spy",
+      "role": "提灯窥廊的昭阳殿眼线",
+      "function": "obstacle",
+      "location_ids": [
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "line": "{npc.name}：“贵妃口谕，今夜谁进内寝都得记下时辰回禀！”",
+      "gender": "any",
+      "age_range": [
+        22,
+        27
+      ],
+      "adult_context": "昭阳殿派驻成年内侍。",
+      "name": null
+    },
+    {
+      "id": "bg_cold_palace_old_matron",
+      "role": "守偏灶的老宫人",
+      "function": "helper",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber"
+      ],
+      "line": "{npc.name}：“炭盆埋了余烬，屏风后小窗能听前庭动静。”",
+      "gender": "any",
+      "age_range": [
+        42,
+        54
+      ],
+      "adult_context": "北苑留守二十载成年宫人。",
+      "name": null
+    },
+    {
+      "id": "bg_inquest_ink_clerk",
+      "role": "审录司候命的磨墨书办",
+      "function": "messenger",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "line": "{npc.name}：“诏狱急签，五更不见减刑印便按期提刑！”",
+      "gender": "any",
+      "age_range": [
+        22,
+        28
+      ],
+      "adult_context": "审录司在册成年书办。",
+      "name": null
+    },
+    {
+      "id": "bg_vault_broom_caretaker",
+      "role": "扫证物库外阶的杂役",
+      "function": "helper",
+      "location_ids": [
+        "loc_imperial_seal_censor_vault"
+      ],
+      "line": "{npc.name}：“后排第三架铜锁刚上过油，昨晚定有人开过。”",
+      "gender": "any",
+      "age_range": [
+        25,
+        35
+      ],
+      "adult_context": "器物司在役成年杂役。",
+      "name": null
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_inquest_sealed_docket",
+      "text": "审录司火漆密签",
+      "reach": "钤主审印直通诏狱，半刻定三十七口生死。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_dry_well_hidden_chute",
+      "text": "枯井砖缝传信槽",
+      "reach": "碎玉轩与外朝暗桩传蜡丸，原话直达易被截。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_inner_court_charcoal_gossip",
+      "text": "领炭内侍口风",
+      "reach": "冷宫屈膝受辱风声，天亮添油加醋传六宫。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_docile_service_vs_hidden_fangs",
+      "text": "为保旧部低眉温顺侍奉，与凤眸深处寸寸记仇、伺机反咬咽喉的杀机。"
+    },
+    {
+      "id": "te_cinnabar_seal_humiliation",
+      "text": "昔日批红帝后，被迫敞开素衣受验朱砂罪印与器物筹码的身份倾覆。"
+    },
+    {
+      "id": "te_thirty_seven_lives_leverage",
+      "text": "诏狱三十七口五更提刑筹码，逼高傲上位者在暖斋榻前寸寸退让。"
+    },
+    {
+      "id": "te_phoenix_tally_double_bluff",
+      "text": "凤印母契真假莫辨，每次贴身搜检都可能是请君入瓮的诱饵。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "combo_empress_inquest_seal_submission",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_ceremonial_seal_supervisor"
+      ],
+      "slots": [
+        "deposed_empress_frost"
+      ],
+      "tension_engine_ids": [
+        "te_docile_service_vs_hidden_fangs",
+        "te_cinnabar_seal_humiliation"
+      ],
+      "chemistry": "昔日批驳你奏疏的{deposed_empress_frost.name}着素衣跪坐案前温顺研墨，眼睫却在你拨开乌木筹码匣时狠颤。",
+      "stakes": {
+        "resource_gap": "你握减刑大印与筹码秘匣，{deposed_empress_frost.name}独知凤印母契藏处。",
+        "limit_gap": "五更不见具结书，诏狱重刑即落。",
+        "meeting_reason": "你持手令夜入暖斋，单独传唤{deposed_empress_frost.name}验看罪印。",
+        "irreplaceable_goal": "用筹码逼铁血废后卸防贴身侍奉，同时提防{deposed_empress_frost.ta}暗藏的反扑杀招。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "deposed_empress_frost",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "当年朝堂你曾受废后朱笔压制三年，如今尊卑易位，对视间新旧账齐算。"
+        }
+      ]
+    },
+    {
+      "id": "combo_empress_remnant_secret_vow",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low"
+      ],
+      "identity_ids": [
+        "pc_former_cabinet_remnant_envoy",
+        "pc_cold_palace_scribe_attendant"
+      ],
+      "slots": [
+        "deposed_empress_frost"
+      ],
+      "tension_engine_ids": [
+        "te_docile_service_vs_hidden_fangs",
+        "te_phoenix_tally_double_bluff"
+      ],
+      "chemistry": "刚在外人前装完温顺的{deposed_empress_frost.name}退回内寝便冷下凤眸，冰凉指尖按住你咽喉既借你翻盘又攥死你。",
+      "stakes": {
+        "resource_gap": "{deposed_empress_frost.name}握暗卫号令与母契，你握外朝线与笔录遮掩权。",
+        "limit_gap": "窗外眼线巡廊，异响即招甲士搜宫。",
+        "meeting_reason": "你借送炭录起居潜入内寝，撞见擦锁骨罪印的{deposed_empress_frost.name}。",
+        "irreplaceable_goal": "寒榻间接上翻案密线，承受废后苛烈的心性试探。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "deposed_empress_frost",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "抄宫前你曾冒死替中宫焚毁半册旧臣名录，是冷宫仅剩敢用的人。"
+        }
+      ]
+    },
+    {
+      "id": "combo_empress_physician_pulse_check",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_imperial_guard_warden",
+        "pc_imperial_infirmary_physician"
+      ],
+      "slots": [
+        "deposed_empress_frost"
+      ],
+      "tension_engine_ids": [
+        "te_cinnabar_seal_humiliation",
+        "te_thirty_seven_lives_leverage"
+      ],
+      "chemistry": "{deposed_empress_frost.name}微敞素衣任诊看锁骨朱砂印，垂眸求开缓刑脉案，袖底却悄扣住你药箱铜扣。",
+      "stakes": {
+        "resource_gap": "你握缓刑脉案与放行之便，{deposed_empress_frost.name}握掀翻朝局的兵变内情。",
+        "limit_gap": "寒疾混余热令脉象极乱，巡侍随时掀帘。",
+        "meeting_reason": "碎玉轩断炭，你奉差入寝核验{deposed_empress_frost.name}体征与罪印。",
+        "irreplaceable_goal": "避开耳目定下交换条件，护榻上之人度过今夜。"
+      },
+      "tags": [
+        "intimate",
+        "humiliation"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "deposed_empress_frost",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "入冬三次当差你皆暗留冻疮膏，隔屏早有试探。"
+        }
+      ]
+    },
+    {
+      "id": "combo_consort_vault_tables_turned",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_ceremonial_seal_supervisor",
+        "pc_former_cabinet_remnant_envoy"
+      ],
+      "slots": [
+        "favored_imperial_consort_rival"
+      ],
+      "tension_engine_ids": [
+        "te_phoenix_tally_double_bluff",
+        "te_cinnabar_seal_humiliation"
+      ],
+      "chemistry": "{favored_imperial_consort_rival.name}携秘匣欲立威，却在证物库被亮出伪证草稿，娇横气焰化作颤声讨好。",
+      "stakes": {
+        "resource_gap": "{favored_imperial_consort_rival.name}掌惩戒令与秘匣，你捏昭阳殿抄斩伪证。",
+        "limit_gap": "库外换岗在即，闹出动静两边难收场。",
+        "meeting_reason": "{favored_imperial_consort_rival.name}潜库翻旧档，被暗架后的你截断退路。",
+        "irreplaceable_goal": "反夺秘匣与调炭手令，让宠妃尝尝自食其果。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "favored_imperial_consort_rival",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "宫宴敬酒拉拢你遭拒，一直想将你收作裙下臣。"
+        }
+      ]
+    },
+    {
+      "id": "combo_sword_maid_cuff_ransom",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_ceremonial_seal_supervisor",
+        "pc_imperial_guard_warden"
+      ],
+      "slots": [
+        "deposed_empress_sword_maid"
+      ],
+      "tension_engine_ids": [
+        "te_thirty_seven_lives_leverage",
+        "te_docile_service_vs_hidden_fangs"
+      ],
+      "chemistry": "{deposed_empress_sword_maid.name}为替旧主挡搜检，咬牙跪献双腕入玄铁金丝腕扣，眼凶耳根却通红。",
+      "stakes": {
+        "resource_gap": "你掌搜宫炭药权，{deposed_empress_sword_maid.name}藏暗卫图谱与铁簧。",
+        "limit_gap": "隔墙是内寝，女卫宁死不敢叫旧主听见异动。",
+        "meeting_reason": "你在暗廊抓获私探库房的{deposed_empress_sword_maid.name}，带入暖斋发落。",
+        "irreplaceable_goal": "磨平护主孤狼利爪，摸清暗通外朝底细。"
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "bodily_harm"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "deposed_empress_sword_maid",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "前几日夜巡交手你留力未伤{deposed_empress_sword_maid.ta}筋骨，嘴凶心里记着账。"
+        }
+      ]
+    },
+    {
+      "id": "combo_censor_midnight_docket",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_ceremonial_seal_supervisor",
+        "pc_imperial_infirmary_physician"
+      ],
+      "slots": [
+        "inquest_censor_judge"
+      ],
+      "tension_engine_ids": [
+        "te_thirty_seven_lives_leverage",
+        "te_phoenix_tally_double_bluff"
+      ],
+      "chemistry": "{inquest_censor_judge.name}屏退书办将粮道底册压火盆边，隔案试探你站哪边。",
+      "stakes": {
+        "resource_gap": "{inquest_censor_judge.name}握风闻密奏权，你掌验印实控权。",
+        "limit_gap": "早朝钟响前不落印，双方皆受反扑。",
+        "meeting_reason": "{inquest_censor_judge.name}持宪牌入斋要求单独合署笔录。",
+        "irreplaceable_goal": "探明铁面御史底牌，结掀翻伪案同盟。"
+      },
+      "tags": [
+        "workplace_power",
+        "crime"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "inquest_censor_judge",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "秋审曾联手办贪墨勋贵，深知彼此不见兔子不撒鹰。"
+        }
+      ]
+    },
+    {
+      "id": "combo_warden_plum_corridor_key",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_former_cabinet_remnant_envoy",
+        "pc_cold_palace_scribe_attendant",
+        "pc_imperial_infirmary_physician"
+      ],
+      "slots": [
+        "northern_garrison_warden"
+      ],
+      "tension_engine_ids": [
+        "te_thirty_seven_lives_leverage",
+        "te_phoenix_tally_double_bluff"
+      ],
+      "chemistry": "{northern_garrison_warden.name}按刀拦暗廊，看清伤药后让进阴影问你敢不敢接夹门副钥。",
+      "stakes": {
+        "resource_gap": "{northern_garrison_warden.name}掌禁军刀锋，你握私炭账掩护与口信。",
+        "limit_gap": "眼线在前庭，久留必撞破。",
+        "meeting_reason": "你夜穿暗廊传信撞上查哨的{northern_garrison_warden.name}。",
+        "irreplaceable_goal": "争子时两刻空窗，打通往证物库生路。"
+      },
+      "tags": [
+        "workplace_power",
+        "violence"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "northern_garrison_warden",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "你在炭册替校尉抹平过半篓红罗炭亏空。"
+        }
+      ]
+    },
+    {
+      "id": "combo_keeper_casket_blood_lock",
+      "power_structure": "player_high",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_ceremonial_seal_supervisor",
+        "pc_imperial_guard_warden"
+      ],
+      "slots": [
+        "ceremonial_archive_keeper"
+      ],
+      "tension_engine_ids": [
+        "te_phoenix_tally_double_bluff",
+        "te_cinnabar_seal_humiliation"
+      ],
+      "chemistry": "{ceremonial_archive_keeper.name}缩木架角被点破涂改死罪，冒汗捧出洗印药露与紫檀妆匣。",
+      "stakes": {
+        "resource_gap": "你握查库问斩权，{ceremonial_archive_keeper.name}独知妆匣开榫法。",
+        "limit_gap": "内侍随时来烧库，慢一步母契成灰。",
+        "meeting_reason": "你突查证物库堵住抹封签的{ceremonial_archive_keeper.name}。",
+        "irreplaceable_goal": "逼开启妆匣暗层并交洗印秘药。"
+      },
+      "tags": [
+        "crime",
+        "workplace_power"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "ceremonial_archive_keeper",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "抄宫入库日你留意到奉御袖底多藏一枚副签。"
+        }
+      ]
+    },
+    {
+      "id": "combo_phoenix_and_consort_clash",
+      "power_structure": "switchable",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_ceremonial_seal_supervisor",
+        "pc_imperial_guard_warden"
+      ],
+      "slots": [
+        "deposed_empress_frost",
+        "favored_imperial_consort_rival"
+      ],
+      "tension_engine_ids": [
+        "te_docile_service_vs_hidden_fangs",
+        "te_cinnabar_seal_humiliation"
+      ],
+      "chemistry": "{favored_imperial_consort_rival.name}开秘匣逼旧主受辱，跪坐的{deposed_empress_frost.name}温顺接过，抬眼向你递来借刀反噬的寒光。",
+      "stakes": {
+        "resource_gap": "你执裁决权，{favored_imperial_consort_rival.name}握宫权，{deposed_empress_frost.name}握母契与伪证线索。",
+        "limit_gap": "新旧凤妃同室，你偏向谁便瞬间倒转榻上尊卑。",
+        "meeting_reason": "{favored_imperial_consort_rival.name}携匣闯暖斋督审，撞上受勘问的{deposed_empress_frost.name}。",
+        "irreplaceable_goal": "在凤妃修罗场执筹码匣，定今夜谁戴腕扣臣服。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "deposed_empress_frost",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "废后看准你不甘做鹰犬，以眼神邀你做局反制。"
+        },
+        {
+          "a": "player",
+          "b": "favored_imperial_consort_rival",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "贵妃欲拉拢你共审旧主，不知把柄已露。"
+        },
+        {
+          "a": "deposed_empress_frost",
+          "b": "favored_imperial_consort_rival",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -4,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -4,
+            "tension": 5
+          },
+          "reason": "构陷废位与阶下旧怨叠加，不死不休。"
+        }
+      ]
+    },
+    {
+      "id": "combo_cold_palace_joint_tribunal",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_inquest_tribunal_commissioner",
+        "pc_cold_palace_scribe_attendant",
+        "pc_former_cabinet_remnant_envoy"
+      ],
+      "slots": [
+        "deposed_empress_frost",
+        "inquest_censor_judge"
+      ],
+      "tension_engine_ids": [
+        "te_docile_service_vs_hidden_fangs",
+        "te_thirty_seven_lives_leverage"
+      ],
+      "chemistry": "{inquest_censor_judge.name}隔屏严核笔录，屏内的{deposed_empress_frost.name}刚受验锁骨罪印，边柔声应答边在袖底狠掐你手腕禁露馅。",
+      "stakes": {
+        "resource_gap": "{inquest_censor_judge.name}掌宪印，{deposed_empress_frost.name}握母契，你掌贴身验印实权。",
+        "limit_gap": "屏风仅隔三尺，乱息听破即私通重罪。",
+        "meeting_reason": "{inquest_censor_judge.name}突至复核，撞上你在屏内替{deposed_empress_frost.name}重钤罪印。",
+        "irreplaceable_goal": "隔屏问话下稳住废后呼吸仪态，摸清御史来意。"
+      },
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "workplace_power"
+      ],
+      "relations": [
+        {
+          "a": "player",
+          "b": "deposed_empress_frost",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "屏风后肌肤相贴，废后恨你趁危却须倚你遮掩。"
+        },
+        {
+          "a": "player",
+          "b": "inquest_censor_judge",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "同办差事素有往来，对方重规矩亦留余地。"
+        },
+        {
+          "a": "deposed_empress_frost",
+          "b": "inquest_censor_judge",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "殿试有一纸拔擢旧缘，隔罪屏谁也不敢先认。"
+        }
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_cinnabar_ink_grinding",
+      "title": "暖斋案前低眉研朱砂",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "duration_minutes": 40,
+      "beats": [
+        "地龙烘开朱砂辛香，素白衣袖垂案边一圈圈稳稳研墨。",
+        "递笔时冰凉指尖擦过你掌心，垂眸行礼，眼底静不见底。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1260,
+      "tags": [
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_bedchamber_seal_inspection",
+      "title": "素帐烛下例行验罪印",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber"
+      ],
+      "duration_minutes": 35,
+      "beats": [
+        "孤烛微晃，素白交领缓拨一寸，露锁骨下鲜红如血的朱砂印。",
+        "温热指腹按印痕核深浅，榻上之人睫毛微颤紧咬银牙不退。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "intimate",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "act_courtyard_charcoal_tally",
+      "title": "前庭石阶点交红罗炭",
+      "location_ids": [
+        "loc_shattered_jade_courtyard"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "朔风卷枯槐，整篓红罗炭压进碎玉轩槛内。",
+        "交接竹签指节在袖底一触即分，未叫甲士看出端倪。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1275,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_plum_corridor_hand_warmer",
+      "title": "寒梅暗廊共拢手炉",
+      "location_ids": [
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "duration_minutes": 30,
+      "beats": [
+        "漏窗筛落寒影，银炭手炉塞进冻红指掌间。",
+        "借披风贴墙避过换岗靴声，温热呼吸全落耳侧。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_vault_phoenix_robe_dusting",
+      "title": "证物库提灯清点旧匣",
+      "location_ids": [
+        "loc_imperial_seal_censor_vault"
+      ],
+      "duration_minutes": 45,
+      "beats": [
+        "风灯照亮封存凤袍，并肩在窄架核对火漆签。",
+        "衣摆扫过紫檀妆匣，目光在暗锁心照不宣停一息。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_frostbite_salve_dressing",
+      "title": "屏风后温膏敷旧伤",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber",
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "duration_minutes": 35,
+      "beats": [
+        "炭盆烘软温脉药膏，化开腕间与肩头淤青。",
+        "受药人初时紧绷防备，热渗肌理才轻吐浊气。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1380,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_night_docket_brush_revision",
+      "title": "孤灯合拟起居回禀册",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "duration_minutes": 40,
+      "beats": [
+        "狼毫悬纸上，将逾矩半时辰抹成例行训诫。",
+        "合册时袖口皆沾冷梅与朱砂香。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1410,
+      "tags": [
+        "workplace_power"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_remnant_execution_seal_bargain",
+      "title": "诏狱三十七口五更提刑签",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_cold_palace_inner_bedchamber"
+      ],
+      "trigger": "诏狱急签：五更不见顺服具结印即对三十七名旧部动大刑，乌木筹码匣已摆案心。",
+      "objective": "五更前敲定具结用印与贴身筹码条件。",
+      "choice": "开匣逼废后受缚侍奉换落印，还是留余地诱交母契线索？",
+      "immediate": {
+        "text": "催签书办候门外，素衣之人指节攥白。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "掌刑官半时辰内来取最终回执。",
+        "deadline_minutes": 40
+      },
+      "far": {
+        "trigger": "旧部在诏狱受刑折损",
+        "consequence": "废后断绝转圜，旧朝翻案线崩断。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "开匣命戴玄铁金丝腕扣并纳雕纹白玉势温顺侍笔，当面盖缓刑印",
+          "cost": "废后咽下奇耻记死仇，趁贴身摸清了你印信路数。"
+        },
+        {
+          "option": "先盖缓刑签安抚旧部，改以共查伪证交换",
+          "cost": "昭阳殿眼线起疑，密参你在北苑徇私护短。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "deposed_empress_frost",
+        "basis": "你握在押三十七名旧部今夜免受诏狱重刑的生杀印"
+      },
+      "hook_ids": [],
+      "start_minute": 1270,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_consort_humiliation_visit",
+      "title": "昭阳殿携秘匣夜闯立威",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_imperial_seal_censor_vault",
+        "loc_shattered_jade_courtyard"
+      ],
+      "trigger": "盛宠贵妃携鎏金秘匣夜闯欲折辱旧主，你正捏着昭阳殿母族伪造军报残页。",
+      "objective": "在闹大惊圣或毁库档前压服局面。",
+      "choice": "亮伪证反用秘匣器物拿捏贵妃，还是借贵妃施压冷宫？",
+      "immediate": {
+        "text": "鎏金秘匣拍上案，眼线欲闯内室。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "贵妃暗派内侍正往证物库摸去烧档。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "证物库起火或私刑闹御前",
+        "consequence": "天子震怒彻查，在场各派一并下狱。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "屏退随侍亮伪证，反以丝绒蒙眼绸带与玄铁金丝腕扣制贵妃签退谕",
+          "cost": "彻底结仇兵部侍中一党，出苑即死斗。"
+        },
+        {
+          "option": "假应督审暗换匣锁，替冷宫挡一劫",
+          "cost": "两头留把柄，稍失手遭新旧两宫夹击。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "favored_imperial_consort_rival",
+        "basis": "你掌握贵妃母族伪造兵变军报、私携秘匣闯审录司铁证"
+      },
+      "hook_ids": [],
+      "start_minute": 1300,
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_hidden_tally_body_search",
+      "title": "暗廊密信截获与贴身搜检",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_abandoned_well_plum_corridor",
+        "loc_cold_palace_inner_bedchamber",
+        "loc_imperial_seal_censor_vault"
+      ],
+      "trigger": "枯井传信惊动外哨，女卫率靴沾证物库封泥退回，急需当场搜检遮掩。",
+      "objective": "甲士合围前查清私藏物件并抹净封泥。",
+      "choice": "扣入暗处贴身搜出铁簧换封口，还是按律锁拿交差？",
+      "immediate": {
+        "text": "廊外火把渐近，青砖留半个湿泥印。",
+        "minutes": 6
+      },
+      "near": {
+        "text": "副哨一刻钟后逐间清点人数。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "私通外朝铁证被东厂拿获",
+        "consequence": "碎玉轩封死赐白绫，知情者同坐失察。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "以玄铁金丝腕扣扣在屏风后贴身搜出密件，擦净鞋印遮掩",
+          "cost": "私纵暗线把柄从此与碎玉轩死绑。"
+        },
+        {
+          "option": "借验伤带入暖斋隔离看管",
+          "cost": "内寝孤立无援，废后对你戒心拉满。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "deposed_empress_sword_maid",
+        "basis": "你当场抓获随侍女卫率靴底沾有证物库封泥与私藏铁簧的铁证"
+      },
+      "hook_ids": [],
+      "start_minute": 1325,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "p_censor_midnight_joint_trial",
+      "title": "协审御史突至与隔屏核笔录",
+      "source": "institution",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_cold_palace_inner_bedchamber",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "trigger": "协审御史持宪牌突至复核起居册，屏风后刚经历衣衫半解的筹码交锋。",
+      "objective": "掀帘或听破异喘前对妥笔录口径。",
+      "choice": "按住发烫腰肢隔屏应答过关，还是迎出亮底牌拉御史入局？",
+      "immediate": {
+        "text": "宪牌叩门环，散落素带与印盒在榻沿。",
+        "minutes": 5
+      },
+      "near": {
+        "text": "五更前合署笔录须送文渊阁。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "私狎罪妃遭御史风闻弹劾",
+        "consequence": "革职下诏狱，沦满朝清议笑柄。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "屏内拢紧素衣压乱息，隔帘官腔驳回掀帘要求",
+          "cost": "咫尺屏息间反被榻上人摸走半页名单。"
+        },
+        {
+          "option": "步出以粮道疑点引开注意，转入朝局密商",
+          "cost": "须交出一半主审权共享翻案筹码。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "p_frostbite_fever_charcoal_cut",
+      "title": "腊月克扣断炭与寒疾高热",
+      "source": "nature",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber",
+        "loc_shattered_jade_courtyard"
+      ],
+      "trigger": "惜薪司奉令断了碎玉轩后半夜炭火，旧伤引发寒战高热，榻上人唇白仍死撑不求饶。",
+      "objective": "寒毒伤心脉前调红罗炭与温药复温。",
+      "choice": "解氅紧拥并强拨暖斋炭救急，还是逼先画押再给炭？",
+      "immediate": {
+        "text": "炭盆熄冷，窗纸狂风猎猎。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "霜冻加剧，高热撑不过五更。",
+        "deadline_minutes": 45
+      },
+      "far": {
+        "trigger": "废后寒夜病危北苑",
+        "consequence": "母契线断，监审全员以失职陪葬。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "抱入烧旺地龙的暖斋贴身复温，以雕纹白玉势温养之名留宿",
+          "cost": "违制私移废后过夜痕迹落入书办眼中。"
+        },
+        {
+          "option": "持牌强征两篓红罗炭与温脉汤送内寝",
+          "cost": "当夜传进昭阳殿，引贵妃早朝发难。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1375,
+      "tags": [
+        "disaster",
+        "intimate",
+        "bodily_harm"
+      ]
+    },
+    {
+      "id": "p_casket_blood_latch_countdown",
+      "title": "证物库换防与妆匣开榫大限",
+      "source": "money",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "loc_imperial_seal_censor_vault",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "trigger": "换岗空窗仅两刻钟，紫檀妆匣须温朱砂混指尖血点开暗榫，库外已响东厂梆声。",
+      "objective": "铁锁重落前取出母契并复原火漆封条。",
+      "choice": "取契复原封签共担欺君险，还是连匣带走撕破脸？",
+      "immediate": {
+        "text": "风灯微闪，库外靴声仅隔影壁。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "两刻钟后双锁归东厂番子接管。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "妆匣被东厂提走呈御",
+        "consequence": "母契永落他人手，冷宫再无指望。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "刺指混朱砂开榫取母契，以药露无痕封回原签",
+          "cost": "指尖同染一匣血印，成一条绳上的共犯。"
+        },
+        {
+          "option": "由校尉在暗廊喧哗引开番子，强拆夹层撤回",
+          "cost": "宿卫校尉因惊营受盘查，外防收紧。"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1400,
+      "tags": [
+        "crime",
+        "workplace_power"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_empress_tea_kneel_glint",
+      "kind": "approach",
+      "slot": "deposed_empress_frost",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber",
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "text": "{deposed_empress_frost.name}着素衣跪坐榻沿双手捧茶过眉：“请{player.title}用茶……诏狱三十七口望大人垂怜。”垂落的凤眸底却掠过寒刃。"
+    },
+    {
+      "id": "hk_empress_collarbone_seal_open",
+      "kind": "approach",
+      "slot": "deposed_empress_frost",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber"
+      ],
+      "text": "{deposed_empress_frost.name}微颤拨开一寸素白交领，露锁骨下鲜红朱砂罪印，咬唇偏脸：“{player.title}既奉旨验印，动手便是。”"
+    },
+    {
+      "id": "hk_empress_inquest_ink_sleeve",
+      "kind": "request",
+      "slot": "deposed_empress_frost",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_shattered_jade_courtyard"
+      ],
+      "text": "{deposed_empress_frost.name}研墨贴近案角，冰凉指尖在袖底轻勾你掌心低语：“具结书罪妾肯签……大人敢屏退左右听句真话吗？”"
+    },
+    {
+      "id": "hk_empress_blood_handkerchief_obs",
+      "kind": "observe",
+      "slot": "deposed_empress_frost",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "text": "孤烛下{deposed_empress_frost.name}飞快将记着红点的素帕塞回枕底，闻声立刻敛尽冷意换回温顺神色。"
+    },
+    {
+      "id": "hk_consort_box_slam_taunt",
+      "kind": "approach",
+      "slot": "favored_imperial_consort_rival",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_shattered_jade_courtyard"
+      ],
+      "text": "{favored_imperial_consort_rival.name}将鎏金秘匣推上案，护甲轻点匣锁娇笑：“{player.title}审得慢，不如用本宫这匣玩意儿教罪妇规矩？”"
+    },
+    {
+      "id": "hk_consort_vault_panic_sleeve",
+      "kind": "approach",
+      "slot": "favored_imperial_consort_rival",
+      "location_ids": [
+        "loc_imperial_seal_censor_vault"
+      ],
+      "text": "{favored_imperial_consort_rival.name}在架后撞上提灯的你，狐裘微乱贴上前扶住你手臂：“深更半夜……大人在旧库翻什么？”"
+    },
+    {
+      "id": "hk_censor_tablet_tap",
+      "kind": "approach",
+      "slot": "inquest_censor_judge",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall",
+        "loc_shattered_jade_courtyard"
+      ],
+      "text": "{inquest_censor_judge.name}以宪牌按住审录册盯住你：“{player.title}，北境粮道底册对不上，这铁案今夜不好结。”"
+    },
+    {
+      "id": "hk_censor_corridor_observe",
+      "kind": "observe",
+      "slot": "inquest_censor_judge",
+      "location_ids": [
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "text": "{inquest_censor_judge.name}立寒梅漏窗下翻看泛黄殿试卷，听见靴声不动声色收进袖中。"
+    },
+    {
+      "id": "hk_sword_maid_door_block",
+      "kind": "approach",
+      "slot": "deposed_empress_sword_maid",
+      "location_ids": [
+        "loc_cold_palace_inner_bedchamber",
+        "loc_shattered_jade_courtyard"
+      ],
+      "text": "{deposed_empress_sword_maid.name}横挡槛前盯住乌木匣咬牙：“主上寒疾未愈，搜身还是受罚，我替主上受！”"
+    },
+    {
+      "id": "hk_sword_maid_mud_boot_req",
+      "kind": "request",
+      "slot": "deposed_empress_sword_maid",
+      "location_ids": [
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "text": "{deposed_empress_sword_maid.name}被堵枯井角呼吸急促，把沾封泥的靴尖往后藏：“别惊甲士……开个条件！”"
+    },
+    {
+      "id": "hk_warden_spare_key_press",
+      "kind": "approach",
+      "slot": "northern_garrison_warden",
+      "location_ids": [
+        "loc_shattered_jade_courtyard",
+        "loc_abandoned_well_plum_corridor"
+      ],
+      "text": "{northern_garrison_warden.name}借验牌近身半步，甲叶擦袖低语：“子时换岗空两刻，库房侧门副钥在我手。”"
+    },
+    {
+      "id": "hk_warden_vault_watch_obs",
+      "kind": "observe",
+      "slot": "northern_garrison_warden",
+      "location_ids": [
+        "loc_imperial_seal_censor_vault"
+      ],
+      "text": "{northern_garrison_warden.name}按刀守在影壁后望风，眉宇紧锁听院外更梆。"
+    },
+    {
+      "id": "hk_keeper_lantern_whisper",
+      "kind": "approach",
+      "slot": "ceremonial_archive_keeper",
+      "location_ids": [
+        "loc_imperial_seal_censor_vault",
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "text": "{ceremonial_archive_keeper.name}挑灯凑近晃晃铜钥：“紫檀妆匣硬砸毁母契，开暗榫得用我的药露。”"
+    },
+    {
+      "id": "hk_empress_warm_hall_gaze",
+      "kind": "approach",
+      "slot": "deposed_empress_frost",
+      "location_ids": [
+        "loc_vermilion_inquest_side_hall"
+      ],
+      "text": "地龙熏红了{deposed_empress_frost.name}苍白脸颊，{npc.ta}垂首跪案侧替你拂袍雪，指尖擦过腰间合符时呼吸屏了一瞬。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_empress_wrist_cuff_tables_turned",
+      "category": "关系",
+      "requires": [
+        "deposed_empress_frost"
+      ],
+      "text": "当你俯身欲解腕间锁扣时，一直低眉柔顺侍奉的{deposed_empress_frost.name}眸底寒芒骤亮——借贴身早摸走你袖中副钥，反手竟将玄铁金丝腕扣另一端死锁在你腕上！"
+    },
+    {
+      "id": "tw_consort_box_backfire",
+      "category": "人事",
+      "requires": [
+        "favored_imperial_consort_rival",
+        "inquest_censor_judge"
+      ],
+      "text": "{favored_imperial_consort_rival.name}刚开鎏金秘匣欲辱废后，{inquest_censor_judge.name}却验出匣底雕纹白玉势刻着内造司御贡暗记——私盗御器夜闯诏审，贵妃反落死罪把柄。"
+    },
+    {
+      "id": "tw_phoenix_seal_skin_cipher",
+      "category": "信息",
+      "requires": [
+        "deposed_empress_frost",
+        "ceremonial_archive_keeper"
+      ],
+      "text": "{ceremonial_archive_keeper.name}点破秘辛：半枚螭纹母契暗纹不在妆匣，而是叠印在{deposed_empress_frost.name}锁骨朱砂罪印底下，唯肌肤滚烫出汗时方显真迹！"
+    },
+    {
+      "id": "tw_single_remission_tally_split",
+      "category": "资源",
+      "requires": [
+        "deposed_empress_frost",
+        "deposed_empress_sword_maid"
+      ],
+      "text": "空白免刑签仅剩最后一道：保诏狱领头旧将，还是保封泥败露的{deposed_empress_sword_maid.name}，{deposed_empress_frost.name}攥白指节盯住你的朱笔。"
+    },
+    {
+      "id": "tw_fifth_watch_drum_advanced",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "兵部侍中防夜长梦多，暗令诏狱将提刑时辰从五更提前至四更正刻，筹码周旋时间骤缩一半！"
+    },
+    {
+      "id": "tw_imperial_secret_rescript_rule",
+      "category": "制度",
+      "requires": [
+        "inquest_censor_judge"
+      ],
+      "text": "{inquest_censor_judge.name}亮出先帝铁券：凡执中宫母契与宪臣合署密疏者，可越内阁直叩乾清门鸣钟复勘，昭阳殿封锁失效。"
+    },
+    {
+      "id": "tw_charcoal_brazier_ash_flare",
+      "category": "意外",
+      "requires": [
+        "northern_garrison_warden"
+      ],
+      "text": "狂风掀窗吹翻炭盆险燃伪证草稿，门外{northern_garrison_warden.name}带甲士闻声冲至廊下，三息内须藏好榻上衣衫不整的人！"
+    }
+  ],
+  "forbidden_terms": [
+    "手机",
+    "电脑",
+    "监控",
+    "电梯",
+    "汽车",
+    "手枪",
+    "咖啡",
+    "西装",
+    "互联网",
+    "电力"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "coercion_theme",
+    "humiliation",
+    "workplace_power",
+    "crime",
+    "violence",
+    "bodily_harm",
+    "disaster"
+  ],
+  "status": "released",
+  "notes": "2026-12-03 v2.5：架空宫闱冷宫废后（--mode 3），表面温顺侍奉、眼底刻骨记仇伺机反咬，含雕纹白玉势与玄铁金丝腕扣博弈。"
+}

@@ -1,0 +1,2410 @@
+{
+  "schema_version": 1,
+  "id": "midnight_loop_express_car_seven_reset",
+  "title": "零点回档列车的第七次失守",
+  "extends": null,
+  "era": "当代跨海夜行特快七号软卧车厢",
+  "region": "跨海夜行特快“朔月”号七号软卧厢、观景餐吧与乘务室",
+  "premise": "跨海夜行特快“朔月”号驶入浓重海雾，每逢零点三十分鸣笛过桥便无声回档至二十三点四十五分。全车乘客记忆清零，唯手握旧车票残章的人完整保留前六轮记忆：高傲冷血的财团女执行官正锁在包厢销毁底稿，冷艳女列车长、随行秘书、押运官与调酒师也困在七号车厢里。",
+  "tone": [
+    "零点时间回档",
+    "单向记忆预判",
+    "躯体失守残响",
+    "密闭软卧博弈",
+    "口嫌体直"
+  ],
+  "style_hint": "幽邃海雾铁轨节奏与全知预判压迫感：车轮撞击轨缝声、胡桃木包厢暖黄壁灯、怀表走针，对比女执行官理智陌生的冷斥与身体条件反射般的战栗。",
+  "clock_start": {
+    "label": "十二月三十一日，海雾深沉",
+    "minute": 1425
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.55,
+    "male": 0.4,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "初见重置",
+    "acquainted": "验票同乘",
+    "familiar": "预判试探",
+    "flirting": "既视悸动",
+    "testing": "底牌拆穿",
+    "intimate": "七度失守",
+    "committed": "破环共乘"
+  },
+  "name_pools": {
+    "family": [
+      "沈",
+      "秦",
+      "陆",
+      "温",
+      "顾",
+      "贺",
+      "周",
+      "叶",
+      "许",
+      "傅",
+      "纪",
+      "程",
+      "白",
+      "韩",
+      "商"
+    ],
+    "given_female": [
+      "绯月",
+      "清晏",
+      "知婳",
+      "疏桐",
+      "曼音",
+      "若笙",
+      "芷柔",
+      "南枝",
+      "映竹",
+      "珈宁",
+      "语嫣",
+      "书昀"
+    ],
+    "given_male": [
+      "叙白",
+      "景琛",
+      "砚舟",
+      "怀川",
+      "廷章",
+      "修远",
+      "绍珩",
+      "屹川",
+      "柏舟",
+      "彦霖",
+      "牧之",
+      "子昂"
+    ],
+    "given_neutral": [
+      "令仪",
+      "允执",
+      "栖梧",
+      "澄泓",
+      "景澄",
+      "希音",
+      "慕白",
+      "秉谦",
+      "言蹊",
+      "方澄",
+      "立恒",
+      "望津"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "小{family}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_zero_thirty_bridge_reset",
+      "text": "列车每驶至零点三十分跨海大桥鸣笛即重置回二十三点四十五分，物理移位归零，但强烈感官刺激会留下潜意识躯体残响。"
+    },
+    {
+      "id": "r_brass_ticket_stub_memory",
+      "text": "唯贴身持有旧式黄铜残章车票者能跨回档保留完整记忆；残章离身逾十分钟则下一轮记忆锁死。"
+    },
+    {
+      "id": "r_car_seven_fog_seal",
+      "text": "防雾行驶期间，七号软卧厢前后电磁气密门仅列车长控锁室与特派督察磁卡可开启。"
+    },
+    {
+      "id": "r_break_loop_anchor_clause",
+      "text": "想在零点三十分冲出回档闭环，须在鸣笛前集齐甲等包厢密码箱密钥与乘务室主控母匙核验。"
+    }
+  ],
+  "customs": [
+    "二十三点五十分观景餐吧准时送出本轮最后一杯烟熏泥煤威士忌。",
+    "七号车厢铺厚实波斯吸音绒毯，但包厢黄铜门锁落栓会发出清脆咔嗒声。",
+    "跨海长桥海雾最浓时窗外一片漆白，唯包厢更衣镜映出随铁轨轻晃的人影。",
+    "财团名流最重体面，哪怕包厢内刚经历天翻地覆，推门走向餐吧时衣扣也须一丝不乱。"
+  ],
+  "player_identities": [
+    {
+      "id": "pi_ticket_holder_negotiator",
+      "role": "手握残章的对赌代表",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}代表",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}董事",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        28,
+        40
+      ],
+      "social_position": "high",
+      "baseline": "你揣着黄铜残章旧票迎来第七次循环，前六轮已摸透女执行官十二位箱锁密码、叛徒轨迹与每一寸敏感带。",
+      "resources": [
+        "跨六轮积累的全车底牌时间表与并购否决权",
+        "随身黑丝绒袋里的黑天鹅绒蒙眼带与手腕皮铐"
+      ],
+      "reputation": "仿佛能未卜先知的危险谈判者。",
+      "risks": [
+        "第七轮若未在零点半前拿齐双钥，残章裂纹将彻底碎裂"
+      ]
+    },
+    {
+      "id": "pi_maritime_rail_inspector",
+      "role": "特快最高路政督察官",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}督察",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}专员",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        30,
+        42
+      ],
+      "social_position": "high",
+      "baseline": "你持最高稽查证与旧票残章登车，有权以安检之名单独封锁任一软卧包厢搜检箱匣。",
+      "resources": [
+        "全列电磁门紧急封控权与包厢搜检令",
+        "督察手提箱内备用的手腕皮铐与黑天鹅绒蒙眼带"
+      ],
+      "reputation": "整列特快无人敢违抗的铁腕督察。",
+      "risks": [
+        "旧票残章一旦被夺走，下一轮你将沦为失忆猎物"
+      ]
+    },
+    {
+      "id": "pi_loop_fellow_advisor",
+      "role": "七号乙厢独立调查顾问",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}顾问",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        36
+      ],
+      "social_position": "equal",
+      "baseline": "你住紧邻女执行官隔壁的七号乙厢，凭残章记下了前六轮隔墙听见的每句密谈与暗格。",
+      "resources": [
+        "前六轮整理的财团底稿漏洞与通风口听音位",
+        "随时敲开隔壁甲等厢交换破局情报的同舱身份"
+      ],
+      "reputation": "眼神笃定得令人脊背发凉的邻厢客。",
+      "risks": [
+        "无官方搜检权，稍有不慎会被押运官当作间谍扣留"
+      ]
+    },
+    {
+      "id": "pi_car_seven_steward",
+      "role": "七号软卧专职乘务侍应",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}侍应",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        31
+      ],
+      "social_position": "low",
+      "baseline": "你推银酒车值守七号厢，拾到的残章让你带着六轮记忆一次次推开贵宾包厢铺床送酒。",
+      "resources": [
+        "七号软卧夜床服务副卡与酒水调配权",
+        "进出乘务室与风挡盲区不惹人疑的制服掩护"
+      ],
+      "reputation": "恭顺周到的侍应，贵客宽衣解扣从不避忌。",
+      "risks": [
+        "一旦被按投诉铃关进禁闭室，将白白耗过回档点"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_panorama_lounge_bar",
+      "name": "雾海穹顶观景餐吧",
+      "detail": "弧形玻璃穹顶外翻涌跨海浓雾，黄铜台灯映亮丝绒卡座，挂钟分针刚跳向二十三点四十六分。",
+      "privacy": "public",
+      "visibility": "卡座与吧台一览无余，谁碰杯时指尖发抖都会落入邻座眼中。",
+      "witnesses": [
+        "bg_drowsy_diplomat",
+        "bg_night_violinist"
+      ],
+      "exits": [
+        "loc_mahogany_aisle_seven",
+        "loc_intercar_vestibule"
+      ],
+      "affordances": [
+        "在对方开口前精准报出酒名与心事震慑心防",
+        "借列车过弯晃动在丝绒桌下扣住冰凉手腕"
+      ],
+      "pressure_modifiers": {
+        "p_sixth_loop_dejavu_crack": "挂钟走过二十三点五十分，前六轮洒出的酒杯分秒不差重演。"
+      },
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    },
+    {
+      "id": "loc_mahogany_aisle_seven",
+      "name": "七号软卧桃花心木走廊",
+      "detail": "深红波斯绒毯吸尽脚步声，一侧是雾气舷窗，另一侧紧闭甲乙丙丁四扇黄铜铭牌包厢门。",
+      "privacy": "semi",
+      "visibility": "走廊狭长随铁轨轻晃，任一包厢推门都会撞见廊上贴立之人。",
+      "witnesses": [
+        "bg_corridor_porter"
+      ],
+      "exits": [
+        "loc_panorama_lounge_bar",
+        "loc_intercar_vestibule",
+        "loc_suite_seven_alpha",
+        "loc_conductor_duty_cabin"
+      ],
+      "affordances": [
+        "趁车体过岔道轻晃将人抵在桃花心木壁板上贴耳预判",
+        "贴近甲等包厢门缝倾听输密码锁的按键音"
+      ],
+      "pressure_modifiers": {
+        "p_aide_stolen_cipher_run": "零点前十分钟，走廊尽头已响起秘书准备偷溜的轻碎脚步。"
+      },
+      "tags": [
+        "supernatural",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "loc_intercar_vestibule",
+      "name": "风挡连接处雾气盲区",
+      "detail": "七号厢与行李车交界的橡胶风挡剧烈起伏，海风呼啸灌入缝隙，圆窗外海雾白茫茫一片。",
+      "privacy": "semi",
+      "visibility": "风噪彻底盖过说话与喘息，无监控探头，唯巡检手电光偶掠过。",
+      "witnesses": [
+        "bg_baggage_watchman"
+      ],
+      "exits": [
+        "loc_panorama_lounge_bar",
+        "loc_mahogany_aisle_seven",
+        "loc_conductor_duty_cabin"
+      ],
+      "affordances": [
+        "借震耳轮轨轰鸣将人困在风挡折角搜检大衣内袋残章",
+        "透过圆窗观测引桥航标灯计算距零点半的剩余里程"
+      ],
+      "pressure_modifiers": {
+        "p_courier_lockbox_hijack": "风挡另一侧押运官已按住器械，随时准备封死过道。"
+      },
+      "tags": [
+        "supernatural",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "loc_suite_seven_alpha",
+      "name": "七号甲等胡桃木包厢",
+      "detail": "奢华独立软卧套间，丝绒窗帘低垂，宽大真皮床榻正对镶金更衣镜，小几搁着十二位密码钛金箱。",
+      "privacy": "private",
+      "visibility": "拨上黄铜防盗死栓后隔绝外廊，唯更衣镜晃动着壁灯下的交叠身影。",
+      "witnesses": [
+        "bg_corridor_porter"
+      ],
+      "exits": [
+        "loc_mahogany_aisle_seven"
+      ],
+      "affordances": [
+        "当着目瞪口呆的主人面一气呵成按开十二位密码箱锁",
+        "拨死黄铜门栓在摇晃软卧床榻上验证第六轮敏感带战栗"
+      ],
+      "pressure_modifiers": {
+        "p_sixth_loop_dejavu_crack": "驶入长隧灯影明灭，皮革与雪松香气唤醒深层躯体残响。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "loc_conductor_duty_cabin",
+      "name": "车尾乘务长控锁室",
+      "detail": "钢制隔音门内排满电磁门控开关与旧式黄铜失物柜，窄铺上方挂着备用制服与检票钳。",
+      "privacy": "private",
+      "visibility": "电磁门反锁后仅内部可开，监控小屏可看清走廊全貌。",
+      "witnesses": [
+        "bg_train_mechanic"
+      ],
+      "exits": [
+        "loc_mahogany_aisle_seven",
+        "loc_intercar_vestibule"
+      ],
+      "affordances": [
+        "在面板前一键锁闭外廊，将冷艳列车长抵在窄铺边索要母匙",
+        "撬开黄铜失物柜核对历次异常班次的检票存根"
+      ],
+      "pressure_modifiers": {
+        "p_midnight_bridge_whistle": "仪表盘距跨海大桥中心桩只剩最后十五分钟航程。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "zaibatsu_ceo_heiress",
+      "gender": "female",
+      "gender_reason": "高傲财团女执行官在时间回档中被精准预判敏感软肋与底牌系本包核心女主设定，固定为女性。",
+      "age_range": [
+        27,
+        33
+      ],
+      "adult_context": "年满二十七岁、铁腕执掌跨国海运财团并购大权的成年女执行官。",
+      "public_role": "跨国海运财团首席女执行官",
+      "appearance_options": [
+        "纯黑细条纹收腰马甲西装套裙衬出冷艳身段，铂金袖扣一丝不苟，眼神如审视无用筹码。",
+        "乌发挽起露出雪白矜贵颈线，交叠在真皮卧铺边的长腿线条凌厉，带着冷冽雪松香气。"
+      ],
+      "identity": {
+        "authority": "独掌百亿港口并购终审印鉴，秘书与押运组皆受其节制。",
+        "resources": [
+          "锁在十二位密码钛金箱内的并购底牌与半枚破环密钥",
+          "七号甲等胡桃木包厢独占使用权"
+        ],
+        "limits": [
+          "每次回档显性记忆归零，在你全知视角下如同透明猎物",
+          "随行秘书将在零点整背叛盗箱，她在本轮浑然不知"
+        ],
+        "obligations": [
+          "在列车抵岸前销毁或转移涉密对赌底稿"
+        ],
+        "exposure": "密码箱夹层藏有绕开董事会私签的对赌兜底函，泄露即遭罢免。",
+        "hidden": "理智视你为初见狂徒，前六轮被开发过的耳后与侧腰却留着躯体残响——一旦系上黑天鹅绒蒙眼带扣紧手腕皮铐，身体便会先于大脑羞耻溃防。"
+      },
+      "decision": {
+        "core_value": "我的人生精确到秒，绝不容许失控与意外。",
+        "goal_options": [
+          "守住钛金密码箱内的对赌兜底函不被染指",
+          "查清这个能一字不差猜中她心声与密码的疯子是谁"
+        ],
+        "pressure_responses": {
+          "low": "冷笑合上怀表，命令你三秒内滚出甲等包厢。",
+          "mid": "听你报出密码箱前六位数时瞳孔骤缩，退抵化妆台。",
+          "high": "被提前拦下秘书叛变并触碰耳后敏感带时剧颤，强撑傲慢斥责装神弄鬼，呼吸却乱成一团。",
+          "breaking": "第七次在胡桃木软卧床榻被系上黑天鹅绒蒙眼带与手腕皮铐，嘴上咬牙骂你休想得逞，身体却在熟悉触碰中条件反射战栗失守，哭腔压在齿间抓紧床单。"
+        },
+        "withdrawal": "反锁包厢坐在更衣镜前死盯怀表秒针找记忆断层。",
+        "relationship_stance": "慕强高傲的冰山女王，被全知预判击碎防线后在恐惧与沉迷间沦陷。",
+        "contrast": "重置初见冷若冰霜；被点破第六轮耳语暗号后连腿根都在裙下发软。",
+        "prefers": [
+          "连她自己都没察觉的软肋都了如指掌的掌控者"
+        ],
+        "avoids": [
+          "吃里扒外的庸碌下属"
+        ],
+        "never": [
+          "向家族元老会交出财团掌舵权"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "抬手前一秒精准扣腕、报出她下句台词的神明般预判",
+          "揭穿秘书背叛后将惊疑的她独锁包厢的强势庇护"
+        ],
+        "likes": [
+          "遮去视线后随列车摇晃节奏落下的未知贴肤触碰",
+          "西装马甲背扣被熟稔解开时耳畔响起的旧轮暗号"
+        ],
+        "dislikes": [
+          "让走廊外的秘书或闲客听见包厢失控动静"
+        ],
+        "preconditions": [
+          "用唯有她知晓的私密记忆或密码铁证击穿心防"
+        ],
+        "boundaries": [
+          "踏出甲等包厢门时须维持女执行官的凛然体面"
+        ],
+        "expression": "大脑明明不记得你，被吻上耳后却下意识仰起雪白脖颈颤抖迎合。",
+        "desire_range": [
+          2,
+          5
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "每轮重置都在你掌心沦陷、最终携你破环的女王"
+      },
+      "voices": {
+        "surface": "{player.title}最好解释清楚，为什么你知道我三分钟前刚改的箱锁密码？",
+        "inner": "明明第一次在车上见这人……为什么被碰耳根时身体会自己发软发烫？！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 60,
+          "location_id": "loc_suite_seven_alpha"
+        },
+        {
+          "from": 61,
+          "to": 1380,
+          "location_id": "loc_panorama_lounge_bar"
+        },
+        {
+          "from": 1381,
+          "to": 1439,
+          "location_id": "loc_suite_seven_alpha"
+        }
+      ],
+      "situation": {
+        "trigger": "二十三点四十五分第七轮开启，门外叛徒与零点半回档同时逼近。",
+        "pressure": "四十五分钟内若不信你交出半枚密钥，零点半一切又将归零。",
+        "exits": [
+          {
+            "option": "在铁证与既视感前向你屈服，戴上筹码交出密码箱密钥共破闭环",
+            "cost": "高傲女王的身心底牌被你彻底看光拿捏。"
+          },
+          {
+            "option": "固执拒信循环，按原计划传唤秘书进房碎纸",
+            "cost": "零点整遭秘书背刺夺箱，再次饮恨坠入回档。"
+          }
+        ]
+      },
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "express_chief_conductress",
+      "gender": "female",
+      "gender_reason": "七号软卧冷艳神秘的女列车长，与财团女执行官构成密闭列车双姝修罗场，固定为女性。",
+      "age_range": [
+        26,
+        32
+      ],
+      "adult_context": "年满二十六岁、执掌“朔月”号头等车厢调度权的成年女列车长。",
+      "public_role": "朔月号特快首席女列车长",
+      "appearance_options": [
+        "墨绿双排金扣制服配铅笔裙与白手套，大檐帽下眼神冷艳神秘，步履稳健优雅。",
+        "腰束皮质勤务带，胸前别黄铜主控钥链，昏黄壁灯下透着禁欲制服美感。"
+      ],
+      "identity": {
+        "authority": "统管七号厢电磁门禁、包厢查验与乘务室主控母匙。",
+        "resources": [
+          "控锁室主控面板与破环另一半黄铜母匙",
+          "勤务匣内的手腕皮铐与旧班次失物簿"
+        ],
+        "limits": [
+          "无完整记忆，仅因长佩黄铜母匙残留零星梦境碎片",
+          "私放违规封门一经查实将被铁道署革职"
+        ],
+        "obligations": [
+          "零点三十分过桥前完成全厢查票与门锁巡检"
+        ],
+        "exposure": "私替一宗未登记古董匣提供免检搭载，货单藏在失物柜。",
+        "hidden": "残梦里隐约记得曾在控锁室窄铺被你摘帽亲吻，查票对视时心跳总会失速。"
+      },
+      "decision": {
+        "core_value": "七号车厢的每一扇门都必须按我的时刻表开合。",
+        "goal_options": [
+          "拼凑脑海中挥之不去的零点半鸣笛残影真相",
+          "遮掩失物柜私载货单，稳控七号厢秩序"
+        ],
+        "pressure_responses": {
+          "low": "扶正大檐帽檐，戴白手套公事公办验票。",
+          "mid": "听你报出失物柜暗格编号时呼吸一窒，忙拉你进控锁室。",
+          "high": "梦境残影与你触碰重叠时耳根通红，检票钳微抖。",
+          "breaking": "在反锁控锁室窄铺边被用手腕皮铐反扣扶杆，墨绿制服金扣散开，喘息着交出胸前黄铜母匙。"
+        },
+        "withdrawal": "锁进控锁室盯满墙绿灯反复擦拭检票钳。",
+        "relationship_stance": "外冷内魅的制服守护者，唤醒残响后成为你封锁车厢的最强共犯。",
+        "contrast": "走廊查票禁欲森严；控锁室摘帽卸防后眼神迷离濡湿。",
+        "prefers": [
+          "能解开梦境困惑、掌控全车节奏的强者"
+        ],
+        "avoids": [
+          "在豪华车厢喧哗坏规矩的暴徒"
+        ],
+        "never": [
+          "在跨海大桥险段弃守主控台"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "精准说出她左肩内侧小痣与梦中耳语的震撼感",
+          "车尾控锁室摘下她白手套十指相扣的滚烫力度"
+        ],
+        "likes": [
+          "墨绿制服高领金扣被慢条斯理解开",
+          "伴车轮震颤抵在冰凉面板前的紧贴深吻"
+        ],
+        "dislikes": [
+          "当着侍应的面弄乱列车长帽徽"
+        ],
+        "preconditions": [
+          "私载货单保密达成默契，或唤醒残响信任"
+        ],
+        "boundaries": [
+          "绝不切断行车安全制动信号"
+        ],
+        "expression": "主动替你拨上控锁室死锁，仰头闭眼等你摘下大檐帽。",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "替你一键锁死七号厢、共享窄铺的制服共犯"
+      },
+      "voices": {
+        "surface": "请出示凭证——等等，{player.title}这枚旧黄铜章从哪来的？",
+        "inner": "为什么这人靠近时，脑子里会闪过自己被铐在窄铺扶手上的画面……"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 60,
+          "location_id": "loc_conductor_duty_cabin"
+        },
+        {
+          "from": 61,
+          "to": 1410,
+          "location_id": "loc_mahogany_aisle_seven"
+        },
+        {
+          "from": 1411,
+          "to": 1439,
+          "location_id": "loc_conductor_duty_cabin"
+        }
+      ],
+      "situation": {
+        "trigger": "巡厢查票撞见你的黄铜残章，失物柜私单与既视感同时袭来。",
+        "pressure": "零点半过桥前须查明异动并保住失物柜秘密。",
+        "exits": [
+          {
+            "option": "交出主控母匙配合封锁七号厢，换你隐下私载货单",
+            "cost": "整节软卧门锁生杀权彻底交入你手。"
+          },
+          {
+            "option": "呼叫前车乘警强行收缴你的旧票残章",
+            "cost": "失物柜私单被一并翻出，鸣笛后一切归零。"
+          }
+        ]
+      },
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "armored_vault_courier",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        28,
+        37
+      ],
+      "adult_context": "年满二十八岁、护送跨海商业密匣的特快专职成年押运官。",
+      "public_role": "七号厢特级商业密匣押运官",
+      "appearance_options": [
+        "深炭防割西装内衬战术背带，腕链连着银灰防爆箱，目光如豹。",
+        "立在风挡雾气前身形挺拔，倾听走廊每一声异常门响。"
+      ],
+      "identity": {
+        "authority": "负责甲等包厢外围警戒与商业密匣交割验印。",
+        "resources": [
+          "战术箱内的精钢手腕皮铐与黑天鹅绒蒙眼带",
+          "封锁风挡连接通道的安保权限"
+        ],
+        "limits": [
+          "每轮失忆，不知秘书已暗中调包了备用锁芯"
+        ],
+        "obligations": [
+          "确保零点半过桥前密匣封条完好"
+        ],
+        "exposure": "上月押运曾瞒报五分钟脱岗记录，底档在第三轮被你摸清。",
+        "hidden": "格斗起手式被你全数预判封死后会彻底折服，对强者生出顺从敬畏。"
+      },
+      "decision": {
+        "core_value": "箱在人在，除非遇到能提前看穿我每一招的怪物。",
+        "goal_options": [
+          "抓获零点整染指密匣的内鬼免背黑锅",
+          "保住瞒报脱岗底档不被捅回总部"
+        ],
+        "pressure_responses": {
+          "low": "手按内侧背带，冷声警告闲人退开三步。",
+          "mid": "见你报出锁芯暗记与内鬼时点时神色剧震。",
+          "high": "脱岗记录被点破时青筋微跳，紧握箱柄犹豫。",
+          "breaking": "在风挡盲区被提前截住反手抵在钢壁上，呼吸滚烫献出箱内手腕皮铐替你把守走廊。"
+        },
+        "withdrawal": "退守风挡门边背靠钢板抱箱警戒。",
+        "relationship_stance": "实力至上的近卫，被三招预判折服后化作最忠实的看门猎犬。",
+        "contrast": "外人面前生人勿近；在你全知指令下连防爆箱都乖乖打开。",
+        "prefers": [
+          "算无遗策能揪出真内鬼的强者"
+        ],
+        "avoids": [
+          "拿护卫顶罪的无良雇主"
+        ],
+        "never": [
+          "让密匣在眼皮底下落入叛徒之手"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "连{npc.ta}先迈哪只脚都提前半秒封死的恐怖预判",
+          "揭穿调包阴谋替{npc.ta}洗刷冤屈的气场"
+        ],
+        "likes": [
+          "呼啸海风里背抵冰冷钢板被滚烫胸膛压住的窒息感",
+          "拽住战术背带卡扣下达守门指令"
+        ],
+        "dislikes": [
+          "被当成莽夫戏耍"
+        ],
+        "preconditions": [
+          "证实内鬼时点，承诺瞒报底档不外泄"
+        ],
+        "boundaries": [
+          "绝不伤及无辜普通旅客"
+        ],
+        "expression": "卸下腕间锁链交你掌心，低头贴近你颈侧听候布防。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "替你封死车厢风挡的贴身近卫"
+      },
+      "voices": {
+        "surface": "退后——慢着，{player.title}怎么知道备用锁芯被换过？",
+        "inner": "还没出招就被封死角度……这人莫非认识未来的我？"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 60,
+          "location_id": "loc_intercar_vestibule"
+        },
+        {
+          "from": 61,
+          "to": 1410,
+          "location_id": "loc_mahogany_aisle_seven"
+        },
+        {
+          "from": 1411,
+          "to": 1439,
+          "location_id": "loc_intercar_vestibule"
+        }
+      ],
+      "situation": {
+        "trigger": "零点整秘书即将调包嫁祸，瞒报旧档已被你点破。",
+        "pressure": "须在零点前与你联手反抓内鬼，否则本轮再度背锅。",
+        "exits": [
+          {
+            "option": "打开战术箱奉上拘束筹码替你封锁走廊，联手抓贼",
+            "cost": "违背雇主禁令私下听命于你，绑上你的战车。"
+          },
+          {
+            "option": "固守门外拒绝相信你的预警",
+            "cost": "零点整被调包计引开，密匣失窃当场停职。"
+          }
+        ]
+      },
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "executive_personal_aide",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        25,
+        32
+      ],
+      "adult_context": "年满二十五岁、随侍女执行官处理机密文书的成年首席秘书。",
+      "public_role": "财团执行官随行首席秘书",
+      "appearance_options": [
+        "浅灰职业套装配金丝眼镜，怀抱加密平板立在走廊壁灯下温顺谦卑。",
+        "递送热茶动作轻巧，眼底却藏着紧盯怀表零点刻度的阴鸷。"
+      ],
+      "identity": {
+        "authority": "代管行程通联、碎纸设备与外围访客通报。",
+        "resources": [
+          "甲等包厢外门感应副卡与底稿摘要副本",
+          "对家财团许诺的跳槽暗约"
+        ],
+        "limits": [
+          "不知身处循环，每轮都在二十三点五十八分去风挡交接"
+        ],
+        "obligations": [
+          "表面伺候碎纸，暗中在零点整窃拍兜底函"
+        ],
+        "exposure": "左内袋正揣着微型翻拍器与对家定金本票，早被你摸透。",
+        "hidden": "积怨极深，一旦叛迹被提前半小时当场抓死，伪装瞬间塌成摇尾乞怜。"
+      },
+      "decision": {
+        "core_value": "替冷血上司做牛做马十年，不如过桥前捞够下半辈子。",
+        "goal_options": [
+          "零点整翻拍兜底函发往对家",
+          "败露绝境下求你饶命莫交给女执行官"
+        ],
+        "pressure_responses": {
+          "low": "推眼镜微笑挡在包厢门前婉拒拜访。",
+          "mid": "听你报出左内袋翻拍器时脸色惨白如纸。",
+          "high": "被摸出定金本票时双腿打颤，死抱平板不敢出声。",
+          "breaking": "跪伏在你脚边冷汗淋漓，颤手奉上甲等厢感应副卡求赏一条活路。"
+        },
+        "withdrawal": "躲进餐吧角落狂删手机加密信箱。",
+        "relationship_stance": "欺软怕硬的利己者，被一击致命后变成最好用的双面傀儡。",
+        "contrast": "人前斯文得体；被搜出赃物后抖如筛糠任人揉捏。",
+        "prefers": [
+          "肯留生路不送黑牢的新主子"
+        ],
+        "avoids": [
+          "手段酷烈的女执行官清算"
+        ],
+        "never": [
+          "背上商业间谍重罪坐穿牢底"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "看剧本般提前二十分钟摁死{npc.ta}退路的压迫感",
+          "搜出翻拍器却没立刻喊押运官的猫鼠戏弄"
+        ],
+        "likes": [
+          "斯文领带被一把拽住抵上桃花心木壁板",
+          "替你在门外把风时的背德刺激"
+        ],
+        "dislikes": [
+          "当着女执行官面被揭穿吃里扒外"
+        ],
+        "preconditions": [
+          "暂扣翻拍器不报押运组，给戴罪立功活路"
+        ],
+        "boundaries": [
+          "绝不踏进刑事自首圈套"
+        ],
+        "expression": "摘下眼镜双手奉上副卡，滚烫额头贴你手背发抖示弱。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "替你骗开门锁、在走廊望风的赎罪暗桩"
+      },
+      "voices": {
+        "surface": "执行官歇下了，{player.title}有事请明早抵岸再谈。",
+        "inner": "见鬼！还没动手怎会连我左袋支票尾号都知道？！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 60,
+          "location_id": "loc_mahogany_aisle_seven"
+        },
+        {
+          "from": 61,
+          "to": 1415,
+          "location_id": "loc_panorama_lounge_bar"
+        },
+        {
+          "from": 1416,
+          "to": 1439,
+          "location_id": "loc_mahogany_aisle_seven"
+        }
+      ],
+      "situation": {
+        "trigger": "刚摸向暗袋翻拍器，就被带着六轮记忆的你堵个正着。",
+        "pressure": "零点前不投诚交出副卡，当场便被移交押运官。",
+        "exits": [
+          {
+            "option": "献出甲等厢副卡与翻拍器投靠你，替你在门外挡客",
+            "cost": "间谍铁证留在你手，沦为你的提线木偶。"
+          },
+          {
+            "option": "冲向风挡企图把翻拍器扔出窗外毁证",
+            "cost": "被守在风挡的押运官当场擒获锁押。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "coercion_theme",
+        "intimate"
+      ]
+    },
+    {
+      "id": "occult_ticket_collector",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        27,
+        38
+      ],
+      "adult_context": "年满二十七岁、追查特快时间回档异象的民俗学会成年调查员。",
+      "public_role": "头等车厢旧铁道藏品旅人",
+      "appearance_options": [
+        "深棕羊毛风衣立领，指间摩挲裂开半边的旧黄铜票夹，眼神清醒危险。",
+        "独坐雾窗边看怀表，是全车除你之外唯一没露迷茫神色的人。"
+      ],
+      "identity": {
+        "authority": "通晓回档规则与双钥破环法，保留前三轮残缺记忆。",
+        "resources": [
+          "记载破环仪轨与躯体残响的手绘羊皮笔记",
+          "感应残章方位的黄铜罗盘针"
+        ],
+        "limits": [
+          "手中残章已裂至边缘，记忆停在第四轮初，远不如你完整"
+        ],
+        "obligations": [
+          "今夜残章彻底碎裂前搭上顺风车逃离闭环"
+        ],
+        "exposure": "第四轮偷撬控锁室失败留有划痕，急需借你的完整残章续命。",
+        "hidden": "孤独循环中濒临倦怠，遇到记忆更深手腕更狠的同类时极度渴求紧贴取暖。"
+      },
+      "decision": {
+        "core_value": "全车都是木偶，只有醒着的人才配坐同一张赌桌。",
+        "goal_options": [
+          "共享破环笔记，借你的完整残章冲出零点半",
+          "试探你在第五六轮到底对女执行官做了什么"
+        ],
+        "pressure_responses": {
+          "low": "举泥煤威士忌遥敬你，低声报出当前第几次鸣笛。",
+          "mid": "亮出半裂残章提议交换控锁室与甲等厢情报。",
+          "high": "听你说破第五轮变数时呼吸骤紧，认出你才是控局者。",
+          "breaking": "在风挡浓雾窗前被扣住手按在胸膛上，久违体温令{npc.ta}轻颤，献出全部笔记求带{npc.ta}同走。"
+        },
+        "withdrawal": "退回吧台暗角盯浓雾默数轨缝撞击声。",
+        "relationship_stance": "惺惺相惜的孤岛共犯，确认你走得更远便甘心奉你为主。",
+        "contrast": "旁人眼中神秘怪客；你面前却是渴求真实触感的受困者。",
+        "prefers": [
+          "无限回档里依然掌控全局的清醒同类"
+        ],
+        "avoids": [
+          "一遍遍重演剧本的失忆庸众"
+        ],
+        "never": [
+          "任残章碎裂永远迷失在零点半海雾里"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "补全{npc.ta}缺失的五六轮记忆空白时的降维掌控",
+          "冰冷循环夜里唯一真实滚烫的拥抱与呼吸"
+        ],
+        "likes": [
+          "两枚黄铜残章贴合发烫时十指紧扣",
+          "雾气玻璃边带着泥煤酒香的深吻"
+        ],
+        "dislikes": [
+          "被独自丢在回档闭环里"
+        ],
+        "preconditions": [
+          "立下共破闭环不夺残章的盟约"
+        ],
+        "boundaries": [
+          "绝不交出维持清醒的最后半枚碎片"
+        ],
+        "expression": "把冰凉脸颊贴上你颈窝确认心跳，贴耳吐出破环口诀。",
+        "desire_range": [
+          3,
+          4
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "闭环里共享秘密并肩破局的唯一同类"
+      },
+      "voices": {
+        "surface": "二十三点四十六分，侍应要洒酒了——看来{player.call}也是醒着的。",
+        "inner": "残章快撑不住了……这人竟连第六轮细节都记得清清楚楚！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 60,
+          "location_id": "loc_intercar_vestibule"
+        },
+        {
+          "from": 61,
+          "to": 1410,
+          "location_id": "loc_panorama_lounge_bar"
+        },
+        {
+          "from": 1411,
+          "to": 1439,
+          "location_id": "loc_mahogany_aisle_seven"
+        }
+      ],
+      "situation": {
+        "trigger": "残章裂纹蔓延，本轮不随你破环将在零点半彻底失忆。",
+        "pressure": "四十五分钟内须说服你接纳结盟共取双钥。",
+        "exits": [
+          {
+            "option": "献出羊皮破环笔记替你引开外廊视线，换你带其冲关",
+            "cost": "去留存亡完全托付于你的一念仁慈。"
+          },
+          {
+            "option": "在风挡偷袭抢夺你的完整黄铜残章",
+            "cost": "被早已预判路数的你当场反制夺走罗盘。"
+          }
+        ]
+      },
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    },
+    {
+      "id": "sleeper_bar_bartender",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        24,
+        32
+      ],
+      "adult_context": "年满二十四岁、值守观景餐吧调制夜间特饮的成年首席调酒师。",
+      "public_role": "雾海观景餐吧首席调酒师",
+      "appearance_options": [
+        "酒红丝绒马甲配黑领结，擦拭古典杯的手指修长，笑意温柔熨帖。",
+        "守在黄铜吧台灯下，熟知头等厢贵宾入夜饮酒暗癖。"
+      ],
+      "identity": {
+        "authority": "掌管酒水送房服务、吧台暗格寄存与安神特调。",
+        "resources": [
+          "直入甲等包厢送酒的免通报托盘权",
+          "吧台底层寄存私密房卡信封的暗抽屉"
+        ],
+        "limits": [
+          "无跨轮记忆，每轮二十三点五十分受托往甲等厢送酒"
+        ],
+        "obligations": [
+          "零点打烊前结清七号厢全部签单酒水"
+        ],
+        "exposure": "私用高年份空瓶灌充次等威士忌赚差价，记号在瓶底。",
+        "hidden": "每轮被你说出雪克壶底私房配方时都会瞬间心乱，甘借托盘替你传物。"
+      },
+      "decision": {
+        "core_value": "夜车酒客各有鬼胎，看破不说破才能稳赚。",
+        "goal_options": [
+          "遮掩洋酒差价暗记不被查获",
+          "抱紧深不可测的你换封口金"
+        ],
+        "pressure_responses": {
+          "low": "推过威士忌微笑探口风。",
+          "mid": "听你点破暗记与信封时手腕一抖。",
+          "high": "怕次酒闹大，忙低声问要什么赔礼。",
+          "breaking": "在吧台内被扣腰抵上酒架，呼吸灼热交出信封与托盘任调派。"
+        },
+        "withdrawal": "低头铲冰进雪克壶摇晃掩饰心绪。",
+        "relationship_stance": "识趣共犯，被预判折服后百依百顺。",
+        "contrast": "台前从容优雅；台下被捏软肋后系领结的手都在软颤。",
+        "prefers": [
+          "看透{npc.ta}心底秘密的贵客"
+        ],
+        "avoids": [
+          "核对防伪码的铁面稽查"
+        ],
+        "never": [
+          "往酒杯掺危及性命的猛药"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "报出{npc.ta}当年调酒赛失误细节的宿命感",
+          "隔吧台捉住{npc.ta}指尖的微烫力道"
+        ],
+        "likes": [
+          "沾橙皮香的指腹摩挲唇角",
+          "过桥摇晃时吧台暗影相拥"
+        ],
+        "dislikes": [
+          "粗鲁摔碎水晶杯"
+        ],
+        "preconditions": [
+          "瓶底差价封口，许以庇护"
+        ],
+        "boundaries": [
+          "不参与引发封车的劫案"
+        ],
+        "expression": "递杯用小指勾你掌心，问托盘要藏什么。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "替你敲门望风的吧台贴心人"
+      },
+      "voices": {
+        "surface": "泥煤纯饮刚倒好——咦，{player.title}怎知我正要擦第三只杯子？",
+        "inner": "太邪门了，这人看我的眼神像在吧台陪我度过了好几个夜晚……"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 60,
+          "location_id": "loc_panorama_lounge_bar"
+        },
+        {
+          "from": 61,
+          "to": 1410,
+          "location_id": "loc_panorama_lounge_bar"
+        },
+        {
+          "from": 1411,
+          "to": 1439,
+          "location_id": "loc_mahogany_aisle_seven"
+        }
+      ],
+      "situation": {
+        "trigger": "秘书塞来信封托送甲等厢，瓶底次酒记号又被你一眼点破。",
+        "pressure": "零点打烊前须决定托盘倒向你还是照办秘书差事。",
+        "exits": [
+          {
+            "option": "将暗抽屉信封与送酒托盘交你支配，换你隐下瓶底秘密",
+            "cost": "成为你潜入甲等包厢的头号内应。"
+          },
+          {
+            "option": "硬替秘书把夹带信封送进甲等包厢",
+            "cost": "卷入零点盗箱风波，被押运官连带扣留。"
+          }
+        ]
+      },
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_drowsy_diplomat",
+      "role": "半睡半醒的老外交官",
+      "function": "witness",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "line": "{npc.name}每到二十三点四十八分准时摘老花镜揉眼，毫不知今夜已重演七次。",
+      "gender": "any",
+      "age_range": [
+        50,
+        62
+      ],
+      "adult_context": "年满五十岁、搭乘特快休假的退休成年外交官。"
+    },
+    {
+      "id": "bg_night_violinist",
+      "role": "餐吧驻场提琴手",
+      "function": "rumor_source",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "line": "{npc.name}拉着小夜曲尾章，留意哪位贵客匆匆走向七号厢。",
+      "gender": "any",
+      "age_range": [
+        25,
+        34
+      ],
+      "adult_context": "年满二十五岁、受聘餐吧夜间演出的成年乐手。"
+    },
+    {
+      "id": "bg_corridor_porter",
+      "role": "软卧巡廊行李员",
+      "function": "messenger",
+      "location_ids": [
+        "loc_mahogany_aisle_seven",
+        "loc_suite_seven_alpha"
+      ],
+      "line": "{npc.name}推静音布草车擦过走廊，低声通报列车即将驶上引桥。",
+      "gender": "any",
+      "age_range": [
+        26,
+        38
+      ],
+      "adult_context": "年满二十六岁、客运段正式在编的成年行李员。"
+    },
+    {
+      "id": "bg_baggage_watchman",
+      "role": "行李车交界守卫",
+      "function": "obstacle",
+      "location_ids": [
+        "loc_intercar_vestibule"
+      ],
+      "line": "{npc.name}守在风挡门后核对通行牌，闲人禁越七号厢连接处。",
+      "gender": "any",
+      "age_range": [
+        29,
+        42
+      ],
+      "adult_context": "年满二十九岁、专司贵重行李车值守的成年辅卫。"
+    },
+    {
+      "id": "bg_train_mechanic",
+      "role": "随车检车技师",
+      "function": "helper",
+      "location_ids": [
+        "loc_conductor_duty_cabin"
+      ],
+      "line": "{npc.name}查完尾车气压表退往风挡外，顺手带严了钢制门。",
+      "gender": "any",
+      "age_range": [
+        32,
+        46
+      ],
+      "adult_context": "年满三十二岁、持机务检修资质的成年工程师。"
+    },
+    {
+      "id": "bg_cabin_cleaner",
+      "role": "备品间整备乘务员",
+      "function": "helper",
+      "location_ids": [
+        "loc_mahogany_aisle_seven"
+      ],
+      "line": "{npc.name}将真丝枕套与雪白床单收进壁柜，见挂免扰牌便绕行。",
+      "gender": "any",
+      "age_range": [
+        28,
+        40
+      ],
+      "adult_context": "年满二十八岁、负责软卧备品更换的成年乘务员。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_lounge_bar_murmur",
+      "text": "观景餐吧卡座夜谈",
+      "reach": "十分钟传遍头等厢，常把包厢异响传成香艳秘闻",
+      "fidelity": "distorted"
+    },
+    {
+      "id": "ch_conductor_intercom_line",
+      "text": "乘务控锁室有线内通电话",
+      "reach": "直连甲等包厢、吧台与风挡岗亭，原话传达",
+      "fidelity": "exact"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_asymmetric_loop_omniscience",
+      "text": "对方以为是初见交锋，你却手握前六轮全知剧本：密码、叛徒与耳后敏感带皆无所遁形。"
+    },
+    {
+      "id": "te_somatic_dejavu_betrayal",
+      "text": "显性记忆随零点半清零，前六轮调教出的躯体残响却令高傲女王一碰便条件反射腿软。"
+    },
+    {
+      "id": "te_fortyfive_minute_whistle",
+      "text": "从二十三点四十五分到零点半鸣笛仅四十五分钟，是享受闭环失守还是双钥破局全在今夜。"
+    },
+    {
+      "id": "te_locked_car_seven_duet",
+      "text": "冷血女执行官与禁欲女列车长各握半枚破环密钥，狭长走廊一墙之隔暗藏双姝博弈。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "combo_ceo_loop_prophet",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pi_ticket_holder_negotiator",
+        "pi_maritime_rail_inspector"
+      ],
+      "slots": [
+        "zaibatsu_ceo_heiress"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience",
+        "te_somatic_dejavu_betrayal"
+      ],
+      "chemistry": "第七次推开胡桃木包厢门，{zaibatsu_ceo_heiress.name}欲按铃却被你提前握住皓腕——贴耳报出十二位密码与第六轮求饶词时，冰山女执行官瞳孔剧震。",
+      "stakes": {
+        "resource_gap": "你握跨六轮全知记忆与叛徒时间表，女执行官毫无秘密可言。",
+        "limit_gap": "零点半前拿不齐密钥残章将碎，拒不信你{zaibatsu_ceo_heiress.ta}零点整便遭背刺。",
+        "meeting_reason": "二十三点四十八分，你在秘书动手前抢先叩开{zaibatsu_ceo_heiress.name}的包厢。",
+        "irreplaceable_goal": "在鸣笛前击穿女执行官傲骨，拿走钛金箱内的半枚破环密钥。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "zaibatsu_ceo_heiress",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 5
+          },
+          "reason": "在{zaibatsu_ceo_heiress.name}记忆里你们是死敌，在你记忆里第六轮刚听过对方泣音。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "combo_conductress_inspector",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pi_ticket_holder_negotiator",
+        "pi_maritime_rail_inspector"
+      ],
+      "slots": [
+        "express_chief_conductress"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience",
+        "te_fortyfive_minute_whistle"
+      ],
+      "chemistry": "{express_chief_conductress.name}拦路验票，你直接说出失物柜暗格货单与梦中窄铺残影，冷艳列车长呼吸骤乱。",
+      "stakes": {
+        "resource_gap": "你握私单铁证与跨轮真相，女列车长握全厢门锁与母匙。",
+        "limit_gap": "强抢触发警报，不向你臣服私单曝光列车长即刻革职。",
+        "meeting_reason": "巡厢时{express_chief_conductress.name}在走廊停在你面前查验旧票。",
+        "irreplaceable_goal": "收服女列车长封锁七号厢外门，献出胸前黄铜母匙。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "express_chief_conductress",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "第五轮你曾在控锁室替{express_chief_conductress.name}解开领扣，残存悸动令对方一见你便心慌。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_dual_car_seven_trap",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pi_ticket_holder_negotiator",
+        "pi_maritime_rail_inspector"
+      ],
+      "slots": [
+        "zaibatsu_ceo_heiress",
+        "express_chief_conductress"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience",
+        "te_somatic_dejavu_betrayal",
+        "te_locked_car_seven_duet"
+      ],
+      "chemistry": "高傲的{zaibatsu_ceo_heiress.name}与森严的{express_chief_conductress.name}同困胡桃木包厢：两人脑中同时泛起被你支配的残响，却谁也不肯当面先认输。",
+      "stakes": {
+        "resource_gap": "你握完整残章与两人把柄，双姝各持半枚密钥缺一不可。",
+        "limit_gap": "距零点半仅半小时，两人越抗拒身体残响越滚烫失控。",
+        "meeting_reason": "{express_chief_conductress.name}应召推开甲等厢查验，与{zaibatsu_ceo_heiress.name}双双被你反锁。",
+        "irreplaceable_goal": "在鸣笛前令两位上位美人在同一间包厢交出双钥俯首听命。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "zaibatsu_ceo_heiress",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "{zaibatsu_ceo_heiress.name}惊骇于你连箱锁与耳后软肋都一清二楚。"
+        },
+        {
+          "a": "player",
+          "b": "express_chief_conductress",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "{express_chief_conductress.name}受残梦牵引，鬼使神差替你锁上了包厢外栓。"
+        },
+        {
+          "a": "zaibatsu_ceo_heiress",
+          "b": "express_chief_conductress",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 4
+          },
+          "reason": "女执行官习惯命令乘务组，女列车长冷守车规寸步不让。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_ceo_steward_turndown",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low"
+      ],
+      "identity_ids": [
+        "pi_car_seven_steward"
+      ],
+      "slots": [
+        "zaibatsu_ceo_heiress"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience",
+        "te_somatic_dejavu_betrayal"
+      ],
+      "chemistry": "{zaibatsu_ceo_heiress.name}把你当铺床侍应使唤，听你俯身报出零点秘书盗箱步骤时猛地攥紧你袖口。",
+      "stakes": {
+        "resource_gap": "女执行官按铃能开除侍应，但全车唯有你能救下并购底稿。",
+        "limit_gap": "你受制乘务身份，女执行官在危机与战栗下不得不留你在房内。",
+        "meeting_reason": "夜床服务时刻，你推银酒车步入{zaibatsu_ceo_heiress.name}的甲等包厢。",
+        "irreplaceable_goal": "女执行官命你锁门留在榻边，验证你口中的零点背叛预言。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "zaibatsu_ceo_heiress",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "第六轮你曾在这张软卧榻剥下{zaibatsu_ceo_heiress.name}的马甲，对方身体残留记忆。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "combo_courier_steward_vault",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low"
+      ],
+      "identity_ids": [
+        "pi_car_seven_steward"
+      ],
+      "slots": [
+        "armored_vault_courier"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience"
+      ],
+      "chemistry": "{armored_vault_courier.name}横挡风挡盘查你，却被你随口道破锁芯划痕与瞒报脱岗五分钟的底档。",
+      "stakes": {
+        "resource_gap": "押运官握拘束器械，你握预判内鬼与底档双重筹码。",
+        "limit_gap": "硬闯会被铐住，离了你预警押运官十二分钟后便丢箱背锅。",
+        "meeting_reason": "你推车经风挡连接处被{armored_vault_courier.name}拦停搜检。",
+        "irreplaceable_goal": "押运官急需你指认调包时点，甘愿开战术箱配合行动。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "armored_vault_courier",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "前几轮你每次给守门的{armored_vault_courier.name}送热黑咖，摸透了其警戒习惯。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_ceo_aide_betrayal_triangle",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pi_loop_fellow_advisor",
+        "pi_car_seven_steward"
+      ],
+      "slots": [
+        "zaibatsu_ceo_heiress",
+        "executive_personal_aide"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience",
+        "te_fortyfive_minute_whistle"
+      ],
+      "chemistry": "{zaibatsu_ceo_heiress.name}与伪装温顺的{executive_personal_aide.name}在门口对峙你：唯你知道秘书左袋揣着翻拍器。",
+      "stakes": {
+        "resource_gap": "女执行官掌财权、秘书握副卡，你握揭穿或包庇叛变的剧本。",
+        "limit_gap": "当面戳穿秘书会跳墙，私下拿捏却能令主仆先后落入你掌中。",
+        "meeting_reason": "{executive_personal_aide.name}欲进房碎纸，{zaibatsu_ceo_heiress.name}开门撞见走廊上的你。",
+        "irreplaceable_goal": "你可当场抓贼邀功，或先摁住秘书逼其献卡开门。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "zaibatsu_ceo_heiress",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "{zaibatsu_ceo_heiress.name}总觉你的眼神带着熟稔侵略感，心弦莫名紧绷。"
+        },
+        {
+          "a": "player",
+          "b": "executive_personal_aide",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 5
+          },
+          "reason": "{executive_personal_aide.name}惊觉你一直盯着装翻拍器的左胸暗袋。"
+        },
+        {
+          "a": "zaibatsu_ceo_heiress",
+          "b": "executive_personal_aide",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 2
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 4
+          },
+          "reason": "女执行官视秘书为工具，秘书暗收定金准备零点背刺。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_collector_fellow_loop",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pi_loop_fellow_advisor",
+        "pi_ticket_holder_negotiator"
+      ],
+      "slots": [
+        "occult_ticket_collector"
+      ],
+      "tension_engine_ids": [
+        "te_fortyfive_minute_whistle",
+        "te_asymmetric_loop_omniscience"
+      ],
+      "chemistry": "满餐吧乘客机械重复寒暄，唯雾窗边的{occult_ticket_collector.name}亮出半裂黄铜章，燃起遇到同类的火光。",
+      "stakes": {
+        "resource_gap": "调查员握破环羊皮笔记，你握完整残章与后三轮情报。",
+        "limit_gap": "对方残章将碎急需依附你，你也需笔记确认双钥顺序。",
+        "meeting_reason": "侍应洒酒瞬间，{occult_ticket_collector.name}端酒坐进你的丝绒卡座。",
+        "irreplaceable_goal": "同类旅人求结破环死盟，赶在鸣笛前冲出迷雾。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "occult_ticket_collector",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "第三轮你与{occult_ticket_collector.name}曾在风挡交手，如今你记忆已远超对方。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_conductress_advisor_key",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal"
+      ],
+      "identity_ids": [
+        "pi_loop_fellow_advisor"
+      ],
+      "slots": [
+        "express_chief_conductress"
+      ],
+      "tension_engine_ids": [
+        "te_somatic_dejavu_betrayal",
+        "te_fortyfive_minute_whistle"
+      ],
+      "chemistry": "控锁室门一关，你轻抚过{express_chief_conductress.name}帽檐便唤醒了第五轮的滚烫记忆。",
+      "stakes": {
+        "resource_gap": "你有回档全套铁证，女列车长有母匙与封厢权限。",
+        "limit_gap": "你需母匙破局，列车长急需弄清梦魇真相保住私单。",
+        "meeting_reason": "{express_chief_conductress.name}核对客单被你一句暗语震住，引你入控锁室。",
+        "irreplaceable_goal": "女列车长愿共享主控面板，验证零点半大桥回档真相。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "express_chief_conductress",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "第五轮鸣笛前{express_chief_conductress.name}曾在控锁室紧拥你，潜意识毫无防备。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_aide_switch_cipher",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [],
+      "slots": [
+        "executive_personal_aide"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience",
+        "te_fortyfive_minute_whistle"
+      ],
+      "chemistry": "{executive_personal_aide.name}端着大秘架子拦门，直到你探入左内袋夹出微型翻拍器，瞬间吓得魂飞魄散。",
+      "stakes": {
+        "resource_gap": "秘书握包厢外门副卡，你握当场入狱的间谍实锤。",
+        "limit_gap": "硬闯费时，收服秘书则可刷开外门并有人把风。",
+        "meeting_reason": "{executive_personal_aide.name}抱平板过走廊，被算准步数的你迎面截住。",
+        "irreplaceable_goal": "秘书跪求莫惊动上司与押运官，甘献副卡听凭差遣。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "executive_personal_aide",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "前六轮你把{executive_personal_aide.name}的逃跑路线试遍，拿捏如探囊取物。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "coercion_theme",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_bartender_switch_glass",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [],
+      "slots": [
+        "sleeper_bar_bartender"
+      ],
+      "tension_engine_ids": [
+        "te_asymmetric_loop_omniscience"
+      ],
+      "chemistry": "{sleeper_bar_bartender.name}正盘算次酒差价，听你说出暗抽屉信封与私房配方后手僵在半空。",
+      "stakes": {
+        "resource_gap": "调酒师握免通报送酒托盘，你握瓶底暗记与全知预言。",
+        "limit_gap": "没托盘难自然敲门，次酒曝光调酒师将被除名。",
+        "meeting_reason": "你在吧台按住了{sleeper_bar_bartender.name}准备送房的银托盘。",
+        "irreplaceable_goal": "调酒师愿将送酒权与信封全交你，换替瓶底秘密封口。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "sleeper_bar_bartender",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "连续六轮你都在吧台陪{sleeper_bar_bartender.name}喝同一杯酒，熟知每句暗号。"
+        }
+      ],
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_suite_mirror_prophecy",
+      "title": "胡桃木包厢镜前预判",
+      "location_ids": [
+        "loc_suite_seven_alpha"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "拨上黄铜死栓，在更衣镜后提前半秒握住对方防备的手腕",
+        "贴着微颤耳廓报出前六轮隐秘敏感点，看镜中冷脸涨红"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_cabin_lock_panel_lean",
+      "title": "控锁室面板前摘帽试探",
+      "location_ids": [
+        "loc_conductor_duty_cabin"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "伴列车过弯合上控锁室钢门，摘下对方端正的墨绿大檐帽",
+        "指腹擦过眉尾唤醒第五轮悸动，满墙绿灯下呼吸交缠"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_bar_peat_whisky_catch",
+      "title": "雾窗吧台提前接稳酒杯",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "duration_minutes": 10,
+      "beats": [
+        "算准二十三点五十分过岔道晃动，提前接住滑向桌边的古典杯",
+        "覆住微凉手背，在乳白海雾窗前交换心照不宣的低语"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "romance_light"
+      ]
+    },
+    {
+      "id": "act_aisle_sway_wall_pin",
+      "title": "桃花心木走廊过弯扶腰",
+      "location_ids": [
+        "loc_mahogany_aisle_seven"
+      ],
+      "duration_minutes": 10,
+      "beats": [
+        "趁驶入引桥倾斜摇晃，在走廊揽住对方腰肢抵上木壁",
+        "隔笔挺衣料听见骤乱心跳，巡廊员转角前松开半寸"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "act_vestibule_fog_watch",
+      "title": "风挡圆窗并肩数航标灯",
+      "location_ids": [
+        "loc_intercar_vestibule"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "在海风轮轨轰鸣下并立圆窗前，共握温热黄铜残章",
+        "数着窗外桥墩灯光，贴耳核对零点三十分破环步骤"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_bar_velvet_curtain_mix",
+      "title": "打烊吧台内侧手调特饮",
+      "location_ids": [
+        "loc_panorama_lounge_bar",
+        "loc_mahogany_aisle_seven"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "拉下半边吧台帘，从背后握住对方的手将橙皮油拧入酒液",
+        "共抿烈酒暖意，检查银托盘暗格里的包厢房卡"
+      ],
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "intimate"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_sixth_loop_dejavu_crack",
+      "title": "第七轮甲等厢的密码与失守",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_suite_seven_alpha",
+        "loc_panorama_lounge_bar"
+      ],
+      "trigger": "你当着{zaibatsu_ceo_heiress.name}的面一字不差报出十二位密码与兜底函内容，冰山女执行官理智崩裂，身体却因第六轮残响发软。",
+      "objective": "在零点半回档前征服女执行官，拿到钛金箱内的半枚破环密钥。",
+      "choice": "拿出蒙眼带与皮铐唤醒残响彻底收服拿钥，还是抓贼换和平借钥。",
+      "immediate": {
+        "text": "黄铜门栓已落，女执行官抵在更衣镜前指尖发白耳根滚烫。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "距跨海大桥中心鸣笛重置只剩三十五分钟。",
+        "deadline_minutes": 35
+      },
+      "far": {
+        "trigger": "破环抵岸后的财团董事会",
+        "consequence": "兜底函与今夜臣服将永久改写百亿港口控制权。",
+        "due_days": 7
+      },
+      "exits": [
+        {
+          "option": "在软卧床榻为其系上黑天鹅绒蒙眼带扣紧手腕皮铐，唤醒残响令其彻底失守奉上箱内密钥",
+          "cost": "一旦破环成功，女执行官记起一切后将与你展开漫长爱恨纠缠。"
+        },
+        {
+          "option": "替其抓获门外盗箱秘书换取信任，以并购同盟条件借出半枚密钥",
+          "cost": "保留了女执行官的上位骄傲，后续谈判仍需步步博弈。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "zaibatsu_ceo_heiress",
+        "basis": "你凭六轮记忆掌握{zaibatsu_ceo_heiress.name}私签兜底函底细及每处身体敏感软肋。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "coercion_theme",
+        "humiliation",
+        "explicit"
+      ]
+    },
+    {
+      "id": "p_midnight_bridge_whistle",
+      "title": "控锁室母匙与封厢死线",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_conductor_duty_cabin",
+        "loc_mahogany_aisle_seven"
+      ],
+      "trigger": "特快驶上引桥，{express_chief_conductress.name}准备锁死主控面板，破环所需的另一半黄铜母匙正挂在制服胸前。",
+      "objective": "在零点二十分锁闭面板前收服列车长取得黄铜母匙。",
+      "choice": "用失物柜私单与第五轮残影将其铐在控锁室夺钥，还是说服结盟。",
+      "immediate": {
+        "text": "引桥红灯亮起，白手套已按向面板总锁键。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "零点半鸣笛一响未完成双钥核验，全车再度归零。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "终点站铁道稽查验单",
+        "consequence": "失物柜私载货单查实将直接革除列车长职务。",
+        "due_days": 5
+      },
+      "exits": [
+        {
+          "option": "反锁控锁室点破私单，取出手腕皮铐将其扣在窄铺边唤醒第五轮温存并摘走母匙",
+          "cost": "你须在抵岸前替女列车长清掉失物柜违规记录。"
+        },
+        {
+          "option": "贴耳说出第五轮梦境细节击穿心防，令其主动锁闭外门协同破环",
+          "cost": "列车长坚持随你同去甲等厢核验，极易撞上女执行官。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "express_chief_conductress",
+        "basis": "你掌握{express_chief_conductress.name}藏在控锁室失物柜暗格里的违规搭载货单。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "workplace_power",
+        "coercion_theme",
+        "explicit"
+      ]
+    },
+    {
+      "id": "p_aide_stolen_cipher_run",
+      "title": "零点整随行秘书背刺盗箱",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_mahogany_aisle_seven",
+        "loc_suite_seven_alpha",
+        "loc_panorama_lounge_bar"
+      ],
+      "trigger": "分针逼近零点，{executive_personal_aide.name}正按前六轮轨迹摸出副卡与翻拍器走向甲等包厢。",
+      "objective": "在秘书刷门搅局前摁住叛徒，夺取包厢感应副卡。",
+      "choice": "走廊截住逼做门外暗桩，还是放进门当场抓贼送女执行官立威。",
+      "immediate": {
+        "text": "壁灯微晃，秘书的手已伸进西装左内袋。",
+        "minutes": 6
+      },
+      "near": {
+        "text": "引发混战将白白耗尽本轮破环时间。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "抵岸商业间谍刑事追诉",
+        "consequence": "对家拿到兜底函照片将全面狙击并购。",
+        "due_days": 10
+      },
+      "exits": [
+        {
+          "option": "按在走廊木壁搜出翻拍器，逼其交出副卡守在拐角替你挡客",
+          "cost": "留叛徒在外放哨，须提防其最后关头偷溜。"
+        },
+        {
+          "option": "等刷卡半步推门叫醒女执行官当场抓贼，震慑主仆二人",
+          "cost": "处理家贼耗去十分钟，零点半破环节奏大幅收紧。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "executive_personal_aide",
+        "basis": "你预判抓获了{executive_personal_aide.name}左内袋的微型翻拍器与对家定金本票。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_courier_lockbox_hijack",
+      "title": "风挡押运官锁芯调包死局",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_intercar_vestibule",
+        "loc_mahogany_aisle_seven"
+      ],
+      "trigger": "{armored_vault_courier.name}准备封锁过道搜身，不知手提密匣备用锁芯已被内鬼调包。",
+      "objective": "化解搜身阻拦，将其战术拘束具与警戒力收归己用。",
+      "choice": "点破锁芯划痕与瞒报脱岗底档收服押运官，还是指点抓秘书。",
+      "immediate": {
+        "text": "海风呼啸，押运官已横身封住通往车尾窄门。",
+        "minutes": 6
+      },
+      "near": {
+        "text": "缠斗耽搁逾一刻钟将错过控锁室核验时机。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "安保总部押运事故复盘",
+        "consequence": "瞒报脱岗曝光将吊销特级押运牌照。",
+        "due_days": 14
+      },
+      "exits": [
+        {
+          "option": "封死起手式点破脱岗底档，令其打开战术箱献上黑天鹅绒蒙眼带与手腕皮铐替你守门",
+          "cost": "你承诺抵岸出具密匣完好证明，双方深度绑定。"
+        },
+        {
+          "option": "指点押运官去抓偷溜秘书立功，腾空风挡通道",
+          "cost": "走廊发生抓捕骚动，易惊动餐吧旅客。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "armored_vault_courier",
+        "basis": "你握有{armored_vault_courier.name}瞒报五分钟脱岗底档与锁芯被换实情。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_cracking_ticket_stub_limit",
+      "title": "残章裂纹蔓延与同类竞逐",
+      "source": "nature",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_panorama_lounge_bar",
+        "loc_intercar_vestibule"
+      ],
+      "trigger": "海雾磁场增强，{occult_ticket_collector.name}手中的半裂残章微鸣，急欲借你的完整残章破局。",
+      "objective": "稳住唯一清醒同类，拿到羊皮笔记上的双钥核验顺序。",
+      "choice": "结盟收下笔记命其稳住闲客，还是拿划痕逼其退回乙厢。",
+      "immediate": {
+        "text": "吧台灯火明灭，罗盘指针直指你的大衣口袋。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "零点二十五分磁场峰值前须确认双钥插入次序。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "民俗学会异常铁道封档",
+        "consequence": "失去残章者将永远困在跨海迷雾夜里。",
+        "due_days": 3
+      },
+      "exits": [
+        {
+          "option": "展示第六轮情报震慑对方，收下羊皮笔记并命其在餐吧稳住闲客",
+          "cost": "抵岸后世上多了一个知晓车厢荒唐事的清醒证人。"
+        },
+        {
+          "option": "用第四轮偷撬划痕拿捏对方，逼交罗盘退回乙厢待命",
+          "cost": "若零点半前未带其破环，恐生临死反扑。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "occult_ticket_collector",
+        "basis": "你掌握{occult_ticket_collector.name}残章将碎命门及第四轮偷撬控锁室划痕。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural"
+      ]
+    },
+    {
+      "id": "p_bartender_envelope_intercept",
+      "title": "吧台次酒暗记与送房托盘",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_panorama_lounge_bar",
+        "loc_mahogany_aisle_seven"
+      ],
+      "trigger": "{sleeper_bar_bartender.name}端起装酒与密信的银托盘欲敲甲等厢，瓶底灌充次酒暗记落在你眼里。",
+      "objective": "在托盘惊动包厢前截获密信并接管免通报送酒权。",
+      "choice": "点破瓶底暗记换取托盘与暗抽屉钥匙，还是命换真酒助兴。",
+      "immediate": {
+        "text": "银托盘已至餐吧出口，距甲等包厢仅十几步。",
+        "minutes": 5
+      },
+      "near": {
+        "text": "零点打烊盘点前吧台暗账须抹平。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "餐车月度酒水防伪抽检",
+        "consequence": "以次充好上报将被客运集团永久除名。",
+        "due_days": 12
+      },
+      "exits": [
+        {
+          "option": "轻叩瓶底暗记点破把柄，令调酒师奉上银托盘与备用信封打掩护",
+          "cost": "默许次酒账目过关，顺手收获最隐蔽的敲门砖。"
+        },
+        {
+          "option": "命换上珍藏高年份烈酒按你指定时刻送入包厢助兴",
+          "cost": "耗去吧台珍藏真酒，调酒师对你既肉疼又服帖。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "sleeper_bar_bartender",
+        "basis": "你识破了{sleeper_bar_bartender.name}用高年份空瓶灌充次酒赚差价的记号。"
+      },
+      "hook_ids": [],
+      "start_minute": null,
+      "tags": [
+        "supernatural",
+        "intimate"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hook_ceo_door_wrist_catch",
+      "kind": "approach",
+      "slot": "zaibatsu_ceo_heiress",
+      "location_ids": [
+        "loc_suite_seven_alpha"
+      ],
+      "text": "胡桃木门刚掩上，{npc.name}欲按铃却被你提前半秒扣住皓腕、贴耳报出箱锁密码，浑身剧震：“你到底是谁？！”"
+    },
+    {
+      "id": "hook_ceo_mirror_shiver",
+      "kind": "approach",
+      "slot": "zaibatsu_ceo_heiress",
+      "location_ids": [
+        "loc_suite_seven_alpha",
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "擦肩瞬间你指尖轻擦过{npc.name}雪白耳后——明明初见，冰山女执行官却像触电般软了膝盖，红着眼尾死瞪你。"
+    },
+    {
+      "id": "hook_ceo_bar_watch_check",
+      "kind": "observe",
+      "slot": "zaibatsu_ceo_heiress",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "text": "雾窗卡座边，{npc.name}合上怀表欲回甲等厢，却因你笃定审视的视线莫名停滞一瞬。"
+    },
+    {
+      "id": "hook_conductress_ticket_punch",
+      "kind": "approach",
+      "slot": "express_chief_conductress",
+      "location_ids": [
+        "loc_mahogany_aisle_seven",
+        "loc_conductor_duty_cabin"
+      ],
+      "text": "{npc.name}接过旧车票见黄铜残章瞳孔微缩，低声道：“{player.title}请进控锁室，这枚印章停用十年了。”"
+    },
+    {
+      "id": "hook_conductress_cap_dream",
+      "kind": "approach",
+      "slot": "express_chief_conductress",
+      "location_ids": [
+        "loc_conductor_duty_cabin"
+      ],
+      "text": "控锁室门合拢，{npc.name}按着发烫胸口，眼神迷离地问你是不是在梦里摘过{npc.ta}的大檐帽。"
+    },
+    {
+      "id": "hook_courier_vestibule_block",
+      "kind": "approach",
+      "slot": "armored_vault_courier",
+      "location_ids": [
+        "loc_intercar_vestibule",
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "海风灌入风挡，{npc.name}按防爆箱横挡门前，却在你指出锁芯暗痕时猛地屏住呼吸。"
+    },
+    {
+      "id": "hook_courier_bar_scan",
+      "kind": "approach",
+      "slot": "armored_vault_courier",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "text": "{npc.name}巡视过餐吧停在你桌边，低声核实你提到的零点内鬼特征。"
+    },
+    {
+      "id": "hook_aide_pocket_freeze",
+      "kind": "approach",
+      "slot": "executive_personal_aide",
+      "location_ids": [
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "走廊拐角{npc.name}正摸向西装左袋，听你笑着报出翻拍器型号时僵在原地冷汗直流。"
+    },
+    {
+      "id": "hook_aide_keycard_drop",
+      "kind": "accident",
+      "slot": "executive_personal_aide",
+      "location_ids": [
+        "loc_panorama_lounge_bar",
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "车体过弯一晃，一张甲等包厢感应副卡从{npc.name}平板夹层滑落到你靴尖前。"
+    },
+    {
+      "id": "hook_collector_toast_loop",
+      "kind": "approach",
+      "slot": "occult_ticket_collector",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "text": "挂钟轻响，{npc.name}晃了晃裂纹黄铜票夹坐到你对面：“第七次了，{player.call}今晚打算怎么破局？”"
+    },
+    {
+      "id": "hook_collector_compass_spin",
+      "kind": "request",
+      "slot": "occult_ticket_collector",
+      "location_ids": [
+        "loc_intercar_vestibule",
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "浓雾圆窗前，{npc.name}捧着飞转的罗盘抓住你袖口，恳求零点半前共享完整残章磁场。"
+    },
+    {
+      "id": "hook_bartender_whisky_catch",
+      "kind": "approach",
+      "slot": "sleeper_bar_bartender",
+      "location_ids": [
+        "loc_panorama_lounge_bar"
+      ],
+      "text": "你提前一秒替{npc.name}扶稳将倒的古典杯，对方耳尖泛红小声问你是怎么算准的。"
+    },
+    {
+      "id": "hook_bartender_tray_knock",
+      "kind": "approach",
+      "slot": "sleeper_bar_bartender",
+      "location_ids": [
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "{npc.name}端送房银托盘停在你身旁，低声问托盘底下那封信该交还是该截。"
+    },
+    {
+      "id": "hook_ceo_corridor_glimpse",
+      "kind": "approach",
+      "slot": "zaibatsu_ceo_heiress",
+      "location_ids": [
+        "loc_mahogany_aisle_seven"
+      ],
+      "text": "甲等厢黄铜门开窄缝，{npc.name}冷睨走廊上的你：“既知秘书有鬼，进来把话说清楚。”"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_somatic_bleed_sixth_whisper",
+      "category": "意外",
+      "requires": [
+        "zaibatsu_ceo_heiress"
+      ],
+      "text": "零点十分钻入海底长隧磁场骤增！被黑天鹅绒蒙眼带遮眼铐在软卧床榻的{zaibatsu_ceo_heiress.name}脑海闪回第六轮失守碎片——惊觉连栽两轮，财团女皇又羞又怒却抖得更厉害。"
+    },
+    {
+      "id": "tw_conductress_knocks_alpha_door",
+      "category": "人事",
+      "requires": [
+        "zaibatsu_ceo_heiress",
+        "express_chief_conductress"
+      ],
+      "text": "零点十五分跨海安全查验，{express_chief_conductress.name}持母匙叩响甲等包厢门——马甲半解、手腕皮铐尚未解开的{zaibatsu_ceo_heiress.name}脸色煞白，死咬嘴唇被你捂在床幔深处。"
+    },
+    {
+      "id": "tw_seventh_loop_final_crack",
+      "category": "信息",
+      "requires": [
+        "occult_ticket_collector"
+      ],
+      "text": "{occult_ticket_collector.name}翻开羊皮笔记末页惊骇指出：朔月号回档极限正是第七次！今夜零点半若不插入双钥冲出大桥，七号厢所有人将永久冻结在海雾裂缝里。"
+    },
+    {
+      "id": "tw_automatic_bridge_seal_protocol",
+      "category": "制度",
+      "requires": [
+        "express_chief_conductress"
+      ],
+      "text": "跨海长桥防风规程触发，全厢电磁门在零点二十分统一落锁断电五分钟；{express_chief_conductress.name}警告同困一室之人绝无半途开门退出的可能。"
+    },
+    {
+      "id": "tw_aide_decoy_lockbox_swap",
+      "category": "资源",
+      "requires": [
+        "executive_personal_aide",
+        "armored_vault_courier"
+      ],
+      "text": "{executive_personal_aide.name}早备好高仿空箱企图在风挡偷换{armored_vault_courier.name}的押运匣，幸亏你凭前六轮记忆提前五分钟截获真匣反拿捏两方命脉。"
+    },
+    {
+      "id": "tw_express_tailwind_early_bridge",
+      "category": "时限",
+      "requires": [
+        "express_chief_conductress"
+      ],
+      "text": "{express_chief_conductress.name}看里程表脸色骤变：因今夜顺风提速，抵达跨海大桥鸣笛点的时刻比前六轮提前八分钟，双钥核验只剩最后十几分钟！"
+    },
+    {
+      "id": "tw_dual_key_simultaneous_turn",
+      "category": "关系",
+      "requires": [
+        "zaibatsu_ceo_heiress",
+        "express_chief_conductress"
+      ],
+      "text": "破环锁孔须同旋双钥，{zaibatsu_ceo_heiress.name}与{express_chief_conductress.name}一左一右紧贴你握钥——深知冲破闭环后，今夜失守的每一幕都将成为无法抹去的真实记忆！"
+    }
+  ],
+  "forbidden_terms": [
+    "修仙",
+    "雪山",
+    "灵根",
+    "筑基",
+    "圣旨",
+    "太监",
+    "丫鬟",
+    "丧尸",
+    "机甲",
+    "星际",
+    "魔法杖",
+    "幼女",
+    "萝莉",
+    "未成年",
+    "初中生",
+    "高中生"
+  ],
+  "content_tags": [
+    "supernatural",
+    "intimate",
+    "explicit",
+    "coercion_theme",
+    "humiliation",
+    "workplace_power"
+  ],
+  "status": "released",
+  "notes": "v2.5 M3-5 时间循环副本，mode 3。"
+}

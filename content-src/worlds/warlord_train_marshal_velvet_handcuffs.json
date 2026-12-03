@@ -1,0 +1,2480 @@
+{
+  "schema_version": 1,
+  "id": "warlord_train_marshal_velvet_handcuffs",
+  "title": "专列包厢少帅的镀金手铐",
+  "extends": null,
+  "era": "民国十七年关外寒冬军阀混战",
+  "region": "津浦线北上铁甲专列与头等丝绒卧铺包厢",
+  "premise": "民国十七年腊月暴风雪夜，关外少帅的铁甲专列载着军火提单与三百万军饷债券疾驰北上。杀伐果决的年轻少帅将关键谈判人与各方密使扣在头等丝绒卧铺车厢，心怀异志的金丝眼镜参谋长、潜伏登车的敌军骑兵旅长、洋务稽查总长与随军医官同困一列孤车，在汽笛轰鸣中展开强取豪夺与反驯服的生死博弈。",
+  "tone": [
+    "铁甲专列",
+    "强取豪夺",
+    "训狗反驯",
+    "军装禁锢",
+    "乱世暗流"
+  ],
+  "style_hint": "民国乱世军阀荷尔蒙与封闭包厢张力：墨绿修身将校呢军装、宽皮武装带勒出的宽肩窄腰、高筒马靴、滚动的喉结与枪茧滚烫的指节。写出疯批少帅从强横锁人到被反扣床头红眼低喘的反客为主爽感。",
+  "clock_start": {
+    "label": "民国十七年，寒冬腊月风雪",
+    "minute": 1350
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.35,
+    "male": 0.6,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "扣车拔枪",
+    "acquainted": "隔桌试探",
+    "familiar": "暗通款曲",
+    "flirting": "扯领擦火",
+    "testing": "铐链易主",
+    "intimate": "卧铺驯服",
+    "committed": "乱世共枕"
+  },
+  "name_pools": {
+    "family": [
+      "霍",
+      "顾",
+      "沈",
+      "裴",
+      "陆",
+      "萧",
+      "贺",
+      "傅",
+      "谢",
+      "温",
+      "纪",
+      "秦",
+      "梁",
+      "孟"
+    ],
+    "given_female": [
+      "曼卿",
+      "晚晴",
+      "静姝",
+      "清漪",
+      "佩玖",
+      "映雪",
+      "云湘",
+      "素商",
+      "怀玉",
+      "纫兰",
+      "湘灵",
+      "凝霜"
+    ],
+    "given_male": [
+      "镇北",
+      "廷舟",
+      "骁臣",
+      "承泽",
+      "慎行",
+      "云峥",
+      "景渊",
+      "靖川",
+      "怀瑾",
+      "绍衡",
+      "秉钧",
+      "砚臣"
+    ],
+    "given_neutral": [
+      "知白",
+      "以宁",
+      "清和",
+      "书白",
+      "未央",
+      "墨卿",
+      "汝舟",
+      "怀素",
+      "见微",
+      "行简",
+      "少微",
+      "听澜"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "阿{given_last}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_marshal_compartment_martial_law",
+      "text": "头等包厢挂出铜虎符免扰牌期间，门外卫兵背身死守风挡，纵听见锁链声亦无令不得推门。"
+    },
+    {
+      "id": "r_munitions_cipher_midnight_wire",
+      "text": "德国军火船午夜零点在秦皇岛外海候接双码电报，逾时不发密电即转航作废。"
+    },
+    {
+      "id": "r_blizzard_bridge_checkpoint_inspection",
+      "text": "专列过滦河铁桥须核验洋务稽查签章与债券铅封，无签放单即停车受联军盘查。"
+    },
+    {
+      "id": "r_private_seal_covenant_binding",
+      "text": "军饷续贷与停战附约须加盖少帅贴身白玉帅印或督办金章，落印不可反悔。"
+    }
+  ],
+  "customs": [
+    "关外将领登车必佩勃朗宁与军皮手套，唯极私密谈判或卸防时才解下武装带。",
+    "专列烧足俄式蒸汽暖气，窗外暴雪呼啸，包厢内燥热得令人领口微汗。",
+    "乱世权贵流行以镀金皮铐与南洋秘玩作赌注，谁先乱了呼吸谁交底牌。",
+    "每过山洞主灯暂熄只留壁灯暗影，铁轨铿锵恰能掩去包厢内的压抑喘息。"
+  ],
+  "player_identities": [
+    {
+      "id": "pc_captured_arms_negotiator",
+      "role": "被强扣军火谈判代表",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}代表",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}掌席",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        30
+      ],
+      "social_position": "low",
+      "baseline": "掌握重炮船提单暗码的成年军火商代表，被少帅劫上头等包厢，表为阶下囚，实掐全军弹药命脉。",
+      "resources": [
+        "唯靠记忆激活的军火船提单双层暗码",
+        "暗袋备作反制的镀金副钥与丝绒眼罩"
+      ],
+      "reputation": "胆识过人的首席买办，枪口下越敢漫天要价。",
+      "risks": [
+        "零点前谈不拢，少帅真敢把你锁回关外帅府"
+      ]
+    },
+    {
+      "id": "pc_southern_truce_commissioner",
+      "role": "南方联军特派督办",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}督办",
+          "gender": "any"
+        },
+        {
+          "pattern": "特派专员",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        25,
+        34
+      ],
+      "social_position": "high",
+      "baseline": "携停战全权印信登车的成年督办，奉命敲打桀骜少帅，皮箱备有驯服野马的秘密戒具。",
+      "resources": [
+        "定关外三省防区的停战划界金章",
+        "黑檀匣内的军用小牛皮腕铐（镀金皮铐）与缅铃"
+      ],
+      "reputation": "手腕铁血的政坛新贵，专把悍将按得服帖。",
+      "risks": [
+        "孤身入少帅行营，停战破裂即被扣作人质"
+      ]
+    },
+    {
+      "id": "pc_consortium_bond_director",
+      "role": "汇丰银团铁路债总代",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}总代",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}董事",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        26,
+        35
+      ],
+      "social_position": "equal",
+      "baseline": "执掌三百万银元军饷续贷权的成年银行家，同乘北上验资，少帅与参谋长皆看你脸色。",
+      "resources": [
+        "随时冻放的三百万银元军饷本票",
+        "手包里的丝绒眼罩与军用小牛皮腕铐"
+      ],
+      "reputation": "租界财神，大军阀亦得客气三分。",
+      "risks": [
+        "账藏对冲空单，被查出将失议价主动权"
+      ]
+    },
+    {
+      "id": "pc_cipher_telegraph_operative",
+      "role": "潜伏专列密电译员",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}译员",
+          "gender": "any"
+        },
+        {
+          "pattern": "机要录事",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        21,
+        28
+      ],
+      "social_position": "low",
+      "baseline": "年满二十一岁的译电官，出入包厢呈急电，暗截老督军遇刺夜绝密电底。",
+      "resources": [
+        "发报机独享波长与遇刺夜原始电底",
+        "开各节车厢暗门的黄铜主钥"
+      ],
+      "reputation": "沉静利落的贴身译电官，无人知真底细。",
+      "risks": [
+        "截留电底一旦搜出，军法从事无生路"
+      ]
+    },
+    {
+      "id": "pc_concession_relic_escort",
+      "role": "租界秘宝押运掌柜",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}掌柜",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}东家",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        24,
+        33
+      ],
+      "social_position": "equal",
+      "baseline": "护送秘匣北上的成年古玩东家，拍下参谋长私通敌旅胶卷，握众人的催命符。",
+      "resources": [
+        "记录高层私通的微型胶卷底片",
+        "紫檀格里的古法缅铃与丝绒眼罩"
+      ],
+      "reputation": "黑白通吃的玲珑东家，专做刀尖买卖。",
+      "risks": [
+        "各方打秘匣主意，过桥前须找稳靠山"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "marshal_velvet_compartment",
+      "name": "少帅丝绒头等包厢",
+      "detail": "防弹钢板改装的奢华卧铺，铺深红波斯绒毯与胡桃木雕花软榻，铜床头悬金流苏，圆桌摆白兰地与手枪，暖气烘出雪松皮革热息。",
+      "privacy": "private",
+      "visibility": "双层隔音门落锁挂铜虎符后，卫兵绝不敢窥探分毫。",
+      "witnesses": [],
+      "exits": [
+        "dining_saloon_car",
+        "private_rosewood_bath_nook",
+        "armored_cipher_caboose"
+      ],
+      "affordances": [
+        "用军用小牛皮腕铐（镀金皮铐）将高大少帅单腕反锁铜床头训话",
+        "扯松墨绿将校军装风纪扣，以丝绒眼罩蒙住凶戾桃花眼",
+        "借过弯颠簸按倒在深红天鹅绒软榻搜出贴身白玉帅印"
+      ],
+      "pressure_modifiers": {
+        "p_handcuff_munitions_showdown": "铜床头镀金链轻晃，暖气烘烫军领，谁先服软一目了然。",
+        "p_old_wound_fever_relapse": "软榻染上粗重热喘，血腥混雪松香充斥窄室。",
+        "p_brigadier_boarding_standoff": "门外换防骚动，帷幔后呼吸须压到极低。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "private_rosewood_bath_nook",
+      "name": "红木铜浴暗隔间",
+      "detail": "包厢内侧私密洗漱间，设黄铜浴缸与水雾朦胧的西洋穿衣镜，红木柜收着白衬衣、伤药与秘玩锦盒。",
+      "privacy": "private",
+      "visibility": "磨砂暗门从内插栓，水声蒸汽吞没低哑喘息。",
+      "witnesses": [],
+      "exits": [
+        "marshal_velvet_compartment",
+        "armored_cipher_caboose"
+      ],
+      "affordances": [
+        "在朦胧穿衣镜前换药，指尖擦过紧实腹肌与滚烫弹痕",
+        "开红木柜锦盒取缅铃与丝绒眼罩，作密室封口条件",
+        "反插磨砂门，在雾气里贴身藏胶卷避开外间盘查"
+      ],
+      "pressure_modifiers": {
+        "p_old_wound_fever_relapse": "热雾令高烧愈发灼人，湿白衬衣紧贴宽阔胸膛。",
+        "p_bridge_customs_raid_search": "脚步逼近，窄浴间只容胸贴背挤镜前屏息。"
+      },
+      "tags": [
+        "intimate",
+        "substance"
+      ]
+    },
+    {
+      "id": "armored_cipher_caboose",
+      "name": "机要电报押运车厢",
+      "detail": "车尾重甲密封厢，滴答铜发报机旁锁两口军饷铁箱。绿罩灯昏黄，弥漫机油与冷冽硝烟味。",
+      "privacy": "private",
+      "visibility": "无窗防弹壁隔绝风雪，铁门合上形同移动暗牢。",
+      "witnesses": [
+        "bg_cipher_guard_corporal"
+      ],
+      "exits": [
+        "marshal_velvet_compartment",
+        "private_rosewood_bath_nook",
+        "steel_vestibule_gangway"
+      ],
+      "affordances": [
+        "在发报台摁住敲电键的修长手指，倒数零点截稿时限",
+        "借铁箱影用军用小牛皮腕铐扣手腕，贴身搜私通密电",
+        "调暗绿罩灯，在铁轨轰鸣声中核验军饷债券真伪"
+      ],
+      "pressure_modifiers": {
+        "p_adjutant_treason_film_trap": "发报机红灯微闪，私通波段记录在手寸步难逃。",
+        "p_handcuff_munitions_showdown": "距外海截单读秒，电键在指下烫如烙铁。"
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "crime"
+      ]
+    },
+    {
+      "id": "dining_saloon_car",
+      "name": "水晶灯沙龙餐车",
+      "detail": "铺白桌布的欧式餐车，水晶灯随车轻晃，留声机淌爵士乐。银冰桶镇香槟，随员与稽查隔座暗窥。",
+      "privacy": "public",
+      "visibility": "长廊通透，越界举动皆落邻桌耳目眼中。",
+      "witnesses": [
+        "bg_marshal_booted_orderly",
+        "bg_foreign_press_correspondent",
+        "bg_opera_troupe_traveler",
+        "bg_railway_signal_clerk"
+      ],
+      "exits": [
+        "marshal_velvet_compartment",
+        "steel_vestibule_gangway"
+      ],
+      "affordances": [
+        "碰杯掩护下，桌布底用马靴尖轻抵对面小腿施压",
+        "当众摊续贷合同，借银团联军声势逼对手退让",
+        "借递雪茄盒之机，悄交包厢暗门铜钥"
+      ],
+      "pressure_modifiers": {
+        "p_bridge_customs_raid_search": "稽查封住餐车两头，权贵神色暗藏机锋。",
+        "p_adjutant_treason_film_trap": "爵士婉转，金丝镜后视线死盯你手中酒杯。"
+      },
+      "tags": [
+        "workplace",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "steel_vestibule_gangway",
+      "name": "风雪车厢连接风挡",
+      "detail": "车厢交界半封闭铁风挡，风雪从折棚缝呼啸灌入。铁踏板颠簸铿锵，风灯将人影拉得摇晃交叠。",
+      "privacy": "semi",
+      "visibility": "车轮轰鸣盖过人声，雪雾遮眼，唯哨兵偶过。",
+      "witnesses": [
+        "bg_coal_tender_fireman"
+      ],
+      "exits": [
+        "dining_saloon_car",
+        "armored_cipher_caboose"
+      ],
+      "affordances": [
+        "在颠簸风挡被玄黑军大衣裹进滚烫怀里避巡哨",
+        "扳连接处信号副阀，制造短暂熄灯混乱",
+        "迎寒风将烧毁的密电残灰扬出车窗"
+      ],
+      "pressure_modifiers": {
+        "p_brigadier_boarding_standoff": "踏板狂风怒号，两把上膛枪隔衣相抵。",
+        "p_blizzard_coal_freeze_stall": "暴雪封轨车速降，寒流顺风挡直灌领口。"
+      },
+      "tags": [
+        "violence",
+        "disaster"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "young_warlord_marshal",
+      "gender": "male",
+      "gender_reason": "标题核心头牌男主“专列少帅”，修身将校军装高筒靴、疯批掠夺与被反铐训狗式反驯服的男性荷尔蒙张力为核心卖点，固定男性。",
+      "age_range": [
+        25,
+        31
+      ],
+      "adult_context": "统率关外十万铁骑的少帅兼镇威军总司令，留洋军校毕业的成年统帅。",
+      "public_role": "关外镇威军年轻少帅",
+      "appearance_options": [
+        "墨绿呢子修身将校军装被宽牛皮武装带勒出精悍窄腰与宽阔肩背，长腿蹬乌黑高筒马靴，冷白锋利的下颌线微扬，眼尾带三分漫不经心的凶戾匪气。",
+        "解开军装顶扣露出滚动的性感喉结与锁骨浅疤，黑皮军手套包裹着骨节分明的大手，正懒散转着一副内衬红绒的军用小牛皮腕铐（镀金皮铐）。"
+      ],
+      "identity": {
+        "authority": "独揽整列铁甲专列生杀大权、白玉帅印签押权与沿途驻军调兵权",
+        "resources": [
+          "贴身佩戴的镇威军白玉帅印与勃朗宁镀金佩枪",
+          "床头暗匣内的军用小牛皮腕铐（镀金皮铐）与丝绒眼罩"
+        ],
+        "limits": [
+          "军火提单双码与三百万续贷本票不在手，天亮前断饷即引兵变",
+          "三天前平叛肋下受过枪伤未愈，高烧复发时力道与防备骤降"
+        ],
+        "obligations": [
+          "零点前敲定秦皇岛军火船交割并压服车内各方异心者"
+        ],
+        "exposure": "肋下枪伤崩裂高烧的实情一旦外泄，参谋长与敌旅必趁虚发难。",
+        "hidden": "嘴上狂妄暴戾要把你锁在卧铺当金丝雀，实则当你非但不怕他枪口、反而拽着他武装带扇巴掌训话时，兴奋战栗得浑身血液都在沸腾。"
+      },
+      "decision": {
+        "core_value": "乱世里看上的猎物和地盘一样得抢进怀里；唯独你敢给我套缰绳，那这辈子就别想撒手。",
+        "goal_options": [
+          "零点前逼出军火暗码与军饷签字，稳住关外大局",
+          "把胆敢挑衅自己的你彻底留在专列卧铺日夜独占"
+        ],
+        "pressure_responses": {
+          "low": "马靴踩在绒毯边沿轻佻冷笑，镀金枪管挑起你下巴试探胆色。",
+          "mid": "反手落锁扯脱黑皮手套，高大身躯欺身压下将你困在软榻死角。",
+          "high": "肋下旧伤渗血叠加筹码受制，喉结剧烈滚动，滚烫鼻息贴着你颈窝哑声咬牙。",
+          "breaking": "被你用军用小牛皮腕铐反锁在铜床头并蒙上丝绒眼罩，宽肩绷紧青筋暴起，却顺从仰起滚烫脖颈贴向你掌心低喘求吻。"
+        },
+        "withdrawal": "退坐床沿仰灌烈性白兰地，按住渗血侧腰死死盯着你的背影。",
+        "relationship_stance": "先以凶狠掠食者姿态强取豪夺；一旦被你硬气反制驯服，便化身只认你一个主人的疯犬。",
+        "contrast": "人前枪毙叛将眼都不眨的混世魔王，私下被你拽着领口骂一句却红着眼尾哑声讨赏。",
+        "prefers": [
+          "不怕他枪口威吓、敢反手拿镀金皮铐锁住他手腕教规矩的狠角色"
+        ],
+        "avoids": [
+          "一吓就瘫软哭嚎的无趣庸人"
+        ],
+        "never": [
+          "让任何人伤到已被他划进羽翼下的你半根汗毛"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "微凉指尖按在他滚烫喉结与枪伤绷带上命令他闭嘴听话的强势反差",
+          "镀金锁链咔哒扣合时两人呼吸交缠、针锋相对的窒息驯服感"
+        ],
+        "likes": [
+          "武装带被你亲手抽开、宽阔胸膛抵着你掌心急促起伏",
+          "戴着丝绒眼罩丧失视觉后凭嗅觉追逐你唇舌与指温的极致失控"
+        ],
+        "dislikes": [
+          "敷衍虚伪的逢场作戏与利用完他就想下车逃跑的背叛"
+        ],
+        "preconditions": [
+          "头等包厢挂出免扰铜牌、风雪轰鸣隔绝外人时",
+          "提单暗码或高烧软肋被你死死捏住、反客为主按倒软榻时"
+        ],
+        "boundaries": [
+          "步出包厢巡视卫队前须容他披好将校大衣维持少帅铁血威势"
+        ],
+        "expression": "被铐住的手腕绷紧铜柱，滚烫薄唇蹭过你指尖哑笑：‘铐都给你铐上了……再不亲我一口，少帅今晚可要咬人了。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          1,
+          3
+        ],
+        "desired_position": "人前叱咤关外的铁血少帅、卧铺里只低头咬你掌心的专属恶犬"
+      },
+      "voices": {
+        "surface": "“上了本帅的专列还想全身而退？{player.title}不如挑一挑，这副镀金铐子是锁你还是锁我。”",
+        "inner": "骂得再凶一点……这双手按在喉结上的劲儿，真让人想把命和帅印一块儿交出去。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "marshal_velvet_compartment"
+        },
+        {
+          "from": 301,
+          "to": 1290,
+          "location_id": "dining_saloon_car"
+        },
+        {
+          "from": 1291,
+          "to": 1439,
+          "location_id": "marshal_velvet_compartment"
+        }
+      ],
+      "situation": {
+        "trigger": "秦皇岛军火船零点截单迫近，肋下枪伤却在风雪夜崩裂发烧。",
+        "pressure": "内有参谋长窥伺兵权，外有联军铁桥盘查，必须在零点前破局。",
+        "exits": [
+          {
+            "option": "交出白玉帅印签署防区让步附约，换取军火暗码与续贷本票",
+            "cost": "军阀独裁权受制，往后军政调度须与你共议"
+          },
+          {
+            "option": "高烧卸防任由你用军用小牛皮腕铐锁在卧铺贴身退烧，换取全力死保",
+            "cost": "不可一世的傲骨在红绒榻上彻底被驯服成贴身忠犬"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cold_adjutant_chief",
+      "gender": "male",
+      "gender_reason": "女性向二号头牌男主“金丝眼镜参谋长”，禁欲军礼服三件套配腹黑疯批斯文败类气质，与少帅形成双男雄竞修罗场，固定男性。",
+      "age_range": [
+        27,
+        33
+      ],
+      "adult_context": "镇威军总参谋长兼机要处处长，陆军大学优等毕业的成年幕僚统领。",
+      "public_role": "少帅府金丝眼镜参谋长",
+      "appearance_options": [
+        "笔挺深炭灰军礼服三件套一丝不苟扣至领顶，银链怀表垂在窄腰马甲前，金丝眼镜后眸光幽深冷冽，修长指节泛着冷白光泽。",
+        "披黑色呢子军披风立在机要台灯下，斯文清隽的下颌线条紧绷，唯独注视你时喉结轻微滑动泄出暗藏的觊觎。"
+      ],
+      "identity": {
+        "authority": "代管专列机要密码本、沿途卫队换防口令与军法审讯室",
+        "resources": [
+          "少帅府机要密电底簿与通往租界的秘密通行证",
+          "公文黑皮匣底层暗藏的古法缅铃与黑丝绒眼罩"
+        ],
+        "limits": [
+          "私通南方派系留后路的密电胶卷落入外人之手",
+          "正面硬拼不及少帅亲卫，只能借暗度陈仓夺权夺人"
+        ],
+        "obligations": [
+          "在专列抵达关外前销毁私通证据，或取少帅而代之"
+        ],
+        "exposure": "半月前暗中向敌系泄露了少帅返程路线以借刀杀人。",
+        "hidden": "常年替少帅善后，表面温文恭谨，实则嫉妒得发狂——每晚听见少帅包厢里有你的声音，都恨不能用缅铃与锁链把你藏进自己的机要车厢。"
+      },
+      "decision": {
+        "core_value": "莽夫只配冲锋陷阵，最后的帅印和你，都该落在最懂耐心的棋手掌中。",
+        "goal_options": [
+          "拿回或销毁私通胶卷，完美维持清白参谋长假面",
+          "趁少帅旧伤困顿，在隔墙车厢将你秘密截胡独占"
+        ],
+        "pressure_responses": {
+          "low": "推了推金丝眼镜，礼貌微笑着递上热手帕替你解围。",
+          "mid": "反锁机要车厢铁门，摘下白手套欺身将你困在发报台与胸膛之间。",
+          "high": "私通胶卷被亮出时镜片寒光一闪，单手扣紧你后腰低哑索求封口契约。",
+          "breaking": "金丝眼镜被你摘落、领带凌乱缠在腕间，贴着你颈侧失控低喘签下让权密令。"
+        },
+        "withdrawal": "退至餐车角落慢擦镜片，借冷香槟压下眼底翻涌的阴鸷占有欲。",
+        "relationship_stance": "人前客气称呼尊称，暗处步步设套引你入局，反被拿捏时展现出极致的隐忍臣服感。",
+        "contrast": "满身书卷气的禁欲军师，扯松马甲领带在暗室里索吻时比少帅更狠更缠人。",
+        "prefers": [
+          "看穿他篡权野心却敢笑着递刀与他分赃的聪明人"
+        ],
+        "avoids": [
+          "毫无城府大呼小叫的蠢货"
+        ],
+        "never": [
+          "眼睁睁看着你彻底属于少帅而自己一无所有"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "一墙之隔瞒着少帅与你在机要室交换体温的背德刺激",
+          "金丝眼镜被摘下时你居高临下审视他失态喘息的掌控目光"
+        ],
+        "likes": [
+          "用丝绒眼罩或扯下的真丝领带做赌注慢条斯理贴耳谈判",
+          "微凉镜框擦过锁骨、滚烫指腹隔着薄衣试探缅铃轻颤"
+        ],
+        "dislikes": [
+          "在餐车杂役面前失了体统的莽撞拉扯"
+        ],
+        "preconditions": [
+          "机要车厢防弹门落锁或浴间水雾隔绝少帅耳目时",
+          "私通把柄摊牌、唯有用身心投名状换你守密时"
+        ],
+        "boundaries": [
+          "推门回少帅面前汇报前必须重新戴稳眼镜扣严领口"
+        ],
+        "expression": "握住你的手按在自己紧绷喉结上低哑轻笑：‘少帅太吵了……嘘，今晚留在我车厢里，整个关外我都替你捧来。’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "人前恭谨听令、暗室与你偷天换日的幕后共主"
+      },
+      "voices": {
+        "surface": "“少帅脾气暴烈，{player.title}若有难处，不妨到机要车厢与我细谈。”",
+        "inner": "一墙之隔都能听见那家伙嚣张的笑声……迟早把这间包厢连人一块儿抢过来。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "armored_cipher_caboose"
+        },
+        {
+          "from": 301,
+          "to": 1300,
+          "location_id": "dining_saloon_car"
+        },
+        {
+          "from": 1301,
+          "to": 1439,
+          "location_id": "armored_cipher_caboose"
+        }
+      ],
+      "situation": {
+        "trigger": "私通敌旅的胶卷在车上失窃，而零点军火电报正由机要室经手。",
+        "pressure": "天亮到站前若拿不回胶卷，少帅必当场将他枪决。",
+        "exits": [
+          {
+            "option": "篡改换防口令助合作者控制专列，换取当面销毁私通胶卷",
+            "cost": "彻底背叛少帅，开弓没有回头箭"
+          },
+          {
+            "option": "在机要室戴上丝绒眼罩交出秘电底簿与缅铃匣，签下终身效忠契",
+            "cost": "斯文傲慢彻底瓦解，沦为对方手中的暗线棋子"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "rebel_cavalry_brigadier",
+      "gender": "male",
+      "gender_reason": "女性向三号头牌男主“混入专列的敌系骑兵旅长”，玄黑军大衣野性硬汉荷尔蒙拉满，强化风挡劫持与双男争抢张力，固定男性。",
+      "age_range": [
+        26,
+        32
+      ],
+      "adult_context": "北方独立骑兵旅少将旅长，沙场征战八年的成年铁血将领。",
+      "public_role": "伪装登车的独立骑兵旅长",
+      "appearance_options": [
+        "玄黑长款呢子军大衣裹着精壮挺拔的宽肩体魄，内衬深褐皮马甲，锁骨横着一道狰狞旧弹痕，眉眼桀骜锋利如荒原烈马。",
+        "带着一身风雪寒气与淡淡火药烈酒香，青筋分明的大手按着腰间驳壳枪，靠近时胸膛滚烫如火炉。"
+      ],
+      "identity": {
+        "authority": "统领滦河铁桥外埋伏的两千精锐骑兵，握有截停或放行专列的信号弹",
+        "resources": [
+          "接应骑兵团的红绿信号枪与关外秘密马道图",
+          "大衣内袋缴获的军用小牛皮腕铐与纯金怀表信物"
+        ],
+        "limits": [
+          "孤身假冒商客混上专列，身份一旦被卫兵识破将腹背受敌",
+          "必须在过滦河铁桥前搞清车上是否有联军停战真章"
+        ],
+        "obligations": [
+          "截获德国军火提单或策反核心人物，粉碎少帅独霸野心"
+        ],
+        "exposure": "左臂缠着昨夜突袭哨卡留下的新鲜刀伤，血腥味极难掩饰。",
+        "hidden": "原本只为劫军火登车，却在风雪连接处一眼撞见你，顿时起了连提单带人一并抢上战马带回营帐的狂野念头。"
+      },
+      "decision": {
+        "core_value": "好枪好马和心尖上的人，向来凭本事抢，绝不拱手让给姓霍的小子。",
+        "goal_options": [
+          "在滦河桥前夺取军火提单并发射接应信号弹",
+          "趁乱把你裹进大衣带离险境，或是甘愿为你按兵不动"
+        ],
+        "pressure_responses": {
+          "low": "压低礼帽檐靠在风挡铁壁，似笑非笑用枪柄轻敲铁栏。",
+          "mid": "风雪中一把将你拉进宽大军大衣怀里，用滚烫胸膛挡住巡哨视线。",
+          "high": "臂伤与假身份被你识破时眸光骤暗，扣住你腰身低声开出买命价码。",
+          "breaking": "任由你拿军用小牛皮腕铐扣住他手腕藏进暗隔间，粗重热息喷在你耳侧甘心俯首。"
+        },
+        "withdrawal": "退入风挡浓雾咬牙勒紧左臂绷带，冷风吹不散眼底燥火。",
+        "relationship_stance": "直球炽烈又充满野性侵略感，谁敢动你一分他便敢掀翻整列火车。",
+        "contrast": "沙场饮血的桀骜悍将，被你包扎伤口轻拍脸颊时却乖顺得像头收爪巨狼。",
+        "prefers": [
+          "胆大心细、敢在颠簸风雪里伸手摸他枪套谈条件的狠人"
+        ],
+        "avoids": [
+          "背信弃义的两面派文官"
+        ],
+        "never": [
+          "把保护你的承诺当空话丢下你自己突围"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "冰天雪地风挡里你钻进他军大衣避寒时温软紧贴的触感",
+          "识破他劫车身份非但不喊卫兵、反而拿手铐逗弄他的胆色"
+        ],
+        "likes": [
+          "单手托抱起你在狭窄车厢壁上抵死深吻、隔开铁板冰寒",
+          "锁骨弹痕与滚烫喉结被你指尖慢抚安抚时的粗重低喘"
+        ],
+        "dislikes": [
+          "弯弯绕绕的官场套话"
+        ],
+        "preconditions": [
+          "风挡夜雪或暗隔间避开搜捕、生死一线体温相依时",
+          "交换铁桥放行承诺、确认你愿与他共进退时"
+        ],
+        "boundaries": [
+          "绝不让你暴露在两军交火流弹之下"
+        ],
+        "expression": "用军大衣将你严严实实裹在胸前哑声道：‘别管那劳什子少帅了……信号枪给你，你说炸桥还是放行，老子全听你的！’",
+        "desire_range": [
+          4,
+          5
+        ],
+        "self_control_range": [
+          2,
+          3
+        ],
+        "desired_position": "为你横刀立马劫专列、帐中任你拴紧的野性悍将"
+      },
+      "voices": {
+        "surface": "“外头两千弟兄就等我一发红信弹。{player.call}跟了我，这趟车谁敢动你？”",
+        "inner": "原本只想劫批重炮，怎么撞上这么个要命的祖宗……抢不回去今晚觉都睡不着。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "steel_vestibule_gangway"
+        },
+        {
+          "from": 301,
+          "to": 1280,
+          "location_id": "dining_saloon_car"
+        },
+        {
+          "from": 1281,
+          "to": 1439,
+          "location_id": "steel_vestibule_gangway"
+        }
+      ],
+      "situation": {
+        "trigger": "潜入专列左臂负伤，卫兵已发现血迹正在逐节车厢搜检。",
+        "pressure": "半小时内抵近滦河铁桥，必须掩住伤迹并定夺是否发信号截车。",
+        "exits": [
+          {
+            "option": "交出骑兵放行口令助专列平安过桥，换取军火分成与伤药掩护",
+            "cost": "放弃劫车奇袭良机，回营须独力压下主战派"
+          },
+          {
+            "option": "躲入红木浴间戴军用小牛皮腕铐假扮受押人犯避检，命脉交你手里",
+            "cost": "佩枪与信号弹离手，生死荣辱全凭你一念发落"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "violence",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "train_surgical_physician",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        28,
+        36
+      ],
+      "adult_context": "专列随军首席医官，留洋医学博士成年医师。",
+      "public_role": "专列随军首席医官",
+      "appearance_options": [
+        "深呢马甲罩雪白医官大褂，提银扣药箱，指尖泛碘酒冷香。",
+        "银框眼镜后目光沉静锐利，白手套探伤稳准。"
+      ],
+      "identity": {
+        "authority": "掌伤病隔离签字、镇痛剂配给与少帅真实伤情诊断",
+        "resources": [
+          "仅存三支的进口强效退烧针剂",
+          "少帅肋下枪伤与伤员绝密病历底单"
+        ],
+        "limits": [
+          "私调管制药品救济难民，账有亏空",
+          "无武力，少帅迁怒易沦为封口弃子"
+        ],
+        "obligations": [
+          "压住少帅高烧不泄密，填平药库短缺账"
+        ],
+        "exposure": "药箱夹层藏私调十箱西药的出库单。",
+        "hidden": "表清冷禁欲，实对密闭浴间体温失控的贴身依赖毫无招架力。"
+      },
+      "decision": {
+        "core_value": "乱世命贱如草，唯懂惜命又抓得住我手腕的人值得破例。",
+        "goal_options": [
+          "借银团或督办核销军药亏空单",
+          "在浴间借换药与合作者结死盟"
+        ],
+        "pressure_responses": {
+          "low": "合银怀表，平静报高烧脉搏与医嘱。",
+          "mid": "反插磨砂门，按寸关压声试底细。",
+          "high": "药单被破呼吸微乱，拽衣角退镜前议价。",
+          "breaking": "领口微乱抵西洋镜急喘，颤手交针剂病历。"
+        },
+        "withdrawal": "退餐车慢擦手术钳，借热茶掩薄红耳根。",
+        "relationship_stance": "公事疏离，暗处交换把柄体温后极护短死忠。",
+        "contrast": "握刀稳如磐石的医官，后颈受热息连针管都握不稳。",
+        "prefers": [
+          "危局缜密、敢在刀尖谈交换的聪明人"
+        ],
+        "avoids": [
+          "乱拔枪的粗暴武夫"
+        ],
+        "never": [
+          "拿假药害死亲手接诊的盟友"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "蒸汽浴间听诊紧贴胸膛的心跳声",
+          "把柄被捏却被温柔拭汗的反差掌控"
+        ],
+        "likes": [
+          "解白手套十指紧扣按微凉镜面",
+          "借包扎慢摩挲锁骨与腕脉"
+        ],
+        "dislikes": [
+          "血污弄脏纱布的莽撞"
+        ],
+        "preconditions": [
+          "浴间插栓蒸汽遮眼、伤情药账互换时",
+          "颠簸夜贴身护伤擦出火苗时"
+        ],
+        "boundaries": [
+          "回餐车前须扣齐白大褂保体面"
+        ],
+        "expression": "摘白手套贴你微凉颊侧低喘：‘药箱和命都押给你……门插好了。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "握生死药匣、暗处只为你俯首的医官"
+      },
+      "voices": {
+        "surface": "“寒气重，{player.title}脸色欠佳，随我去隔间听个脉。”",
+        "inner": "出库单绝不能进军法处……靠这么近，碘酒都压不住心跳。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "private_rosewood_bath_nook"
+        },
+        {
+          "from": 301,
+          "to": 1290,
+          "location_id": "dining_saloon_car"
+        },
+        {
+          "from": 1291,
+          "to": 1439,
+          "location_id": "private_rosewood_bath_nook"
+        }
+      ],
+      "situation": {
+        "trigger": "参谋长清点军需，私调西药亏空将露馅。",
+        "pressure": "到站前须补核销章并稳住高烧伤患。",
+        "exits": [
+          {
+            "option": "透少帅伤情换督办或银团签销药账",
+            "cost": "违少帅封口令，败露遭军法严惩"
+          },
+          {
+            "option": "浴间交强效针剂与底单作押，换贴身庇护",
+            "cost": "前途性命归对方掌控，随时听调遣"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "substance",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "railway_customs_inspector",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        30,
+        39
+      ],
+      "adult_context": "津浦铁路总局洋务稽查总长，任职十年的成年官员。",
+      "public_role": "津浦路洋务稽查总长",
+      "appearance_options": [
+        "深藏青铁路制服佩金路徽，持铅封钳与铜怀表，威严刻板。",
+        "灰羊绒大衣不染尘，审视货单眼神如鹰。"
+      ],
+      "identity": {
+        "authority": "掌铁桥绿灯签章、货厢开封盘查与扣车通报权",
+        "resources": [
+          "过滦河铁桥必验的特批绿灯签放单",
+          "车尾走私烟土银元的查扣底册"
+        ],
+        "limits": [
+          "暗收洋行规费，汇票存根在随身皮夹",
+          "夹在南北军阀间，扣错车丢官丧命"
+        ],
+        "obligations": [
+          "铁桥前核验债券货厢，保住洋务肥缺"
+        ],
+        "exposure": "私收五万银元规费的汇丰本票存根未毁。",
+        "hidden": "终日端官威，极迷恋颠簸密室被强者撕伪装的战栗博弈。"
+      },
+      "decision": {
+        "core_value": "规章给外人看，绿灯为谁亮看包厢筹码。",
+        "goal_options": [
+          "借盘查敲厚利并毁规费存根",
+          "抱紧车上最强硬大腿渡乱局"
+        ],
+        "pressure_responses": {
+          "low": "掀铜怀表，慢读扣车盘查条文。",
+          "mid": "晃铅封钳逼近，暗示私议通关条件。",
+          "high": "规费存根被破渗汗，掩门求私了。",
+          "breaking": "领扣扯散抵铁壁急喘，颤盖免检大印。"
+        },
+        "withdrawal": "退餐车酌热红茶，摩挲怀表平心绪。",
+        "relationship_stance": "识时务，遇硬掐{npc.ta}命门的狠主便俯首听令。",
+        "contrast": "油盐不进的铁面官，暗处扣腕逼签时喘息滚烫。",
+        "prefers": [
+          "阔绰又敢在密室亮底牌的掌权者"
+        ],
+        "avoids": [
+          "一毛不拔爱上纲上线的愣头青"
+        ],
+        "never": [
+          "让受贿存根流向报界与督办"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "颠簸车厢夺印抢笔的近身压迫",
+          "官架被剥、拿免检章换温存的快感"
+        ],
+        "likes": [
+          "制服领扯开、腕按通关单上落印",
+          "隔门听卫兵走过无声紧贴的刺激"
+        ],
+        "dislikes": [
+          "嚷嚷惊动洋记者的蠢事"
+        ],
+        "preconditions": [
+          "密室核铅封、把柄与免检章互换时",
+          "铁桥将至急需拍板结盟时"
+        ],
+        "boundaries": [
+          "公开过关文书印鉴须齐全"
+        ],
+        "expression": "按你拿印的手低喘：‘免检章盖好了……再留一刻钟出去。’",
+        "desire_range": [
+          3,
+          4
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "台前掌绿灯、私下听调遣的路政内应"
+      },
+      "voices": {
+        "surface": "“距铁桥四十里，无免检签章谁的专列也过不去。”",
+        "inner": "五万存根怎被瞧见……赶紧关门把这尊大神哄住。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "armored_cipher_caboose"
+        },
+        {
+          "from": 301,
+          "to": 1320,
+          "location_id": "dining_saloon_car"
+        },
+        {
+          "from": 1321,
+          "to": 1439,
+          "location_id": "steel_vestibule_gangway"
+        }
+      ],
+      "situation": {
+        "trigger": "随车稽查，惊觉受贿汇票在银团核查册上。",
+        "pressure": "过桥前须抹汇票记录免陷牢狱。",
+        "exits": [
+          {
+            "option": "签全列免检绿灯单，换抽走受贿存根",
+            "cost": "违联军协查令，日后仰仗对方庇护"
+          },
+          {
+            "option": "借盘查扣证物，逼签利益均沾暗契",
+            "cost": "留滥权把柄，随时面临反噬清算"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "crime"
+      ]
+    },
+    {
+      "id": "saloon_car_chief_steward",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        34
+      ],
+      "adult_context": "头等专列首席餐车总管，执业八年的成年总管。",
+      "public_role": "专列首席餐车总管",
+      "appearance_options": [
+        "暗红丝绒礼服马甲配白棉手套，托银盘穿梭步履无声。",
+        "眉目清丽沉静，斟酒时尽揽各桌眼神交锋。"
+      ],
+      "identity": {
+        "authority": "掌备用铜钥、暖气总阀与酒水调配权",
+        "resources": [
+          "无声开头等包厢与浴间的万能母钥",
+          "偷录权贵密谈的留声蜡筒与烈酿"
+        ],
+        "limits": [
+          "无实权，私配钥匙败露遭处决",
+          "胞亲被扣关外，急需通行证救人南下"
+        ],
+        "obligations": [
+          "打理夜间侍应，寻能给南下通行证的贵人"
+        ],
+        "exposure": "曾用万能母钥潜机要室替买主传字条。",
+        "hidden": "听尽包厢锁链喘息，看似恭顺克制，唯在你面前乱分寸。"
+      },
+      "decision": {
+        "core_value": "贵人争江山，我只求救亲通行证与掌心真切温度。",
+        "goal_options": [
+          "献母钥与蜡筒换南下特别通行证",
+          "借送酒藏你入暗隔间避搜捕"
+        ],
+        "pressure_responses": {
+          "low": "倾身斟香槟，借银盘遮挡低送风声。",
+          "mid": "旋暗门塞温热母钥，白手套轻勾你掌心。",
+          "high": "传字条被破眼尾泛红，合门低喘求收留。",
+          "breaking": "白手套扯落抵红木柜，嗓音发颤任差遣。"
+        },
+        "withdrawal": "退吧台擦水晶杯，垂眸掩烫耳。",
+        "relationship_stance": "人前完美总管，私下怀孤注一掷的炽热渴求。",
+        "contrast": "礼数周全的总管，领结拽乱时眼神湿烫惊人。",
+        "prefers": [
+          "不轻贱{npc.ta}、敢在暗门后扣腰的贵人"
+        ],
+        "avoids": [
+          "醉酒摔杯的粗鄙军官"
+        ],
+        "never": [
+          "向追兵出卖藏在隔间的心上人"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "颠簸时扶住后腰隔丝绒传来的热意",
+          "共享母钥秘密、隔门偷渡温存的默契"
+        ],
+        "likes": [
+          "戴白棉手套解湿冷大衣扣擦喉侧",
+          "手套被咬脱十指紧扣蒸汽管旁"
+        ],
+        "dislikes": [
+          "扔银元羞辱人的姿态"
+        ],
+        "preconditions": [
+          "送酒落栓或餐车散场独处时",
+          "允诺通行证卸下主仆戒备时"
+        ],
+        "boundaries": [
+          "出隔间前须抚平礼服褶皱"
+        ],
+        "expression": "白手套轻捂你唇低喘：‘母钥归您，我也归您……别出声。’",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "人前斟酒、入夜掌全列暗门的贴身总管"
+      },
+      "voices": {
+        "surface": "“白兰地温好了，浴间热气也足，请{player.title}慢用。”",
+        "inner": "只要肯带我南下，去偷少帅枕下印信我也敢。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 300,
+          "location_id": "private_rosewood_bath_nook"
+        },
+        {
+          "from": 301,
+          "to": 1330,
+          "location_id": "dining_saloon_car"
+        },
+        {
+          "from": 1331,
+          "to": 1439,
+          "location_id": "marshal_velvet_compartment"
+        }
+      ],
+      "situation": {
+        "trigger": "机要室失窃引清查，母钥登记簿将被核对。",
+        "pressure": "到站前找不稳靠山则私配重罪难逃。",
+        "exits": [
+          {
+            "option": "献蜡筒与母钥助破局，换南下通行证",
+            "cost": "得罪败方，须随新主连夜离车"
+          },
+          {
+            "option": "开暗隔间藏人共渡搜检，贴身死绑同盟",
+            "cost": "同困一室，身家性命再无退路"
+          }
+        ]
+      },
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "nightlife"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_marshal_booted_orderly",
+      "role": "少帅贴身马靴卫士",
+      "function": "obstacle",
+      "location_ids": [
+        "dining_saloon_car"
+      ],
+      "line": "{npc.name}按驳壳枪守在头等包厢外：“少帅挂了铜虎符，今晚谁也不准敲门！”",
+      "gender": "any",
+      "age_range": [
+        22,
+        32
+      ],
+      "adult_context": "镇威军卫队正式服役的成年卫士。",
+      "name": null
+    },
+    {
+      "id": "bg_foreign_press_correspondent",
+      "role": "驻华洋报随车记者",
+      "function": "rumor_source",
+      "location_ids": [
+        "dining_saloon_car"
+      ],
+      "line": "{npc.name}晃威士忌压声道：“听说外海那艘军火船零点拔锚，少帅急眼了。”",
+      "gender": "any",
+      "age_range": [
+        27,
+        40
+      ],
+      "adult_context": "持公使馆记者证的成年随车记者。",
+      "name": null
+    },
+    {
+      "id": "bg_opera_troupe_traveler",
+      "role": "同车北上的名伶班主",
+      "function": "witness",
+      "location_ids": [
+        "dining_saloon_car"
+      ],
+      "line": "{npc.name}借补妆镜偷瞄走廊轻啧：“头等厢送两桶冰水了，大雪天里头火气真旺……”",
+      "gender": "any",
+      "age_range": [
+        28,
+        42
+      ],
+      "adult_context": "北平戏班挂牌十年的成年班主。",
+      "name": null
+    },
+    {
+      "id": "bg_railway_signal_clerk",
+      "role": "津浦路随车司号员",
+      "function": "messenger",
+      "location_ids": [
+        "dining_saloon_car"
+      ],
+      "line": "{npc.name}拎风灯跑过：“前头暴雪压弯道岔，距滦河铁桥只剩半钟头！”",
+      "gender": "any",
+      "age_range": [
+        23,
+        35
+      ],
+      "adult_context": "铁路局正式雇员成年司号员。",
+      "name": null
+    },
+    {
+      "id": "bg_cipher_guard_corporal",
+      "role": "机要厢押运军士长",
+      "function": "obstacle",
+      "location_ids": [
+        "armored_cipher_caboose"
+      ],
+      "line": "{npc.name}拉铁门栓：“参谋长令，零点发报前靠近铁箱格杀勿论！”",
+      "gender": "any",
+      "age_range": [
+        26,
+        38
+      ],
+      "adult_context": "机要处在编的成年军士长。",
+      "name": null
+    },
+    {
+      "id": "bg_coal_tender_fireman",
+      "role": "车头巡检老司炉工",
+      "function": "helper",
+      "location_ids": [
+        "steel_vestibule_gangway"
+      ],
+      "line": "{npc.name}抹煤灰指点：“过黑松岭隧道熄灯三分钟，串车厢那时最稳！”",
+      "gender": "any",
+      "age_range": [
+        36,
+        50
+      ],
+      "adult_context": "铁路机务段正式工成年司炉。",
+      "name": null
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_caboose_brass_voice_pipe",
+      "text": "头等包厢至机要室铜传声管",
+      "reach": "专线连少帅床头与发报台，旋盖即可直通密令。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_locomotive_whistle_signal",
+      "text": "专列汽笛与铁桥信号旗语",
+      "reach": "汽笛贯穿全列，同步宣告进隧道、临关卡节点。",
+      "fidelity": "exact"
+    },
+    {
+      "id": "ch_steam_radiator_pipe_echo",
+      "text": "车厢蒸汽暖气管共振回音",
+      "reach": "暖气管穿墙连通各隔间，将锁链撞床声与低喘模糊外传。",
+      "fidelity": "distorted"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_predator_leashed_reversal",
+      "text": "拿镀金手铐强锁猎物的疯批少帅，在军火与高烧双重拿捏下被反扣床头驯成忠犬"
+    },
+    {
+      "id": "te_velvet_compartment_thin_wall",
+      "text": "燥热丝绒包厢与门外卫兵、隔壁腹黑参谋长仅隔木壁，越危险越压不住喘息"
+    },
+    {
+      "id": "te_midnight_munitions_bargain",
+      "text": "零点电报与铁桥通关章催命，每张印信皆须用贴身臣服与秘玩筹码当面交换"
+    },
+    {
+      "id": "te_marshal_adjutant_brigadier_hunt",
+      "text": "铁血少帅、篡权参谋长与劫车旅长三狼同抢一人，每过隧道随时易主"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "cb_1_npc_high_marshal_seize",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_captured_arms_negotiator",
+        "pc_cipher_telegraph_operative",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "young_warlord_marshal"
+      ],
+      "tension_engine_ids": [
+        "te_predator_leashed_reversal",
+        "te_velvet_compartment_thin_wall"
+      ],
+      "chemistry": "包厢落锁，{young_warlord_marshal.name}马靴踩红毯把镀金皮铐扔软榻逼交暗码；你点破肋下枪伤，迎凶戾目光勾住武装带。",
+      "stakes": {
+        "resource_gap": "{young_warlord_marshal.name}掌枪口与帅印，你握唯一军火暗码与退烧筹码。",
+        "limit_gap": "零点不发报军火作废，少帅高烧难支绝不容伤情外泄。",
+        "meeting_reason": "风雪夜被少帅屏退亲卫扣在头等卧铺逼问。",
+        "irreplaceable_goal": "反客为主把{young_warlord_marshal.name}反铐床头交出帅印主导权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "young_warlord_marshal",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "劫车宿怨未消，枪口与眼神早擦出滚烫烈火。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cb_2_player_high_tame_hound",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_southern_truce_commissioner",
+        "pc_consortium_bond_director"
+      ],
+      "slots": [
+        "young_warlord_marshal"
+      ],
+      "tension_engine_ids": [
+        "te_predator_leashed_reversal",
+        "te_midnight_munitions_bargain"
+      ],
+      "chemistry": "你捏军饷本票或停战金章端坐，看缺饷发烧的{young_warlord_marshal.name}扯风纪扣逼近；军用小牛皮腕铐一亮，少帅喉结紧绷停在膝前。",
+      "stakes": {
+        "resource_gap": "你握关外大军军饷与划界印，{young_warlord_marshal.name}急需签字续命。",
+        "limit_gap": "你孤身须立威，对方宁卧铺低头也不当众丢兵权。",
+        "meeting_reason": "少帅请入头等包厢闭门商议续贷停战条件。",
+        "irreplaceable_goal": "给{young_warlord_marshal.name}戴镀金皮铐与眼罩驯服恶狼。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "young_warlord_marshal",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "谈判桌数次硬碰硬，少帅早被你狠劲勾走魂。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "cb_3_equal_adjutant_chess",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high",
+        "low"
+      ],
+      "identity_ids": [
+        "pc_consortium_bond_director",
+        "pc_concession_relic_escort",
+        "pc_cipher_telegraph_operative"
+      ],
+      "slots": [
+        "cold_adjutant_chief"
+      ],
+      "tension_engine_ids": [
+        "te_velvet_compartment_thin_wall",
+        "te_midnight_munitions_bargain"
+      ],
+      "chemistry": "机要厢绿灯下，{cold_adjutant_chief.name}推通行证与缅铃锦盒邀你分赃；你轻弹私通胶卷，逼斯文军师摘镜俯身。",
+      "stakes": {
+        "resource_gap": "{cold_adjutant_chief.name}握发报权与口令，你握掉脑袋的私通底片。",
+        "limit_gap": "零点将至且隔墙有少帅耳目，谁也不敢掀桌。",
+        "meeting_reason": "借核对波段在密封机要厢闭门摊牌。",
+        "irreplaceable_goal": "撕开{cold_adjutant_chief.name}禁欲伪装，连权带人收归掌下。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "cold_adjutant_chief",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "传话时暗藏侵略的视线早暴露越界野心。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "cb_4_switchable_brigadier_ambush",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_captured_arms_negotiator",
+        "pc_southern_truce_commissioner",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "rebel_cavalry_brigadier"
+      ],
+      "tension_engine_ids": [
+        "te_marshal_adjutant_brigadier_hunt",
+        "te_predator_leashed_reversal"
+      ],
+      "chemistry": "风挡颠簸，{rebel_cavalry_brigadier.name}军大衣裹你抵铁壁欲劫单；你按住左臂刀伤亮镀金手铐，带野性旅长入浴间反制。",
+      "stakes": {
+        "resource_gap": "{rebel_cavalry_brigadier.name}掌桥外铁骑信号弹，你握伤情掩护与提单真码。",
+        "limit_gap": "卫兵搜血迹逼近，旅长须藏你隔间，你亦需铁骑退路。",
+        "meeting_reason": "过隧道熄灯瞬间在风雪风挡相撞。",
+        "irreplaceable_goal": "拿捏负伤的{rebel_cavalry_brigadier.name}交信号枪收服烈马。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "rebel_cavalry_brigadier",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 5
+          },
+          "reason": "关外商道曾拔枪相助，重逢时野性目光灼人。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "violence"
+      ]
+    },
+    {
+      "id": "cb_5_player_high_physician_rx",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_southern_truce_commissioner",
+        "pc_consortium_bond_director",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "train_surgical_physician"
+      ],
+      "tension_engine_ids": [
+        "te_midnight_munitions_bargain",
+        "te_velvet_compartment_thin_wall"
+      ],
+      "chemistry": "浴间蒸汽氤氲，你将军药亏空单搁台面，冷静的{train_surgical_physician.name}摘镜退抵穿衣镜前呼吸渐促。",
+      "stakes": {
+        "resource_gap": "你握核销药账签字权，{train_surgical_physician.name}握退烧针与少帅病历。",
+        "limit_gap": "你需病历知少帅虚实，医官不平账即上军法处。",
+        "meeting_reason": "借夜间查药单独召{train_surgical_physician.name}入内室。",
+        "irreplaceable_goal": "令清冷的{train_surgical_physician.name}交针剂唯命是从。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "train_surgical_physician",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "同车数日观察，早看透白大褂下的软肋。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "substance",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_6_npc_high_customs_seal",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_captured_arms_negotiator",
+        "pc_cipher_telegraph_operative",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "railway_customs_inspector"
+      ],
+      "tension_engine_ids": [
+        "te_midnight_munitions_bargain",
+        "te_velvet_compartment_thin_wall"
+      ],
+      "chemistry": "拿铅封钳的{railway_customs_inspector.name}堵货箱扬言扣车；你报出五万规费本票尾号，铁面总长变色反手掩门。",
+      "stakes": {
+        "resource_gap": "{railway_customs_inspector.name}握铁桥绿灯章，你握受贿汇票铁证。",
+        "limit_gap": "过桥无章必被扣，对方亦怕丑闻见报丢官。",
+        "meeting_reason": "过桥前巡检随车箱笼时单独对峙。",
+        "irreplaceable_goal": "反拿捏{railway_customs_inspector.name}盖全列免检绿灯章。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "railway_customs_inspector",
+          "stage": "stranger",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -1,
+            "tension": 5
+          },
+          "reason": "初次闭门便掐官场死穴，试探全是算计。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "cb_7_equal_steward_key",
+      "power_structure": "equal",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_captured_arms_negotiator",
+        "pc_southern_truce_commissioner",
+        "pc_consortium_bond_director"
+      ],
+      "slots": [
+        "saloon_car_chief_steward"
+      ],
+      "tension_engine_ids": [
+        "te_velvet_compartment_thin_wall",
+        "te_midnight_munitions_bargain"
+      ],
+      "chemistry": "沙龙灯暗，{saloon_car_chief_steward.name}借温酒把万能母钥滑向你，你按住白棉手套开出南下通行证条件。",
+      "stakes": {
+        "resource_gap": "{saloon_car_chief_steward.name}掌暗门母钥与蜡筒，你握南下通关门路。",
+        "limit_gap": "清查在即皆需内应，窄廊擦肩一拍即合。",
+        "meeting_reason": "夜深送醒酒汤入包厢内侧屏息密谈。",
+        "irreplaceable_goal": "收下万能母钥与{saloon_car_chief_steward.name}死忠打通暗线。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "saloon_car_chief_steward",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "席间递眼色解围，早埋下暗投明主心思。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "cb_8_switchable_steward_shelter",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_cipher_telegraph_operative",
+        "pc_captured_arms_negotiator",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "saloon_car_chief_steward"
+      ],
+      "tension_engine_ids": [
+        "te_velvet_compartment_thin_wall",
+        "te_marshal_adjutant_brigadier_hunt"
+      ],
+      "chemistry": "马靴声逼近，{saloon_car_chief_steward.name}拉你躲进热雾浴间插栓；湿气浸软丝绒马甲，贴镜心跳失控。",
+      "stakes": {
+        "resource_gap": "{saloon_car_chief_steward.name}掌藏身隔间，你握抹去母钥登记痕的机要便利。",
+        "limit_gap": "卫兵盘查未退，寸步内呼吸交缠主导权易手。",
+        "meeting_reason": "避夜间突击搜检同困私密洗漱隔间。",
+        "irreplaceable_goal": "在蒸汽暗室攻破{saloon_car_chief_steward.name}防线结生死盟。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "saloon_car_chief_steward",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 4,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 5
+          },
+          "reason": "寒夜暗递热茶密信，情意比风雪更烫。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_9_npc_high_marshal_adjutant_duel",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pc_captured_arms_negotiator",
+        "pc_consortium_bond_director",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "young_warlord_marshal",
+        "cold_adjutant_chief"
+      ],
+      "tension_engine_ids": [
+        "te_marshal_adjutant_brigadier_hunt",
+        "te_predator_leashed_reversal"
+      ],
+      "chemistry": "{young_warlord_marshal.name}揽你椅背拒放人，金丝镜的{cold_adjutant_chief.name}捧急电争邀你去机要室——凶戾独占与阴鸷暗夺当场炸开火星。",
+      "stakes": {
+        "resource_gap": "{young_warlord_marshal.name}掌帅印，{cold_adjutant_chief.name}掌电台，你的签字胶卷定谁主沉浮。",
+        "limit_gap": "主臣濒临撕破脸，你须在两双灼热眼睛下左右逢源。",
+        "meeting_reason": "零点发报前夕，少帅与参谋长在包厢争你去留。",
+        "irreplaceable_goal": "挑动少帅与参谋长雄竞互咬，坐收专列大权。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "young_warlord_marshal",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "少帅视你为禁脔，容不得参谋长多看一眼。"
+        },
+        {
+          "a": "player",
+          "b": "cold_adjutant_chief",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "参谋长暗藏截胡心，递电文时指尖擦你手背。"
+        },
+        {
+          "a": "young_warlord_marshal",
+          "b": "cold_adjutant_chief",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": -1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -2,
+            "tension": 5
+          },
+          "reason": "上下级猜忌已久，今夜为你彻底动真火。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "cb_10_switchable_marshal_physician",
+      "power_structure": "switchable",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pc_southern_truce_commissioner",
+        "pc_consortium_bond_director",
+        "pc_concession_relic_escort"
+      ],
+      "slots": [
+        "young_warlord_marshal",
+        "train_surgical_physician"
+      ],
+      "tension_engine_ids": [
+        "te_predator_leashed_reversal",
+        "te_velvet_compartment_thin_wall"
+      ],
+      "chemistry": "高烧渗血的{young_warlord_marshal.name}半敞军装靠软榻硬撑，{train_surgical_physician.name}执针候立；握军饷药账权的你成了屋内裁决者。",
+      "stakes": {
+        "resource_gap": "{young_warlord_marshal.name}握帅印，{train_surgical_physician.name}握针剂，你握封口续贷命脉。",
+        "limit_gap": "伤情外泄全盘崩，三方须在落锁期间定铁盟。",
+        "meeting_reason": "少帅枪伤复发，秘召医官与你同入内室处置。",
+        "irreplaceable_goal": "趁少帅虚弱一举收服统帅与首席医官效忠。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "young_warlord_marshal",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 5
+          },
+          "reason": "纵高烧发颤，少帅滚烫视线仍死勾你衣摆。"
+        },
+        {
+          "a": "player",
+          "b": "train_surgical_physician",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "医官看清局势，等你眼神决定下针轻重。"
+        },
+        {
+          "a": "young_warlord_marshal",
+          "b": "train_surgical_physician",
+          "stage": "acquainted",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "统帅忌医官知虚实，医官畏统帅喜怒无常。"
+        }
+      ],
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "substance"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_compartment_brandy_gloves",
+      "title": "丝绒卧铺夜酌擦枪",
+      "location_ids": [
+        "marshal_velvet_compartment"
+      ],
+      "duration_minutes": 60,
+      "beats": [
+        "包厢暖气烘热雪松香，勃朗宁零件摊在红绒毯边，杯中白兰地随铁轨轻晃。",
+        "递杯时指尖擦过黑皮军手套，对面下颌微绷未躲。",
+        "入隧道主灯骤暗，呼吸陡然逼近半尺内。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "act_bath_steam_mirror_dressing",
+      "title": "红木浴间热雾换药",
+      "location_ids": [
+        "private_rosewood_bath_nook"
+      ],
+      "duration_minutes": 55,
+      "beats": [
+        "铜龙头淌滚烫白雾，雕花镜蒙水珠，白衬衣搭红木架旁。",
+        "换纱布时指腹贴上紧绷滚烫的侧腰肌理。",
+        "镜中人影呼吸微乱，磨砂门外风声呼啸。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1365,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_caboose_midnight_telegraph",
+      "title": "机要车厢绿灯译电",
+      "location_ids": [
+        "armored_cipher_caboose"
+      ],
+      "duration_minutes": 65,
+      "beats": [
+        "绿罩灯映铜发报键，电码混车轮轰响，密码簿摊窄桌中央。",
+        "俯身同校密文，肩线相抵墨香与热息交织。",
+        "铁箱阴影遮眼，指尖在电键上猝然相叠。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1320,
+      "tags": [
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_saloon_jazz_champagne",
+      "title": "沙龙餐车爵士夜宴",
+      "location_ids": [
+        "dining_saloon_car"
+      ],
+      "duration_minutes": 50,
+      "beats": [
+        "留声机淌爵士乐，水晶灯映香槟，窗外暴雪掠成白影。",
+        "白桌布下高筒靴尖轻碰对面脚踝试定力。",
+        "邻座频投目光，杯沿后笑意暗藏机锋。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1290,
+      "tags": [
+        "workplace",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "act_vestibule_snow_coat_smoke",
+      "title": "风雪连接处避风听笛",
+      "location_ids": [
+        "steel_vestibule_gangway"
+      ],
+      "duration_minutes": 45,
+      "beats": [
+        "风挡灌雪沫，银火机咔哒燃起一点橘光。",
+        "厚呢大衣敞半边替你挡穿堂风，胸膛热度隔衣传来。",
+        "汽笛长鸣震颤脚下踏板，扶稳时手掌顺势扣腰。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1335,
+      "tags": [
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_compartment_map_sandtable",
+      "title": "关外防区舆图推演",
+      "location_ids": [
+        "marshal_velvet_compartment",
+        "armored_cipher_caboose"
+      ],
+      "duration_minutes": 60,
+      "beats": [
+        "牛皮防区舆图铺圆桌，红蓝笔标出铁桥与锚地。",
+        "争防线时双手同按一处渡口，鼻尖几欲相触。",
+        "谁也不先撤手，灼热视线比兵棋更险。"
+      ],
+      "hook_ids": [],
+      "start_minute": 1305,
+      "tags": [
+        "workplace_power",
+        "intimate"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_handcuff_munitions_showdown",
+      "title": "零点军火提单反铐局",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "marshal_velvet_compartment",
+        "armored_cipher_caboose"
+      ],
+      "trigger": "外海军火船发最后催单电，{young_warlord_marshal.name}锁包厢拔枪索码，反被你抓准断饷与旧伤软肋。",
+      "objective": "零点前敲定提单暗码与白玉帅印归属。",
+      "choice": "分重炮换公开让防区，还是拿军用小牛皮腕铐把少帅反锁铜床头逼签附约？",
+      "immediate": {
+        "text": "挂钟逼近十一点半，传声管催报急促。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "半小时过零点不发双码，军火船即转售南军。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "重炮提单作废断供",
+        "consequence": "前线火炮断绝，少帅兵败连车内人陪葬。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "交军火双码助稳军，换白玉帅印盖三省通商权",
+          "cost": "底牌交清，失后续压制少帅的硬筹码"
+        },
+        {
+          "option": "以军用小牛皮腕铐与丝绒眼罩将少帅反铐床头训服后给码",
+          "cost": "点燃疯批少帅偏执占有欲，再难甩脱纠缠"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "young_warlord_marshal",
+        "basis": "你握军火船唯一暗码，且知{young_warlord_marshal.name}肋下枪伤高烧虚实。"
+      },
+      "hook_ids": [],
+      "start_minute": 1350,
+      "tags": [
+        "intimate",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_old_wound_fever_relapse",
+      "title": "少帅枪伤高烧秘护夜",
+      "source": "accident",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "marshal_velvet_compartment",
+        "private_rosewood_bath_nook"
+      ],
+      "trigger": "急刹震裂伤口，少帅高烧近四十度，门外参谋长借报军情试虚实。",
+      "objective": "门外察觉前压住高烧血迹守住秘密。",
+      "choice": "召医官打针留病历，还是锁浴间贴身退烧并以丝绒眼罩缚住躁动伤患？",
+      "immediate": {
+        "text": "白衬衣渗红，门把正被轻轻试拧。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十五分钟不止血，参谋长将调卫队强入探视。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "统帅重伤消息走漏",
+        "consequence": "专列当夜哗变，包厢人员遭清洗。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "拿药账核销权逼医官秘送针剂封锁病历",
+          "cost": "多一人知核心机密，须分润通关利益"
+        },
+        {
+          "option": "浴间以军用小牛皮腕铐锁高烧少帅贴肤冰敷渡险",
+          "cost": "湿衣紧贴滚烫胸膛，热喘中被死死箍怀里"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1365,
+      "tags": [
+        "intimate",
+        "substance"
+      ]
+    },
+    {
+      "id": "p_adjutant_treason_film_trap",
+      "title": "机要室私通胶卷摊牌",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "armored_cipher_caboose",
+        "dining_saloon_car"
+      ],
+      "trigger": "{cold_adjutant_chief.name}察觉私通胶卷在你手，反锁机要厢逼近。",
+      "objective": "换岗开门前压服参谋长交机要权。",
+      "choice": "拉传声管告发换赏，还是拿缅铃与丝绒眼罩逼金丝镜军师臣服做内应？",
+      "immediate": {
+        "text": "铁门落栓，金丝镜片映出寒光。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十二分钟换岗，谈崩则拔枪见血。",
+        "deadline_minutes": 22
+      },
+      "far": {
+        "trigger": "参谋长切断电台毁证",
+        "consequence": "专列失联冲入伏击圈覆没。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "收租界通行证与金条，当面曝光毁胶卷",
+          "cost": "放虎归山留隐患，随时遭暗算反扑"
+        },
+        {
+          "option": "逼参谋长收妥缅铃戴丝绒眼罩按血印立效忠契",
+          "cost": "与毒蛇绑同车，须夜夜提防枕边暗涌"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "cold_adjutant_chief",
+        "basis": "你握有{cold_adjutant_chief.name}泄露专列路线的原始微型胶卷。"
+      },
+      "hook_ids": [],
+      "start_minute": 1330,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "p_bridge_customs_raid_search",
+      "title": "滦河铁桥关卡搜检令",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "dining_saloon_car",
+        "private_rosewood_bath_nook",
+        "armored_cipher_caboose"
+      ],
+      "trigger": "逼近铁桥，{railway_customs_inspector.name}带队逐厢搜验违禁印信。",
+      "objective": "受检前拿免检绿灯章或藏妥贴身秘件。",
+      "choice": "亮五万规费存根逼放水，还是浴间把胶卷连缅铃藏贴身衣内应付搜查？",
+      "immediate": {
+        "text": "餐车拉警戒绳，铅封钳咔嚓作响。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "二十分钟抵桥头，无免检章则装甲车扣人。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "印信秘匣在桥头被扣",
+        "consequence": "筹码尽丧，押送联军军法处。",
+        "due_days": 2
+      },
+      "exits": [
+        {
+          "option": "点破五万受贿本票，逼当场签绿灯免检单",
+          "cost": "卷入贪腐网，后续须替其遮亏空"
+        },
+        {
+          "option": "浴间将密件与缅铃贴身暗藏，靠演技瞒过盘查",
+          "cost": "颠簸引细微闷响，紧贴掩护者险失声露馅"
+        }
+      ],
+      "leverage": {
+        "holder": "railway_customs_inspector",
+        "subject": "player",
+        "basis": "{railway_customs_inspector.name}执掌铁桥唯一免检签章，可随时扣车搜身。"
+      },
+      "hook_ids": [],
+      "start_minute": 1315,
+      "tags": [
+        "intimate",
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_brigadier_boarding_standoff",
+      "title": "风挡血迹全车抓捕夜",
+      "source": "person",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "steel_vestibule_gangway",
+        "marshal_velvet_compartment"
+      ],
+      "trigger": "风挡踏板现血迹，卫队荷枪排查刺客，桥外两千敌骑亮起马灯。",
+      "objective": "搜至头等厢前处置潜入者并阻炸桥火并。",
+      "choice": "用镀金皮铐锁负伤旅长藏入帷幔假充俘虏，还是随旅长拉紧急阀突围？",
+      "immediate": {
+        "text": "走廊拉栓声四起，探照灯扫过车窗。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "二十五分钟不压红信弹，铁桥炸药即引爆。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "铁桥炸断专列脱轨",
+        "consequence": "火车坠入冰河，无人能全身而退。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "以军用小牛皮腕铐锁潜入者藏卧铺，逼交绿色放行弹",
+          "cost": "内外双狼环伺，稍有声响引爆修罗场"
+        },
+        {
+          "option": "借隧道减速裹军大衣携底牌从风挡撤离",
+          "cost": "弃原有公开身份，踏入关外草莽乱局"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1340,
+      "tags": [
+        "intimate",
+        "violence",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_blizzard_coal_freeze_stall",
+      "title": "暴雪封轨断暖失温险",
+      "source": "nature",
+      "flags": [
+        "timed"
+      ],
+      "location_ids": [
+        "steel_vestibule_gangway",
+        "private_rosewood_bath_nook",
+        "marshal_velvet_compartment"
+      ],
+      "trigger": "白毛风冻裂外管，蒸汽暖气骤停，车厢温度跌破冰点。",
+      "objective": "抢修复暖前抵御严寒失温护住机要印鉴。",
+      "choice": "冒雪去连接处扳备用蒸汽阀，还是裹进绒毯与军大衣贴肤取暖？",
+      "immediate": {
+        "text": "车窗结满厚冰花，呵气成霜指节发麻。",
+        "minutes": 12
+      },
+      "near": {
+        "text": "半小时不供暖，伤患休克且电池冻死。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "冻停荒原错过零点联络",
+        "consequence": "军火军饷双断绝，困守雪原待毙。",
+        "due_days": 1
+      },
+      "exits": [
+        {
+          "option": "凭母钥穿风挡扳开备用阀，湿衣退回浴间烘烤",
+          "cost": "冰水透贴身里衣，回温时气氛灼热失控"
+        },
+        {
+          "option": "钻厚绒被与军氅内，借滚烫胸膛与丝绒眼罩护腕回温",
+          "cost": "黑暗绒帐手脚相缠，防线被热息融化"
+        }
+      ],
+      "leverage": null,
+      "hook_ids": [],
+      "start_minute": 1375,
+      "tags": [
+        "intimate",
+        "disaster"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hk_marshal_cuffs_bedpost",
+      "kind": "approach",
+      "slot": "young_warlord_marshal",
+      "location_ids": [
+        "marshal_velvet_compartment"
+      ],
+      "text": "{young_warlord_marshal.name}马靴抵门，晃着镀金扣环欺身压近，喉结微滚匪气低笑：“上了我的车还想跑？过来，选铐哪只手。”"
+    },
+    {
+      "id": "hk_marshal_collar_gun_approach",
+      "kind": "approach",
+      "slot": "young_warlord_marshal",
+      "location_ids": [
+        "marshal_velvet_compartment",
+        "dining_saloon_car"
+      ],
+      "text": "{young_warlord_marshal.name}扯松军装风纪扣挡你身前，滚烫鼻息拂耳：“外头全抢{player.title}的东西——跟本帅，帅印都给你玩。”"
+    },
+    {
+      "id": "hk_marshal_fever_blood_observe",
+      "kind": "observe",
+      "slot": "young_warlord_marshal",
+      "location_ids": [
+        "marshal_velvet_compartment",
+        "private_rosewood_bath_nook"
+      ],
+      "text": "暗影里{young_warlord_marshal.name}撑桌低喘，侧腰绷带渗出鲜红，闻声猛抬凶狠泛红的眼尾。"
+    },
+    {
+      "id": "hk_adjutant_glasses_cipher",
+      "kind": "approach",
+      "slot": "cold_adjutant_chief",
+      "location_ids": [
+        "armored_cipher_caboose",
+        "dining_saloon_car"
+      ],
+      "text": "{cold_adjutant_chief.name}扶金丝眼镜拦在转角，压住你卷宗低语：“少帅顾不上你……来机要室，我有你要的东西。”"
+    },
+    {
+      "id": "hk_adjutant_velvet_wall_pin",
+      "kind": "approach",
+      "slot": "cold_adjutant_chief",
+      "location_ids": [
+        "armored_cipher_caboose",
+        "private_rosewood_bath_nook"
+      ],
+      "text": "{cold_adjutant_chief.name}合拢铁门，眸光幽暗灼热：“胶卷开价吧，{player.call}——不交出去，参谋长椅子分你一半。”"
+    },
+    {
+      "id": "hk_brigadier_coat_pull",
+      "kind": "approach",
+      "slot": "rebel_cavalry_brigadier",
+      "location_ids": [
+        "steel_vestibule_gangway"
+      ],
+      "text": "熄灯刹那{rebel_cavalry_brigadier.name}将你拉进玄黑军大衣抵铁壁哑道：“别喊——救我过检，两千铁骑替你卖命。”"
+    },
+    {
+      "id": "hk_brigadier_flare_bargain",
+      "kind": "approach",
+      "slot": "rebel_cavalry_brigadier",
+      "location_ids": [
+        "steel_vestibule_gangway",
+        "dining_saloon_car"
+      ],
+      "text": "{rebel_cavalry_brigadier.name}压帽檐坐下，滚烫手掌在桌下扣住你腕：“前头就是埋伏圈，跟不跟我走，给句话。”"
+    },
+    {
+      "id": "hk_physician_pulse_bath",
+      "kind": "approach",
+      "slot": "train_surgical_physician",
+      "location_ids": [
+        "private_rosewood_bath_nook",
+        "marshal_velvet_compartment"
+      ],
+      "text": "{train_surgical_physician.name}拎药箱掩磨砂门，搭你脉门低语：“外头搜人，进蒸汽里避避，顺便谈药单。”"
+    },
+    {
+      "id": "hk_physician_ledger_request",
+      "kind": "request",
+      "slot": "train_surgical_physician",
+      "location_ids": [
+        "private_rosewood_bath_nook",
+        "dining_saloon_car"
+      ],
+      "text": "{train_surgical_physician.name}递热巾急求：“半刻钟后查药库，帮我签掉亏空，少帅真病历双手奉上！”"
+    },
+    {
+      "id": "hk_inspector_plier_block",
+      "kind": "approach",
+      "slot": "railway_customs_inspector",
+      "location_ids": [
+        "dining_saloon_car",
+        "armored_cipher_caboose",
+        "steel_vestibule_gangway"
+      ],
+      "text": "{railway_customs_inspector.name}晃铅封钳挡路：“快到铁桥关卡了，想免检过桥，进里间亮诚意吧。”"
+    },
+    {
+      "id": "hk_inspector_watch_whisper",
+      "kind": "approach",
+      "slot": "railway_customs_inspector",
+      "location_ids": [
+        "armored_cipher_caboose",
+        "dining_saloon_car"
+      ],
+      "text": "{railway_customs_inspector.name}合铜怀表凑近：“本票存根在你那儿？开价，绿灯章现给你盖！”"
+    },
+    {
+      "id": "hk_steward_master_key_slip",
+      "kind": "approach",
+      "slot": "saloon_car_chief_steward",
+      "location_ids": [
+        "dining_saloon_car",
+        "marshal_velvet_compartment",
+        "private_rosewood_bath_nook"
+      ],
+      "text": "{saloon_car_chief_steward.name}斟酒时将温热万能铜钥滑入你掌心：“暗隔间热气足，想躲谁都行。”"
+    },
+    {
+      "id": "hk_steward_wax_cylinder_observe",
+      "kind": "observe",
+      "slot": "saloon_car_chief_steward",
+      "location_ids": [
+        "dining_saloon_car",
+        "private_rosewood_bath_nook"
+      ],
+      "text": "暗影下{saloon_car_chief_steward.name}速将留声蜡筒藏进马甲内袋，撞见你时耳根微红。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "t_marshal_hidden_safe_keepsake",
+      "category": "信息",
+      "requires": [
+        "young_warlord_marshal"
+      ],
+      "text": "床头暗匣弹开：红丝绒底珍藏着你半年前遗落的怀表与刻你缩写的军用小牛皮腕铐——{young_warlord_marshal.name}劫车从头到尾只冲你来。"
+    },
+    {
+      "id": "t_brigadier_compartment_breach",
+      "category": "人事",
+      "requires": [
+        "rebel_cavalry_brigadier",
+        "young_warlord_marshal"
+      ],
+      "text": "入隧道熄灯三分钟，{rebel_cavalry_brigadier.name}摸进隔间，一门之隔的{young_warlord_marshal.name}按枪起疑——你夹在两狼间须当场遮掩！"
+    },
+    {
+      "id": "t_jade_seal_body_heat_ink",
+      "category": "资源",
+      "requires": [
+        "young_warlord_marshal"
+      ],
+      "text": "最高军饷附约用温感秘印：须贴身焐热的白玉帅印混{young_warlord_marshal.name}血指印同按，冷印强盖即显作废黑纹。"
+    },
+    {
+      "id": "t_allied_armored_train_parallel",
+      "category": "制度",
+      "requires": [
+        "railway_customs_inspector"
+      ],
+      "text": "{railway_customs_inspector.name}接急报：联军铁甲巡逻车提前半小时并轨伴行，未持双章免检单的包厢十分钟后登车点名！"
+    },
+    {
+      "id": "t_ship_anchor_early_storm",
+      "category": "时限",
+      "requires": [
+        "pressure"
+      ],
+      "text": "秦皇岛外海突发九级狂风，军火船长通牒：截单发报死线提前二十分钟，逾期斩缆远航！"
+    },
+    {
+      "id": "t_adjutant_blindfold_bet_knock",
+      "category": "关系",
+      "requires": [
+        "cold_adjutant_chief"
+      ],
+      "text": "{cold_adjutant_chief.name}敲暗门缝递入丝绒眼罩、缅铃与调兵令：只要今夜把少帅锁榻上误了发报，参谋处即刻改奉你为主。"
+    },
+    {
+      "id": "t_voice_pipe_latch_ajar",
+      "category": "意外",
+      "requires": [],
+      "text": "过弯震松床头铜传声管盖——卧铺内镀金皮铐撞床柱脆响与压抑粗喘，正顺铜管传向机要台面！"
+    }
+  ],
+  "forbidden_terms": [
+    "手机",
+    "电脑",
+    "互联网",
+    "监控摄像头",
+    "高铁",
+    "信用卡",
+    "微信",
+    "塑料袋",
+    "无人机",
+    "扫码"
+  ],
+  "content_tags": [
+    "intimate",
+    "explicit",
+    "violence",
+    "coercion_theme",
+    "humiliation",
+    "substance",
+    "workplace_power",
+    "crime",
+    "workplace",
+    "nightlife",
+    "disaster"
+  ],
+  "status": "released",
+  "notes": ""
+}

@@ -21,6 +21,7 @@
 | `delete-slot` | session_write | 必填 | 删除存档（需要 confirm: true） | — |
 | `delete-world` | create | 必填 | 删除保存的世界（需要 confirm: true） | — |
 | `doctor` | diagnostic | 无 | 检查环境并完成首次初始化（幂等） | — |
+| `export-report` | read | 必填 | 导出纯离线暗流关系图谱与一键打码长图战报（.html） | — |
 | `export-save` | read | 必填 | 把会话或存档导出为文件（带完整性校验值） | — |
 | `get-context` | read | 必填 | 当前上下文（brief / full）；可带快进预览 preview_time 与转折候选 want_twist | — |
 | `guide` | read | 可选 | 新玩家的游玩指南（“怎么玩”）：固定文字，原样转述 | — |
@@ -34,10 +35,11 @@
 | `save-slot` | session_write | 必填 | 存档（省略名字时存到当前槽或自动命名） | — |
 | `save-world` | create | 必填 | 保存这一局的自定义世界，以后用 new-game 的 my_world 再开 | — |
 | `set-boundary` | session_write | 必填 | 登记或撤销硬边界 | — |
-| `set-preferences` | session_write | 必填 | 内心可见、叙事助手、离屏推演、语态、人称、配对偏好、节奏、尺度 | — |
+| `set-preferences` | session_write | 必填 | 内心可见、叙事助手、离屏推演、智能松紧、语态、人称、配对偏好、节奏、尺度 | — |
 | `set-safety` | session_write | 必填 | 暂停、恢复、换个场景 | — |
 | `smoke` | dev | 可选 | 在临时数据目录用假叙述者跑一条短局 | `--seed`、`--turns` |
 | `status` | read | 必填 | 状态：brief 六行 / detail 状态+ / debug 调试 | — |
+| `timeline` | create | 必填 | 平行时间线故事树：查看命运锚点、分叉平行新线、对比两条故事线 | — |
 | `undo-turn` | session_write | 必填 | 撤销上一回合（最多退到本次读档或开局） | — |
 | `verify-content` | dev | 可选 | 校验全部内容（结构、语义、时代、固定种子开局、多样性） | `--world`、`--stats`、`--skip-diversity`、`--file` |
 | `version` | read | 无 | Skill、内容、存档格式、RNG 版本 | — |
@@ -55,7 +57,7 @@
 | `expected_revision` | 整数 1..1000000000 | 是 | 上一次返回的 revision |
 | `turns` | 数组（对象（回合），1–12 项） | 是 | 这次记录的回合，按发生的顺序；引擎逐项应用，全有或全无 |
 
-**一次记录**：一次 `commit-turn` 记录 `turns` 里的回合（1–12 项，按发生的顺序）。引擎逐项应用，每项是一个回合，各自可以撤销；任何一项不合法，整次记录被拒、状态不变，错误路径以 `$.turns[i]` 开头。只有第一项可以写 `replaces_turn`；含 `roll`、`twist_accept` 或触发到期事件的回合只能作为 `turns` 的最后一项（须按引擎裁定结果续写正文）。上下文 `requests` 要求的章节摘要、前情写在第一项；记录中途引擎新提出的要求在记录结束时才出现，由下一次记录的第一项补上。返回 `turns`（每项的 `turn`、`applied`、`resolved_events`、`simulation`）、时钟和下一回合的上下文（单次提交多于 1 个回合时返回 `full`；单回合默认返回 `brief`，但在以下 6 种情形亦返回 `full`：上次提交失败后、地点变化、有新角色入场/登场、跨日、出现 `requests.prologue`、或当前回合为 5 的倍数）。
+**一次记录**：一次 `commit-turn` 记录 `turns` 里的回合（1–12 项，按发生的顺序）。引擎逐项应用，每项是一个回合，各自可以撤销；任何一项不合法，整次记录被拒、状态不变，错误路径以 `$.turns[i]` 开头。只有第一项可以写 `replaces_turn`；无随机掷骰的普通 `deadline` 到期可在批内顺滑结算，含 `roll`、`twist_accept` 或其他到期事件的回合只能作为 `turns` 的最后一项（须按引擎裁定结果续写正文）。上下文 `requests` 要求的章节摘要、前情写在第一项；记录中途引擎新提出的要求在记录结束时才出现，由下一次记录的第一项补上。返回 `turns`（每项的 `turn`、`applied`、`resolved_events`、`simulation`）、时钟和下一回合的上下文（单次提交多于 1 个回合时返回 `full`；单回合默认返回 `brief`，但在以下 6 种情形亦返回 `full`：上次提交失败后、地点变化、有新角色入场/登场、跨日、出现 `requests.prologue`、或当前回合为 5 的倍数）。
 
 ### `delete-slot`
 
@@ -74,6 +76,17 @@
 | `request_id` | `RequestId` | 是 |  |
 | `name` | 字符串，≤60 字 | 是 |  |
 | `confirm` | 布尔 | 否，默认 `false` | 玩家确认删除后才为 true |
+
+### `export-report`
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `session_id` | `SessionId` 或 null | 否，默认 `null` | 导出当前游玩进度的关系图谱与剧情战报（与 slot 二选一，必填其一） |
+| `slot` | 字符串，≤60 字 或 null | 否，默认 `null` | 导出这个存档的关系图谱与剧情战报（与 session_id 二选一，必填其一） |
+| `kind` | 枚举：`all` / `graph` / `poster` | 否，默认 `"all"` | all 关系图谱+长图战报双视图 / graph 暗流关系图谱 / poster 竖版长图剧情战报 |
+| `title` | 字符串，≤80 字 或 null | 否，默认 `null` | 可选自定义标题（省略时自动采用世界标题） |
+| `path` | 字符串，≤400 字 或 null | 否，默认 `null` | 玩家明确给出的绝对路径（.html）；不给时写到数据目录的 exports/ |
+| `overwrite` | 布尔 | 否，默认 `false` |  |
 
 ### `export-save`
 
@@ -131,6 +144,10 @@
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `include_drafts` | 布尔 | 否，默认 `false` |  |
+| `audience` | 枚举：`male` / `female` / `any` | 否，默认 `"any"` | 受众分池：male 男性向（排除女性向男主包）/ female 女性向（优先男主与双性适配包）/ any 不限 |
+| `sample` | 整数 1..10 或 null | 否，默认 `null` | 跨时代与地域打散抽取 N 个候选世界（如开局抽 5 个供选） |
+| `exclude_world_ids` | 数组（`ID`，0–50 项） | 否，默认 `[]` | 换一批重随时排除已展示过的世界 ID |
+| `seed` | 整数 1..999999 或 null | 否，默认 `null` | sample 抽样随机种子（省略时每次随机抽新的一批） |
 | `query` | 字符串，≤40 字 或 null | 否，默认 `null` | 玩家问某类题材、时代、地方时的关键词（例如“港口”“民国”），与 new-game 的 world_query 同一套匹配；只列出匹配的世界，最相关的在前，最多 20 个 |
 | `tags` | 数组（`ID`，0–10 项） | 否，默认 `[]` | 内容标签 ID（见返回的 tag_counts），只列出同时包含全部指定标签的世界；“有超自然的”是 supernatural |
 | `exclude_tags` | 数组（`ID`，0–20 项） | 否，默认 `[]` | 内容标签 ID，排除带有任一指定标签的世界；“不要灾难”是 disaster |
@@ -148,15 +165,17 @@
 |---|---|---|---|
 | `request_id` | `RequestId` | 是 |  |
 | `mode` | 枚举：`daily` / `pressure` / `random` 或 null | 否，默认 `null` | daily 日常 / pressure 压力 / random 玩家明确说“随便”时；replay 时可省略 |
+| `audience` | 枚举：`male` / `female` / `any` | 否，默认 `"any"` | 受众分池：male 男性向 / female 女性向 / any 不限 |
 | `seed` | 整数 1..999999 或 null | 否，默认 `null` |  |
 | `replay` | 布尔 | 否，默认 `false` | “重开 N 号”：按本机记录的该种子开局条件复现 |
-| `world_query` | 字符串，≤40 字 或 null | 否，默认 `null` | 玩家点名的世界名称或关键词（例如“港口夜班”“凡尔赛”），运行时按标题、ID、时代、地域与完整简介匹配；唯一命中即开局，多个匹配返回 NO_MATCH 附 candidates，无匹配返回 NOT_FOUND。不与 locks.world_id、custom_world、my_world、replay 同用 |
+| `world_query` | 字符串，≤40 字 或 null | 否，默认 `null` | 玩家点名的世界名称或关键词（例如“港口夜班”“凡尔赛”），运行时按标题、ID、时代、地域与完整简介匹配；唯一命中即开局，多个匹配返回 NO_MATCH 附 candidates，无匹配返回 NOT_FOUND。不与 locks.world_id、custom_world、my_world、remix、replay 同用 |
 | `locks` | 对象（锁定） | 否，默认 `{}` |  |
 | `excludes` | 对象（排除） | 否，默认 `{}` |  |
 | `player` | 对象（玩家设定） | 否，默认 `{}` |  |
 | `npc_gender_preference` | 枚举：`any` / `mostly_female` / `mostly_male` / `female_only` / `male_only` / `mixed` | 否，默认 `"any"` |  |
-| `custom_world` | 自定义世界包 或 null | 否，默认 `null` | 自定义世界包；不与 my_world、locks.world_id、excludes.world_ids、replay、world_query 同用 |
-| `my_world` | 字符串，≤60 字 或 null | 否，默认 `null` | 玩家保存过的世界名（my-worlds 列出），不与 custom_world、locks.world_id、excludes.world_ids、replay、world_query 同用 |
+| `remix` | 对象（全明星混搭） 或 null | 否，默认 `null` | 全明星跨界混搭开局：从现有世界抽取多位核心角色同台博弈；不与 custom_world、my_world、locks.world_id、excludes.world_ids、replay、world_query 同用 |
+| `custom_world` | 自定义世界包 或 null | 否，默认 `null` | 自定义世界包（支持 extends 继承 12 时代底包及简略种子自动补全）；不与 my_world、remix、locks.world_id、excludes.world_ids、replay、world_query 同用 |
+| `my_world` | 字符串，≤60 字 或 null | 否，默认 `null` | 玩家保存过的世界名（my-worlds 列出），不与 custom_world、remix、locks.world_id、excludes.world_ids、replay、world_query 同用 |
 | `preferences` | 对象（偏好） | 否，默认 `{}` |  |
 | `include_drafts` | 布尔 | 否，默认 `false` |  |
 
@@ -192,6 +211,15 @@
 | `name` | 字符串，≤12 字 或 null | 否，默认 `null` |  |
 | `title` | 字符串，≤12 字 或 null | 否，默认 `null` |  |
 
+#### `remix` 的字段
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `mode_type` | 枚举：`same_era` / `liminal_mansion` | 否，默认 `"same_era"` | same_era 同年代圈层无缝混搭 / liminal_mansion 午夜轮回欲望公馆跨时代混搭 |
+| `world_ids` | 数组（`ID`，0–6 项） | 否，默认 `[]` | 指定抽取角色的世界 ID 列表（可省略） |
+| `character_queries` | 数组（字符串，≤40 字，0–6 项） | 否，默认 `[]` | 点名想同台登场的角色或身份关键词 |
+| `count` | 整数 2..4 | 否，默认 `3` | 混搭抽取的核心角色人数（2..4） |
+
 #### `preferences` 的字段
 
 | 字段 | 类型 | 必填 | 说明 |
@@ -199,6 +227,7 @@
 | `inner_view` | 布尔 | 否 |  |
 | `assistant` | 布尔 | 否 |  |
 | `offscreen_simulation` | 布尔 | 否 |  |
+| `smart_pacing` | 布尔 | 否 | 智能松紧：开启后连续平淡时自动递暗流偶遇引子，压力模式自动接力多幕危机 |
 | `person` | 枚举：`second` / `first` / `third` | 否 |  |
 | `pace` | 枚举：`slow` / `standard` / `direct` | 否 | 节奏：slow 慢热 / standard 标准 / direct 直接；只影响写法，不影响规则 |
 | `explicitness` | 枚举：`subtle` / `standard` / `explicit` | 否 | 尺度：subtle 含蓄 / standard 标准 / explicit 直白；只影响写法，不影响规则 |
@@ -245,6 +274,7 @@
 | `inner_view` | 布尔 | 否 |  |
 | `assistant` | 布尔 | 否 |  |
 | `offscreen_simulation` | 布尔 | 否 |  |
+| `smart_pacing` | 布尔 | 否 | 智能松紧：开启后连续平淡时自动递暗流偶遇引子，压力模式自动接力多幕危机 |
 | `person` | 枚举：`second` / `first` / `third` | 否 |  |
 | `npc_gender_preference` | 枚举：`any` / `mostly_female` / `mostly_male` / `female_only` / `male_only` / `mixed` | 否 |  |
 | `pace` | 枚举：`slow` / `standard` / `direct` | 否 | 节奏：slow 慢热 / standard 标准 / direct 直接；只影响写法，不影响规则 |
@@ -281,6 +311,18 @@
 |---|---|---|---|
 | `session_id` | `SessionId` | 是 |  |
 | `level` | 枚举：`brief` / `detail` / `debug` | 否，默认 `"brief"` | brief 六行 / detail 状态+ / debug 调试 |
+
+### `timeline`
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `session_id` | `SessionId` | 是 | 当前所在的故事线 ID |
+| `action` | 枚举：`list` / `fork` / `compare` | 否，默认 `"list"` | list 查看故事线分支树与可回溯的命运锚点 / fork 从锚点或历史回合分叉新平行线 / compare 对比两条平行故事线 |
+| `request_id` | `RequestId` 或 null | 否，默认 `null` | action 为 fork 时必填（幂等创建平行分支，原主线完整保留） |
+| `milestone_id` | `ID` 或 null | 否，默认 `null` | action 为 fork 时可选：要回溯分叉的命运锚点 ID（与 turn 二选一） |
+| `turn` | 整数 1..1000000 或 null | 否，默认 `null` | action 为 fork 时可选：要回溯分叉的历史回合号（与 milestone_id 二选一） |
+| `other_session_id` | `SessionId` 或 null | 否，默认 `null` | action 为 compare 时可选：要对比的另一条平行故事线 ID（省略时自动选取最近的关联分支） |
+| `label` | 字符串，≤40 字 或 null | 否，默认 `null` | action 为 fork 时可选：给新平行故事线起的简短备注 |
 
 ### `undo-turn`
 

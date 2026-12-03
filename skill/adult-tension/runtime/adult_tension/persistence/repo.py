@@ -13,6 +13,7 @@ split layout (per-turn blob in slots, facts in slot_facts, archive in
 slot_archive); only exports hold a single complete state dict.
 """
 
+import base64
 import json
 import re
 import zlib
@@ -23,7 +24,9 @@ from ..errors import NOT_FOUND, AppError, detail
 
 IDEMPOTENCY_KEEP = 1000
 HISTORY_KEEP = 50
+MILESTONE_KEEP = 20
 _CLOCK_STYLE_RE = re.compile(rb'"clock_style"\s*:\s*"([a-z_]+)"')
+_FORK_ORIGIN_RE = re.compile(r"^fork:(s_[a-z0-9]{2,38})@(\d+)(?:#([a-z0-9_]+))?(?:\|(.*))?$")
 
 
 def pack(obj):
@@ -220,6 +223,13 @@ def session_clock_style(conn, session_id):
     if row is None:
         raise _missing_session(session_id)
     return _clock_style_from_blob(row[0])
+
+
+def session_raw_content(conn, session_id):
+    row = conn.execute("SELECT content FROM sessions WHERE session_id=?", (session_id,)).fetchone()
+    if row is None:
+        raise _missing_session(session_id)
+    return row[0]
 
 
 def insert_session(conn, state, content, origin, now, current_slot=None, slot_version=None, with_facts=True, raw_content=None):
@@ -552,6 +562,202 @@ def restore_archive(conn, session_id, items, now):
 
 def count_archive(conn, session_id):
     return conn.execute("SELECT COUNT(*) FROM archive WHERE session_id=?", (session_id,)).fetchone()[0]
+
+
+# -- parallel timeline milestones & branches (schema v4 compatible) -------------
+
+
+def encode_fork_origin(parent_session_id, fork_turn, milestone_id=None, label=None):
+    base = "fork:%s@%d" % (parent_session_id, fork_turn)
+    if milestone_id:
+        base += "#%s" % milestone_id
+    if label:
+        clean = re.sub(r"[\r\n|]+", " ", label).strip()[:40]
+        if clean:
+            base += "|%s" % clean
+    return base
+
+
+def parse_fork_origin(origin):
+    if not isinstance(origin, str) or not origin.startswith("fork:"):
+        return None
+    match = _FORK_ORIGIN_RE.match(origin)
+    if match is None:
+        return None
+    return {
+        "parent_session_id": match.group(1),
+        "fork_turn": int(match.group(2)),
+        "milestone_id": match.group(3),
+        "label": match.group(4) or None,
+    }
+
+
+def add_milestone(conn, session_id, turn, clock_label, title, full_state_dict, kinds, now, milestone_id=None):
+    mid = milestone_id or ("m_t%d" % turn)
+    conn.execute("DELETE FROM archive WHERE session_id=? AND kind='milestone' AND turn=?", (session_id, turn))
+    payload = {
+        "id": mid,
+        "turn": turn,
+        "clock_label": clock_label,
+        "title": title,
+        "kinds": list(kinds or ()),
+        "state_zlib": base64.b64encode(pack(full_state_dict)).decode("ascii"),
+    }
+    add_archive(conn, session_id, "milestone", turn, payload, now)
+    conn.execute(
+        "DELETE FROM archive WHERE session_id=? AND kind='milestone' AND id NOT IN "
+        "(SELECT id FROM archive WHERE session_id=? AND kind='milestone' ORDER BY turn DESC, id DESC LIMIT ?)",
+        (session_id, session_id, MILESTONE_KEEP),
+    )
+    return {"id": mid, "turn": turn, "clock_label": clock_label, "title": title}
+
+
+def list_milestones(conn, session_id):
+    rows = conn.execute(
+        "SELECT turn, payload FROM archive WHERE session_id=? AND kind='milestone' ORDER BY turn ASC, id ASC",
+        (session_id,),
+    ).fetchall()
+    out = []
+    for turn, raw in rows:
+        data = json.loads(raw)
+        out.append(
+            {
+                "id": data["id"],
+                "turn": data.get("turn", turn),
+                "clock_label": data["clock_label"],
+                "title": data["title"],
+                "kinds": data.get("kinds") or [],
+            }
+        )
+    return out
+
+
+def get_milestone(conn, session_id, milestone_id=None, turn=None):
+    rows = conn.execute(
+        "SELECT turn, payload FROM archive WHERE session_id=? AND kind='milestone' ORDER BY id DESC",
+        (session_id,),
+    ).fetchall()
+    for row_turn, raw in rows:
+        data = json.loads(raw)
+        m_turn = data.get("turn", row_turn)
+        if milestone_id is not None and data.get("id") != milestone_id:
+            continue
+        if turn is not None and m_turn != turn:
+            continue
+        state_bytes = base64.b64decode(data["state_zlib"].encode("ascii"))
+        return {
+            "id": data["id"],
+            "turn": m_turn,
+            "clock_label": data["clock_label"],
+            "title": data["title"],
+            "state": upgrade(unpack(state_bytes)),
+        }
+    return None
+
+
+def undo_turn_bounds(conn, session_id, current_turn):
+    row = conn.execute("SELECT MIN(turn) FROM undo_points WHERE session_id=?", (session_id,)).fetchone()
+    earliest_undo = row[0] if row and row[0] is not None else None
+    low = (earliest_undo - 1) if earliest_undo is not None else current_turn
+    return [max(1, low), current_turn]
+
+
+def fork_snapshot_at_turn(conn, parent_session, target_turn):
+    """Reconstruct (complete_state_dict, title_or_none, milestone_id_or_none) at
+    `target_turn` without modifying the parent session."""
+    sid = parent_session["session_id"]
+    milestone = get_milestone(conn, sid, turn=target_turn)
+    if milestone is not None:
+        return milestone["state"], milestone["title"], milestone["id"]
+    current_turn = parent_session["turn"]
+    if target_turn == current_turn:
+        return FA.full_state(parent_session["state"]), None, None
+    if target_turn < 1 or target_turn > current_turn:
+        return None, None, None
+    snap = undo_point(conn, sid, target_turn + 1)
+    if snap is None or snap.get("turn") != target_turn:
+        return None, None, None
+    facts_map = dict(FA.of(parent_session["state"]).as_dict())
+    journal_rows = conn.execute(
+        "SELECT id, before FROM fact_journal WHERE session_id=? AND turn>? ORDER BY turn DESC",
+        (sid, target_turn),
+    ).fetchall()
+    for fid, before in journal_rows:
+        if before is None:
+            facts_map.pop(fid, None)
+        else:
+            facts_map[fid] = json.loads(before)
+    snap["facts"] = facts_map
+    return snap, None, None
+
+
+def copy_archive_up_to(conn, src_session_id, dst_session_id, max_turn, now):
+    conn.execute(
+        "INSERT INTO archive(session_id, kind, turn, payload, created_at) "
+        "SELECT ?, kind, turn, payload, ? FROM archive "
+        "WHERE session_id=? AND (turn IS NULL OR turn<=?) ORDER BY id ASC",
+        (dst_session_id, now, src_session_id, max_turn),
+    )
+
+
+def timeline_tree(conn, session_id):
+    """Return (root_session_id, branches_list) for the parallel story tree containing `session_id`."""
+    if not session_exists(conn, session_id):
+        raise _missing_session(session_id)
+    meta_rows = conn.execute(
+        "SELECT session_id, world_id, world_title, mode, turn, revision, origin, created_at, updated_at, activity "
+        "FROM sessions ORDER BY activity ASC, rowid ASC"
+    ).fetchall()
+    by_id = {}
+    for row in meta_rows:
+        sid = row[0]
+        fork_info = parse_fork_origin(row[6])
+        by_id[sid] = {
+            "session_id": sid,
+            "world_id": row[1],
+            "world_title": row[2],
+            "mode": row[3],
+            "turn": row[4],
+            "revision": row[5],
+            "origin": row[6],
+            "parent_session_id": fork_info["parent_session_id"] if fork_info else None,
+            "fork_turn": fork_info["fork_turn"] if fork_info else None,
+            "fork_milestone_id": fork_info["milestone_id"] if fork_info else None,
+            "branch_label": fork_info["label"] if fork_info else None,
+            "created_at": row[7],
+            "updated_at": row[8],
+            "activity": row[9],
+        }
+
+    def root_of(sid):
+        cur = sid
+        seen = set()
+        while cur in by_id and cur not in seen:
+            seen.add(cur)
+            parent = by_id[cur]["parent_session_id"]
+            if parent and parent in by_id:
+                cur = parent
+            elif parent:
+                return parent
+            else:
+                return cur
+        return cur
+
+    target_root = root_of(session_id)
+    member_ids = [sid for sid in by_id if root_of(sid) == target_root]
+    styles = {}
+    branches = []
+    for sid in member_ids:
+        state_blob, content_blob = conn.execute("SELECT state, content FROM sessions WHERE session_id=?", (sid,)).fetchone()
+        item = dict(by_id[sid])
+        item["state"] = upgrade(unpack(state_blob))
+        style = styles.get(content_blob)
+        if style is None:
+            style = styles[content_blob] = _clock_style_from_blob(content_blob)
+        item["clock_style"] = style
+        branches.append(item)
+    branches.sort(key=lambda b: (b["session_id"] != target_root, b["fork_turn"] or 0, b["activity"]))
+    return target_root, branches
 
 
 # -- opening history -----------------------------------------------------------------

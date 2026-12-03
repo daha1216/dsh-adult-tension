@@ -55,7 +55,9 @@ def _mentions(state, op, cid):
 def _actor_ok(ctx, npc, op):
     kind = op["op"]
     state = ctx.state
-    if kind in ("npc_state", "npc_action"):
+    if kind == "npc_state":
+        return (op.get("npc_id") or op.get("character_id")) == npc
+    if kind == "npc_action":
         return op["npc_id"] == npc
     if kind == "move":
         return op["character_id"] == npc

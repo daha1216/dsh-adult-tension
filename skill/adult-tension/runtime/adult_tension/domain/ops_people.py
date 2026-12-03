@@ -109,6 +109,18 @@ def op_reveal_fact(ctx, op, path):
     ctx.applied.append({"op": "reveal_fact", "fact_id": fact["id"], "from": source, "to": list(op["to"]), "corrected": corrected})
 
 
+def _channels_hint(world):
+    channels = world.get("channels") or []
+    if not channels:
+        return "当前世界未配置关系渠道"
+    distorted = ["%s（%s）" % (c["id"], c["text"]) for c in channels if c.get("fidelity") == "distorted"]
+    all_ids = ["%s[%s]" % (c["id"], c.get("fidelity", "")) for c in channels]
+    parts = ["当前世界全部 channel_id：%s" % "、".join(all_ids)]
+    if distorted:
+        parts.append("可用于传闻的走样渠道：%s" % "、".join(distorted))
+    return "；".join(parts)
+
+
 @register(
     "spread_rumor",
     {
@@ -125,12 +137,13 @@ def op_spread_rumor(ctx, op, path):
     errs = []
     state = ctx.state
     source = op["from"]
+    ch_hint = _channels_hint(ctx.world)
     if op["channel_id"] is not None:
         channel = next((c for c in ctx.world.get("channels", []) if c["id"] == op["channel_id"]), None)
         if channel is None:
-            errs.append(detail(path + ".channel_id", "渠道不存在：%s" % op["channel_id"], "用世界里的关系渠道 ID", NOT_FOUND))
+            errs.append(detail(path + ".channel_id", "渠道不存在：%s" % op["channel_id"], "请改用有效渠道 ID（%s）" % ch_hint, NOT_FOUND))
         elif channel["fidelity"] != "distorted":
-            errs.append(detail(path + ".channel_id", "精确渠道不会让消息走样", "走样的传闻要走 distorted 渠道；精确转告用 reveal_fact", INVARIANT_VIOLATION))
+            errs.append(detail(path + ".channel_id", "精确渠道不会让消息走样", "走样的传闻要走 distorted 渠道，精确转告用 reveal_fact（%s）" % ch_hint, INVARIANT_VIOLATION))
     if _need_character(ctx, source, path + ".from", errs):
         if source == state["player_id"] and ctx.mode not in ("result", "attempt"):
             errs.append(detail(path + ".from", "玩家角色传出传闻只能在 result 或 attempt 模式进行", "继续/等待/追溯回合里不替玩家角色主动造谣", INVARIANT_VIOLATION))
@@ -154,7 +167,7 @@ def op_spread_rumor(ctx, op, path):
             errs.append(detail(tpath, "传话的人不必再相信自己的传闻", None, INVARIANT_VIOLATION))
         elif op["channel_id"] is None:
             if not SS.has_edge_either(state, source, target):
-                errs.append(detail(tpath, "%s 与 %s 之间没有关系边" % (ctx.name(source), ctx.name(target)), "经走样渠道传播时带 channel_id", INVARIANT_VIOLATION))
+                errs.append(detail(tpath, "%s 与 %s 之间没有关系边" % (ctx.name(source), ctx.name(target)), "经走样渠道传播时带 channel_id（%s）" % ch_hint, INVARIANT_VIOLATION))
             _present_or_beat(ctx, target, tpath, errs, "听到传闻")
     if not _flush(ctx, errs):
         return
@@ -697,7 +710,7 @@ def op_leverage_set(ctx, op, path):
         base_key = "leverage.%s.%s.t%d" % (holder, subject, ctx.turn)
         key = base_key if SS.true_fact_by_key(state, base_key) is None else "%s_%d" % (base_key, coord[1])
         basis = SS.next_id(state, "fact", "f")
-        state["facts"][basis] = {
+        basis_entry = {
             "id": basis,
             "key": key,
             "text": op["basis_text"],
@@ -710,6 +723,9 @@ def op_leverage_set(ctx, op, path):
             "spreading": False,
             "coord": coord,
         }
+        if ctx.in_beat is None:
+            basis_entry["location_id"] = state["scene"]["location_id"]
+        state["facts"][basis] = basis_entry
     lid = SS.next_id(state, "leverage", "lv")
     state["leverage"][lid] = {
         "id": lid,

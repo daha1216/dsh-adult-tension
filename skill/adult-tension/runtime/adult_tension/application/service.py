@@ -179,8 +179,11 @@ def include_drafts(ctx, payload):
     return bool(payload.get("include_drafts")) or ctx.drafts_switch()
 
 
-def _world_candidates(ctx, conditions, include_drafts):
-    index = ctx.content().index()
+def _world_candidates(ctx, conditions, include_drafts, audience="any"):
+    from ..domain import remix
+
+    store = ctx.content()
+    index = store.index()
     allowed = [w for w in index["worlds"] if include_drafts or w["status"] == "released"]
     locked = conditions["locks"].get("world_id")
     if locked:
@@ -207,6 +210,17 @@ def _world_candidates(ctx, conditions, include_drafts):
             if not (excluded_tags & set(w.get("content_tags") or ()))
             and (mode == "random" or not w.get("modes") or mode in w["modes"])
         ]
+        if audience == "male":
+            filtered = [w for w in allowed if remix.infer_world_audience(w, store=store) != "female"]
+            if filtered:
+                allowed = filtered
+        elif audience == "female":
+            female_first = [w for w in allowed if remix.infer_world_audience(w, store=store) == "female"]
+            any_pool = [w for w in allowed if remix.infer_world_audience(w, store=store) == "any"]
+            if female_first:
+                allowed = female_first
+            elif any_pool:
+                allowed = any_pool
     excluded = set(conditions["excludes"]["world_ids"])
     return sorted(w["id"] for w in allowed if w["id"] not in excluded)
 
@@ -263,11 +277,13 @@ def _custom_world(ctx, raw, conditions):
     on the mode asked for, so it is checked here; a random mode settles on the
     one mode the world can open, if it can open only one.
     """
+    from ..content.hydrator import hydrate_custom_world
     from ..domain import structure as ST
     from ..domain import worldpack
 
     if not isinstance(raw, dict):
         raise AppError(CONTENT_ERROR, "自定义世界应为一个 JSON 对象", [detail("$.custom_world", "应为对象", "格式见 references/custom_world.md", CONTENT_ERROR)])
+    raw = hydrate_custom_world(raw)
     tag_ids = [t["id"] for t in ctx.content().tags()["tags"]]
     pack, problems = worldpack.validate_world(raw, custom=True, tag_ids=tag_ids)
     problems = [dict(p, path="$.custom_world" + p["path"][1:] if p["path"].startswith("$") else p["path"]) for p in problems]
@@ -390,7 +406,7 @@ def _unknown_excluded_tags(ctx, tags, path="$.excludes.content_tags"):
 
 
 def new_game(ctx, payload):
-    from ..domain import opening
+    from ..domain import opening, remix
 
     payload = validate(specs.NEW_GAME, payload)
     paths.prune_inputs(ctx.data_dir)
@@ -402,17 +418,22 @@ def new_game(ctx, payload):
     custom = None
     has_my_world = payload["my_world"] is not None
     has_custom_world = payload["custom_world"] is not None
+    has_remix = payload["remix"] is not None
     if has_my_world and has_custom_world:
         problems.append(detail("$.my_world", "my_world 不和 custom_world 同用", "开保存过的世界只给 my_world", INVALID_INPUT))
-    if has_my_world or has_custom_world:
+    if has_remix and (has_my_world or has_custom_world):
+        problems.append(detail("$.remix", "remix 不和 custom_world 或 my_world 同用", "混搭开局只传 remix", INVALID_INPUT))
+    if has_my_world or has_custom_world or has_remix:
         if payload["replay"]:
-            if has_my_world and not has_custom_world:
+            if has_my_world and not has_custom_world and not has_remix:
                 problems.append(detail("$.replay", "保存的自定义世界没有开局记录，不能“重开 N 号”", "带同一个 my_world 与 seed 重新开局即可复现", INVALID_INPUT))
+            elif has_remix:
+                problems.append(detail("$.replay", "混搭世界没有固定开局记录，不能“重开 N 号”", "带同一个 remix 与 seed 重新开局即可复现", INVALID_INPUT))
             else:
                 problems.append(detail("$.replay", "自定义世界没有开局记录，不能“重开 N 号”", "带同一个 custom_world 与 seed 重新开局即可复现", INVALID_INPUT))
         if payload["locks"].get("world_id") or payload["excludes"].get("world_ids"):
             path = "$.locks.world_id" if payload["locks"].get("world_id") else "$.excludes.world_ids"
-            label = "保存的自定义世界" if (has_my_world and not has_custom_world) else "自定义世界"
+            label = "保存的自定义世界" if (has_my_world and not has_custom_world and not has_remix) else ("全明星混搭世界" if has_remix else "自定义世界")
             problems.append(detail(path, "%s不和现有世界一起锁定或排除" % label, "去掉 world_id 的锁定与排除", INVALID_INPUT))
     problems.extend(_unknown_excluded_tags(ctx, payload["excludes"].get("content_tags") or []))
     if payload["world_query"] is not None:
@@ -422,6 +443,7 @@ def new_game(ctx, payload):
                 ("locks.world_id", payload["locks"].get("world_id")),
                 ("custom_world", has_custom_world),
                 ("my_world", has_my_world),
+                ("remix", has_remix),
                 ("replay", payload["replay"]),
             )
             if given
@@ -435,6 +457,11 @@ def new_game(ctx, payload):
         world_id = _match_world_query(ctx, payload["world_query"], include_drafts(ctx, payload))
         payload["locks"] = dict(payload["locks"], world_id=world_id)
     conditions = opening.normalize_conditions(payload)
+    audience = payload["audience"]
+    if audience == "female" and payload["npc_gender_preference"] == "any" and not has_custom_world and not has_my_world:
+        conditions["npc_gender_preference"] = "mostly_male"
+    elif audience == "male" and payload["npc_gender_preference"] == "any" and not has_custom_world and not has_my_world:
+        conditions["npc_gender_preference"] = "mostly_female"
     custom_raw = _my_world_pack(ctx, payload["my_world"]) if has_my_world else payload["custom_world"]
     if custom_raw is not None:
         custom = _custom_world(ctx, custom_raw, conditions)
@@ -453,13 +480,29 @@ def new_game(ctx, payload):
                     "本机没有 %d 号开局的记录" % seed,
                     [detail("$.seed", "找不到这个种子的开局条件", "请玩家说明模式（日常 / 压力），再用同一种子与条件重开", NOT_FOUND)],
                 )
-        if custom is not None:
-            # A custom world lives only in this game's snapshot: no history, no dedupe.
+        local_custom = custom
+        if has_remix:
             if seed is None:
                 seed = next(seed_stream())
-            pack, planned = custom, opening.plan(custom, seed, conditions)
+            rmx = payload["remix"]
+            eff_aud = audience if audience != "any" else "male"
+            rmx_raw = remix.build_remix_world(
+                ctx.content(),
+                mode_type=rmx["mode_type"],
+                audience=eff_aud,
+                world_ids=rmx["world_ids"],
+                character_queries=rmx["character_queries"],
+                count=rmx["count"],
+                seed=seed,
+            )
+            local_custom = _custom_world(ctx, rmx_raw, conditions)
+        if local_custom is not None:
+            # A custom/remix world lives only in this game's snapshot: no history, no dedupe.
+            if seed is None:
+                seed = next(seed_stream())
+            pack, planned = local_custom, opening.plan(local_custom, seed, conditions)
         else:
-            worlds = _world_candidates(ctx, conditions, include_drafts(ctx, payload))
+            worlds = _world_candidates(ctx, conditions, include_drafts(ctx, payload), audience=audience)
             if not worlds:
                 raise opening.no_match(["排除之后没有可选的世界"], None, conditions)
             if seed is None:
@@ -491,7 +534,7 @@ def new_game(ctx, payload):
             opening_payload["tip"] = FIRST_GAME_TIP
         state["session_id"] = new_session_id(conn)
         prefs = payload["preferences"]
-        for key in ("inner_view", "assistant", "offscreen_simulation", "person", "pace", "explicitness"):
+        for key in ("inner_view", "assistant", "offscreen_simulation", "smart_pacing", "person", "pace", "explicitness"):
             if key in prefs:
                 state["preferences"][key] = prefs[key]
         repo.insert_session(conn, state, content, "new_game", now)
@@ -623,7 +666,7 @@ def _commit_turn(ctx, payload):
     from ..domain import turn
 
     payload = validate(specs.COMMIT_TURN, payload)
-    commits = [{key: item[key] for key in DOMAIN_KEYS} for item in payload["turns"]]
+    commits = [{key: item.get(key, "" if key == "player_input" else None) for key in DOMAIN_KEYS} for item in payload["turns"]]
     late = ["$.turns[%d].replaces_turn" % i for i, c in enumerate(commits) if i and c["replaces_turn"] is not None]
     if late:
         problems = [detail(path, "只有第一项可以改写上一回合", "去掉它；还没记录的回合直接改写正文", INVALID_INPUT) for path in late]
@@ -634,6 +677,12 @@ def _commit_turn(ctx, payload):
         state = session["state"]
         failed_before = repo.take_commit_failure(conn, sid) is not None
         unsaved = session["turns_since_save"]
+        intimate_seen = {
+            tag
+            for m in repo.list_milestones(conn, sid)
+            for tag in (m.get("kinds") or ())
+            if isinstance(tag, str) and tag.startswith("intimate:")
+        }
         results = []
         for index, commit in enumerate(commits):
             unsaved += 1
@@ -641,12 +690,13 @@ def _commit_turn(ctx, payload):
             # the turns before it would have left the game, requests included.
             undo_base = _record_end(state, session["content"]["world"], results) if results else None
             try:
-                state, result = _apply_turn(conn, session, state, commit, unsaved, now, undo_base)
+                state, result = _apply_turn(conn, session, state, commit, unsaved, now, undo_base, results, intimate_seen)
             except AppError as err:
                 _at_turn(err, index)
                 raise
             results.append(result)
         _engine_outcomes_last(results)
+        repo.trim_undo_points(conn, sid, turn.UNDO_KEEP)
         turn.close_record(state, session["content"]["world"], results)
         repo.update_session(conn, state, now, turns_since_save=unsaved)
         if fault("kill_in_commit"):
@@ -672,14 +722,110 @@ def _record_end(state, world, results):
     return base
 
 
-def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None):
+def _char_label(state, cid):
+    char = state["characters"].get(cid)
+    return char["name"] if char else cid
+
+
+def _detect_milestone(before_state, new_state, world, commit, result, intimate_seen):
+    from ..domain import state as SS
+    from ..domain import structure as ST
+
+    player = new_state["player_id"]
+    phrases = []
+    kinds = []
+
+    participants = [
+        cid
+        for cid in (commit.get("intimate_participants") or ())
+        if cid != player and cid in new_state["characters"]
+    ]
+    if participants:
+        fresh = [cid for cid in participants if ("intimate:%s" % cid) not in intimate_seen]
+        if fresh:
+            for cid in fresh:
+                tag = "intimate:%s" % cid
+                intimate_seen.add(tag)
+                kinds.append(tag)
+            names = "、".join(_char_label(new_state, cid) for cid in fresh[:2])
+            phrases.append("与%s首度亲密越界" % names)
+
+    lev_ops = [a for a in result["applied"] if a["op"] == "leverage_set"]
+    if lev_ops:
+        kinds.append("leverage")
+        first_lev = lev_ops[0]
+        lv_obj = new_state["leverage"].get(first_lev.get("leverage_id", ""))
+        holder = lv_obj["holder"] if lv_obj else first_lev.get("holder", "")
+        subject = lv_obj["subject"] if lv_obj else first_lev.get("subject", "")
+        if holder == player:
+            phrases.append("握住%s的把柄" % _char_label(new_state, subject))
+        elif subject == player:
+            phrases.append("落入%s的把柄拿捏" % _char_label(new_state, holder))
+        else:
+            phrases.append("%s握住%s的把柄" % (_char_label(new_state, holder), _char_label(new_state, subject)))
+
+    if result.get("twist") is not None:
+        kinds.append("twist")
+        twist_text = (result["twist"].get("text") or "").strip().rstrip("。！？!?；;")
+        short_twist = twist_text[:16] + ("…" if len(twist_text) > 16 else "")
+        phrases.append("卷入变局：%s" % (short_twist or result["twist"].get("category", "突发转折")))
+
+    seen_pairs = set()
+    before_rels = before_state.get("relationships") or {}
+    for key, edge in sorted(new_state["relationships"].items()):
+        old_edge = before_rels.get(key)
+        old_stage = old_edge["stage"] if old_edge else "stranger"
+        if edge["stage"] == old_stage:
+            continue
+        pair = tuple(sorted((edge["from"], edge["to"])))
+        if pair in seen_pairs:
+            continue
+        if player in (edge["from"], edge["to"]):
+            seen_pairs.add(pair)
+            other = edge["from"] if edge["to"] == player else edge["to"]
+            kinds.append("stage")
+            phrases.append("与%s关系步入「%s」" % (_char_label(new_state, other), ST.STAGE_LABELS.get(edge["stage"], edge["stage"])))
+
+    if new_state.get("epilogue_plaque") and not before_state.get("epilogue_plaque"):
+        kinds.append("epilogue")
+        phrases.append("三幕危局收束·终局定格")
+    elif new_state["mode"] == "pressure" and result["resolved_events"]:
+        had_pending_deadlines = any(
+            ev["state"] == "pending" and ev["kind"] == "deadline"
+            for ev in (before_state.get("events") or {}).values()
+        )
+        still_pending_deadlines = any(
+            ev["state"] == "pending" and ev["kind"] == "deadline"
+            for ev in new_state["events"].values()
+        )
+        far_resolved = [
+            ev for ev in result["resolved_events"]
+            if (before_state.get("events", {}).get(ev["event_id"]) or {}).get("tier") == "far"
+        ]
+        if far_resolved or (had_pending_deadlines and not still_pending_deadlines):
+            kinds.append("act_clear")
+            ev_title = (far_resolved[0] if far_resolved else result["resolved_events"][0]).get("title", "关键期限")
+            phrases.append("危局节点落定：%s" % ev_title[:16])
+
+    if not phrases:
+        return None
+    loc = SS.location(world, new_state["scene"]["location_id"])
+    loc_name = loc["name"] if loc else ""
+    head = "；".join(phrases[:2])
+    title = ("%s · %s" % (head, loc_name)) if loc_name else head
+    return title[:60], kinds
+
+
+def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None, prior_results=(), intimate_seen=None):
     """One turn of a record inside the commit transaction: domain commit, undo
-    point, facts, session row, archive and turn log."""
+    point, facts, archive, milestone snapshot and turn log."""
+    from ..domain import facts as FA
     from ..domain import turn
 
     sid = session["session_id"]
     snapshot = None
     replacing = commit["replaces_turn"]
+    prev_cache = dict(state["facts"].cache) if isinstance(state.get("facts"), repo.FactSource) else None
     if replacing is not None:
         snapshot = repo.undo_point(conn, sid, replacing)
         if replacing == state["turn"] and snapshot is not None:
@@ -687,6 +833,8 @@ def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None):
             # its facts first, so the domain sees the facts from before it.
             repo.revert_turn_facts(conn, sid, replacing)
             state["facts"] = repo.FactSource(conn, sid)
+            prev_cache = None
+    before_state = snapshot if (replacing is not None and snapshot is not None) else state
     new_state, result = turn.commit_turn(state, session["content"], commit, snapshot)
     replaced = result["replaced_turn"]
     if replaced is not None:
@@ -697,11 +845,31 @@ def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None):
         repo.put_undo_point(conn, sid, new_state["turn"], undo_base)
     else:
         repo.save_undo_point_from_session(conn, sid, new_state["turn"])
-    repo.write_fact_changes(conn, sid, new_state["turn"], new_state["facts"])
-    repo.trim_undo_points(conn, sid, turn.UNDO_KEEP)
-    repo.update_session(conn, new_state, now, turns_since_save=unsaved)
+    fact_view = new_state["facts"]
+    repo.write_fact_changes(conn, sid, new_state["turn"], fact_view)
     for item in result["archive"]:
         repo.add_archive(conn, sid, item["kind"], new_state["turn"], item["payload"], now)
+    next_facts = repo.FactSource(conn, sid)
+    if prev_cache is not None and isinstance(fact_view, FA.FactView):
+        merged_cache = dict(prev_cache)
+        merged_cache.update(fact_view.changed)
+        next_facts.cache = merged_cache
+    new_state["facts"] = next_facts
+    if intimate_seen is not None:
+        detected = _detect_milestone(before_state, new_state, session["content"]["world"], commit, result, intimate_seen)
+        if detected is not None:
+            m_title, m_kinds = detected
+            closed_snap = _record_end(new_state, session["content"]["world"], list(prior_results) + [result])
+            repo.add_milestone(
+                conn,
+                sid,
+                new_state["turn"],
+                result["clock"]["label"],
+                m_title,
+                FA.full_state(closed_snap),
+                m_kinds,
+                now,
+            )
     repo.insert_turn_log(
         conn,
         new_state["session_id"],
@@ -715,8 +883,6 @@ def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None):
         commit["open_action"],
         now,
     )
-    # The next turn of the record reads the facts as just written.
-    new_state["facts"] = repo.FactSource(conn, sid)
     return new_state, result
 
 
@@ -735,16 +901,15 @@ def _turn_result(result):
 
 
 def _engine_outcomes_last(results):
-    """A turn whose outcome the engine decides (a roll, an accepted twist, an
-    event coming due) is recorded before its prose is written, so it can only
-    be the last turn of a record: a turn before it had its prose written
-    without the outcome (DATA_CONTRACTS 6.3)."""
+    """A turn whose outcome the engine decides (a roll, an accepted twist, or a
+    non-deadline event coming due) is recorded before its prose is written, so it
+    can only be the last turn of a record (DATA_CONTRACTS 6.3)."""
+    from ..domain import turn
+
     problems = []
     last = len(results) - 1
     for index, result in enumerate(results[:last]):
-        decided = sorted({a["op"] for a in result["applied"] if a["op"] in ("roll", "twist_accept")})
-        if result["resolved_events"]:
-            decided.append("到期事件")
+        decided = turn.record_end_outcomes(result)
         if decided:
             problems.append(detail(
                 "$.turns[%d]" % index,
@@ -1061,6 +1226,50 @@ def export_save(ctx, payload):
     }
 
 
+def export_report(ctx, payload):
+    from ..domain import facts as FA
+    from ..projections.report_html import render_report_html
+    from . import transfer
+
+    payload = validate(specs.EXPORT_REPORT, payload)
+    if (payload["session_id"] is None) == (payload["slot"] is None):
+        raise AppError(INVALID_INPUT, "session_id 与 slot 必须且只能给一个", [detail("$", "说明要导出哪个进度或哪个存档的战报", None, INVALID_INPUT)])
+    conn = ctx.db()
+    if payload["session_id"] is not None:
+        loaded = repo.load_session(conn, payload["session_id"])
+        state = FA.full_state(loaded["state"])
+        content = loaded["content"]
+    else:
+        name = normalize_slot_name(payload["slot"], "$.slot")
+        slot = repo.get_slot(conn, name, with_blobs=True)
+        if slot is None:
+            names = [s["name"] for s in repo.list_slots(conn)]
+            raise AppError(NOT_FOUND, "没有名为「%s」的存档" % name, [detail("$.slot", "存档不存在", "现有存档：%s" % ("、".join(names[:20]) or "（无）"), NOT_FOUND)], available=names[:20])
+        state = slot["state"]
+        state["facts"] = repo.slot_facts(conn, name)
+        content = slot["content"]
+    kind = payload["kind"]
+    suffix = {"graph": "关系图", "poster": "战报", "all": "全览战报"}[kind]
+    html_text = render_report_html(state, kind=kind, title=payload["title"], content=content)
+    target = transfer.export_target(
+        ctx,
+        payload["path"],
+        "%s-%s-第%d回合" % (state["world_title"], suffix, state["turn"]),
+        payload["overwrite"],
+        ext=".html",
+    )
+    size = transfer.write_bytes(target, html_text.encode("utf-8"))
+    kind_label = {"graph": "暗流关系图谱", "poster": "剧情长图战报", "all": "暗流关系图谱与剧情战报"}[kind]
+    return {
+        "path": target,
+        "bytes": size,
+        "kind": kind,
+        "turn": state["turn"],
+        "world_title": state["world_title"],
+        "receipt": "已导出%s到 %s（用浏览器直接打开，可切换防剧透遮罩、开启体面打码或保存高清长图）" % (kind_label, target),
+    }
+
+
 def import_save(ctx, payload):
     from . import transfer
 
@@ -1118,8 +1327,11 @@ def import_save(ctx, payload):
 
 
 def list_worlds(ctx, payload):
+    from ..domain import remix
+
     payload = validate(specs.LIST_WORLDS, payload)
-    index = ctx.content().index()
+    store = ctx.content()
+    index = store.index()
     drafts = include_drafts(ctx, payload)
     problems = _unknown_excluded_tags(ctx, payload["tags"], "$.tags") + _unknown_excluded_tags(ctx, payload["exclude_tags"], "$.exclude_tags")
     if problems:
@@ -1129,17 +1341,41 @@ def list_worlds(ctx, payload):
     wanted, unwanted = set(payload["tags"]), set(payload["exclude_tags"])
     if wanted or unwanted:
         worlds = [w for w in worlds if wanted <= set(w["content_tags"]) and not unwanted & set(w["content_tags"])]
-    # what the listed worlds carry, for browsing by tag (before the query cut)
+    excluded_wids = set(payload["exclude_world_ids"])
+    if excluded_wids:
+        worlds = [w for w in worlds if w["id"] not in excluded_wids]
+    audience = payload["audience"]
+    if audience == "male" and payload["sample"] is None:
+        worlds = [w for w in worlds if remix.infer_world_audience(w, store=store) != "female"]
+    elif audience == "female" and payload["sample"] is None:
+        f_list = [w for w in worlds if remix.infer_world_audience(w, store=store) == "female"]
+        a_list = [w for w in worlds if remix.infer_world_audience(w, store=store) == "any"]
+        worlds = (f_list + a_list) if (f_list or a_list) else worlds
+    # what the listed worlds carry, for browsing by tag (before the query/sample cut)
     counts = collections.Counter(tag for w in worlds for tag in w["content_tags"])
-    labels = {t["id"]: t["label"] for t in ctx.content().tags()["tags"]}
+    labels = {t["id"]: t["label"] for t in store.tags()["tags"]}
     out["tag_counts"] = [{"id": tag, "label": labels[tag], "count": n} for tag, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
     if payload["query"] is not None:
         # matched against the whole entry (title, era, place, full summary)
         scored = world_query_matches(worlds, payload["query"])
         worlds = [entry for _score, entry in scored[:LIST_QUERY_LIMIT]]
         out["matched"] = len(scored)
-    elif wanted or unwanted:
+    elif wanted or unwanted or excluded_wids or audience != "any":
         out["matched"] = len(worlds)
+    if payload["sample"] is not None:
+        eff_seed = payload["seed"] if payload["seed"] is not None else next(seed_stream())
+        worlds = remix.sample_worlds_for_audience(
+            worlds,
+            audience=audience,
+            count=payload["sample"],
+            exclude_ids=excluded_wids,
+            seed=eff_seed,
+            store=store,
+        )
+        out["sample_seed"] = eff_seed
+        out["sampled"] = len(worlds)
+        if "matched" not in out:
+            out["matched"] = len(worlds)
     if "matched" in out and not out["matched"]:
         out["hint"] = "没有匹配的世界：换个关键词或标签，或不带条件列出全部；都没有就提议最接近的世界或自定义世界，由玩家选"
     keys = ("id", "title", "modes", "status") if drafts else ("id", "title", "modes")
@@ -1322,3 +1558,382 @@ def status(ctx, payload):
         }
         out["debug"] = ST.debug_view(state, content, save_info(session), repo.recent_turn_log(conn, sid, 5), storage)
     return out
+
+
+# ---------------------------------------------------------------------------
+# parallel timeline story tree (schema v4 compatible: archive milestones + origin)
+
+
+def _period_word(minute):
+    if minute < 360:
+        return "凌晨"
+    if minute < 660:
+        return "上午"
+    if minute < 840:
+        return "正午"
+    if minute < 1080:
+        return "午后"
+    if minute < 1260:
+        return "傍晚"
+    return "深夜"
+
+
+def _voice_phrase(state, cid):
+    entry = (state["preferences"].get("voice") or {}).get(cid)
+    voice = entry.get("voice", "surface") if isinstance(entry, dict) else (entry or "surface")
+    return "里层流露真意" if voice == "inner" else "表层维持分寸"
+
+
+def _attitude_phrase(state, cid):
+    from ..domain import state as SS
+    from ..domain import structure as ST
+    from ..projections import status as PST
+
+    player = state["player_id"]
+    edge = SS.edge(state, cid, player)
+    voice_desc = _voice_phrase(state, cid)
+    if edge is None:
+        return "尚未深交（%s）" % voice_desc
+    parts = [PST.trust_words(edge["trust"])]
+    tension = PST.tension_words(edge["tension"])
+    if tension:
+        parts.append(tension)
+    stage_word = ST.STAGE_LABELS.get(edge["stage"], "相识")
+    return "%s，关系处于%s（%s）" % ("、".join(parts), stage_word, voice_desc)
+
+
+def _known_leverages_summary(state):
+    from ..domain import state as SS
+
+    player = state["player_id"]
+    items = []
+    for lv in SS.active_leverage(state):
+        if not SS.knows(state, player, lv["basis_fact_id"]):
+            continue
+        fact = state["facts"].get(lv["basis_fact_id"])
+        basis_hint = ""
+        if fact and fact.get("text"):
+            clean_fact = re.sub(r"[0-9]+", "", fact["text"]).strip(" ，。；：")
+            if clean_fact:
+                basis_hint = "（因「%s」）" % clean_fact[:22]
+        if lv["holder"] == player:
+            items.append(("player", lv["subject"], "你握着%s的软肋%s" % (_char_label(state, lv["subject"]), basis_hint)))
+        elif lv["subject"] == player:
+            items.append((lv["holder"], "player", "%s攥着你的把柄%s" % (_char_label(state, lv["holder"]), basis_hint)))
+        else:
+            items.append((lv["holder"], lv["subject"], "%s拿捏着%s%s" % (_char_label(state, lv["holder"]), _char_label(state, lv["subject"]), basis_hint)))
+    return items
+
+
+def _strip_digits_for_prose(text):
+    cleaned = re.sub(r"[A-Za-z_]+[0-9]*", "", text or "")
+    cleaned = re.sub(r"[0-9]+", "数", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _timeline_list(conn, sid):
+    from ..domain import clock as CL
+
+    root_sid, branches_raw = repo.timeline_tree(conn, sid)
+    milestones = repo.list_milestones(conn, sid)
+    current_row = next(b for b in branches_raw if b["session_id"] == sid)
+    undo_range = repo.undo_turn_bounds(conn, sid, current_row["turn"])
+
+    branches = []
+    branch_lines = []
+    for idx, b in enumerate(branches_raw, 1):
+        st = b["state"]
+        mem = st["memory"]
+        last_sum = mem["turns"][-1]["summary"] if mem["turns"] else (mem["chapters"][-1]["summary"] if mem["chapters"] else None)
+        c_label = CL.label(st["clock"], b["clock_style"])
+        is_cur = b["session_id"] == sid
+        tag = b["branch_label"] or ("主干故事线" if b["session_id"] == root_sid else "平行分支")
+        branches.append(
+            {
+                "session_id": b["session_id"],
+                "current": is_cur,
+                "parent_session_id": b["parent_session_id"],
+                "fork_turn": b["fork_turn"],
+                "fork_milestone_id": b["fork_milestone_id"],
+                "label": tag,
+                "turn": b["turn"],
+                "clock_label": c_label,
+                "open_action": mem["open_action"],
+                "last_summary": last_sum,
+                "updated_at": b["updated_at"],
+            }
+        )
+        prefix = "【当前所在】" if is_cur else "【平行故事线】"
+        origin_note = ("（自第 %d 幕分叉）" % b["fork_turn"]) if b["fork_turn"] else ""
+        stop_note = ("｜停在：%s" % mem["open_action"]) if mem["open_action"] else ""
+        branch_lines.append("%s%s%s：%s%s" % (prefix, tag, origin_note, c_label, stop_note))
+
+    milestone_items = [{"id": m["id"], "turn": m["turn"], "clock_label": m["clock_label"], "title": m["title"]} for m in milestones]
+    anchor_lines = ["· %s（%s）" % (m["title"], m["clock_label"]) for m in milestone_items]
+    if not anchor_lines:
+        anchor_lines = ["· 尚未结下关键命运锚点；近期任意一步仍可直接回溯走出新分支"]
+
+    lines = (
+        ["《%s》故事线全览" % current_row["world_title"], ""]
+        + ["【故事分支】"]
+        + branch_lines
+        + ["", "【可回溯的命运节点】"]
+        + anchor_lines
+    )
+    return {
+        "action": "list",
+        "session_id": sid,
+        "root_session_id": root_sid,
+        "world_title": current_row["world_title"],
+        "branches": branches,
+        "milestones": milestone_items,
+        "undo_turn_range": undo_range,
+        "lines": lines,
+        "text": "\n".join(lines),
+        "receipt": "\n".join(lines),
+    }
+
+
+def _timeline_compare(conn, sid, other_sid):
+    from ..domain import facts as FA
+    from ..domain import state as SS
+
+    cur_session = repo.load_session(conn, sid)
+    if other_sid is not None:
+        if other_sid == sid:
+            raise AppError(INVALID_INPUT, "不能拿同一条故事线和自己对比", [detail("$.other_session_id", "与当前故事线相同", "请指定另一条平行分支，或省略该字段自动匹配最近分支", INVALID_INPUT)])
+        other_session = repo.load_session(conn, other_sid)
+        if other_session["world_id"] != cur_session["world_id"]:
+            raise AppError(INVALID_INPUT, "两条故事线不属于同一个世界，无法直接对照", [detail("$.other_session_id", "世界不同", "请选择同一世界分叉出的平行故事线", INVALID_INPUT)])
+    else:
+        _root_sid, branches = repo.timeline_tree(conn, sid)
+        candidates = [b for b in branches if b["session_id"] != sid]
+        if not candidates:
+            raise AppError(
+                NOT_FOUND,
+                "当前故事还没有分叉出其他平行线",
+                [detail("$.other_session_id", "尚无其他平行分支可对比", "先从某个命运节点走出另一条故事线，再来对比两条线的走向", NOT_FOUND)],
+            )
+        candidates.sort(key=lambda b: b["activity"], reverse=True)
+        other_session = repo.load_session(conn, candidates[0]["session_id"])
+
+    cur_state = cur_session["state"]
+    oth_state = other_session["state"]
+    world = cur_session["content"]["world"]
+    player = cur_state["player_id"]
+
+    cur_loc = SS.location(world, cur_state["scene"]["location_id"])
+    oth_loc = SS.location(world, oth_state["scene"]["location_id"])
+    cur_loc_name = cur_loc["name"] if cur_loc else "当前场地"
+    oth_loc_name = oth_loc["name"] if oth_loc else "另一场地"
+    cur_fork = repo.parse_fork_origin(cur_session["origin"])
+    oth_fork = repo.parse_fork_origin(other_session["origin"])
+    cur_tag = (cur_fork["label"] if cur_fork and cur_fork["label"] else "当前故事线")
+    oth_tag = (oth_fork["label"] if oth_fork and oth_fork["label"] else "平行对照线")
+
+    scene_items = [
+        "「%s」此刻在%s（%s）%s"
+        % (
+            _strip_digits_for_prose(cur_tag) or "当前故事线",
+            cur_loc_name,
+            _period_word(cur_state["clock"]["minute"]),
+            ("，眼下停在：" + _strip_digits_for_prose(cur_state["memory"]["open_action"])) if cur_state["memory"].get("open_action") else "",
+        ),
+        "「%s」此刻在%s（%s）%s"
+        % (
+            _strip_digits_for_prose(oth_tag) or "平行对照线",
+            oth_loc_name,
+            _period_word(oth_state["clock"]["minute"]),
+            ("，眼下停在：" + _strip_digits_for_prose(oth_state["memory"]["open_action"])) if oth_state["memory"].get("open_action") else "",
+        ),
+    ]
+
+    all_cids = []
+    for st in (cur_state, oth_state):
+        for cid, ch in sorted(st["characters"].items()):
+            if cid != player and ch["tier"] != "background" and cid not in all_cids:
+                if cid in st["scene"]["present"] or SS.has_edge_either(st, player, cid):
+                    all_cids.append(cid)
+
+    attitude_items = []
+    for cid in all_cids:
+        in_cur = cid in cur_state["characters"]
+        in_oth = cid in oth_state["characters"]
+        name = _char_label(cur_state if in_cur else oth_state, cid)
+        clean_name = _strip_digits_for_prose(name) or name
+        if in_cur and in_oth:
+            a_cur = _attitude_phrase(cur_state, cid)
+            a_oth = _attitude_phrase(oth_state, cid)
+            if a_cur == a_oth:
+                attitude_items.append("%s：两条线态度一致——%s" % (clean_name, a_cur))
+            else:
+                attitude_items.append("%s：当前线%s；平行线则%s" % (clean_name, a_cur, a_oth))
+        elif in_cur:
+            attitude_items.append("%s：仅在当前线现身交集——%s；平行线尚未卷入" % (clean_name, _attitude_phrase(cur_state, cid)))
+        else:
+            attitude_items.append("%s：仅在平行线现身交集——%s；当前线尚未卷入" % (clean_name, _attitude_phrase(oth_state, cid)))
+    if not attitude_items:
+        attitude_items.append("两条线里身边人物的态度尚未拉开明显分野")
+
+    cur_lev = _known_leverages_summary(cur_state)
+    oth_lev = _known_leverages_summary(oth_state)
+    cur_lev_texts = [_strip_digits_for_prose(item[2]) for item in cur_lev]
+    oth_lev_texts = [_strip_digits_for_prose(item[2]) for item in oth_lev]
+    leverage_items = []
+    if not cur_lev_texts and not oth_lev_texts:
+        leverage_items.append("两条线明面上均未结下新的把柄拿捏")
+    elif cur_lev_texts == oth_lev_texts:
+        leverage_items.append("两条线筹码格局相同：%s" % "；".join(cur_lev_texts))
+    else:
+        leverage_items.append("当前线筹码：%s" % ("；".join(cur_lev_texts) if cur_lev_texts else "暂无明面把柄"))
+        leverage_items.append("平行线筹码：%s" % ("；".join(oth_lev_texts) if oth_lev_texts else "暂无明面把柄"))
+
+    cur_facts = [
+        _strip_digits_for_prose(f["text"])
+        for f in FA.of(cur_state).known_to(player)
+        if f["origin"] != "setup" and f["visibility"] != "inner"
+    ]
+    oth_facts = [
+        _strip_digits_for_prose(f["text"])
+        for f in FA.of(oth_state).known_to(player)
+        if f["origin"] != "setup" and f["visibility"] != "inner"
+    ]
+    cur_set = set(cur_facts)
+    oth_set = set(oth_facts)
+    only_cur = [t for t in cur_facts if t and t not in oth_set][-5:]
+    only_oth = [t for t in oth_facts if t and t not in cur_set][-5:]
+    fact_items = []
+    if only_cur:
+        fact_items.append("当前线独有经历：%s" % "；".join(only_cur))
+    if only_oth:
+        fact_items.append("平行线独有经历：%s" % "；".join(only_oth))
+    if not fact_items:
+        fact_items.append("两条线目前已知的关键事实大体一致，尚未分道扬镳")
+
+    sections = [
+        {"title": "处境与落点", "items": scene_items},
+        {"title": "人物态度与表里反差", "items": attitude_items},
+        {"title": "把柄与筹码归属", "items": leverage_items},
+        {"title": "关键经历分殊", "items": fact_items},
+    ]
+    lines = ["《%s》平行故事线对照" % (_strip_digits_for_prose(cur_session["world_title"]) or cur_session["world_title"])]
+    for sec in sections:
+        lines.append("")
+        lines.append("【%s】" % sec["title"])
+        for item in sec["items"]:
+            lines.append("· %s" % item)
+    text = "\n".join(lines)
+    return {
+        "action": "compare",
+        "sections": sections,
+        "lines": lines,
+        "text": text,
+        "receipt": text,
+    }
+
+
+def timeline(ctx, payload):
+    payload = validate(specs.TIMELINE, payload)
+    action = payload["action"]
+    sid = payload["session_id"]
+
+    if action == "list":
+        return _timeline_list(ctx.db(), sid)
+    if action == "compare":
+        return _timeline_compare(ctx.db(), sid, payload["other_session_id"])
+
+    # action == "fork"
+    if payload["request_id"] is None:
+        raise AppError(INVALID_INPUT, "分叉平行故事线需要 request_id", [detail("$.request_id", "缺少 request_id", "直接用上一次返回的 next_request_id", INVALID_INPUT)])
+    mid = payload["milestone_id"]
+    target_turn = payload["turn"]
+    if mid is None and target_turn is None:
+        conn = ctx.db()
+        milestones = repo.list_milestones(conn, sid)
+        info = repo.session_summary(conn, sid)
+        bounds = repo.undo_turn_bounds(conn, sid, info["turn"])
+        hint_bits = []
+        if milestones:
+            hint_bits.append("可用命运锚点：" + "、".join("%s（第%d回合·%s）" % (m["id"], m["turn"], m["title"]) for m in milestones[-8:]))
+        hint_bits.append("近期可直退分叉回合：%d..%d" % (bounds[0], bounds[1]))
+        raise AppError(
+            INVALID_INPUT,
+            "分叉故事线需要指定命运锚点或历史回合",
+            [detail("$", "milestone_id 与 turn 至少填一个", "；".join(hint_bits), INVALID_INPUT)],
+        )
+    if mid is not None and target_turn is not None:
+        raise AppError(
+            INVALID_INPUT,
+            "milestone_id 与 turn 只填一个即可",
+            [detail("$.turn", "不要同时传 milestone_id 和 turn", "按锚点分叉只传 milestone_id，按回合号分叉只传 turn", INVALID_INPUT)],
+        )
+
+    def handler(conn, now):
+        parent = repo.load_session(conn, sid, with_content=True)
+        raw_content = repo.session_raw_content(conn, sid)
+        anchor_title = None
+        chosen_mid = None
+        if mid is not None:
+            found = repo.get_milestone(conn, sid, milestone_id=mid)
+            if found is None:
+                milestones = repo.list_milestones(conn, sid)
+                avail = "、".join("%s（第%d回合·%s）" % (m["id"], m["turn"], m["title"]) for m in milestones) or "（暂无命运锚点，可改用 turn 按近期回合分叉）"
+                raise AppError(
+                    NOT_FOUND,
+                    "找不到命运锚点：%s" % mid,
+                    [detail("$.milestone_id", "该故事线里没有这个命运锚点", "可选锚点：%s" % avail, NOT_FOUND)],
+                )
+            fork_state = found["state"]
+            anchor_title = found["title"]
+            chosen_mid = found["id"]
+        else:
+            fork_state, anchor_title, chosen_mid = repo.fork_snapshot_at_turn(conn, parent, target_turn)
+            if fork_state is None:
+                milestones = repo.list_milestones(conn, sid)
+                bounds = repo.undo_turn_bounds(conn, sid, parent["turn"])
+                avail_m = "、".join("%s（第%d回合·%s）" % (m["id"], m["turn"], m["title"]) for m in milestones) or "无"
+                raise AppError(
+                    NOT_FOUND,
+                    "第 %d 回合不在近期可回溯窗口内，也没有对应的命运锚点" % target_turn,
+                    [detail("$.turn", "超出近期步进保存范围", "近期可分叉回合：%d..%d；更早的命运锚点：%s" % (bounds[0], bounds[1], avail_m), NOT_FOUND)],
+                )
+
+        new_sid = new_session_id(conn)
+        fork_state["session_id"] = new_sid
+        fork_state["revision"] = 1
+        fork_state["undo_floor"] = fork_state["turn"]
+        fork_state["safety"] = copy(parent["state"]["safety"])
+        origin_str = repo.encode_fork_origin(sid, fork_state["turn"], chosen_mid, payload["label"])
+        repo.insert_session(conn, fork_state, parent["content"], origin_str, now, raw_content=raw_content)
+        repo.copy_archive_up_to(conn, sid, new_sid, fork_state["turn"], now)
+        fork_state["facts"] = repo.FactSource(conn, new_sid)
+        repo.insert_turn_log(
+            conn,
+            new_sid,
+            fork_state["turn"],
+            1,
+            "fork",
+            None,
+            None,
+            {"parent_session_id": sid, "fork_turn": fork_state["turn"], "milestone_id": chosen_mid, "label": payload["label"]},
+            None,
+            fork_state["memory"].get("open_action"),
+            now,
+        )
+        title_note = ("「%s」" % anchor_title) if anchor_title else ""
+        label_note = ("（新分支：%s）" % payload["label"]) if payload["label"] else ""
+        return {
+            "action": "fork",
+            "session_id": new_sid,
+            "parent_session_id": sid,
+            "fork_turn": fork_state["turn"],
+            "milestone_id": chosen_mid,
+            "revision": fork_state["revision"],
+            "turn": fork_state["turn"],
+            "receipt": "已从第 %d 回合%s分叉出平行故事线%s，原故事线完整保留" % (fork_state["turn"], title_note, label_note),
+            "resume": _resume(fork_state),
+            "context": CX.full(fork_state, parent["content"], {"current_slot": None, "turns_since_save": 0}),
+            "commit_template": CX.commit_template(fork_state),
+        }
+
+    return create_write(ctx, "timeline", payload, handler)

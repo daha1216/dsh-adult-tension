@@ -22,6 +22,7 @@ from .. import schema as S
 from ..errors import INVARIANT_VIOLATION, INVALID_INPUT, NOT_FOUND, AppError, detail, top_code
 from ..jsonio import copy
 from . import clock as CL
+from . import director
 from . import facts as FA
 from . import invariants
 from . import ops as OPS
@@ -38,7 +39,7 @@ REWRITE_OPS = ("add_fact", "player_update", "advance_time", "npc_action", "npc_s
 def commit_fields():
     return {
         "action_mode": F(S.Enum(*ST.ACTION_MODES), desc="result / attempt / rewrite（“其实……”）/ continue / wait"),
-        "player_input": F(S.Str(0, 2000), desc="玩家这一句的原话（继续时可为空字符串）"),
+        "player_input": F(S.Str(0, 2000), required=False, default="", desc="玩家这一句的原话（可选，继续或快进时可省略，默认空字符串）"),
         "player_authorized": F(S.Bool(), required=False, default=False, desc="玩家本人的话授权了玩家角色的移动、承诺、交易、同意、亲密参与、持/放把柄、转折或设定修改时为 true"),
         "acts_on": F(S.Nullable(S.List(S.Id(), max_items=8, unique=True)), required=False, default=None, desc="玩家行动作用到的 NPC（身体、意志、财物）；attempt 不作用于任何 NPC 时写 []"),
         "operations": F(S.List(OPS.op_spec(), max_items=40), desc="操作列表（可以为空数组）"),
@@ -302,7 +303,87 @@ def _simulation_result(ctx):
     return sim
 
 
-# ---------------------------------------------------------------------------
+def _summarize_shifts(state, world, ctx):
+    shifts = []
+    for item in ctx.applied:
+        op = item["op"]
+        if op == "relationship":
+            src = state["characters"].get(item["from"], {}).get("name", item["from"])
+            dst = state["characters"].get(item["to"], {}).get("name", item["to"])
+            shifts.append("%s→%s：%s" % (src, dst, SS.stage_label(world, item["stage"])))
+        elif op == "leverage_set":
+            h = state["characters"].get(item["holder"], {}).get("name", item["holder"])
+            s = state["characters"].get(item["subject"], {}).get("name", item["subject"])
+            shifts.append("把柄：%s拿捏%s" % (h, s))
+        elif op == "leverage_release":
+            shifts.append("解除把柄：%s" % item["leverage_id"])
+        elif op == "npc_state":
+            who = state["characters"].get(item["npc_id"], {}).get("name", item["npc_id"])
+            if item.get("mood"):
+                shifts.append("%s情绪：%s" % (who, item["mood"]))
+            elif item.get("conditions"):
+                shifts.append("%s状况更新" % who)
+        elif op in ("enter_scene", "exit_scene"):
+            who = state["characters"].get(item["character_id"], {}).get("name", item["character_id"])
+            shifts.append("%s%s" % (who, "登场" if op == "enter_scene" else "离场"))
+        elif op == "twist_accept":
+            shifts.append("转折：%s" % item["category"])
+        if len(shifts) >= 6:
+            break
+    return shifts
+
+
+def _record_iconic_quotes(state, commit, ctx, is_milestone_turn):
+    quotes = [q.strip() for q in commit.get("quotes") or () if q and q.strip()]
+    if not quotes:
+        return
+    player = state["player_id"]
+    present_majors = [
+        cid
+        for cid in state["scene"]["present"]
+        if cid != player and state["characters"].get(cid, {}).get("tier") == "major"
+    ]
+    if not present_majors:
+        return
+    high_tension = is_milestone_turn or any(
+        (SS.edge(state, cid, player) or {}).get("tension", 0) >= 4
+        or state["characters"][cid]["status"].get("shame_aftermath", 0) > 0
+        for cid in present_majors
+    )
+    if not high_tension:
+        return
+    fallback_candidates = [
+        cid
+        for cid in list(commit.get("intimate_participants") or ()) + list(commit.get("acts_on") or ()) + present_majors
+        if cid in present_majors
+    ]
+    fallback_cid = fallback_candidates[0] if fallback_candidates else present_majors[0]
+    for q in quotes:
+        matched_cid = None
+        for cid in present_majors:
+            ch = state["characters"][cid]
+            if (ch.get("name") and ch["name"] in q) or (ch.get("call") and ch["call"] in q):
+                matched_cid = cid
+                break
+        target_cid = matched_cid or fallback_cid
+        iq = state["characters"][target_cid].setdefault("iconic_quotes", [])
+        if q not in iq:
+            iq.append(q)
+            del iq[:-2]
+
+
+def record_end_outcomes(result):
+    """Outcomes requiring a turn to be the last item in a multi-turn batch record.
+    Deterministic ordinary `deadline` expirations settle mid-batch without rejection;
+    random `roll`, `twist_accept`, and non-deadline due events close the batch."""
+    out = []
+    if any(a["op"] == "roll" for a in result.get("applied", ())):
+        out.append("即时掷骰（roll）")
+    if any(e.get("kind") != "deadline" for e in result.get("resolved_events", ())):
+        out.append("到期事件")
+    if result.get("twist") is not None:
+        out.append("接受转折（twist_accept）")
+    return out
 
 
 def commit_turn(state, content, commit, undo_snapshot=None):
@@ -376,6 +457,45 @@ def commit_turn(state, content, commit, undo_snapshot=None):
         del memory["turns"][:-MAX_MEMORY_TURNS]
     memory["open_action"] = commit["open_action"]
     memory["last_quotes"] = list(commit["quotes"])
+    is_milestone_turn = bool(
+        commit["intimate_participants"]
+        or ctx.stage_pairs
+        or ctx.accepted_twist
+        or ctx.resolved_events
+        or any(
+            a["op"] in ("leverage_set", "leverage_release", "event_resolve")
+            or (a["op"] == "npc_action" and a.get("significant"))
+            for a in ctx.applied
+        )
+    )
+    added_fact_ids = {a["fact_id"] for a in ctx.applied if a["op"] == "add_fact"}
+    ms_ids = memory.setdefault("milestone_fact_ids", [])
+    for f_changed in work["facts"].changed_facts():
+        if f_changed.get("turn") == ctx.turn and f_changed.get("truth"):
+            editable = FA.edit(work, f_changed["id"])
+            if editable.get("origin") != "offscreen":
+                editable.setdefault("location_id", work["scene"]["location_id"])
+            if (is_milestone_turn and editable["id"] in added_fact_ids) or editable.get("milestone"):
+                editable["milestone"] = True
+            if editable.get("milestone") and editable["id"] not in ms_ids:
+                ms_ids.append(editable["id"])
+    director.record_turn_dynamics(work, world, commit, ctx)
+    _record_iconic_quotes(work, commit, ctx, is_milestone_turn)
+    loc_obj = SS.location(world, work["scene"]["location_id"])
+    loc_label = loc_obj["name"] if loc_obj else work["scene"]["location_id"]
+    micro = memory.setdefault("recent_micro_beats", [])
+    micro.append(
+        {
+            "turn": ctx.turn,
+            "clock": CL.label(work["clock"], world.get("clock_style", "hm")),
+            "location": loc_label,
+            "summary": commit["summary"],
+            "quotes": list(commit["quotes"]),
+            "state_shifts": _summarize_shifts(work, world, ctx),
+            "open_action": commit["open_action"],
+        }
+    )
+    del micro[:-10]
     crossed_day = work["clock"]["day"] > before_clock["day"]
     work["requests"]["offscreen_beat_candidates"] = simulation.beat_candidates(work, ctx.turn + 1)
     work["facts"] = work["facts"].settle()

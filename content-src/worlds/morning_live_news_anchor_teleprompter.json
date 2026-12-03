@@ -1,0 +1,2447 @@
+{
+  "schema_version": 1,
+  "id": "morning_live_news_anchor_teleprompter",
+  "title": "早间八点新闻直播台导播连线",
+  "extends": null,
+  "era": "当代京海卫视早间直播中心",
+  "region": "京海大厦三十层早间新闻全景演播厅、导播间与化妆间",
+  "premise": "早晨八点整的金色朝阳穿透三十层全景玻璃幕墙，照亮京海卫视早间新闻直播台。直播红灯亮起，端庄毒舌的国民级女主播正对千万观众字正腔圆播报头条，单边耳返却直通二层导播控制间；副主播、制片人、冠名商与调音师也在中插广告口内外暗流汹涌。",
+  "tone": [
+    "晨光全景直播",
+    "耳返私密指令",
+    "领夹麦高敏收音",
+    "毒舌端庄失守",
+    "口嫌体直"
+  ],
+  "style_hint": "清亮晨光与直播窒息感：金色朝阳天际线、ON AIR红灯、滚屏提词器与衣领高敏领夹麦，对比磨砂主播台下绞紧的双腿与压进唇齿的颤音。",
+  "clock_start": {
+    "label": "十月中旬，深秋晴爽",
+    "minute": 480
+  },
+  "clock_style": "hm",
+  "default_person": "second",
+  "default_npc_gender_mix": {
+    "female": 0.55,
+    "male": 0.4,
+    "nonbinary": 0.05
+  },
+  "stage_labels": {
+    "stranger": "同台生疏",
+    "acquainted": "对稿点头",
+    "familiar": "耳返熟稔",
+    "flirting": "侧幕擦肩",
+    "testing": "压麦逼视",
+    "intimate": "播台失守",
+    "committed": "红灯共谋"
+  },
+  "name_pools": {
+    "family": [
+      "苏",
+      "闻",
+      "江",
+      "乔",
+      "叶",
+      "唐",
+      "秦",
+      "纪",
+      "白",
+      "盛",
+      "林",
+      "简",
+      "许",
+      "邵",
+      "严"
+    ],
+    "given_female": [
+      "吟秋",
+      "清梨",
+      "语桐",
+      "曼殊",
+      "舒窈",
+      "芷兰",
+      "珈宁",
+      "茗烟",
+      "采苓",
+      "若微",
+      "宛音",
+      "书瑶"
+    ],
+    "given_male": [
+      "砚舟",
+      "怀川",
+      "泽言",
+      "牧之",
+      "廷宇",
+      "景曜",
+      "修然",
+      "绍珩",
+      "亦辰",
+      "柏川",
+      "彦哲",
+      "子谦"
+    ],
+    "given_neutral": [
+      "知白",
+      "清和",
+      "栖梧",
+      "允文",
+      "云起",
+      "景澄",
+      "希音",
+      "慕白",
+      "秉谦",
+      "言蹊",
+      "方澄",
+      "谨行"
+    ],
+    "nickname_patterns": [
+      {
+        "pattern": "{given}",
+        "gender": "any"
+      },
+      {
+        "pattern": "小{family}",
+        "gender": "any"
+      }
+    ],
+    "order": "family_first"
+  },
+  "rules": [
+    {
+      "id": "r_eight_am_zero_delay_air",
+      "text": "八点整早间新闻采取卫星零延迟直播，红灯亮起期间主播任何卡壳喘息都会传遍全国早餐荧屏。"
+    },
+    {
+      "id": "r_lavalier_mic_high_gain",
+      "text": "西装翻领别有高敏领夹麦，连吞咽与急促鼻息都能清晰拾取，仅导播调音台可切入降噪门。"
+    },
+    {
+      "id": "r_ninety_second_ad_window",
+      "text": "每十五分钟插播九十秒晨间广告口，是调整麦线、改提词器或退入侧幕处理的唯一喘息窗。"
+    },
+    {
+      "id": "r_ifb_private_talkback",
+      "text": "总导播台设独立私密返送键，按下后说话只传进首席主播右耳隐形耳返，旁人一字不闻。"
+    }
+  ],
+  "customs": [
+    "全景演播厅采用半透明磨砂主播台，胸口以上端庄入镜，台面以下双膝恰好隐在磨砂盲区。",
+    "首席女主播习惯在念完辛辣短评收尾时，微抬下巴直视一号主机位。",
+    "早晨七点五十五分朝阳升过跨海大桥塔尖时，现场催场统制准时清退演播厅闲杂人员。",
+    "传媒圈最忌直播事故，私下交锋再狠，红灯一亮就必须挂上无可挑剔的国民微笑。"
+  ],
+  "player_identities": [
+    {
+      "id": "pi_live_control_director",
+      "role": "早间直播总导播",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}总导",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}导播",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        29,
+        40
+      ],
+      "social_position": "high",
+      "baseline": "你坐镇二层单向窗导播间，左手控切机位与提词转速，右手按着私密耳返键与变频旋钮。",
+      "resources": [
+        "一号特写机位切换权与私密单向耳返通道",
+        "掌控首席女主播体内遥控变频震动塞的旋钮端"
+      ],
+      "reputation": "收视率点金手，直播间无人敢逆你的口令。",
+      "risks": [
+        "若玩脱酿成重大播出失声事故，你将被一并停职"
+      ]
+    },
+    {
+      "id": "pi_network_commissioner",
+      "role": "卫视频道总监督播官",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}总监",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}督播",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        32,
+        45
+      ],
+      "social_position": "high",
+      "baseline": "你执掌主播续约签字权，手里压着首席女主播上月试麦未关时毒舌骂台领导的母带。",
+      "resources": [
+        "首席主播续约否决权与广告口紧急插播令",
+        "流出即令女主播遭封杀的试麦毒舌原声带"
+      ],
+      "reputation": "手握全频道生杀大权的冷面督播官。",
+      "risks": [
+        "压不住冠名商与编辑部冲突会惊动集团董事会"
+      ]
+    },
+    {
+      "id": "pi_investigative_desk_chief",
+      "role": "晨间深度调查主编",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}主编",
+          "gender": "any"
+        },
+        {
+          "pattern": "{family}记者",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        27,
+        37
+      ],
+      "social_position": "equal",
+      "baseline": "你撰写的八点二十分食品巨头曝光稿已载入提词器，冠名商、制片人与主播都盯着你的实锤。",
+      "resources": [
+        "待播曝光稿终审权与实验室暗访原片",
+        "出入配音暗舱与导播间改稿的通行卡"
+      ],
+      "reputation": "笔锋如刀的调查王牌，谁撤稿都得过你这关。",
+      "risks": [
+        "稿件若被偷换播错数据，你将背负失实官司"
+      ]
+    },
+    {
+      "id": "pi_floor_stage_manager",
+      "role": "演播厅现场催场统制",
+      "gender": "any",
+      "title_patterns": [
+        {
+          "pattern": "{family}统制",
+          "gender": "any"
+        },
+        {
+          "pattern": "{given}",
+          "gender": "any"
+        }
+      ],
+      "age_range": [
+        23,
+        31
+      ],
+      "social_position": "low",
+      "baseline": "你半蹲在一号机镜头线下方举手势牌，九十秒广告口唯你能近身探入播台整理麦线。",
+      "resources": [
+        "首席主播化妆间备用门卡与领夹麦收发器",
+        "镜头死角近距离遮掩主播台异状的便利"
+      ],
+      "reputation": "反应极快的现场救火队长，主播台上最依赖你的手势。",
+      "risks": [
+        "直播现场出纰漏，现场统制永远第一个背锅"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_panorama_anchor_desk",
+      "name": "全景晨光直播主播台",
+      "detail": "三十层幕墙外朝阳金辉洒满早高峰大道，四台摄像机红灯灼亮，半透明磨砂播台正对提词器。",
+      "privacy": "public",
+      "visibility": "上半身被全国直播特写放大，磨砂台面以下与耳返内却是隐秘战场。",
+      "witnesses": [
+        "bg_camera_operator",
+        "bg_makeup_touchup"
+      ],
+      "exits": [
+        "loc_elevated_control_booth",
+        "loc_commercial_wing_alley"
+      ],
+      "affordances": [
+        "趁九十秒广告口俯身探入西装翻领调整高敏领夹麦",
+        "站在镜头死角举手势牌，欣赏台上死撑端庄微颤的唇角"
+      ],
+      "pressure_modifiers": {
+        "p_onair_vibe_teleprompter": "一号机红灯推至半身特写，领夹麦电平条随呼吸频频跳黄。"
+      },
+      "tags": [
+        "workplace",
+        "intimate",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "loc_elevated_control_booth",
+      "name": "二层单向窗导播间",
+      "detail": "俯瞰演播厅的控制室，晨光穿过隔音玻璃，三十块监视屏前排布着切像台与私密耳返麦。",
+      "privacy": "semi",
+      "visibility": "可俯视主播台一举一动，而台下抬头只见反光玻璃。",
+      "witnesses": [
+        "bg_sub_switcher"
+      ],
+      "exits": [
+        "loc_panorama_anchor_desk",
+        "loc_commercial_wing_alley",
+        "loc_isolated_dubbing_pod"
+      ],
+      "affordances": [
+        "按住私密耳返键将低沉指令送进台上主播右耳",
+        "调慢或调快提词器滚屏测试台上耐受极限"
+      ],
+      "pressure_modifiers": {
+        "p_onair_vibe_teleprompter": "监视特写屏里，主播扶着稿纸的指尖已在晨光下泛白。"
+      },
+      "tags": [
+        "workplace",
+        "workplace_power"
+      ]
+    },
+    {
+      "id": "loc_commercial_wing_alley",
+      "name": "演播厅侧幕候播盲区",
+      "detail": "黑色吸音挡板在侧翼折出暗角，高窗透入清亮晨光，距主播席仅五步之遥。",
+      "privacy": "semi",
+      "visibility": "机位与工位均看不见挡板内侧，但广告倒数随时有人跑过。",
+      "witnesses": [
+        "bg_makeup_touchup",
+        "bg_intern_cue_runner"
+      ],
+      "exits": [
+        "loc_panorama_anchor_desk",
+        "loc_elevated_control_booth",
+        "loc_anchor_dressing_suite"
+      ],
+      "affordances": [
+        "趁九十秒广告口把下台的人抵在吸音板后急促交涉",
+        "隔挡板缝隙紧盯副主播与冠名商的眼神动作"
+      ],
+      "pressure_modifiers": {
+        "p_sponsor_script_kill": "冠名商公关在挡板外焦急看表，距八点二十板块只剩几分钟。"
+      },
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    },
+    {
+      "id": "loc_anchor_dressing_suite",
+      "name": "首席主播独立化妆间",
+      "detail": "带指纹锁的朝阳套间，晨光洒在更衣镜与真丝套装挂架上，监视器同步外场直播。",
+      "privacy": "private",
+      "visibility": "落锁后彻底隔音，明亮晨光将更衣镜前泛红锁骨映得一清二楚。",
+      "witnesses": [
+        "bg_wardrobe_stylist"
+      ],
+      "exits": [
+        "loc_commercial_wing_alley",
+        "loc_isolated_dubbing_pod"
+      ],
+      "affordances": [
+        "在晨光更衣镜前替对方整理真丝衬衣并核验体内变频塞",
+        "锁门后把毒舌女主播按在化妆椅上谈判续约条件"
+      ],
+      "pressure_modifiers": {
+        "p_offair_rant_tape": "监视器正倒数片花，三分钟后主播须妆容完好坐回镜头前。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "loc_isolated_dubbing_pod",
+      "name": "全消音紧急配音暗舱",
+      "detail": "紧邻导播间的双层气密声学舱，磨砂天窗引入柔和白昼日光，唯设电容麦与监听台。",
+      "privacy": "private",
+      "visibility": "气密门合拢后彻底隔音，无任何监控探头。",
+      "witnesses": [
+        "bg_audio_tech_aide"
+      ],
+      "exits": [
+        "loc_elevated_control_booth",
+        "loc_anchor_dressing_suite"
+      ],
+      "affordances": [
+        "在气密舱戴监听耳机逐帧回放领夹麦未滤底噪",
+        "将人困在声学软包墙角搜检衣袋里的U盘或手卡"
+      ],
+      "pressure_modifiers": {
+        "p_lavalier_hum_leak": "备份硬盘灯正亮，十分钟后未降噪音轨将自动归档。"
+      },
+      "tags": [
+        "intimate",
+        "explicit",
+        "coercion_theme"
+      ]
+    }
+  ],
+  "character_templates": [
+    {
+      "id": "national_morning_anchor",
+      "gender": "female",
+      "gender_reason": "端庄毒舌的国民级早间女主播在直播红灯下咬牙念提词器系本包核心反差设定，固定为女性。",
+      "age_range": [
+        28,
+        34
+      ],
+      "adult_context": "年满二十八岁、五年稳居早间收视冠军的京海卫视首席女主播。",
+      "public_role": "国民级早间新闻首席女主播",
+      "appearance_options": [
+        "珍珠白修身西装套裙勾出端庄曲线，真丝领口别微型领夹麦，镜头前微笑优雅无懈可击。",
+        "晨光映亮冷白脸庞与红唇，包臀窄裙下双腿笔直交叠，右耳嵌着透明隐形导播耳返。"
+      ],
+      "identity": {
+        "authority": "把控早间黄金一小时话语权，凭犀利短评成为频道吸金招牌。",
+        "resources": [
+          "千万级观众口碑与头条短评即兴发挥权",
+          "独立化妆间指纹锁权限"
+        ],
+        "limits": [
+          "上月试麦未关毒舌痛骂台领导的录音母带落在你手里",
+          "红灯亮起时受全国注视，半秒失态即登热搜社死"
+        ],
+        "obligations": [
+          "八点至九点零差错播完早间头条与连线"
+        ],
+        "exposure": "为换你销毁试麦毒舌母带保住王牌档，开播前被迫按赌约戴塞登台。",
+        "hidden": "台下毒舌挑剔不留情面；包臀裙下却暗含遥控变频震动塞，全靠咬紧牙关维持播音腔不破功。"
+      },
+      "decision": {
+        "core_value": "只要红灯还亮着，天塌下来字音也不许飘半个调。",
+        "goal_options": [
+          "零破绽熬过八点直播，拿回毒舌母带与遥控端",
+          "压死副主播夺权苗头，稳坐早间一姐宝座"
+        ],
+        "pressure_responses": {
+          "low": "趁切远景冷睨二层导播窗，播音腔依旧清脆平稳。",
+          "mid": "借翻手卡掩饰急促换气，磨砂台下交叠双腿越绞越紧。",
+          "high": "迎特写红灯念完百字长句，领夹麦旁锁骨潮红，尾音透出极力克制的微颤。",
+          "breaking": "九十秒广告口刚锁进化妆间便腿软扶住镜台，毒舌骂声被变频塞余韵冲成呜咽，攥紧你领带求你先关开关。"
+        },
+        "withdrawal": "下播后反锁化妆间拉严遮阳帘，啜冰美式平复心率。",
+        "relationship_stance": "嘴硬心傲的毒舌女王，唯独被你在直播台上掐住命脉后又恨又上瘾。",
+        "contrast": "荧屏上是端庄凛然的国民脸；耳返听见你轻笑便连脚趾都在高跟鞋里蜷紧。",
+        "prefers": [
+          "控场精准、破功前一秒切走特写救场的幕后共犯"
+        ],
+        "avoids": [
+          "毫无专业分寸真闹出停播大祸的蠢人"
+        ],
+        "never": [
+          "把首席主播台拱手让给副席野心家"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "隔单向窗倒数五四三二同时掌控她呼吸的支配感",
+          "广告口冲进侧幕替她擦去鼻尖细汗再送她登台的默契"
+        ],
+        "likes": [
+          "单边耳返里只有她听得见的低哑调笑与指令",
+          "调整领夹麦时微凉指节擦过滚烫锁骨的战栗"
+        ],
+        "dislikes": [
+          "让副主播或场工听见她失控变调的喘息"
+        ],
+        "preconditions": [
+          "守住毒舌母带秘密，确保直播维持国民女神体面"
+        ],
+        "boundaries": [
+          "绝不让遥控变频震动塞控制端落入对头手中"
+        ],
+        "expression": "嘴上嫌你粗鲁，广告倒数十秒却主动仰颈让你伸进领口别麦夹。",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          4,
+          5
+        ],
+        "desired_position": "台前毒舌控场、耳返与后台全听你调遣的专属"
+      },
+      "voices": {
+        "surface": "欢迎收看八点早间新闻——{player.title}，广告口麻烦来核一下提词器。",
+        "inner": "该死，怎么偏偏在念长难句的时候把变频塞往上拧了一格！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 420,
+          "location_id": "loc_anchor_dressing_suite"
+        },
+        {
+          "from": 421,
+          "to": 465,
+          "location_id": "loc_commercial_wing_alley"
+        },
+        {
+          "from": 466,
+          "to": 570,
+          "location_id": "loc_panorama_anchor_desk"
+        },
+        {
+          "from": 571,
+          "to": 840,
+          "location_id": "loc_isolated_dubbing_pod"
+        },
+        {
+          "from": 841,
+          "to": 1439,
+          "location_id": "loc_anchor_dressing_suite"
+        }
+      ],
+      "situation": {
+        "trigger": "八点整直播红灯亮起，母带把柄与裙下变频塞令每句播报如履薄冰。",
+        "pressure": "下播前既要顶住耳返指令零失误，又要防副主播抓包。",
+        "exits": [
+          {
+            "option": "趁广告口拉你进化妆间，签下搭档让步协议换回遥控器",
+            "cost": "交出毒舌女王傲骨，往后选稿排班皆受你掣肘。"
+          },
+          {
+            "option": "咬牙硬扛变频刺激脱稿播完深度头条证明实力",
+            "cost": "高敏领夹麦极易录下颤音，面临调音台留痕危机。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace",
+        "workplace_power",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "rising_weather_coanchor",
+      "gender": "female",
+      "gender_reason": "甜美野心的晨间女副主播与一姐同台争位构成双姝直播修罗场，固定为女性。",
+      "age_range": [
+        23,
+        27
+      ],
+      "adult_context": "年满二十三岁、传媒大学本科毕业转正的卫视晨间女副主播。",
+      "public_role": "早间气象与快讯女副主播",
+      "appearance_options": [
+        "浅天蓝收腰连衣裙衬出曼妙身段，梨涡甜美，站在晨光天际线大屏前靓丽动人。",
+        "妆容清透灵动，每次双人同框看一姐的余光都藏着野心。"
+      ],
+      "identity": {
+        "authority": "负责气象快讯与突发插播，是首席席位第一替补。",
+        "resources": [
+          "冠名商副总力捧的商业口播资源",
+          "同台察觉一姐换气反常的敏锐直觉"
+        ],
+        "limits": [
+          "资历尚浅被首席女主播长年压制在副席"
+        ],
+        "obligations": [
+          "抓住今日直播抢下下季早间主咖试镜名额"
+        ],
+        "exposure": "私收冠名商红包，答应在快讯中删掉竞品对比数据。",
+        "hidden": "人前甜妹实则好胜；为赌你切给她主特写，裙下暗扣着蕾丝腿环束缚带。"
+      },
+      "decision": {
+        "core_value": "镜头偏爱谁，谁才是早上八点的女主角。",
+        "goal_options": [
+          "趁一姐状态异常抢接突发连线上位",
+          "讨好手握切像审稿权的你，压下红包改稿尾巴"
+        ],
+        "pressure_responses": {
+          "low": "对侧机位甜笑，顺畅接过一姐微顿的话头。",
+          "mid": "广告口跑进侧幕拽你衣角打探一姐异样。",
+          "high": "私改口播被点破时笑意僵住，忙把退红包凭据塞给你。",
+          "breaking": "在配音暗舱被抵上软包墙掀裙核查蕾丝腿环束缚带，脸红喘息求你下节多切三十秒特写。"
+        },
+        "withdrawal": "躲进侧幕对着手机镜头反复练甜美微笑。",
+        "relationship_stance": "极懂顺杆爬的野心甜妹，看穿伪装后会大胆缠上来争宠。",
+        "contrast": "荧屏上是邻家甜心；侧幕暗角为争镜头比谁都敢豁出去。",
+        "prefers": [
+          "握切像权或头条分配权的实权人物"
+        ],
+        "avoids": [
+          "护着老资历打压新人的守旧派"
+        ],
+        "never": [
+          "永远在气象屏前当背景花瓶"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "导播台一指切给她单人近景特写的偏爱",
+          "识破改稿小心思却关门轻罚放过的掌控力"
+        ],
+        "likes": [
+          "侧幕九十秒倒数里的急促热吻",
+          "裙下蕾丝腿环束缚带被温热手掌摩挲"
+        ],
+        "dislikes": [
+          "你在耳返里只跟一姐说悄悄话"
+        ],
+        "preconditions": [
+          "增加单人主播镜头，替她抹平改稿责任"
+        ],
+        "boundaries": [
+          "绝不背上商业受贿开除处分"
+        ],
+        "expression": "递手卡时用指尖勾你掌心，仰起红脸讨好轻笑。",
+        "desire_range": [
+          3,
+          5
+        ],
+        "self_control_range": [
+          2,
+          3
+        ],
+        "desired_position": "被你亲手捧上主播台的秘密新宠"
+      },
+      "voices": {
+        "surface": "{player.title}，前辈今天气息有点乱，下节连线换我顶上好不好？",
+        "inner": "一姐平时骂人那么凶，今天怎么脸红成那样……机会来了！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 430,
+          "location_id": "loc_commercial_wing_alley"
+        },
+        {
+          "from": 431,
+          "to": 570,
+          "location_id": "loc_panorama_anchor_desk"
+        },
+        {
+          "from": 571,
+          "to": 900,
+          "location_id": "loc_isolated_dubbing_pod"
+        },
+        {
+          "from": 901,
+          "to": 1439,
+          "location_id": "loc_commercial_wing_alley"
+        }
+      ],
+      "situation": {
+        "trigger": "私收红包删数据的草稿被查获，主咖抢位良机就在眼前。",
+        "pressure": "八点半前须求你压下把柄，并在同框中压过一姐。",
+        "exits": [
+          {
+            "option": "在暗舱坦白退赃并献上贴身顺从，换突发连线机会",
+            "cost": "职业前途与私密把柄全盘交入你掌中。"
+          },
+          {
+            "option": "硬按冠名商要求在直播漏念关键数据",
+            "cost": "被调查主编与督播抓现行，面临停播雪藏。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "executive_news_producer",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        34,
+        44
+      ],
+      "adult_context": "年满三十四岁、统筹早间新闻收视与招商的成年制片人。",
+      "public_role": "早间新闻栏目执行制片人",
+      "appearance_options": [
+        "深灰猎装西服配工牌，手握批注串联单，眉心紧锁盯收视曲线。",
+        "站在二层导播间晨光里气场凌厉，秒表卡得严丝合缝。"
+      ],
+      "identity": {
+        "authority": "掌串联单编排、撤换稿签批与绩效分配。",
+        "resources": [
+          "早间八点档串联单临时调整权",
+          "各大品牌公关年度框架底账"
+        ],
+        "limits": [
+          "夹在冠名商撤资与收视军令状之间左右支绌"
+        ],
+        "obligations": [
+          "稳住破二收视率且不得罪千万级金主"
+        ],
+        "exposure": "默许外包公司虚报早间包装制作费套取小金库。",
+        "hidden": "常年扮演铁腕上司心力交瘁，密室被人强势接管烂摊子便会卸防。"
+      },
+      "decision": {
+        "core_value": "收视和冠名回款，少一样王牌栏目就得散。",
+        "goal_options": [
+          "八点二十前摆平曝光稿与冠名商冲撞",
+          "掩盖外包小金库账单不被深查"
+        ],
+        "pressure_responses": {
+          "low": "用红笔敲串联单时码催各工位盯画面。",
+          "mid": "拉你去角落压低声音商量折中措辞。",
+          "high": "见外包发票复印件时指尖发颤，擦额角细汗。",
+          "breaking": "在消音暗舱被抵上调音台，领口微敞呼吸滚烫，把签批红笔塞给你任你拍板。"
+        },
+        "withdrawal": "退回导播间后排猛灌浓茶盯实时收视屏。",
+        "relationship_stance": "外强中干的主管，对能扛雷又握把柄的你言听计从。",
+        "contrast": "场上咆哮控时；私下被捏住软肋后顺从得毫无脾气。",
+        "prefers": [
+          "既保收视又平息金主怒火的操盘手"
+        ],
+        "avoids": [
+          "不管广告死活的愣头青"
+        ],
+        "never": [
+          "让八点档在任内发生黑屏停播"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "乱局中一言定乾坤替{npc.ta}扛压力的魄力",
+          "扣住账单却只在暗舱贴耳要求补偿的分寸"
+        ],
+        "likes": [
+          "紧绷肩颈在暗舱被有力手掌揉开",
+          "单向窗后在众人背后十指暗扣的依附"
+        ],
+        "dislikes": [
+          "当着下属面被公开驳回签字"
+        ],
+        "preconditions": [
+          "小金库账单封存，收视与招商危机双解"
+        ],
+        "boundaries": [
+          "不签发违背硬性播出红线的画面"
+        ],
+        "expression": "把改稿权限卡滑进你口袋，滚烫掌心覆在你手背。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "台面挂名统筹、幕后凭你拿主意的主管"
+      },
+      "voices": {
+        "surface": "八点二十那条稿金主快打爆电话了，{player.title}进暗舱给个准话！",
+        "inner": "外包那笔账竟被摸到了……今天只能听这人的了。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 440,
+          "location_id": "loc_isolated_dubbing_pod"
+        },
+        {
+          "from": 441,
+          "to": 580,
+          "location_id": "loc_elevated_control_booth"
+        },
+        {
+          "from": 581,
+          "to": 960,
+          "location_id": "loc_commercial_wing_alley"
+        },
+        {
+          "from": 961,
+          "to": 1439,
+          "location_id": "loc_isolated_dubbing_pod"
+        }
+      ],
+      "situation": {
+        "trigger": "冠名商撤资逼删调查稿，外包账单同时告急。",
+        "pressure": "广告口结束前须定下播与不播的签批。",
+        "exits": [
+          {
+            "option": "将串联单签批权交你裁夺，换你压下外包底单",
+            "cost": "交出栏目实权，往后排班改稿皆听你号令。"
+          },
+          {
+            "option": "擅自下令掐断提词器强插垫片",
+            "cost": "引发主编与一姐抗议，督播官追责停职。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "chief_audio_engineer",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        26,
+        35
+      ],
+      "adult_context": "年满二十六岁、执掌直播三十二路数字调音台的成年首席音响师。",
+      "public_role": "早间直播首席调音师",
+      "appearance_options": [
+        "黑衬衫挽至小臂，颈挂监听大耳机，手指搭在发光推子上毫厘不差。",
+        "晨光映冷静侧脸，紧盯一号领夹麦频谱图的细微抖动。"
+      ],
+      "identity": {
+        "authority": "独掌全场领夹麦推子、实时噪声门与独立干声监听。",
+        "resources": [
+          "一号领夹麦未压缩原始干声监听权",
+          "一键滤除微弱嗡鸣与喘息的动态门限器"
+        ],
+        "limits": [
+          "直播期严禁无故拉死主麦超过两秒"
+        ],
+        "obligations": [
+          "确保早间直播人声干净零杂音外泄"
+        ],
+        "exposure": "私用全消音暗舱替商业有声剧录私活未报备。",
+        "hidden": "从大耳机听清了女主播裙下遥控变频震动塞的低频共振，正锁定遥控者。"
+      },
+      "decision": {
+        "core_value": "镜头能骗人，贴在锁骨上的高敏领夹麦从不说谎。",
+        "goal_options": [
+          "拿捏这段直播隐秘干声的处置权",
+          "保住暗舱录私活不被后勤上报"
+        ],
+        "pressure_responses": {
+          "low": "单手摘一侧耳罩冲你挑眉，推高一点噪声门。",
+          "mid": "指频谱仪百赫兹波纹，示意进暗舱细聊。",
+          "high": "暗舱私活记录被点出时手背一僵，忙调平推子。",
+          "breaking": "在消音暗舱被扣住手腕按在监听台边，大耳机滑落，喘息发誓为你全程滤净杂音。"
+        },
+        "withdrawal": "戴严双耳耳机伏在调音台调均衡器。",
+        "relationship_stance": "技术流促狭共犯，极识时务愿做护航手。",
+        "contrast": "台前精确如手术刀；暗舱重听未滤干声时耳尖通红。",
+        "prefers": [
+          "懂声音细节、出手护短的掌局者"
+        ],
+        "avoids": [
+          "乱碰调音推子的外行领导"
+        ],
+        "never": [
+          "让刺耳啸叫毁掉直播招牌"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "眼神交汇时你精准卡点旋转遥控钮的默契",
+          "抓着门禁记录却邀{npc.ta}同听监听轨的坏心眼"
+        ],
+        "likes": [
+          "安静气密舱里放大彼此近在咫尺的呼吸声",
+          "微凉金属耳机梁擦过发烫颈侧"
+        ],
+        "dislikes": [
+          "把音质瑕疵甩锅给音响组"
+        ],
+        "preconditions": [
+          "私活记录勾销，结成导播调音铁板同盟"
+        ],
+        "boundaries": [
+          "绝不制造全场无声的恶性事故"
+        ],
+        "expression": "把大耳机套到你头上，贴耳报出台上主播的呼吸节拍。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          4
+        ],
+        "desired_position": "替你守住领夹麦最后闸门的声音共犯"
+      },
+      "voices": {
+        "surface": "{player.call}，一号麦底下一百二十赫兹嗡鸣挺规律，要我开陷波滤掉吗？",
+        "inner": "难怪一姐换气这么碎……原来开关捏在身边这位手里。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 440,
+          "location_id": "loc_isolated_dubbing_pod"
+        },
+        {
+          "from": 441,
+          "to": 580,
+          "location_id": "loc_elevated_control_booth"
+        },
+        {
+          "from": 581,
+          "to": 960,
+          "location_id": "loc_isolated_dubbing_pod"
+        },
+        {
+          "from": 961,
+          "to": 1439,
+          "location_id": "loc_elevated_control_booth"
+        }
+      ],
+      "situation": {
+        "trigger": "一号麦录到变频塞共振，暗舱私活日志面临核查。",
+        "pressure": "下播前既要处理干声分轨，又要压住私活隐患。",
+        "exits": [
+          {
+            "option": "实时滤除嗡鸣并销毁备份轨，换你核销暗舱日志",
+            "cost": "成为你操控直播台的头号技术帮凶。"
+          },
+          {
+            "option": "按常规上报电磁干扰申请换麦",
+            "cost": "引发技术部倒查设备日志，私活当场败露。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace",
+        "intimate",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "prime_sponsor_vp",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        31,
+        42
+      ],
+      "adult_context": "年满三十一岁、代表亿级冠名集团驻场监播的成年品牌副总裁。",
+      "public_role": "早间栏目首席冠名商副总裁",
+      "appearance_options": [
+        "暖驼色双排扣套装配胸针，立在晨光落地窗前矜贵傲慢。",
+        "腕戴玫瑰金表，审视演播厅的目光带着金主的挑剔。"
+      ],
+      "identity": {
+        "authority": "握下季度五千万冠名续签权与贴片撤单权。",
+        "resources": [
+          "年度独家冠名补充合同与商业代言名额",
+          "施压撤换敏感稿件的公关筹码"
+        ],
+        "limits": [
+          "八点二十曝光稿涉集团供应链，播出股价必跌"
+        ],
+        "obligations": [
+          "赶在板块切入前拦下或柔化供应链点名"
+        ],
+        "exposure": "私用公关费向副主播塞红包改数据，留有转账水单。",
+        "hidden": "颐指气使惯了，在直播读秒中被反卡咽喉时高傲外壳极易崩解。"
+      },
+      "decision": {
+        "core_value": "花五千万买下的早晨八点，绝不能砸自己招牌。",
+        "goal_options": [
+          "八点二十前拿掉曝光稿里的关联企业名",
+          "追回塞给副主播的违规公关水单"
+        ],
+        "pressure_responses": {
+          "low": "抱臂立在侧幕拿续签合同敲打栏目组。",
+          "mid": "拉你进晨光角落开翻倍赞助费谈删减。",
+          "high": "见红包转账水单时脸色骤变，按胸针的手发紧。",
+          "breaking": "在化妆间被抵住门板撕下金主架子，呼吸凌乱签下无干预全年续约书。"
+        },
+        "withdrawal": "退到幕墙边冷脸给法务部发加密消息。",
+        "relationship_stance": "拿钱砸人的金主，被捏住命门后反而敬畏你的狠辣。",
+        "contrast": "人前高高在上；密室求你留口径余地时声音发软。",
+        "prefers": [
+          "能让双方体面下台的实权派"
+        ],
+        "avoids": [
+          "压不住直播现场的无能之辈"
+        ],
+        "never": [
+          "任集团丑闻在监播场次炸上热搜第一"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "无视撤资威胁、反手甩出水单定规矩的气场",
+          "直播倒数间贴身逼签补充协议的窒息感"
+        ],
+        "likes": [
+          "高定套装领口在化妆镜前被强势扯松",
+          "手腕被扣在玻璃幕墙边俯瞰晨间车流的眩晕"
+        ],
+        "dislikes": [
+          "在低阶人员面前被公开落面子"
+        ],
+        "preconditions": [
+          "曝光稿隐去母公司，且销毁红包水单"
+        ],
+        "boundaries": [
+          "绝不签承认集团造假的书面文件"
+        ],
+        "expression": "摘下玫瑰金表搁在台面，仰颈贴耳问还要什么补偿。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          3,
+          5
+        ],
+        "desired_position": "台前奉上千万冠名、幕后随你拿捏的金主盟友"
+      },
+      "voices": {
+        "surface": "离八点二十还有十几分钟，{player.title}明白保住冠名对谁都好吧？",
+        "inner": "私下转账水单怎会漏出去……今天撞上硬茬了。"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 450,
+          "location_id": "loc_anchor_dressing_suite"
+        },
+        {
+          "from": 451,
+          "to": 570,
+          "location_id": "loc_commercial_wing_alley"
+        },
+        {
+          "from": 571,
+          "to": 900,
+          "location_id": "loc_elevated_control_booth"
+        },
+        {
+          "from": 901,
+          "to": 1439,
+          "location_id": "loc_anchor_dressing_suite"
+        }
+      ],
+      "situation": {
+        "trigger": "曝光稿点名供应链，私塞红包水单同时败露。",
+        "pressure": "板块切入前须达成妥协，否则股价与职位双失。",
+        "exits": [
+          {
+            "option": "签下全年无干预续约低头服软，换报道仅点分厂不提母集团",
+            "cost": "水单把柄留在你手，彻底丧失干涉栏目权。"
+          },
+          {
+            "option": "强冲导播间要求拉闸撤稿",
+            "cost": "被保安架离现场，干预新闻丑闻连带曝光。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace_power",
+        "coercion_theme",
+        "intimate"
+      ]
+    },
+    {
+      "id": "teleprompter_script_editor",
+      "gender": "any",
+      "gender_reason": null,
+      "age_range": [
+        24,
+        30
+      ],
+      "adult_context": "年满二十四岁、专司早间直播提词器滚屏与改稿的成年责编。",
+      "public_role": "早间直播提词器控屏责编",
+      "appearance_options": [
+        "米色针织衫搭工作马甲，指尖控阻尼旋钮紧随主播唇形滚屏。",
+        "坐在导播窗晨光里神情专注，手边压着红蓝两版突发词。"
+      ],
+      "identity": {
+        "authority": "实时控制提词器字号、滚屏快慢与突发词切入。",
+        "resources": [
+          "提词器瞬时切稿与调速旋钮",
+          "后台保留各领导删改痕迹的审稿日志"
+        ],
+        "limits": [
+          "未经总导或主编口令不得切入未审字句"
+        ],
+        "obligations": [
+          "配合主播语速丝滑滚屏，杜绝断行"
+        ],
+        "exposure": "昨夜排稿误把一姐吐槽副主播的批注混进了待播草稿库。",
+        "hidden": "发现每当你按耳返键，一姐念稿语速就变乱，心头既紧张又兴奋。"
+      },
+      "decision": {
+        "core_value": "提词器快一秒慢一秒，能让台上神仙下凡出汗。",
+        "goal_options": [
+          "删净误混入的吐槽批注免遭一姐追杀",
+          "紧跟你的指令控屏站稳核心班底"
+        ],
+        "pressure_responses": {
+          "low": "微调旋钮替台上兜住半秒停顿，回头冲你眨眼。",
+          "mid": "把两版突发词推到你面前轻声请示。",
+          "high": "错存批注被点破时耳根红透，合十小声求饶。",
+          "breaking": "在侧幕挡板后被捉住手指贴在胸前，呼吸微乱答应随时按你心意微调提词节奏。"
+        },
+        "withdrawal": "缩在电脑后假装校对标点不敢抬头。",
+        "relationship_stance": "机灵乖觉的控屏搭档，被护下失误后死心塌地配合暗招。",
+        "contrast": "工作台稳如老手；私下被贴耳调侃时羞得握不稳旋钮。",
+        "prefers": [
+          "敢担责不让下属背锅的上司"
+        ],
+        "avoids": [
+          "一卡壳就拿责编撒气的暴君"
+        ],
+        "never": [
+          "把带私人吐槽的错稿推上直播大屏"
+        ]
+      },
+      "intimacy_tendency": {
+        "attraction_sources": [
+          "顺手替{npc.ta}清空错版日志时的利落",
+          "从背后覆住{npc.ta}手背一起转提词旋钮的体温"
+        ],
+        "likes": [
+          "导播间晨光里手把手调阻尼旋钮的亲昵",
+          "广告口在侧幕被轻刮鼻尖夸配合默契"
+        ],
+        "dislikes": [
+          "夹在制片人与一姐中间挨骂"
+        ],
+        "preconditions": [
+          "错版隐患清除，由你下达唯一控屏口令"
+        ],
+        "boundaries": [
+          "不在提词器投放违规错字"
+        ],
+        "expression": "靠在你撑台的臂弯里，小声问下段要不要故意放慢半拍。",
+        "desire_range": [
+          2,
+          4
+        ],
+        "self_control_range": [
+          2,
+          4
+        ],
+        "desired_position": "替你掌控提词快慢的乖巧共谋"
+      },
+      "voices": {
+        "surface": "{player.title}，下条长句提词器放慢半档，还是推快一点？",
+        "inner": "一姐念到第三行突然咬唇……绝对和身边这位按耳返有关！"
+      },
+      "schedule": [
+        {
+          "from": 0,
+          "to": 440,
+          "location_id": "loc_commercial_wing_alley"
+        },
+        {
+          "from": 441,
+          "to": 580,
+          "location_id": "loc_elevated_control_booth"
+        },
+        {
+          "from": 581,
+          "to": 960,
+          "location_id": "loc_commercial_wing_alley"
+        },
+        {
+          "from": 961,
+          "to": 1439,
+          "location_id": "loc_isolated_dubbing_pod"
+        }
+      ],
+      "situation": {
+        "trigger": "吐槽错稿尚未清空，制片与主编同时塞来两版冲突词。",
+        "pressure": "八点二十切屏前须清错版并选定唯一上屏稿。",
+        "exits": [
+          {
+            "option": "由你用权限清掉错版日志定终稿，控屏旋钮全听你指挥",
+            "cost": "彻底站队你名下，成为导播台专属眼线。"
+          },
+          {
+            "option": "两头不得罪把两版拼在一起推上屏",
+            "cost": "逻辑打架导致台上念错，下播即被追责。"
+          }
+        ]
+      },
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    }
+  ],
+  "background_cast": [
+    {
+      "id": "bg_camera_operator",
+      "role": "一号主机位摄像师",
+      "function": "witness",
+      "location_ids": [
+        "loc_panorama_anchor_desk"
+      ],
+      "line": "{npc.name}推稳云台紧盯取景框，疑惑今天一姐锁骨怎泛着薄红。",
+      "gender": "any",
+      "age_range": [
+        27,
+        38
+      ],
+      "adult_context": "年满二十七岁、任职演播厅十年的正式成年摄像师。"
+    },
+    {
+      "id": "bg_makeup_touchup",
+      "role": "候播补妆造型师",
+      "function": "rumor_source",
+      "location_ids": [
+        "loc_panorama_anchor_desk",
+        "loc_commercial_wing_alley"
+      ],
+      "line": "{npc.name}捏吸油纸候在侧幕，逢广告口便冲上去按掉主播鼻尖细汗。",
+      "gender": "any",
+      "age_range": [
+        24,
+        32
+      ],
+      "adult_context": "年满二十四岁、持证签约的卫视成年造型师。"
+    },
+    {
+      "id": "bg_sub_switcher",
+      "role": "导播间字幕切换员",
+      "function": "messenger",
+      "location_ids": [
+        "loc_elevated_control_booth"
+      ],
+      "line": "{npc.name}盯秒表报出距九十秒广告口还有十五秒。",
+      "gender": "any",
+      "age_range": [
+        23,
+        29
+      ],
+      "adult_context": "年满二十三岁、本科毕业入职的成年导播助理。"
+    },
+    {
+      "id": "bg_intern_cue_runner",
+      "role": "送稿催场编导",
+      "function": "helper",
+      "location_ids": [
+        "loc_commercial_wing_alley"
+      ],
+      "line": "{npc.name}抱快讯手卡守在侧幕，随时听令递上播台。",
+      "gender": "any",
+      "age_range": [
+        22,
+        26
+      ],
+      "adult_context": "年满二十二岁、校招入职的成年助理编导。"
+    },
+    {
+      "id": "bg_wardrobe_stylist",
+      "role": "服装间整烫师",
+      "function": "helper",
+      "location_ids": [
+        "loc_anchor_dressing_suite"
+      ],
+      "line": "{npc.name}挂好真丝衬衫，见内门落锁便守在走廊外。",
+      "gender": "any",
+      "age_range": [
+        30,
+        45
+      ],
+      "adult_context": "年满三十岁、负责出镜礼服养护的成年服装师。"
+    },
+    {
+      "id": "bg_audio_tech_aide",
+      "role": "音频备份技术员",
+      "function": "obstacle",
+      "location_ids": [
+        "loc_isolated_dubbing_pod"
+      ],
+      "line": "{npc.name}守在门口核对门禁，无口令不放外人进暗舱。",
+      "gender": "any",
+      "age_range": [
+        25,
+        34
+      ],
+      "adult_context": "年满二十五岁、广电工程系毕业的在编成年技术员。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_dressing_room_grapevine",
+      "text": "化妆间与造型组晨间八卦群",
+      "reach": "十分钟传遍全频道，广告口脸红腿软都会被猜出花",
+      "fidelity": "distorted"
+    },
+    {
+      "id": "ch_director_ifb_bus",
+      "text": "导播内通与监播审看专线",
+      "reach": "直达总导台、调音台与督播室，原音同步",
+      "fidelity": "exact"
+    }
+  ],
+  "tension_engines": [
+    {
+      "id": "te_onair_red_light_vise",
+      "text": "八点ON AIR红灯与千万观众紧盯下，磨砂播台隔开端庄国脸与裙下变频战栗。"
+    },
+    {
+      "id": "te_private_ifb_whisper",
+      "text": "单边隐形耳返直通你唇边：你在玻璃后轻语，台上人只能迎镜头字正腔圆硬撑。"
+    },
+    {
+      "id": "te_lavalier_breath_hazard",
+      "text": "翻领高敏领夹麦距唇齿三寸，半声变调鼻音都会变成直播事故。"
+    },
+    {
+      "id": "te_ninety_second_ad_scramble",
+      "text": "每十五分钟仅九十秒广告窗，侧幕与化妆间的每次贴身交涉都在抢命。"
+    }
+  ],
+  "cast_combos": [
+    {
+      "id": "combo_anchor_director_ifb",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pi_live_control_director",
+        "pi_network_commissioner"
+      ],
+      "slots": [
+        "national_morning_anchor"
+      ],
+      "tension_engine_ids": [
+        "te_onair_red_light_vise",
+        "te_private_ifb_whisper"
+      ],
+      "chemistry": "金色晨光洒满播台，{national_morning_anchor.name}端庄播报，唯右耳耳返响着你的声音，裙下变频塞随你指尖轻旋发烫。",
+      "stakes": {
+        "resource_gap": "你同握毒舌母带、切像权与变频旋钮，一姐只剩镜头体面。",
+        "limit_gap": "闹停播你也要担责，不服软{national_morning_anchor.ta}连头条都念不完。",
+        "meeting_reason": "八点零五分切片花间隙，{national_morning_anchor.name}隔单向窗抬头瞪向你。",
+        "irreplaceable_goal": "女主播急需在广告口求你调低档位并销毁母带。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "national_morning_anchor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "开播前{national_morning_anchor.name}为保黄金档续约，咬牙在化妆间签赌约戴塞登台。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_coanchor_director_slot",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pi_live_control_director",
+        "pi_network_commissioner"
+      ],
+      "slots": [
+        "rising_weather_coanchor"
+      ],
+      "tension_engine_ids": [
+        "te_ninety_second_ad_scramble",
+        "te_onair_red_light_vise"
+      ],
+      "chemistry": "{rising_weather_coanchor.name}在大屏前甜美微笑，一进广告口便提裙跑进侧幕讨好你，盼多切单人特写。",
+      "stakes": {
+        "resource_gap": "你握连线主咖指派权与改稿铁证，副主播唯靠媚意争宠。",
+        "limit_gap": "公开查办会缺人救场，不听调遣副主播即遭雪藏。",
+        "meeting_reason": "气象口播刚完，{rising_weather_coanchor.name}趁广告口拉你进侧幕吸音板后。",
+        "irreplaceable_goal": "副主播求你抹去红包删数据草稿，并把八点半主位切给副席。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "rising_weather_coanchor",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "昨日彩排后{rising_weather_coanchor.name}送来热拿铁，问穿哪条裙上镜最讨你喜欢。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_dual_anchor_onair_clash",
+      "power_structure": "player_high",
+      "player_positions": [
+        "high"
+      ],
+      "identity_ids": [
+        "pi_live_control_director",
+        "pi_network_commissioner"
+      ],
+      "slots": [
+        "national_morning_anchor",
+        "rising_weather_coanchor"
+      ],
+      "tension_engine_ids": [
+        "te_onair_red_light_vise",
+        "te_private_ifb_whisper",
+        "te_lavalier_breath_hazard"
+      ],
+      "chemistry": "同框镜头下{national_morning_anchor.name}死撑裙下变频震动，身旁{rising_weather_coanchor.name}察觉一姐冒汗随时准备抢词夺位。",
+      "stakes": {
+        "resource_gap": "你同握一姐旋钮与副席把柄，双姝命运悬于你切像指尖。",
+        "limit_gap": "两人水火不容，主机位切给谁都会逼另一方在广告口失控。",
+        "meeting_reason": "八点十五分进广告口，{national_morning_anchor.name}与{rising_weather_coanchor.name}退入侧幕看向你。",
+        "irreplaceable_goal": "一姐要你稳机位压副席，副主播想借你手抢接下节主稿。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "national_morning_anchor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 5
+          },
+          "reason": "{national_morning_anchor.name}用眼神求你别在后辈面前拧高旋钮。"
+        },
+        {
+          "a": "player",
+          "b": "rising_weather_coanchor",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "{rising_weather_coanchor.name}蹭过你手背，暗示自己比紧绷的前辈更听话。"
+        },
+        {
+          "a": "national_morning_anchor",
+          "b": "rising_weather_coanchor",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": -2,
+            "tension": 5
+          },
+          "b_to_a": {
+            "trust": -3,
+            "tension": 5
+          },
+          "reason": "一姐平日严词挑剔副席字音，副主播日夜盼着取而代之。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "intimate",
+        "explicit",
+        "humiliation"
+      ]
+    },
+    {
+      "id": "combo_anchor_floor_mic_fix",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low"
+      ],
+      "identity_ids": [
+        "pi_floor_stage_manager"
+      ],
+      "slots": [
+        "national_morning_anchor"
+      ],
+      "tension_engine_ids": [
+        "te_lavalier_breath_hazard",
+        "te_ninety_second_ad_scramble"
+      ],
+      "chemistry": "平日{national_morning_anchor.name}对场工挑剔毒舌，九十秒广告口却死抓住蹲在播台前的你，求借修麦挡住发抖身子。",
+      "stakes": {
+        "resource_gap": "一姐一句话能调走你，但镜头死角唯你能替上司救急掩护。",
+        "limit_gap": "你不敢声张，一姐更不敢放开你探进翻领调麦的手。",
+        "meeting_reason": "广告切入，台上{national_morning_anchor.name}脸色潮红冲机位下的你急招手。",
+        "irreplaceable_goal": "女主播命你借整腰后麦包护送退入化妆间应急。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "national_morning_anchor",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 4,
+            "tension": 4
+          },
+          "reason": "上周早班停电你在化妆间替{national_morning_anchor.name}暖手，今早对方把托管遥控交你保管。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "intimate",
+        "explicit"
+      ]
+    },
+    {
+      "id": "combo_producer_floor_rundown",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low"
+      ],
+      "identity_ids": [
+        "pi_floor_stage_manager"
+      ],
+      "slots": [
+        "executive_news_producer"
+      ],
+      "tension_engine_ids": [
+        "te_ninety_second_ad_scramble"
+      ],
+      "chemistry": "{executive_news_producer.name}平日对你呼来喝去，却惊觉虚报外包费的底单正夹在你的催场板下。",
+      "stakes": {
+        "resource_gap": "制片人掌转正评级，你却捏着套取小金库的实据。",
+        "limit_gap": "闹翻难留本组，但督播看到底单制片人乌纱不保。",
+        "meeting_reason": "{executive_news_producer.name}趁片花叫你进消音暗舱核对备用手卡。",
+        "irreplaceable_goal": "制片人想用优厚排班换回那张外包发票底单。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "executive_news_producer",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 3
+          },
+          "reason": "半年零失误催场让{executive_news_producer.name}把棘手杂务都交给你。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_producer_sponsor_press",
+      "power_structure": "npc_high",
+      "player_positions": [
+        "low",
+        "equal"
+      ],
+      "identity_ids": [
+        "pi_investigative_desk_chief",
+        "pi_floor_stage_manager"
+      ],
+      "slots": [
+        "executive_news_producer",
+        "prime_sponsor_vp"
+      ],
+      "tension_engine_ids": [
+        "te_ninety_second_ad_scramble",
+        "te_onair_red_light_vise"
+      ],
+      "chemistry": "{executive_news_producer.name}与{prime_sponsor_vp.name}在侧幕围堵你改稿，不知你同攥小金库单与红包水单。",
+      "stakes": {
+        "resource_gap": "制片握签批、副总握五千万冠名，你手握暗访原片与双把柄。",
+        "limit_gap": "两人表面联手，实则各怕私弊曝光随时出卖盟友。",
+        "meeting_reason": "距曝光板块十分钟，{executive_news_producer.name}陪{prime_sponsor_vp.name}堵你在侧幕。",
+        "irreplaceable_goal": "两人逼你删供应链字眼，你可反手分化收服。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "executive_news_producer",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "{executive_news_producer.name}想讨好金主，又不敢逼急知情的你。"
+        },
+        {
+          "a": "player",
+          "b": "prime_sponsor_vp",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 0,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 4
+          },
+          "reason": "{prime_sponsor_vp.name}拿钱压人，却见你眼神胸有成竹。"
+        },
+        {
+          "a": "executive_news_producer",
+          "b": "prime_sponsor_vp",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 0,
+            "tension": 4
+          },
+          "reason": "副总嫌制片控不住场，制片嫌金主塞红包添乱。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "coercion_theme",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_sponsor_editor_expose",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal",
+        "high"
+      ],
+      "identity_ids": [
+        "pi_investigative_desk_chief",
+        "pi_network_commissioner"
+      ],
+      "slots": [
+        "prime_sponsor_vp"
+      ],
+      "tension_engine_ids": [
+        "te_ninety_second_ad_scramble"
+      ],
+      "chemistry": "{prime_sponsor_vp.name}将支票簿拍上化妆台，你摊开原片与转账水单，晨光里千万级封口谈判图穷匕见。",
+      "stakes": {
+        "resource_gap": "副总握全年冠名预算，你握八点二十曝光终审权。",
+        "limit_gap": "撕破脸丢赞助，不低头副总早盘开市即停职。",
+        "meeting_reason": "{prime_sponsor_vp.name}约你进独立化妆间关门谈判。",
+        "irreplaceable_goal": "副总急需用无干预续约换报道隐去母集团名称。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "prime_sponsor_vp",
+          "stage": "testing",
+          "a_to_b": {
+            "trust": 1,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 1,
+            "tension": 4
+          },
+          "reason": "上月酒会{prime_sponsor_vp.name}拉拢你未果，对你既忌惮又高看。"
+        }
+      ],
+      "tags": [
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_coanchor_editor_scoop",
+      "power_structure": "equal",
+      "player_positions": [
+        "equal"
+      ],
+      "identity_ids": [
+        "pi_investigative_desk_chief"
+      ],
+      "slots": [
+        "rising_weather_coanchor"
+      ],
+      "tension_engine_ids": [
+        "te_onair_red_light_vise",
+        "te_ninety_second_ad_scramble"
+      ],
+      "chemistry": "你握独家连线稿，{rising_weather_coanchor.name}想借稿抢过一姐风头，在消音舱贴着你软语央求。",
+      "stakes": {
+        "resource_gap": "你定深度板块谁提问，副主播握一姐失常目击。",
+        "limit_gap": "换新人有风险，但副主播愿退掉红包全盘配合。",
+        "meeting_reason": "{rising_weather_coanchor.name}捧手卡溜进消音暗舱找你顺词。",
+        "irreplaceable_goal": "副主播想用贴身诚意换你点名由副席主问重磅连线。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "rising_weather_coanchor",
+          "stage": "intimate",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 4
+          },
+          "reason": "前日剪片花后{rising_weather_coanchor.name}在机房坐在你腿边吻过你唇角。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_audio_switch_fader",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [],
+      "slots": [
+        "chief_audio_engineer"
+      ],
+      "tension_engine_ids": [
+        "te_lavalier_breath_hazard",
+        "te_private_ifb_whisper"
+      ],
+      "chemistry": "{chief_audio_engineer.name}指着频谱仪变频嗡鸣看你，直到你亮出暗舱录私活门禁单，瞬间心照不宣。",
+      "stakes": {
+        "resource_gap": "调音师控实时滤噪与备份，你握私活门禁铁证。",
+        "limit_gap": "不滤噪随时穿帮，私活曝光调音师将丢金饭碗。",
+        "meeting_reason": "{chief_audio_engineer.name}趁片花邀你进消音暗舱试听分轨。",
+        "irreplaceable_goal": "调音师愿全程滤净底噪，换你销掉私活门禁记录。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "chief_audio_engineer",
+          "stage": "familiar",
+          "a_to_b": {
+            "trust": 2,
+            "tension": 4
+          },
+          "b_to_a": {
+            "trust": 2,
+            "tension": 4
+          },
+          "reason": "长年搭档早班，你与{chief_audio_engineer.name}一个眼神便知哪路麦该推拉。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "coercion_theme",
+        "intimate"
+      ]
+    },
+    {
+      "id": "combo_prompter_switch_scroll",
+      "power_structure": "switchable",
+      "player_positions": [
+        "low",
+        "equal",
+        "high"
+      ],
+      "identity_ids": [],
+      "slots": [
+        "teleprompter_script_editor"
+      ],
+      "tension_engine_ids": [
+        "te_onair_red_light_vise",
+        "te_private_ifb_whisper"
+      ],
+      "chemistry": "{teleprompter_script_editor.name}窥见台上语速秘密想试探，却发现错存吐槽的草稿已被你截获。",
+      "stakes": {
+        "resource_gap": "责编控滚屏快慢，你握令其遭一姐封杀的错版日志。",
+        "limit_gap": "断行酿播出事故，错版流出一姐必将责编赶走。",
+        "meeting_reason": "{teleprompter_script_editor.name}在导播间侧桌拉住你请示待切长句稿。",
+        "irreplaceable_goal": "责编求你抹去错版日志，甘愿按你手势微调滚屏。"
+      },
+      "relations": [
+        {
+          "a": "player",
+          "b": "teleprompter_script_editor",
+          "stage": "flirting",
+          "a_to_b": {
+            "trust": 3,
+            "tension": 3
+          },
+          "b_to_a": {
+            "trust": 3,
+            "tension": 3
+          },
+          "reason": "每日七点对稿{teleprompter_script_editor.name}总给你留热豆浆，爱挨着你看切像。"
+        }
+      ],
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    }
+  ],
+  "daily_activities": [
+    {
+      "id": "act_collar_lavalier_clip",
+      "title": "广告口贴身别正领夹麦",
+      "location_ids": [
+        "loc_panorama_anchor_desk",
+        "loc_commercial_wing_alley"
+      ],
+      "duration_minutes": 10,
+      "beats": [
+        "趁晨间广告口探手伸进微湿真丝翻领调整高敏领夹麦",
+        "指背擦过急促起伏的锁骨，红灯亮前退回镜头死角"
+      ],
+      "hook_ids": [],
+      "start_minute": 495,
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_booth_ifb_countdown",
+      "title": "单向窗前私密耳返倒数",
+      "location_ids": [
+        "loc_elevated_control_booth"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "迎三十层清亮晨光按下私密耳返键在对方右耳轻声倒数",
+        "隔单向玻璃欣赏台上人绷紧背脊却强撑微笑的模样"
+      ],
+      "hook_ids": [],
+      "start_minute": 485,
+      "tags": [
+        "workplace_power",
+        "intimate"
+      ]
+    },
+    {
+      "id": "act_suite_mirror_steamer",
+      "title": "化妆镜前晨光整装顺稿",
+      "location_ids": [
+        "loc_anchor_dressing_suite"
+      ],
+      "duration_minutes": 20,
+      "beats": [
+        "反锁朝阳化妆间，在更衣镜后替对方抚平包臀裙侧褶皱",
+        "对校头条字音时低头吻去耳根沁出的细汗"
+      ],
+      "hook_ids": [],
+      "start_minute": 465,
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_pod_dry_vocal_listen",
+      "title": "消音暗舱共听干声分轨",
+      "location_ids": [
+        "loc_isolated_dubbing_pod"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "合拢气密门，在天窗日光下共戴大耳机回放主麦干声",
+        "放大的吞咽与轻喘灌入耳膜，两人在台前呼吸交缠"
+      ],
+      "hook_ids": [],
+      "start_minute": 515,
+      "tags": [
+        "intimate",
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_prompter_knob_hand",
+      "title": "导播台手把手控提词旋钮",
+      "location_ids": [
+        "loc_elevated_control_booth"
+      ],
+      "duration_minutes": 15,
+      "beats": [
+        "从身后俯身覆住对方手背微调提词器阻尼旋钮",
+        "看大屏字幕忽慢忽快，交换一个心照不宣的眼神"
+      ],
+      "hook_ids": [],
+      "start_minute": 500,
+      "tags": [
+        "romance_light",
+        "workplace"
+      ]
+    },
+    {
+      "id": "act_wing_iced_americano",
+      "title": "侧幕盲区分饮冰美式",
+      "location_ids": [
+        "loc_commercial_wing_alley"
+      ],
+      "duration_minutes": 10,
+      "beats": [
+        "趁片花退入吸音板后，把冰美式杯壁贴上发烫脸颊降温",
+        "听着外场催场报时，压低声音敲定下节连线信号"
+      ],
+      "hook_ids": [],
+      "start_minute": 510,
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    }
+  ],
+  "pressures": [
+    {
+      "id": "p_onair_vibe_teleprompter",
+      "title": "八点头条红灯下的变频指令",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_panorama_anchor_desk",
+        "loc_elevated_control_booth",
+        "loc_anchor_dressing_suite"
+      ],
+      "trigger": "八点十分两百字无断句直播口播，特写红灯常亮，{national_morning_anchor.name}裙下的遥控变频震动塞突跳脉冲档。",
+      "objective": "在高敏领夹麦录到破音轻喘前稳控播出并逼定契约。",
+      "choice": "耳返稳节奏换化妆间臣服，还是维持脉冲逼其广告口求饶。",
+      "immediate": {
+        "text": "提词器匀速滚动，磨砂播台下并拢的小腿绷出颤栗弧度。",
+        "minutes": 5
+      },
+      "near": {
+        "text": "距首轮九十秒广告口还有八分钟直播。",
+        "deadline_minutes": 30
+      },
+      "far": {
+        "trigger": "月度金话筒直播审片",
+        "consequence": "直播漏出喘息将令五年一姐金身当场告破。",
+        "due_days": 7
+      },
+      "exits": [
+        {
+          "option": "按耳返带稳换气并拧回微档，命一进广告口便锁进化妆间掀裙领罚",
+          "cost": "暂缓台上施压，须在九十秒内速战速决送人返台。"
+        },
+        {
+          "option": "保持脉冲逼毒舌女王迎镜头念完头条，下台瞬间腿软倒进你怀里",
+          "cost": "一姐羞愤至极，下播后必千方百计寻找翻盘把柄。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "national_morning_anchor",
+        "basis": "你握毒舌母带并掌控{national_morning_anchor.name}裙下遥控变频震动塞档位。"
+      },
+      "hook_ids": [],
+      "start_minute": 490,
+      "tags": [
+        "workplace_power",
+        "coercion_theme",
+        "humiliation",
+        "explicit"
+      ]
+    },
+    {
+      "id": "p_lavalier_hum_leak",
+      "title": "高敏领夹麦底噪告警",
+      "source": "accident",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_elevated_control_booth",
+        "loc_isolated_dubbing_pod"
+      ],
+      "trigger": "{chief_audio_engineer.name}在频谱仪捕获一号领夹麦传来的规律变频塞嗡鸣与吞咽声。",
+      "objective": "在督播室察觉或干声分轨自动归档前锁死音频闸门。",
+      "choice": "拿私活记录反制调音师实时滤除，还是广告口换低敏备用麦。",
+      "immediate": {
+        "text": "百赫兹波峰跳动，调音师已摘下一侧耳罩望来。",
+        "minutes": 6
+      },
+      "near": {
+        "text": "九点下播后五分钟未滤分轨自动上传总编室。",
+        "deadline_minutes": 45
+      },
+      "far": {
+        "trigger": "播出技术安全季检",
+        "consequence": "异常干声留档将引发技术部全面彻查。",
+        "due_days": 14
+      },
+      "exits": [
+        {
+          "option": "拉进消音暗舱点破私活记录，逼其开启实时陷波滤噪并抹净备份轨",
+          "cost": "你替调音师签字核销门禁，两人结成攻守同盟。"
+        },
+        {
+          "option": "趁广告口以静电为由安排换别低敏备用领夹麦",
+          "cost": "贴身换麦极易被现场摄像与副主播看出端倪。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "chief_audio_engineer",
+        "basis": "你掌握了{chief_audio_engineer.name}私用消音暗舱接商业私活的门禁日志。"
+      },
+      "hook_ids": [],
+      "start_minute": 500,
+      "tags": [
+        "workplace",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_coanchor_bribe_cut",
+      "title": "副主播红包删数据危机",
+      "source": "person",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_commercial_wing_alley",
+        "loc_isolated_dubbing_pod",
+        "loc_panorama_anchor_desk"
+      ],
+      "trigger": "{rising_weather_coanchor.name}收红包涂改快讯对比数据的手卡被你截获，距上台仅五分钟。",
+      "objective": "在八点十五分快讯切入前纠正数据并收服副主播。",
+      "choice": "扣手卡逼其扣紧束缚带照原稿念，还是改中性措辞收其把柄。",
+      "immediate": {
+        "text": "催场红灯闪烁，副主播捏粉扑的指尖冰凉。",
+        "minutes": 5
+      },
+      "near": {
+        "text": "若按删减版播出，调查主编将当场向督播举报。",
+        "deadline_minutes": 20
+      },
+      "far": {
+        "trigger": "下季主咖选拔考核",
+        "consequence": "有偿改稿坐实将断送播音职业生涯。",
+        "due_days": 15
+      },
+      "exits": [
+        {
+          "option": "在暗舱换回原稿，令副主播裙下扣紧蕾丝腿环束缚带登台按指令播报",
+          "cost": "冠名商见数据未删必会恼羞成怒找栏目组算账。"
+        },
+        {
+          "option": "准许改用中性措辞过渡，换其交出冠名商行贿证据",
+          "cost": "你担下了口播措辞微调的审稿责任。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "rising_weather_coanchor",
+        "basis": "你截获了{rising_weather_coanchor.name}收红包私改快讯数据的亲笔手卡。"
+      },
+      "hook_ids": [],
+      "start_minute": 492,
+      "tags": [
+        "workplace",
+        "coercion_theme",
+        "explicit"
+      ]
+    },
+    {
+      "id": "p_sponsor_script_kill",
+      "title": "八点二十曝光稿撤单逼宫",
+      "source": "money",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_commercial_wing_alley",
+        "loc_anchor_dressing_suite"
+      ],
+      "trigger": "{prime_sponsor_vp.name}堵在侧幕威胁撤五千万冠名，逼删深度稿里的关联供应链点名。",
+      "objective": "在板块开播前打服副总，保住报道锋芒与赞助。",
+      "choice": "甩出红包转账水单反逼签无干预续约，还是原稿硬播。",
+      "immediate": {
+        "text": "距深度板块仅十二分钟，侧幕剑拔弩张。",
+        "minutes": 10
+      },
+      "near": {
+        "text": "九点早盘开市前口径将直接决定集团股价。",
+        "deadline_minutes": 40
+      },
+      "far": {
+        "trigger": "年度广告招标大会",
+        "consequence": "五千万冠名若断档，栏目预算将被砍半。",
+        "due_days": 20
+      },
+      "exits": [
+        {
+          "option": "在化妆间亮水单逼签无干预续约，报道仅点涉事分厂放母集团一马",
+          "cost": "你做主留了缓冲台阶，须亲自安抚调查记者。"
+        },
+        {
+          "option": "拒绝妥协将母公司全名推上提词器硬播",
+          "cost": "赢得新闻口碑，但集团法务与撤资函下午便到。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "prime_sponsor_vp",
+        "basis": "你握有{prime_sponsor_vp.name}私贿副主播篡改数据的转账水单。"
+      },
+      "hook_ids": [],
+      "start_minute": 505,
+      "tags": [
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_producer_slush_invoice",
+      "title": "制片人串联单拉闸风波",
+      "source": "institution",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_elevated_control_booth",
+        "loc_isolated_dubbing_pod"
+      ],
+      "trigger": "{executive_news_producer.name}顶不住金主施压，企图在八点二十强插垫片撤下连线。",
+      "objective": "在垫片切入播出序列前夺回串联单控制权。",
+      "choice": "点破外包小金库底单夺过签批笔，还是允许缩短连线换预算。",
+      "immediate": {
+        "text": "风光垫片已入预监屏，制片人手按切播指令。",
+        "minutes": 8
+      },
+      "near": {
+        "text": "十分钟后板块切换，串联单一改全组心血白费。",
+        "deadline_minutes": 25
+      },
+      "far": {
+        "trigger": "集团内部审计巡视",
+        "consequence": "外包套现账单移交即面临撤职查办。",
+        "due_days": 14
+      },
+      "exits": [
+        {
+          "option": "在暗舱亮出虚报发票复印件，逼制片人撤垫片并将签批权交你",
+          "cost": "你须独自承担今日播出全部收视风险。"
+        },
+        {
+          "option": "允许缩短连线两分钟缓冲，换制片人签批你的改版预算",
+          "cost": "连线锐度略减，换来栏目内部长久实权。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "executive_news_producer",
+        "basis": "你查获了{executive_news_producer.name}默许外包虚报包装费套现的底单。"
+      },
+      "hook_ids": [],
+      "start_minute": 502,
+      "tags": [
+        "workplace_power",
+        "coercion_theme"
+      ]
+    },
+    {
+      "id": "p_offair_rant_tape",
+      "title": "错版吐槽草稿误入待播池",
+      "source": "rumor",
+      "flags": [
+        "timed",
+        "leverage"
+      ],
+      "location_ids": [
+        "loc_elevated_control_booth",
+        "loc_anchor_dressing_suite"
+      ],
+      "trigger": "{teleprompter_script_editor.name}误把一姐吐槽副席的批注混入待播池，滚上大屏照念即成事故。",
+      "objective": "在快讯滚屏前清净错版并收编控屏责编。",
+      "choice": "秒清日志换责编贴身控速配合，还是截图留底双线敲打。",
+      "immediate": {
+        "text": "错版距当前光标仅三十行，责编急得冒汗。",
+        "minutes": 4
+      },
+      "near": {
+        "text": "下播前总编室会自动抓取提词修改记录。",
+        "deadline_minutes": 40
+      },
+      "far": {
+        "trigger": "年度安全播出评优",
+        "consequence": "提词污染事故将令早班组取消年终奖。",
+        "due_days": 10
+      },
+      "exits": [
+        {
+          "option": "一键覆盖错版抹除痕迹，令责编全按你手势微调滚屏快慢",
+          "cost": "你的工号覆盖审稿节点，成为本节唯一责任人。"
+        },
+        {
+          "option": "清掉错字但截图留底，广告口同时敲打一姐与责编",
+          "cost": "两人愈发敬畏服从，但现场紧绷感拉至顶点。"
+        }
+      ],
+      "leverage": {
+        "holder": "player",
+        "subject": "teleprompter_script_editor",
+        "basis": "你截获了{teleprompter_script_editor.name}误将私人毒舌批注存入提词池的记录。"
+      },
+      "hook_ids": [],
+      "start_minute": 508,
+      "tags": [
+        "workplace",
+        "intimate"
+      ]
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hook_anchor_onair_glare",
+      "kind": "approach",
+      "slot": "national_morning_anchor",
+      "location_ids": [
+        "loc_panorama_anchor_desk"
+      ],
+      "text": "晨光映亮直播红灯，{npc.name}字正腔圆播头条，磨砂台下却因遥控变频震动塞轻颤夹紧双腿，趁切远景狠瞪你一眼。"
+    },
+    {
+      "id": "hook_anchor_suite_lock_grab",
+      "kind": "approach",
+      "slot": "national_morning_anchor",
+      "location_ids": [
+        "loc_anchor_dressing_suite"
+      ],
+      "text": "广告口刚切入，{npc.name}反锁朝阳化妆间抵着更衣镜急喘，抓你衣领咬牙：“{player.title}，还有六十秒返台，快关掉！”"
+    },
+    {
+      "id": "hook_anchor_collar_mic_req",
+      "kind": "request",
+      "slot": "national_morning_anchor",
+      "location_ids": [
+        "loc_commercial_wing_alley"
+      ],
+      "text": "侧幕挡板后，{npc.name}按住潮红锁骨旁的领夹麦，声音发紧命你趁倒数调低收音灵敏度。"
+    },
+    {
+      "id": "hook_coanchor_wing_skirt",
+      "kind": "approach",
+      "slot": "rising_weather_coanchor",
+      "location_ids": [
+        "loc_commercial_wing_alley",
+        "loc_isolated_dubbing_pod"
+      ],
+      "text": "{npc.name}在侧幕晨光阴影里提起一寸天蓝裙摆露出蕾丝腿环束缚带，仰起梨涡问下节特写给不给副席。"
+    },
+    {
+      "id": "hook_coanchor_desk_cue",
+      "kind": "approach",
+      "slot": "rising_weather_coanchor",
+      "location_ids": [
+        "loc_panorama_anchor_desk"
+      ],
+      "text": "同框间隙，{npc.name}借核手卡擦过你指尖，甜笑暗示一姐今天气息乱得快撑不住了。"
+    },
+    {
+      "id": "hook_coanchor_card_drop",
+      "kind": "accident",
+      "slot": "rising_weather_coanchor",
+      "location_ids": [
+        "loc_commercial_wing_alley"
+      ],
+      "text": "换稿时一张涂改竞品数据的手卡从{npc.name}夹板滑落，对方慌忙俯身按住你鞋尖不敢声张。"
+    },
+    {
+      "id": "hook_producer_rundown_tap",
+      "kind": "approach",
+      "slot": "executive_news_producer",
+      "location_ids": [
+        "loc_elevated_control_booth",
+        "loc_isolated_dubbing_pod"
+      ],
+      "text": "{npc.name}拿批注串联单拉你到导播窗边：“八点二十那条稿金主急眼了，进暗舱定个准话。”"
+    },
+    {
+      "id": "hook_producer_monitor_watch",
+      "kind": "observe",
+      "slot": "executive_news_producer",
+      "location_ids": [
+        "loc_elevated_control_booth"
+      ],
+      "text": "收视屏前，{npc.name}捏秒表眉心紧锁，目光在预监垫片与你的切像台间游移。"
+    },
+    {
+      "id": "hook_audio_spectrum_point",
+      "kind": "approach",
+      "slot": "chief_audio_engineer",
+      "location_ids": [
+        "loc_elevated_control_booth",
+        "loc_isolated_dubbing_pod"
+      ],
+      "text": "{npc.name}摘一侧大耳机递向你，指着低频波纹低笑：“{player.call}听听，一号麦这声嗡鸣熟不熟？”"
+    },
+    {
+      "id": "hook_audio_desk_check",
+      "kind": "approach",
+      "slot": "chief_audio_engineer",
+      "location_ids": [
+        "loc_panorama_anchor_desk"
+      ],
+      "text": "试音收尾，{npc.name}拎麦包走过播台侧，冲你比出噪声门已就位的手势。"
+    },
+    {
+      "id": "hook_sponsor_checkbook_press",
+      "kind": "approach",
+      "slot": "prime_sponsor_vp",
+      "location_ids": [
+        "loc_anchor_dressing_suite",
+        "loc_commercial_wing_alley"
+      ],
+      "text": "晨光落地窗前，{npc.name}将冠名补充协议推过桌面：“开个价，怎样才肯把关联厂名字拿掉？”"
+    },
+    {
+      "id": "hook_sponsor_desk_standoff",
+      "kind": "approach",
+      "slot": "prime_sponsor_vp",
+      "location_ids": [
+        "loc_panorama_anchor_desk"
+      ],
+      "text": "广告口哨响，{npc.name}抱臂停在演播厅边线外，点着玫瑰金腕表看向你。"
+    },
+    {
+      "id": "hook_prompter_knob_touch",
+      "kind": "approach",
+      "slot": "teleprompter_script_editor",
+      "location_ids": [
+        "loc_elevated_control_booth"
+      ],
+      "text": "{npc.name}握提词调速旋钮回头，耳尖微红请示：“{player.title}，下段长难句要不要放慢半档？”"
+    },
+    {
+      "id": "hook_prompter_wing_draft",
+      "kind": "approach",
+      "slot": "teleprompter_script_editor",
+      "location_ids": [
+        "loc_commercial_wing_alley"
+      ],
+      "text": "{npc.name}抱红蓝两版突发手卡跑进侧幕，拽你袖口求赶紧拍板用哪版。"
+    }
+  ],
+  "twists": [
+    {
+      "id": "tw_breaking_unscripted_cutin",
+      "category": "意外",
+      "requires": [
+        "national_morning_anchor",
+        "teleprompter_script_editor"
+      ],
+      "text": "八点十八分大桥追尾快讯强插，{teleprompter_script_editor.name}不及录入提词器！{national_morning_anchor.name}被迫顶着裙下遥控变频震动塞脉冲全脱稿口播三分钟，全靠耳返里你逐句喂词才撑住一姐体面。"
+    },
+    {
+      "id": "tw_coanchor_dressing_intrusion",
+      "category": "人事",
+      "requires": [
+        "national_morning_anchor",
+        "rising_weather_coanchor"
+      ],
+      "text": "广告口才过半，{rising_weather_coanchor.name}竟借口拿定妆喷雾直接拧化妆间门把——门内套裙半褪伏镜急喘的{national_morning_anchor.name}吓得咬住手背，被你单手抵在门后。"
+    },
+    {
+      "id": "tw_raw_feed_satellite_clean",
+      "category": "信息",
+      "requires": [
+        "chief_audio_engineer"
+      ],
+      "text": "{chief_audio_engineer.name}紧急提醒：省网卫星备份流绕过了本地噪声门！三分钟内不进暗舱重接跳线，一号领夹麦里的细碎鼻息将被十家地方台原样收录。"
+    },
+    {
+      "id": "tw_standing_panoramic_blocking",
+      "category": "制度",
+      "requires": [
+        "executive_news_producer",
+        "national_morning_anchor"
+      ],
+      "text": "为冲收视峰值，{executive_news_producer.name}临时下令八点半改全景窗站立走位播报——失去磨砂播台遮挡的{national_morning_anchor.name}须踩细高跟在镜头前稳走五米。"
+    },
+    {
+      "id": "tw_ifb_channel_bleed_scare",
+      "category": "资源",
+      "requires": [
+        "chief_audio_engineer",
+        "rising_weather_coanchor"
+      ],
+      "text": "耳返发射器出现串频预兆，私密指令险些漏进副席；{chief_audio_engineer.name}及时切断副频，却令{rising_weather_coanchor.name}更确信你们藏着隐秘交易。"
+    },
+    {
+      "id": "tw_ad_break_cut_to_thirty",
+      "category": "时限",
+      "requires": [
+        "prime_sponsor_vp"
+      ],
+      "text": "因{prime_sponsor_vp.name}临时抽换早间贴片，原定九十秒中插骤缩至三十五秒！退入侧幕的众人必须在倒数声里当场拍板筹码冲回机位。"
+    },
+    {
+      "id": "tw_dual_closeup_split_screen",
+      "category": "关系",
+      "requires": [
+        "national_morning_anchor",
+        "rising_weather_coanchor"
+      ],
+      "text": "收尾互动切为正副主播双拼大特写，{rising_weather_coanchor.name}故意抛话追问即时点评，逼{national_morning_anchor.name}在你的耳返凝视下正面对决。"
+    }
+  ],
+  "forbidden_terms": [
+    "修仙",
+    "雪山",
+    "月色",
+    "月光",
+    "深夜",
+    "午夜",
+    "路灯",
+    "星空",
+    "夜幕",
+    "烛火",
+    "圣旨",
+    "灵力",
+    "丧尸",
+    "幼女",
+    "萝莉",
+    "未成年",
+    "初中生",
+    "高中生"
+  ],
+  "content_tags": [
+    "workplace",
+    "workplace_power",
+    "intimate",
+    "explicit",
+    "coercion_theme",
+    "humiliation"
+  ],
+  "status": "released",
+  "notes": "v2.5 M3-3 早间八点新闻直播台导播连线：白日 08:00 晨间直播，mode 1 开场暗藏型。"
+}
