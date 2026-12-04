@@ -93,6 +93,26 @@ def seed_stream(base):
         index += 1
 
 
+_DIVERSITY_CACHE = {}
+
+
+def _cached_diversity_plan(pack, mode, conditions):
+    key = (id(pack), pack.get("id"), mode)
+    cached = _DIVERSITY_CACHE.get(key)
+    if cached is not None and cached[0] is pack:
+        return cached[1], cached[2], cached[3], cached[4]
+    cond = opening.with_player_gender(pack, conditions)
+    tuples, reasons = opening.plan_candidates(pack, mode, cond)
+    id_candidates = opening._identity_candidates(pack, cond)
+    id_by_combo = {}
+    for combo in pack.get("cast_combos", ()):
+        id_by_combo[combo["id"]] = [i for i in id_candidates if opening._identity_fits(i, combo)]
+    if len(_DIVERSITY_CACHE) >= 64:
+        _DIVERSITY_CACHE.clear()
+    _DIVERSITY_CACHE[key] = (pack, cond, tuples, reasons, id_by_combo)
+    return cond, tuples, reasons, id_by_combo
+
+
 def diversity(pack, mode, base=1, count=20):
     """Simulate `count` consecutive random openings for one world and mode."""
     if type(count) is not int or count <= 0:
@@ -101,11 +121,41 @@ def diversity(pack, mode, base=1, count=20):
     history = []
     stream = seed_stream(base * 1000 + (1 if mode == "daily" else 2))
     results = []
-    for _ in range(count):
+    if mode in ("daily", "pressure"):
+        opening._validate_player_age(conditions["player"])
+        cond, tuples, reasons, id_by_combo = _cached_diversity_plan(pack, mode, conditions)
+        if not tuples:
+            raise opening.no_match(reasons, pack["id"], cond, world_title=pack.get("title"))
+
+        def evaluate(seed):
+            combo, item, location_id, hook = opening._choose(seed, tuples)
+            identities = id_by_combo.get(combo["id"], ())
+            if identities:
+                identity = rng.pick(seed, "opening.identity", identities)
+            else:
+                identity = dict(opening._custom_identity(cond))
+                if not cond["player"].get("social_position"):
+                    identity["social_position"] = combo["player_positions"][0]
+            res = {
+                "world_id": pack["id"],
+                "mode": mode,
+                "combo_id": combo["id"],
+                "power_structure": combo["power_structure"],
+                "location_id": location_id,
+                "hook_id": hook["id"],
+                "hook_kind": hook["kind"],
+                "identity_id": identity["id"],
+                "activity_id": item["id"] if mode == "daily" else None,
+                "pressure_id": item["id"] if mode == "pressure" else None,
+            }
+            res["signature"] = opening.signature(res)
+            return res
+    else:
 
         def evaluate(seed):
             return opening.plan(pack, seed, conditions)[0]
 
+    for _ in range(count):
         _seed, result = opening.choose_seed(evaluate, stream, history)
         history.insert(0, dict(result))
         results.append(result)

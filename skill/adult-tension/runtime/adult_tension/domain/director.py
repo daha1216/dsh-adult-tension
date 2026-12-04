@@ -191,6 +191,7 @@ def _activate_pressure_act(work, world, chosen_raw, turn_no, arc, fact_coord=Non
             lv_base = "leverage.%s" % pr["id"]
             lv_key = lv_base if SS.true_fact_by_key(work, lv_base) is None else "%s.act%d" % (lv_base, arc["act"])
             bfid = SS.next_id(work, "fact", "f")
+            lv_in_scene = lv["holder"] in present and lv["subject"] in present
             work["facts"][bfid] = {
                 "id": bfid,
                 "key": lv_key,
@@ -203,7 +204,7 @@ def _activate_pressure_act(work, world, chosen_raw, turn_no, arc, fact_coord=Non
                 "turn": turn_no,
                 "spreading": False,
                 "coord": fact_coord() if fact_coord else [turn_no, 850 + arc["act"]],
-                "location_id": here_id,
+                "location_id": here_id if lv_in_scene else None,
             }
             lid = SS.next_id(work, "leverage", "lv")
             work["leverage"][lid] = {
@@ -242,13 +243,22 @@ def advance_pressure_arc(work, world, turn_no=None, fact_coord=None, event_coord
     if arc["act"] < MAX_PRESSURE_ACTS:
         blocked_tags = {t for b in work["safety"]["boundaries"] for t in b["tags"] if t != "custom"}
         known_chars = set(work["characters"])
-        candidates = [
+        here_id = work["scene"]["location_id"]
+        present_set = set(work["scene"]["present"])
+        all_valid = [
             p
             for p in sorted(world.get("pressures", []), key=lambda item: item["id"])
             if p["id"] not in arc["used_ids"]
             and not (set(p.get("tags") or ()) & blocked_tags)
             and (not p.get("leverage") or {p["leverage"]["holder"], p["leverage"]["subject"]} <= known_chars)
         ]
+        loc_valid = [p for p in all_valid if not p.get("location_ids") or here_id in p["location_ids"]]
+        strict_valid = [
+            p
+            for p in loc_valid
+            if not p.get("leverage") or {p["leverage"]["holder"], p["leverage"]["subject"]} <= present_set
+        ]
+        candidates = strict_valid or loc_valid or all_valid
         if candidates:
             chosen = rng.pick(work["seed"], "director.pressure_relay", candidates, arc["act"] + 1, t_no)
             _activate_pressure_act(work, world, chosen, t_no, arc, fact_coord=fact_coord, event_coord=event_coord)
@@ -391,9 +401,11 @@ def build_cues(state, world):
 
     # 3. Pacing / multi-act relay / smart_pacing / epilogue cue
     arc = state["counters"].get("pressure_arc") or {}
-    if state.get("epilogue_plaque") and arc.get("relayed_turn") == state["turn"]:
+    batch_start = state["counters"].get("last_batch_start_turn", state["turn"])
+    relayed_in_record = batch_start <= arc.get("relayed_turn", 0) <= state["turn"]
+    if state.get("epilogue_plaque") and relayed_in_record:
         cues.append("终局落定：三幕危机已全部打穿并生成终局铭牌，正文转入无倒计时催逼的自由日后谈。")
-    elif arc.get("relayed_turn") == state["turn"] and state.get("pressure"):
+    elif relayed_in_record and state.get("pressure"):
         cues.append("变局接力：第%d幕压力「%s」已悄然压上台面，把新危机揉进眼前人物动作与异响中。" % (arc["act"], state["pressure"]["title"]))
     elif state["counters"].get("smart_spark_turn") == state["turn"] or (
         state["preferences"].get("smart_pacing") and state["counters"].get("quiet_turns", 0) >= SMART_PACING_QUIET_TURNS - 1
@@ -451,15 +463,19 @@ def build_plot_hooks(state, world):
     hook_2 = "② 转场/拉人搞事：转去%s，%s" % (dest, pull)
 
     # ③ Shake up the board
-    active_lvs = SS.active_leverage(state)
+    known_player_lvs = [
+        lv
+        for lv in SS.active_leverage(state)
+        if player in (lv["holder"], lv["subject"]) and SS.knows(state, player, lv["basis_fact_id"])
+    ]
     pending = sorted(
         (e for e in state["events"].values() if e["state"] == "pending"),
         key=lambda e: (CL.to_abs(e["due"]), e["id"]),
     )
     if state.get("pressure") and state["pressure"].get("choice"):
         spark = state["pressure"]["choice"]
-    elif active_lvs:
-        lv = active_lvs[0]
+    elif known_player_lvs:
+        lv = known_player_lvs[0]
         spark = "摊开与%s之间的把柄筹码逼其表态" % (
             state["characters"][lv["subject"]]["name"] if lv["holder"] == player else state["characters"][lv["holder"]]["name"]
         )

@@ -426,9 +426,17 @@ def ensure_schema(conn, backups_dir):
         raise _unsupported_schema(current)
     if current == DB_SCHEMA_VERSION:
         _ensure_indexes(conn)
+        try:
+            cur_mode = conn.execute("PRAGMA journal_mode").fetchone()
+            if cur_mode and str(cur_mode[0]).lower() not in ("wal", "memory"):
+                mode_row = conn.execute("PRAGMA journal_mode=WAL").fetchone()
+                if mode_row and str(mode_row[0]).lower() == "wal":
+                    conn.execute("PRAGMA synchronous=NORMAL")
+        except sqlite3.OperationalError:
+            pass
         return report
     backup_file = None
-    if current == 0:
+    if current < DB_SCHEMA_VERSION:
         try:
             mode_row = conn.execute("PRAGMA journal_mode=WAL").fetchone()
             if mode_row and str(mode_row[0]).lower() == "wal":

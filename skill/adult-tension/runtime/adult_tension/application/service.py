@@ -212,22 +212,16 @@ def _world_candidates(ctx, conditions, include_drafts, audience="any", theme=Non
             and (mode == "random" or not w.get("modes") or mode in w["modes"])
             and w["id"] not in excluded
         ]
-        if theme is not None:
-            remix.validate_theme_id(theme)
-            allowed = [w for w in allowed if theme in remix.classify_world_themes(w, store=store)]
-        if audience == "male":
-            filtered = [w for w in allowed if remix.infer_world_audience(w, store=store) != "female"]
-            if filtered or theme is not None:
-                allowed = filtered
-        elif audience == "female":
-            female_first = [w for w in allowed if remix.infer_world_audience(w, store=store) == "female"]
-            any_pool = [w for w in allowed if remix.infer_world_audience(w, store=store) == "any"]
-            if theme is not None:
-                allowed = (female_first + any_pool) if (female_first or any_pool) else []
-            elif female_first:
-                allowed = female_first
-            elif any_pool:
-                allowed = any_pool
+        allowed = [
+            e
+            for _tier, e in remix.filter_world_entries(
+                allowed,
+                audience=audience,
+                theme=theme,
+                store=store,
+                strict_female_first=(theme is None),
+            )
+        ]
     return sorted(w["id"] for w in allowed if w["id"] not in excluded)
 
 
@@ -718,12 +712,6 @@ def _commit_turn(ctx, payload):
         state = session["state"]
         failed_before = repo.take_commit_failure(conn, sid) is not None
         unsaved = session["turns_since_save"]
-        intimate_seen = {
-            tag
-            for m in repo.list_milestones(conn, sid)
-            for tag in (m.get("kinds") or ())
-            if isinstance(tag, str) and tag.startswith("intimate:")
-        }
         results = []
         for index, commit in enumerate(commits):
             unsaved += 1
@@ -731,7 +719,7 @@ def _commit_turn(ctx, payload):
             # the turns before it would have left the game, requests included.
             undo_base = _record_end(state, session["content"]["world"], results) if results else None
             try:
-                state, result = _apply_turn(conn, session, state, commit, unsaved, now, undo_base, results, intimate_seen)
+                state, result = _apply_turn(conn, session, state, commit, unsaved, now, undo_base, results)
             except AppError as err:
                 _at_turn(err, index)
                 raise
@@ -857,7 +845,7 @@ def _detect_milestone(before_state, new_state, world, commit, result, intimate_s
     return title[:60], kinds
 
 
-def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None, prior_results=(), intimate_seen=None):
+def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None, prior_results=()):
     """One turn of a record inside the commit transaction: domain commit, undo
     point, facts, archive, milestone snapshot and turn log."""
     from ..domain import facts as FA
@@ -896,21 +884,32 @@ def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None, prio
         merged_cache.update(fact_view.changed)
         next_facts.cache = merged_cache
     new_state["facts"] = next_facts
-    if intimate_seen is not None:
-        detected = _detect_milestone(before_state, new_state, session["content"]["world"], commit, result, intimate_seen)
-        if detected is not None:
-            m_title, m_kinds = detected
-            closed_snap = _record_end(new_state, session["content"]["world"], list(prior_results) + [result])
-            repo.add_milestone(
-                conn,
-                sid,
-                new_state["turn"],
-                result["clock"]["label"],
-                m_title,
-                FA.full_state(closed_snap),
-                m_kinds,
-                now,
-            )
+    seen_intimate = {
+        tag
+        for tag in (before_state["counters"].get("intimate_seen") or ())
+        if isinstance(tag, str)
+    }
+    for m in repo.list_milestones(conn, sid):
+        if m["turn"] < new_state["turn"]:
+            for tag in (m.get("kinds") or ()):
+                if isinstance(tag, str) and tag.startswith("intimate:"):
+                    seen_intimate.add(tag)
+    detected = _detect_milestone(before_state, new_state, session["content"]["world"], commit, result, seen_intimate)
+    if seen_intimate:
+        new_state["counters"]["intimate_seen"] = sorted(seen_intimate)
+    if detected is not None:
+        m_title, m_kinds = detected
+        closed_snap = _record_end(new_state, session["content"]["world"], list(prior_results) + [result])
+        repo.add_milestone(
+            conn,
+            sid,
+            new_state["turn"],
+            result["clock"]["label"],
+            m_title,
+            FA.full_state(closed_snap),
+            m_kinds,
+            now,
+        )
     repo.insert_turn_log(
         conn,
         new_state["session_id"],
@@ -1033,13 +1032,23 @@ def normalize_slot_name(raw, path="$.name", label="存档名"):
 
 def _auto_slot_name(world_title, turn):
     suffix = "-第%d回合" % turn
-    cleaned = "".join("-" if ord(ch) < 32 or ord(ch) == 127 else ch for ch in (world_title or ""))
+    stripped = "".join(
+        ch
+        for ch in (world_title or "")
+        if ch not in _BIDI_OVERRIDES and ch not in "\u200b\u200c\u2060\ufeff"
+    )
+    cleaned = "".join(
+        "-" if (ord(ch) < 32 or 127 <= ord(ch) <= 159 or unicodedata.category(ch)[0] == "C") else ch
+        for ch in stripped
+    )
     cleaned = re.sub(r'[\\/:*?"<>|\s]+', "-", cleaned).strip("-.")
     if cleaned.split(".")[0].lower() in RESERVED_SLOT_NAMES:
         cleaned = cleaned.replace(".", "-")
     max_prefix = 40 - len(suffix)
     if max_prefix >= 1:
-        prefix = cleaned[:max_prefix].rstrip("-.") or "存档"[:max_prefix]
+        prefix = cleaned[:max_prefix].rstrip("-.")
+        if not prefix or not any(unicodedata.category(ch)[0] not in ("C", "Z") for ch in prefix):
+            prefix = "存档"[:max_prefix]
         raw = prefix + suffix
     else:
         raw = ("第%d回合" % turn)[:40]
@@ -1124,13 +1133,21 @@ def load_slot(ctx, payload):
                 available=names[:20],
             )
         state = slot["state"]
+        src_sid = slot.get("session_id")
+        src_origin = repo.session_origin(conn, src_sid)
+        if isinstance(src_origin, str) and src_origin.startswith("fork:"):
+            load_origin = src_origin
+        elif isinstance(src_sid, str) and src_sid.startswith("s_"):
+            load_origin = "load_slot:%s" % src_sid
+        else:
+            load_origin = "load_slot"
         state["session_id"] = new_session_id(conn)
         state["undo_floor"] = state["turn"]
         repo.insert_session(
             conn,
             state,
             slot["content"],
-            "load_slot",
+            load_origin,
             now,
             current_slot=name,
             slot_version=slot["version"],
@@ -1241,7 +1258,12 @@ def export_save(ctx, payload):
         state = FA.full_state(session["state"])
         content = session["content"]
         archive = repo.archive_items(conn, session["session_id"])
-        source = {"kind": "session", "session_id": session["session_id"], "current_slot": session["current_slot"]}
+        source = {
+            "kind": "session",
+            "session_id": session["session_id"],
+            "current_slot": session["current_slot"],
+            "origin": session["origin"],
+        }
     else:
         name = normalize_slot_name(payload["slot"], "$.slot")
         slot = repo.get_slot(conn, name, with_blobs=True)
@@ -1252,7 +1274,13 @@ def export_save(ctx, payload):
         state["facts"] = repo.slot_facts(conn, name)
         content = slot["content"]
         archive = repo.slot_archive(conn, name)
-        source = {"kind": "slot", "name": name, "version": slot["version"]}
+        source = {
+            "kind": "slot",
+            "name": name,
+            "version": slot["version"],
+            "session_id": slot["session_id"],
+            "origin": repo.session_origin(conn, slot["session_id"]),
+        }
     doc = transfer.build(state, content, archive, source, now_iso())
     target = transfer.export_target(ctx, payload["path"], "%s-第%d回合" % (state["world_title"], state["turn"]), payload["overwrite"])
     size = transfer.write_file(target, doc)
@@ -1337,9 +1365,18 @@ def import_save(ctx, payload):
                     slot={k: existing[k] for k in ("name", "world_title", "turn", "clock_label", "saved_at")},
                 )
         backup = transfer.backup_import(ctx, doc, raw) if upgraded else None
+        doc_source = doc.get("source") if isinstance(doc.get("source"), dict) else {}
+        src_origin = doc_source.get("origin")
+        src_sid = doc_source.get("session_id")
+        if isinstance(src_origin, str) and src_origin.startswith("fork:"):
+            imp_origin = src_origin
+        elif isinstance(src_sid, str) and src_sid.startswith("s_"):
+            imp_origin = "import:%s" % src_sid
+        else:
+            imp_origin = "import"
         state["session_id"] = new_session_id(conn)
         state["undo_floor"] = state["turn"]
-        repo.insert_session(conn, state, content, "import", now)
+        repo.insert_session(conn, state, content, imp_origin, now)
         repo.restore_archive(conn, state["session_id"], archive, now)
         repo.insert_turn_log(conn, state["session_id"], state["turn"], state["revision"], "import", None, None, {"source": doc["source"], "exported_at": doc["exported_at"], "upgraded": upgraded}, None, None, now)
         slot = None
@@ -1406,15 +1443,7 @@ def list_worlds(ctx, payload):
         out["themes_wrapped"] = t_res["wrapped"]
         out["sample_seed"] = eff_seed
 
-    tag_pool = list(worlds)
-    if theme is not None:
-        tag_pool = [w for w in tag_pool if theme in remix.classify_world_themes(w, store=store)]
-    if audience == "male":
-        tag_pool = [w for w in tag_pool if remix.infer_world_audience(w, store=store) != "female"]
-    elif audience == "female":
-        f_list = [w for w in tag_pool if remix.infer_world_audience(w, store=store) == "female"]
-        a_list = [w for w in tag_pool if remix.infer_world_audience(w, store=store) == "any"]
-        tag_pool = (f_list + a_list) if (f_list or a_list or theme is not None) else tag_pool
+    tag_pool = [e for _tier, e in remix.filter_world_entries(worlds, audience=audience, theme=theme, store=store)]
     if excluded_wids and payload["sample"] is None and theme is None:
         tag_pool = [w for w in tag_pool if w["id"] not in excluded_wids]
 
@@ -1729,8 +1758,16 @@ def _known_leverages_summary(state):
     return items
 
 
+_PROSE_TECH_TOKEN_RE = re.compile(
+    r"(?:(?<![A-Za-z0-9_])(?:lv|f|e|b)[0-9]+(?![A-Za-z0-9_])|"
+    r"(?<![A-Za-z0-9_])s_[a-z0-9]+(?![A-Za-z0-9_])|"
+    r"[A-Za-z]+_[A-Za-z0-9_]+|"
+    r"(?<![A-Za-z])(?:NPC|schema|trust|tension|stage|leverage|surface|inner)(?![A-Za-z]))"
+)
+
+
 def _strip_digits_for_prose(text):
-    cleaned = re.sub(r"[A-Za-z_]+[0-9]*", "", text or "")
+    cleaned = _PROSE_TECH_TOKEN_RE.sub("", text or "")
     cleaned = re.sub(r"[0-9]+", "数", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
 
@@ -1809,6 +1846,10 @@ def _timeline_compare(conn, sid, other_sid):
         other_session = repo.load_session(conn, other_sid)
         if other_session["world_id"] != cur_session["world_id"]:
             raise AppError(INVALID_INPUT, "两条故事线不属于同一个世界，无法直接对照", [detail("$.other_session_id", "世界不同", "请选择同一世界分叉出的平行故事线", INVALID_INPUT)])
+        cur_root, _ = repo.timeline_tree(conn, sid)
+        oth_root, _ = repo.timeline_tree(conn, other_sid)
+        if cur_root != oth_root:
+            raise AppError(INVALID_INPUT, "两条故事线并非同源分叉，无法直接对照", [detail("$.other_session_id", "并非同源平行分支", "请选择从同一主干分叉出的平行故事线", INVALID_INPUT)])
     else:
         _root_sid, branches = repo.timeline_tree(conn, sid)
         candidates = [b for b in branches if b["session_id"] != sid]
@@ -2007,6 +2048,15 @@ def timeline(ctx, payload):
         fork_state["revision"] = 1
         fork_state["undo_floor"] = fork_state["turn"]
         fork_state["safety"] = copy(parent["state"]["safety"])
+        parent_next_b = parent["state"]["counters"]["next"]["boundary"]
+        used_b = [
+            int(b["id"][1:])
+            for b in fork_state["safety"]["boundaries"]
+            if isinstance(b.get("id"), str) and b["id"].startswith("b") and b["id"][1:].isdigit()
+        ]
+        fork_state["counters"]["next"]["boundary"] = max(
+            [fork_state["counters"]["next"]["boundary"], parent_next_b] + [n + 1 for n in used_b]
+        )
         origin_str = repo.encode_fork_origin(sid, fork_state["turn"], chosen_mid, payload["label"])
         repo.insert_session(conn, fork_state, parent["content"], origin_str, now, raw_content=raw_content)
         repo.copy_archive_up_to(conn, sid, new_sid, fork_state["turn"], now)

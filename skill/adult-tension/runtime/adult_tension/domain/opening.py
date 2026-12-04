@@ -1138,8 +1138,14 @@ def instantiate_standby(state, world, slot, location_id=None, turn=None, fact_co
     matching_combos = [c for c in world.get("cast_combos", []) if slot in c.get("slots", ())]
     if matching_combos:
         active_set = set(state["characters"])
+        unactive_slots = {
+            t["id"]
+            for t in world.get("character_templates", ())
+            if t["id"] not in active_set
+        }
         matching_combos.sort(
             key=lambda c: (
+                0 if set(c["slots"]) <= active_set else 1,
                 -sum(1 for s in c["slots"] if s != slot and s in active_set),
                 0 if (not p_pos or p_pos in c.get("player_positions", ())) else 1,
                 c["id"],
@@ -1156,6 +1162,8 @@ def instantiate_standby(state, world, slot, location_id=None, turn=None, fact_co
                 other_cid = b_cid if a_cid == slot else a_cid
                 if other_cid not in state["characters"] or SS.has_edge_either(state, slot, other_cid):
                     continue
+                if any(("{%s." % u) in rel["reason"] for u in unactive_slots):
+                    continue
                 reason = render(rel["reason"], scopes)
                 for src, dst, values in ((a_cid, b_cid, rel["a_to_b"]), (b_cid, a_cid, rel["b_to_a"])):
                     state["relationships"]["%s>%s" % (src, dst)] = {
@@ -1166,7 +1174,7 @@ def instantiate_standby(state, world, slot, location_id=None, turn=None, fact_co
                         "stage": rel["stage"],
                         "history": [{"turn": turn_no, "change": "init", "reason": reason}],
                     }
-            if not chemistry_added and combo.get("chemistry"):
+            if not chemistry_added and combo.get("chemistry") and set(combo["slots"]) <= active_set:
                 knowers = [player_id] + [s for s in combo["slots"] if s in state["characters"]]
                 knowers = list(dict.fromkeys(c for c in knowers if c in state["characters"]))
                 chem_key = "combo.standby.%s" % slot

@@ -28,7 +28,7 @@ _runtime.use_runtime()
 from adult_tension import schema as S  # noqa: E402
 from adult_tension.content.verify import TAG_TABLE as TAGS_SPEC  # noqa: E402
 from adult_tension.domain import structure as ST  # noqa: E402
-from adult_tension.domain import opening, worldpack  # noqa: E402
+from adult_tension.domain import opening, remix, worldpack  # noqa: E402
 from adult_tension.errors import AppError  # noqa: E402
 from adult_tension.jsonio import decode_bytes, loads_strict  # noqa: E402
 
@@ -207,6 +207,8 @@ def compile_all():
                     "status": pack["status"],
                     "default_person": pack["default_person"],
                     "content_tags": pack["content_tags"],
+                    "audience": remix.infer_world_audience(pack),
+                    "themes": remix.classify_world_themes(pack),
                     # doctor checks only the worlds whose bytes differ from what was validated here
                     "sha256": hashlib.sha256(dumped_worlds[pack["id"]]).hexdigest(),
                 }

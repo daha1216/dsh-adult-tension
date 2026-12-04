@@ -544,8 +544,8 @@ def list_era_bases():
 
 def match_era_base(era_text, fallback_text=""):
     """Deterministically pick the closest era base ID from era/context text."""
-    primary = (era_text or "").strip()
-    secondary = (fallback_text or "").strip()
+    primary = era_text.strip() if isinstance(era_text, str) else ""
+    secondary = fallback_text.strip() if isinstance(fallback_text, str) else ""
     if primary in BASE_PRESETS:
         return primary
     best_id = "base_modern_chaebol"
@@ -1250,10 +1250,12 @@ def _hydrate_combos_and_hooks(out, loc_ids, role_map, used_ids):
             cb["id"] = _safe_id(cb.get("id"), "combo", idx + 1, used_ids)
             cb.setdefault("power_structure", "switchable")
             cb.setdefault("player_positions", list(all_positions))
-            slots = [role_map.get(s, s) for s in (cb.get("slots") or tpl_ids[:1])]
+            raw_slots = cb.get("slots")
+            slot_source = raw_slots if isinstance(raw_slots, list) and raw_slots else tpl_ids[:1]
+            slots = [role_map.get(s, s) if isinstance(s, str) else s for s in slot_source]
             cb["slots"] = slots
             cb.setdefault("tension_engine_ids", [te_ids[0]])
-            s0 = slots[0]
+            s0 = slots[0] if (slots and isinstance(slots[0], str)) else (tpl_ids[0] if tpl_ids else "npc_1")
             cb.setdefault("chemistry", "{%s.name}与你在狭小室内针锋相对，连呼吸起伏都带着试探火药味。" % s0)
             stakes = cb.get("stakes") if isinstance(cb.get("stakes"), dict) else {}
             stakes = dict(stakes)
@@ -1262,9 +1264,13 @@ def _hydrate_combos_and_hooks(out, loc_ids, role_map, used_ids):
             stakes.setdefault("meeting_reason", "约定的交割时刻将两人困在同一处灯影下")
             stakes.setdefault("irreplaceable_goal", "在黎明前拿稳决定彼此命运的筹码")
             cb["stakes"] = stakes
-            members = ["player"] + list(slots)
-            rels = list(cb.get("relations") or [])
-            covered = {frozenset((r.get("a"), r.get("b"))) for r in rels if isinstance(r, dict)}
+            members = ["player"] + [s for s in slots if isinstance(s, str)]
+            rels = list(cb.get("relations") or []) if isinstance(cb.get("relations"), list) else []
+            covered = {
+                frozenset((r.get("a"), r.get("b")))
+                for r in rels
+                if isinstance(r, dict) and isinstance(r.get("a"), str) and isinstance(r.get("b"), str)
+            }
             for i_m in range(len(members)):
                 for j_m in range(i_m + 1, len(members)):
                     pair = frozenset((members[i_m], members[j_m]))
@@ -1301,11 +1307,12 @@ def _hydrate_combos_and_hooks(out, loc_ids, role_map, used_ids):
         hk.setdefault("kind", "approach")
         raw_slot = hk.get("slot")
         mapped_slot = role_map.get(raw_slot, raw_slot) if isinstance(raw_slot, str) else None
-        hk["slot"] = mapped_slot if mapped_slot else tpl_ids[idx % len(tpl_ids)]
+        fallback_slot = tpl_ids[idx % len(tpl_ids)] if tpl_ids else "npc_1"
+        hk["slot"] = mapped_slot if mapped_slot else fallback_slot
         if not isinstance(hk.get("location_ids"), list) or not hk["location_ids"]:
             hk["location_ids"] = list(loc_ids)
         else:
-            hk["location_ids"] = [role_map.get(l, l) for l in hk["location_ids"]]
+            hk["location_ids"] = [role_map.get(l, l) if isinstance(l, str) else l for l in hk["location_ids"]]
         if not hk.get("text"):
             hk["text"] = "{npc.name}反手扣上房门挡住去路，滚烫呼吸擦过你耳畔却迟迟没有退开。"
         else:
@@ -1314,15 +1321,17 @@ def _hydrate_combos_and_hooks(out, loc_ids, role_map, used_ids):
 
     combo_slots_needed = []
     for cb in out["cast_combos"]:
-        if isinstance(cb, dict):
+        if isinstance(cb, dict) and isinstance(cb.get("slots"), list):
             for s in cb.get("slots", []):
-                if s in tpl_by_id and s not in combo_slots_needed:
+                if isinstance(s, str) and s in tpl_by_id and s not in combo_slots_needed:
                     combo_slots_needed.append(s)
 
     covered_slots = {
         h["slot"]
         for h in hydrated_hooks
-        if isinstance(h, dict) and set(h.get("location_ids") or loc_ids) & set(loc_ids)
+        if isinstance(h, dict)
+        and isinstance(h.get("slot"), str)
+        and ({l for l in (h.get("location_ids") or loc_ids) if isinstance(l, str)} & set(loc_ids))
     }
     for idx, slot_id in enumerate(combo_slots_needed):
         if slot_id not in covered_slots:
@@ -1341,9 +1350,11 @@ def _hydrate_combos_and_hooks(out, loc_ids, role_map, used_ids):
 
 
 def _hydrate_modes_and_twists(out, loc_ids, used_ids):
-    tpls = [t for t in out["character_templates"] if isinstance(t, dict)]
+    tpls = [t for t in out["character_templates"] if isinstance(t, dict) and isinstance(t.get("id"), str)]
+    if not tpls or not loc_ids:
+        return
     lead_id = tpls[0]["id"]
-    lead_role = tpls[0]["public_role"]
+    lead_role = tpls[0].get("public_role", "主要人物")
     l0 = loc_ids[0]
     l1 = loc_ids[1 if len(loc_ids) > 1 else 0]
 

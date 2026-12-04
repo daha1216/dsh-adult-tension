@@ -1240,16 +1240,24 @@ def _bigrams(text):
 
 def near_duplicates(entries, threshold=NEAR_DUP_THRESHOLD, min_len=NEAR_DUP_MIN_LEN):
     """entries: list of (label, text). Returns pairs above the similarity threshold."""
-    grams = [(label, text, _bigrams(text)) for label, text in entries if len(text) >= min_len]
+    import sys
+
+    filtered = [(label, text) for label, text in entries if len(text) >= min_len]
     # Prefix filtering: with bigrams sorted rarest first, two sets whose Jaccard
     # score reaches the threshold must share a bigram within their first
     # len - floor(threshold * len) + 1 entries, so only those pairs are scored.
     # Length bounds (la >= lb * threshold and la <= lb / threshold) prune pairs
     # whose sizes make reaching the threshold mathematically impossible.
+    # Compact sorted tuples of interned 2-char strings avoid holding 90k+ set objects in RAM.
     freq = {}
-    for _, _, g in grams:
-        for gram in g:
+    for _, text in filtered:
+        seen = {sys.intern(text[i : i + 2]) for i in range(len(text) - 1)}
+        for gram in seen:
             freq[gram] = freq.get(gram, 0) + 1
+    grams = []
+    for label, text in filtered:
+        seen = {sys.intern(text[i : i + 2]) for i in range(len(text) - 1)}
+        grams.append((label, text, tuple(sorted(seen, key=lambda gram: (freq[gram], gram)))))
     index = {}
     pairs = []
     for j, (_, txt_b, b) in enumerate(grams):
@@ -1257,16 +1265,19 @@ def near_duplicates(entries, threshold=NEAR_DUP_THRESHOLD, min_len=NEAR_DUP_MIN_
         min_la = lb * threshold
         max_la = lb / threshold
         prefix_k = lb - int(threshold * lb) + 1
-        probe = heapq.nsmallest(prefix_k, b, key=lambda gram: (freq[gram], gram))
         candidates = set()
-        for gram in probe:
+        for gram in b[:prefix_k]:
             bucket = index.get(gram)
             if bucket is not None:
                 candidates.update(bucket)
                 bucket.append(j)
             else:
                 index[gram] = [j]
-        for i in candidates:
+        valid = [i for i in candidates if min_la <= len(grams[i][2]) <= max_la and grams[i][1] != txt_b]
+        if not valid:
+            continue
+        b_set = set(b)
+        for i in valid:
             a = grams[i][2]
             la = len(a)
             # Exclude exact-equal strings from cross-pack near-duplicate checks:
@@ -1274,9 +1285,7 @@ def near_duplicates(entries, threshold=NEAR_DUP_THRESHOLD, min_len=NEAR_DUP_MIN_
             # while across the 211 released packs short shared idioms (len >= 16,
             # e.g. exit cost phrasing in cellist_hall_tailpin_lock_jam vs
             # convenience_clerk_cooler_tail_jam) can legitimately coincide.
-            if la < min_la or la > max_la or grams[i][1] == txt_b:
-                continue
-            inter = len(a & b)
+            inter = sum(1 for gram in a if gram in b_set)
             score = inter / (la + lb - inter)
             if score >= threshold:
                 pairs.append((i, j, score))

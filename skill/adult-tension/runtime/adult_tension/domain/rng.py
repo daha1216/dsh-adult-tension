@@ -12,10 +12,26 @@ import math
 from .. import RNG_VERSION
 
 
+def _is_safe_ascii_token(s):
+    return type(s) is str and s.isascii() and ('"' not in s) and ("\\" not in s) and s.isprintable()
+
+
 def unit(seed, purpose, *coords, version=RNG_VERSION):
     """A uniform number in [0, 1) derived from the coordinates."""
-    material = json.dumps([version, seed, purpose] + list(coords), ensure_ascii=True, separators=(",", ":"))
-    digest = hashlib.sha256(material.encode("ascii")).digest()
+    raw = None
+    if type(version) is int and type(seed) is int and _is_safe_ascii_token(purpose):
+        n = len(coords)
+        if n == 0:
+            raw = ('[%d,%d,"%s"]' % (version, seed, purpose)).encode("ascii")
+        elif n == 1:
+            c0 = coords[0]
+            if type(c0) is int:
+                raw = ('[%d,%d,"%s",%d]' % (version, seed, purpose, c0)).encode("ascii")
+            elif _is_safe_ascii_token(c0):
+                raw = ('[%d,%d,"%s","%s"]' % (version, seed, purpose, c0)).encode("ascii")
+    if raw is None:
+        raw = json.dumps([version, seed, purpose] + list(coords), ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    digest = hashlib.sha256(raw).digest()
     v = int.from_bytes(digest[:8], "big") / 18446744073709551616.0
     return v if v < 1.0 else math.nextafter(1.0, 0.0)
 

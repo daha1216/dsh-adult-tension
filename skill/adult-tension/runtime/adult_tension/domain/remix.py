@@ -11,7 +11,21 @@ import re
 from ..errors import CONTENT_ERROR, INVALID_INPUT, AppError, detail
 from . import rng
 from . import structure as ST
-from . import worldpack as WP
+
+
+class _LazyWorldpack:
+    def __init__(self):
+        self._mod = None
+
+    def __getattr__(self, attr):
+        if self._mod is None:
+            from . import worldpack as mod
+
+            self._mod = mod
+        return getattr(self._mod, attr)
+
+
+WP = _LazyWorldpack()
 
 AUDIENCES = ("male", "female", "any")
 REMIX_MODES = ("same_era", "liminal_mansion")
@@ -249,17 +263,35 @@ _SAFE_GIVEN_N = [
     "既白", "枕流", "观澜", "听松", "栖迟", "扶摇", "折枝", "知白",
     "归舟", "望舒", "逾明", "见微", "澄明", "清晏", "临渊", "酌月",
 ]
+_SAFE_WEST_SURNAMES = [
+    "瓦伦丁", "斯特林", "莫里亚", "克劳利", "贝尔蒙", "兰开斯特",
+    "林德", "温莎", "霍桑", "阿什福德", "洛林", "海德",
+]
+_SAFE_WEST_F = [
+    "伊芙琳", "塞西莉", "薇奥拉", "艾琳娜", "奥黛丽", "克莱尔",
+    "西尔维", "莉莉安", "芙蕾雅", "卡蜜拉",
+]
+_SAFE_WEST_M = [
+    "亚瑟", "埃德蒙", "维克多", "塞巴斯", "尤里安", "雷蒙德",
+    "奥古斯", "达米安", "菲利克斯", "卢修斯",
+]
+_SAFE_WEST_N = [
+    "诺亚", "艾伦", "罗宾", "摩根", "伊甸", "雷恩",
+    "林恩", "西奥", "瓦伦", "希尔",
+]
 
 
 def _era_bucket(era_text):
     text = era_text or ""
-    if any(k in text for k in ("赛博", "近未来", "星际", "太空", "末日", "废土", "机械", "蒸汽", "发条")):
+    if any(k in text for k in ("当代", "现代")):
+        return "contemporary"
+    if any(k in text for k in ("赛博", "近未来", "远未来", "深空", "星际", "太空", "末日", "废土", "核冬", "机械", "蒸汽", "发条", "无限流", "规则公馆")):
         return "scifi"
-    if any(k in text for k in ("魔法", "魔导", "深渊", "迷宫", "教廷", "圣战", "精灵", "神代", "奇幻", "高魔", "低魔", "结界", "皇历")):
+    if any(k in text for k in ("魔法", "魔导", "深渊", "迷宫", "教廷", "圣战", "精灵", "神代", "神魔", "奇幻", "高魔", "低魔", "结界", "皇历", "哥特", "神权", "试炼塔", "夜族", "血族古堡", "裁判", "欧式暗黑", "母树", "边境要塞")):
         return "fantasy"
-    if any(k in text for k in ("民国", "192", "193", "194", "租界", "北洋", "幕末", "明治", "大正", "维多利亚", "196", "197", "198", "199")):
+    if any(k in text for k in ("民国", "178", "188", "189", "191", "192", "193", "194", "195", "196", "197", "198", "199", "十九世纪", "一八八", "租界", "北洋", "幕末", "明治", "大正", "维多利亚", "近代欧洲", "北境冻土")):
         return "modern_hist"
-    if any(k in text for k in ("唐", "宋", "明", "清", "汉", "秦", "贞观", "开元", "天启", "宣统", "长安", "平安", "古代", "江湖", "修真", "仙侠")):
+    if any(k in text for k in ("唐", "宋", "明", "清", "汉", "秦", "大雍", "大梁", "皇朝", "王朝", "贞观", "开元", "天启", "宣统", "长安", "平安", "江户", "古代", "架空旧时", "江湖", "修真", "仙侠", "玄门", "中世纪", "十六世纪")):
         return "ancient"
     return "contemporary"
 
@@ -505,6 +537,45 @@ def _extract_world_items(worlds, store=None):
     return valid, store
 
 
+def filter_world_entries(entries, audience="any", theme=None, store=None, strict_female_first=False):
+    """Single source of truth for `theme` + `audience` world pool filtering across all commands.
+
+    Returns a list of `(tier, entry)` pairs:
+    - `theme` narrows `entries` first; if no entry matches `theme`, returns `[]`.
+    - `audience == 'male'`: keeps `male` (tier 0) + `any` (tier 1), falling back to tier 2 if empty.
+    - `audience == 'female'`: keeps `female` (tier 0) + `any` (tier 1), or only tier 0 when
+      `strict_female_first=True` and tier-0 worlds exist; falls back to tier 2 if empty.
+    - `audience == 'any'`: keeps all entries as tier 0.
+    """
+    pool = list(entries or ())
+    if theme is not None:
+        validate_theme_id(theme)
+        pool = [e for e in pool if theme in classify_world_themes(e, store=store)]
+        if not pool:
+            return []
+    if audience == "any":
+        return [(0, e) for e in pool]
+    annotated = [(infer_world_audience(e, store=store), e) for e in pool]
+    if audience == "male":
+        tiered = [(0 if aud == "male" else 1, e) for aud, e in annotated if aud != "female"]
+    elif audience == "female":
+        f_only = [(0, e) for aud, e in annotated if aud == "female"]
+        a_only = [(1, e) for aud, e in annotated if aud == "any"]
+        if strict_female_first and f_only:
+            tiered = f_only
+        else:
+            tiered = f_only + a_only
+    else:
+        raise AppError(
+            INVALID_INPUT,
+            "未知受众分池：%r" % (audience,),
+            [detail("$.audience", "受众分池无效：%r" % (audience,), "可选：male、female、any", INVALID_INPUT)],
+        )
+    if not tiered:
+        tiered = [(2, e) for _aud, e in annotated]
+    return tiered
+
+
 def sample_themes_for_audience(worlds, audience="any", count=5, exclude_themes=(), seed=None, store=None):
     """Sample up to `count` non-empty theme categories for `audience`, with automatic wrap-around."""
     if audience not in AUDIENCES:
@@ -514,16 +585,7 @@ def sample_themes_for_audience(worlds, audience="any", count=5, exclude_themes=(
             [detail("$.audience", "受众分池无效：%r" % (audience,), "可选：male、female、any", INVALID_INPUT)],
         )
     valid_items, store = _extract_world_items(worlds, store=store)
-    annotated = [(infer_world_audience(e, store=store), e) for e in valid_items]
-
-    if audience == "male":
-        aud_entries = [e for aud, e in annotated if aud != "female"]
-    elif audience == "female":
-        aud_entries = [e for aud, e in annotated if aud in ("female", "any")]
-        if not aud_entries:
-            aud_entries = [e for _aud, e in annotated]
-    else:
-        aud_entries = [e for _aud, e in annotated]
+    aud_entries = [e for _tier, e in filter_world_entries(valid_items, audience=audience, store=store)]
 
     world_counts = {t["id"]: 0 for t in THEME_CATALOG}
     for entry in aud_entries:
@@ -608,21 +670,7 @@ def sample_worlds_for_audience(
     if count <= 0 or not valid_items:
         return _finish([], False, False, 0)
 
-    if theme is not None:
-        valid_items = [e for e in valid_items if theme in classify_world_themes(e, store=store)]
-        if not valid_items:
-            return _finish([], False, False, 0)
-
-    annotated = [(infer_world_audience(entry, store=store), entry) for entry in valid_items]
-    if audience == "male":
-        aud_pool = [(0 if aud == "male" else 1, entry) for aud, entry in annotated if aud != "female"]
-    elif audience == "female":
-        aud_pool = [(0 if aud == "female" else 1, entry) for aud, entry in annotated if aud in ("female", "any")]
-        if not aud_pool and theme is None:
-            aud_pool = [(2, entry) for _aud, entry in annotated]
-    else:
-        aud_pool = [(0, entry) for _aud, entry in annotated]
-
+    aud_pool = filter_world_entries(valid_items, audience=audience, theme=theme, store=store)
     theme_matched = len(aud_pool)
     if not aud_pool:
         return _finish([], False, False, 0)
@@ -948,39 +996,64 @@ def _build_relations(slots, combo_index, seed):
 
 def _collect_safe_names(source_packs, body_texts):
     joined = "\n".join(body_texts)
+    is_western = bool(source_packs) and ((source_packs[0].get("name_pools") or {}).get("order") == "given_first")
+    max_len = 8 if is_western else 4
+    max_surname_len = 8 if is_western else 2
 
-    def ok_given(g):
-        if not isinstance(g, str) or not (1 <= len(g) <= 4):
+    def ok_token(g, limit):
+        if not isinstance(g, str) or not (1 <= len(g) <= limit) or "·" in g:
             return False
         if len(g) >= 2 and g in joined:
             return False
         return True
 
+    base_surnames = _SAFE_WEST_SURNAMES if is_western else _SAFE_SURNAMES
+    base_f = _SAFE_WEST_F if is_western else _SAFE_GIVEN_F
+    base_m = _SAFE_WEST_M if is_western else _SAFE_GIVEN_M
+    base_n = _SAFE_WEST_N if is_western else _SAFE_GIVEN_N
+    matching_packs = [
+        p
+        for p in source_packs
+        if (((p.get("name_pools") or {}).get("order") == "given_first") == is_western)
+    ]
+
     family = []
-    for s in _SAFE_SURNAMES:
-        if s not in family:
-            family.append(s)
-    for p in source_packs:
+    for p in matching_packs:
         for s in (p.get("name_pools") or {}).get("family", []):
-            if isinstance(s, str) and 1 <= len(s) <= 4 and s not in family and len(family) < 24:
+            if ok_token(s, max_surname_len) and s not in family and len(family) < 24:
                 family.append(s)
+    for s in base_surnames:
+        if ok_token(s, max_surname_len) and s not in family and len(family) < 24:
+            family.append(s)
 
     seen_given = set()
     gf, gm, gn = [], [], []
-    for src, target in ((_SAFE_GIVEN_F, gf), (_SAFE_GIVEN_M, gm), (_SAFE_GIVEN_N, gn)):
-        for g in src:
-            if g not in seen_given and ok_given(g):
-                seen_given.add(g)
-                target.append(g)
-    for p in source_packs:
+    for p in matching_packs:
         pools = p.get("name_pools") or {}
         for key, target in (("given_female", gf), ("given_male", gm), ("given_neutral", gn)):
             for g in pools.get(key, []):
                 if len(target) >= 16:
                     break
-                if g not in seen_given and ok_given(g):
+                if g not in seen_given and ok_token(g, max_len):
                     seen_given.add(g)
                     target.append(g)
+    for src, target in ((base_f, gf), (base_m, gm), (base_n, gn)):
+        for g in src:
+            if len(target) >= 16:
+                break
+            if g not in seen_given and ok_token(g, max_len):
+                seen_given.add(g)
+                target.append(g)
+
+    if is_western:
+        return {
+            "family": family[:24],
+            "given_female": gf[:16],
+            "given_male": gm[:16],
+            "given_neutral": gn[:16],
+            "nickname_patterns": [{"pattern": "{given}", "gender": "any"}],
+            "order": "given_first",
+        }
     return {
         "family": family[:24],
         "given_female": gf[:16],
@@ -1356,12 +1429,13 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
             "text": "底牌与筹码每轮易手，昔日居高临下的审视者随时沦为不得不低头求全的一方。",
         },
     ]
+    is_western_host = ((host_pack.get("name_pools") or {}).get("order") == "given_first")
     player_identities = [
         {
             "id": "rmx_id_arbiter",
             "role": "执印调停人",
             "gender": "any",
-            "title_patterns": [{"pattern": "{family}执事", "gender": "any"}],
+            "title_patterns": [{"pattern": "{given}特使" if is_western_host else "{family}执事", "gender": "any"}],
             "age_range": [24, 38],
             "social_position": "high",
             "baseline": "手握本局最终核验印信与放行签条，各方再心高气傲也不得不先来探口风。",
@@ -1373,7 +1447,7 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
             "id": "rmx_id_insider",
             "role": "持卷局中客",
             "gender": "any",
-            "title_patterns": [{"pattern": "{family}顾问", "gender": "any"}],
+            "title_patterns": [{"pattern": "{given}顾问" if is_western_host else "{family}顾问", "gender": "any"}],
             "age_range": [22, 35],
             "social_position": "equal",
             "baseline": "带着半份关键底档受邀入席，与在场诸人平起平坐又各怀算计。",
@@ -1385,7 +1459,7 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
             "id": "rmx_id_debtor",
             "role": "押契破局者",
             "gender": "any",
-            "title_patterns": [{"pattern": "小{family}", "gender": "any"}],
+            "title_patterns": [{"pattern": "{given}" if is_western_host else "小{family}", "gender": "any"}],
             "age_range": [20, 30],
             "social_position": "low",
             "baseline": "背着一纸未清旧契踏进修罗场，明面居于下风，暗里却撞破了大人物不为人知的失态。",

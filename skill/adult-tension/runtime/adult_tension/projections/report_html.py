@@ -432,6 +432,27 @@ def _location_label(state: dict, world: dict, loc_id: str | None) -> str:
     return _clean_display_text(loc_id, "剧场暗处")
 
 
+def _compile_single_pass_redactor(pairs: list[tuple[str, str]] | tuple[tuple[str, str], ...]):
+    mapping: dict[str, str] = {}
+    for src, dst in pairs:
+        if src and dst and src != dst and src not in mapping:
+            mapping[src] = dst
+    if not mapping:
+        return None, mapping
+    ordered = sorted(mapping, key=lambda k: (-len(k), k))
+    pattern = re.compile("|".join(re.escape(k) for k in ordered))
+    return pattern, mapping
+
+
+_LEXICON_RE, _LEXICON_MAP = _compile_single_pass_redactor(_REDACTION_LEXICON)
+
+
+def _apply_lexicon(text: str) -> str:
+    if not text or _LEXICON_RE is None:
+        return text
+    return _LEXICON_RE.sub(lambda m: _LEXICON_MAP[m.group(0)], text)
+
+
 def _alias_for_character(char: dict, index: int, is_player: bool = False) -> tuple[str, str]:
     """Return (card_alias, inline_alias) with elegant literary anonymization."""
     if is_player:
@@ -442,6 +463,7 @@ def _alias_for_character(char: dict, index: int, is_player: bool = False) -> tup
     raw_name = str(char.get("name") or "").strip()
     if raw_name and raw_name in role:
         role = role.replace(raw_name, "").strip("·—- ，、")
+    role = _apply_lexicon(role)
     gender = char.get("gender")
     intimacy = char.get("intimacy") or {}
     ctrl = intimacy.get("self_control")
@@ -466,23 +488,33 @@ def _alias_for_character(char: dict, index: int, is_player: bool = False) -> tup
 def _build_name_replacements(actors: list[dict]) -> list[tuple[str, str]]:
     """Build deterministic longest-first name/call/surname+honorific redaction pairs."""
     pairs: dict[str, str] = {}
+    suffix_set = frozenset(_HONORIFIC_SUFFIXES)
     for actor in actors:
         inline = actor["inline_alias"]
         full = str(actor.get("name") or "").strip()
+        fam = str(actor.get("family") or "").strip()
+        giv = str(actor.get("given") or "").strip()
         if full:
             pairs[full] = inline
-        for field in ("call", "title"):
-            val = str(actor.get(field) or "").strip()
-            if len(val) >= 2 and val != inline:
-                pairs.setdefault(val, inline)
-        fam = str(actor.get("family") or "").strip()
+            for suf in _HONORIFIC_SUFFIXES:
+                pairs.setdefault(full + suf, inline)
+        call_val = str(actor.get("call") or "").strip()
+        if len(call_val) >= 2 and call_val != inline and call_val not in suffix_set:
+            pairs.setdefault(call_val, inline)
+        title_val = str(actor.get("title") or "").strip()
+        if (
+            len(title_val) >= 2
+            and title_val != inline
+            and title_val not in suffix_set
+            and ((fam and fam in title_val) or (giv and giv in title_val))
+        ):
+            pairs.setdefault(title_val, inline)
         if fam:
             for suf in _HONORIFIC_SUFFIXES:
                 compound = fam + suf
                 if len(compound) >= 2:
                     replacement = ("某" + suf) if len(suf) >= 2 else inline
                     pairs.setdefault(compound, replacement)
-        giv = str(actor.get("given") or "").strip()
         if len(giv) >= 2:
             pairs.setdefault(giv, inline)
     ordered = sorted(pairs.items(), key=lambda item: (-len(item[0]), item[0]))
@@ -1882,18 +1914,27 @@ _INLINE_JS_TEMPLATE = r"""
   }
 
   const allRules = (CFG.namePairs || []).concat(CFG.lexicon || []);
-  const compiledRules = allRules
-    .filter(function(pair) { return pair && pair[0] && pair[1]; })
-    .map(function(pair) {
-      return [new RegExp(escapeRegExp(pair[0]), "g"), pair[1]];
-    });
+  const ruleMap = Object.create(null);
+  const ruleKeys = [];
+  for (let i = 0; i < allRules.length; i++) {
+    const pair = allRules[i];
+    if (pair && pair[0] && pair[1] && pair[0] !== pair[1] && !(pair[0] in ruleMap)) {
+      ruleMap[pair[0]] = pair[1];
+      ruleKeys.push(pair[0]);
+    }
+  }
+  ruleKeys.sort(function(a, b) {
+    return (b.length - a.length) || (a < b ? -1 : (a > b ? 1 : 0));
+  });
+  const masterRe = ruleKeys.length > 0
+    ? new RegExp(ruleKeys.map(escapeRegExp).join("|"), "g")
+    : null;
 
   function redactString(input) {
-    let out = input;
-    for (let i = 0; i < compiledRules.length; i++) {
-      out = out.replace(compiledRules[i][0], compiledRules[i][1]);
-    }
-    return out;
+    if (!input || !masterRe) return input;
+    return input.replace(masterRe, function(matched) {
+      return ruleMap[matched];
+    });
   }
 
   function collectTextNodes(container) {
@@ -2062,14 +2103,16 @@ def redact_text(
 ) -> str:
     """Apply character name anonymization and literary explicit-term redaction."""
     out = str(text or "")
+    combined: list[tuple[str, str]] = []
     if isinstance(state, dict):
         world_doc = _resolve_world(state, content=content, world=world)
         _pid, actors = _collect_actors(state, world_doc)
-        for src, dst in _build_name_replacements(actors):
-            out = out.replace(src, dst)
-    for src, dst in _REDACTION_LEXICON:
-        out = out.replace(src, dst)
-    return out
+        combined.extend(_build_name_replacements(actors))
+    combined.extend(_REDACTION_LEXICON)
+    pattern, mapping = _compile_single_pass_redactor(combined)
+    if pattern is None:
+        return out
+    return pattern.sub(lambda m: mapping[m.group(0)], out)
 
 
 def render_report_html(

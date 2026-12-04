@@ -262,7 +262,9 @@ def finalize_requests(state, world, crossed_day, accepted_twist):
                 arc["last_twist_turn"] = state["turn"]
     elif not accepted_twist and state["clock"]["day"] not in counters["twists"]["accepted_days"]:
         arc = counters.get("pressure_arc") or {}
-        relayed_now = (relayed_in_finalize or arc.get("relayed_turn") == state["turn"]) and not arc.get("completed")
+        batch_start = counters.get("last_batch_start_turn", state["turn"])
+        relayed_in_record = batch_start <= arc.get("relayed_turn", 0) <= state["turn"]
+        relayed_now = (relayed_in_finalize or relayed_in_record) and not arc.get("completed")
         act2_ready = (
             state["mode"] == "pressure"
             and arc.get("act", 1) >= 2

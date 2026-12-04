@@ -146,7 +146,7 @@ COUNTERS = (
         "next": DICT, "major_action_turn": DICT, "event_keys": DICT, "intimacy_evidence": DICT, "twists": DICT,
         "last_chapter_turn": INT, "chapter_count": INT, "chapter_requested_at": "int?", "offscreen_beat_turn": DICT,
     },
-    {"pressure_arc": DICT, "quiet_turns": INT, "smart_spark_turn": INT},
+    {"pressure_arc": DICT, "quiet_turns": INT, "smart_spark_turn": INT, "intimate_seen": LIST, "last_batch_start_turn": INT},
 )
 NEXT = ({"fact": INT, "event": INT, "leverage": INT, "scene": INT, "boundary": INT}, {})
 TWISTS = ({"auto_offered": BOOL, "accepted_days": LIST, "accepted": LIST}, {})
@@ -456,6 +456,8 @@ def check_state(state, world=None):
         c.int_map(counters["major_action_turn"], "$.counters.major_action_turn")
         c.int_map(counters["offscreen_beat_turn"], "$.counters.offscreen_beat_turn")
         c.int_map(counters["event_keys"], "$.counters.event_keys")
+        if "intimate_seen" in counters:
+            c.str_list(counters["intimate_seen"], "$.counters.intimate_seen")
         for npc_k, bucket in counters["intimacy_evidence"].items():
             bpath = "$.counters.intimacy_evidence.%s" % npc_k
             if not isinstance(bucket, dict):

@@ -525,6 +525,8 @@ def close_record(state, world, results):
     """After the last turn of a record, in place: what the engine asks of the
     next record (DATA_CONTRACTS 6.3). A request raised by a turn in the middle
     waits until here, so the next record's first turn is the one that pays it."""
+    if results:
+        state["counters"]["last_batch_start_turn"] = results[0]["turn"]
     crossed_day = any(result["crossed_day"] for result in results)
     accepted_twist = next((result["twist"] for result in results if result["twist"]), None)
     simulation.finalize_requests(state, world, crossed_day, accepted_twist)

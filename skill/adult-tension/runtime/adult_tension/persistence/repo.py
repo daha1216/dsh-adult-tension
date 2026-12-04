@@ -27,6 +27,8 @@ HISTORY_KEEP = 50
 MILESTONE_KEEP = 20
 _CLOCK_STYLE_RE = re.compile(rb'"clock_style"\s*:\s*"([a-z_]+)"')
 _FORK_ORIGIN_RE = re.compile(r"^fork:(s_[a-z0-9]{2,38})@(\d+)(?:#([a-z0-9_]+))?(?:\|(.*))?$")
+_LINEAGE_ORIGIN_RE = re.compile(r"^(?:load_slot|import):(s_[a-z0-9]{2,38})$")
+_CLOCK_STYLE_CACHE = {}
 
 
 def pack(obj):
@@ -175,8 +177,17 @@ def unpack(blob):
 
 
 def _clock_style_from_blob(blob):
-    match = _CLOCK_STYLE_RE.search(zlib.decompress(blob))
-    return match.group(1).decode("ascii") if match else "hm"
+    cache_key = (len(blob), blob[:32], blob[-16:])
+    cached = _CLOCK_STYLE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    head = zlib.decompressobj().decompress(blob, 8192)
+    match = _CLOCK_STYLE_RE.search(head) or _CLOCK_STYLE_RE.search(zlib.decompress(blob))
+    style = match.group(1).decode("ascii") if match else "hm"
+    if len(_CLOCK_STYLE_CACHE) >= 256:
+        _CLOCK_STYLE_CACHE.clear()
+    _CLOCK_STYLE_CACHE[cache_key] = style
+    return style
 
 
 def _missing_session(session_id):
@@ -232,6 +243,13 @@ def session_raw_content(conn, session_id):
     return row[0]
 
 
+def session_origin(conn, session_id):
+    if not session_id:
+        return None
+    row = conn.execute("SELECT origin FROM sessions WHERE session_id=?", (session_id,)).fetchone()
+    return row[0] if row else None
+
+
 def insert_session(conn, state, content, origin, now, current_slot=None, slot_version=None, with_facts=True, raw_content=None):
     """A new session from a complete state (opening, import); a load copies
     the slot's fact rows and compressed content blob directly."""
@@ -265,13 +283,13 @@ def update_session(conn, state, now, turns_since_save=None):
     touch = "activity=(SELECT COALESCE(MAX(activity), 0) + 1 FROM sessions)"
     if turns_since_save is None:
         conn.execute(
-            "UPDATE sessions SET revision=?, turn=?, state=?, updated_at=?, %s WHERE session_id=?" % touch,
-            (state["revision"], state["turn"], pack(hot(state)), now, state["session_id"]),
+            "UPDATE sessions SET revision=?, turn=?, mode=?, state=?, updated_at=?, %s WHERE session_id=?" % touch,
+            (state["revision"], state["turn"], state["mode"], pack(hot(state)), now, state["session_id"]),
         )
     else:
         conn.execute(
-            "UPDATE sessions SET revision=?, turn=?, state=?, updated_at=?, turns_since_save=?, %s WHERE session_id=?" % touch,
-            (state["revision"], state["turn"], pack(hot(state)), now, turns_since_save, state["session_id"]),
+            "UPDATE sessions SET revision=?, turn=?, mode=?, state=?, updated_at=?, turns_since_save=?, %s WHERE session_id=?" % touch,
+            (state["revision"], state["turn"], state["mode"], pack(hot(state)), now, turns_since_save, state["session_id"]),
         )
 
 
@@ -592,6 +610,17 @@ def parse_fork_origin(origin):
     }
 
 
+def parse_lineage_parent(origin):
+    fork_info = parse_fork_origin(origin)
+    if fork_info is not None:
+        return fork_info["parent_session_id"]
+    if isinstance(origin, str):
+        match = _LINEAGE_ORIGIN_RE.match(origin)
+        if match is not None:
+            return match.group(1)
+    return None
+
+
 def add_milestone(conn, session_id, turn, clock_label, title, full_state_dict, kinds, now, milestone_id=None):
     mid = milestone_id or ("m_t%d" % turn)
     conn.execute("DELETE FROM archive WHERE session_id=? AND kind='milestone' AND turn=?", (session_id, turn))
@@ -721,6 +750,7 @@ def timeline_tree(conn, session_id):
             "revision": row[5],
             "origin": row[6],
             "parent_session_id": fork_info["parent_session_id"] if fork_info else None,
+            "lineage_parent": parse_lineage_parent(row[6]),
             "fork_turn": fork_info["fork_turn"] if fork_info else None,
             "fork_milestone_id": fork_info["milestone_id"] if fork_info else None,
             "branch_label": fork_info["label"] if fork_info else None,
@@ -734,7 +764,7 @@ def timeline_tree(conn, session_id):
         seen = set()
         while cur in by_id and cur not in seen:
             seen.add(cur)
-            parent = by_id[cur]["parent_session_id"]
+            parent = by_id[cur]["lineage_parent"]
             if parent and parent in by_id:
                 cur = parent
             elif parent:
