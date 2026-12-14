@@ -4,7 +4,8 @@
                               [--premise ...] [--tone 词,词] [--dir DIR] [--force]
 
 Writes <dir>/<id>.json (default content-src/worlds/) with every field present,
-every list empty and status "draft". The skeleton parses and passes the
+empty content lists and status "draft". Use --dir content-src/drafts to
+keep unfinished work out of the built-in compilation. The skeleton passes the
 structural checks; `verify-content --file <path>` then fails it only for what
 is still missing, item by item, until the author has written the content.
 """
@@ -17,6 +18,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _runtime  # noqa: E402
+
+_runtime.use_runtime()
+from adult_tension.schema import ID_PATTERN  # noqa: E402
 
 DEFAULT_DIR = os.path.join(_runtime.REPO_ROOT, "content-src", "worlds")
 LIST_FIELDS = (
@@ -71,13 +75,13 @@ def main(argv):
     parser.add_argument("--region", required=True)
     parser.add_argument("--premise")
     parser.add_argument("--tone", help="逗号分隔的基调词")
-    parser.add_argument("--dir", default=DEFAULT_DIR)
+    parser.add_argument("--dir", default=DEFAULT_DIR, help="默认写入 content-src/worlds，独立起草可用 --dir content-src/drafts")
     parser.add_argument("--force", action="store_true", help="覆盖已有文件")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    if not re.fullmatch(r"[a-z][a-z0-9_]{1,40}", args.id):
-        print("世界 ID 只能用小写字母、数字和下划线，以字母开头：%s" % args.id)
+    if len(args.id) < 2 or not args.id[0].isalpha() or not re.fullmatch(ID_PATTERN, args.id):
+        print("世界 ID 需为 2 到 40 位小写字母、数字或下划线，以字母开头：%s" % args.id)
         return 2
     path = os.path.join(args.dir, args.id + ".json")
     if os.path.exists(path) and not args.force:

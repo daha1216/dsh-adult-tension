@@ -562,14 +562,15 @@ def commit_template(state):
     return _template(
         state,
         {
-            "action_mode": "attempt|result|continue|wait",
+            # The sample acts on an NPC, so keep "attempt" as the first choice.
+            "action_mode": "|".join(sorted(ST.ACTION_MODES, key=lambda mode: mode != "attempt")),
             "player_input": "<玩家原话>",
             "player_authorized": False,
             "acts_on": [npc],
             "operations": [
                 {"op": "npc_response", "npc_id": npc, "response": "refuse|negotiate|partial|surface|genuine", "note": "<怎么回应，≤80 字；surface 另写 true_intent>"},
                 {"op": "npc_action", "npc_id": npc, "action": "<这个 NPC 自己做了什么>"},
-                {"op": "add_fact", "key": "<小写点分键，如 %s.secret.letter>" % (npc if present else "npc"), "text": "<正文里新写出、以后要用到的细节>", "visibility": "public", "origin": "observed"},
+                {"op": "add_fact", "key": "<小写点分键，如 %s.secret.letter>" % (npc if present else "npc"), "text": "<新关键细节>", "visibility": "public", "origin": "observed"},
                 {"op": "relationship", "from": npc, "to": player, "trust_delta": "<-2..2 的整数；关系没变就删掉这条>", "reason": "<为什么>"},
             ],
         },
@@ -606,7 +607,7 @@ def _template(state, body):
     turn["content_tags"] = []
     turn["summary"] = "<第三人称一两句>"
     turn["open_action"] = "<停在哪个未决动作>"
-    turn["quotes"] = ["<本回合值得记住的原话，原样一句，≤80 字；没有就删掉这条>"]
+    turn["quotes"] = ["<重要原话≤80字，无则删>"]
     # what the engine asks of the first turn of the next record (the requests
     # a time skip raises come with the context the skip returns)
     if state["requests"].get("chapter_summary"):

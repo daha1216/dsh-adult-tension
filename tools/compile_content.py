@@ -181,7 +181,8 @@ def compile_all():
     meta, tags, tag_ids, sources, problems = load_sources()
     packs = {}
     for name, raw in sources.items():
-        pack, errs = worldpack.validate_world(raw, tag_ids=tag_ids)
+        # The built-in source directory determines the minimums, even for drafts.
+        pack, errs = worldpack.validate_world(raw, custom=False, tag_ids=tag_ids)
         for e in errs:
             problems.append(dict(e, world=raw.get("id", name)))
         if pack is not None:

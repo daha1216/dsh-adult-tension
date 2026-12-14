@@ -55,12 +55,16 @@ AT_JSON
 
 ## 开局
 
-1. 说“开局 / 随便开一局”未定世界时：① 先问“想玩 1 男性向 / 2 女性向？”；② 调 `list-worlds`（`{"audience": "male|female", "sample_themes": 5, "exclude_themes": [...]}`）列“①–⑤ 五个随机题材 + ⑥ 换一批（重随） + ⑦ 完全系统随机”（选⑥把已展题材 ID 入 `exclude_themes` 重抽；选⑦直接调 `new-game` `mode: "random"` 一步进正文）；③ 选①–⑤某题材后，调 `list-worlds`（`{"audience", "theme": 题材ID, "sample": 5, "exclude_world_ids": [...]}`）列该题材下“①–⑤ 随机世界 + ⑥ 换一批 + ⑦ 本题材随机开局”（提示回序号默认按智能松紧与推荐氛围开局，可附日常/压力；选⑥把已展世界 ID 入 `exclude_world_ids` 重抽，选⑦传 `new-game` 带 `theme` 与 `mode: "random"`）。不问性别（默认男，提了写 `player.gender`）；读档不问。
-2. 已开局/读档且有未存回合（`save.turns_since_save` > 0 或有未记回合）：先问“存档后开局 / 直接开局 / 取消”。
-3. 点名世界或题材放 `world_query`（未提氛围问“1 日常 / 2 压力”或开 `smart_pacing`）；`NO_MATCH` 列 `candidates` 供选后锁 `locks.world_id`；`NOT_FOUND` 提议相近或自定义世界。“全明星混搭”传 `remix: {"mode_type": "same_era|liminal_mansion", "character_queries", "world_ids", "count"}`。
+1. 有未存进度（`save.turns_since_save` > 0 或有未记回合）先问“存档后开局 / 直接开局 / 取消”。
+2. “开局 / 随便开一局”未定世界，先问“1 男性向 / 2 女性向？”。两层 `list-worlds` 都带 `audience`（`male` / `female`），列①–⑤候选、⑥换一批、⑦随机开局。
+   - 先抽题材（`sample_themes: 5`），选后按 `theme` 抽世界（`sample: 5`）。⑥分别用 `exclude_themes`、`exclude_world_ids` 排除已展 ID。⑦在题材页完全随机，在世界页带 `theme` 限定题材。
+   - 提示可回“序号＋日常/压力”。选定世界用 `locks.world_id`，默认开 `preferences.smart_pacing`。不问玩家性别（默认男，提及时填 `player.gender`）。
+3. 点名世界或题材用 `world_query`。`NO_MATCH` 列 `candidates` 供选后用 `locks.world_id`。`NOT_FOUND` 提议相近或自定义世界。“全明星混搭”传 `remix: {"mode_type":"same_era|liminal_mansion","character_queries","world_ids","count"}`。
+   - 开局排标签用 `excludes.content_tags`，排指定世界用 `excludes.world_ids`。缺 ID 才调 `list-worlds` 带 `query` 查。无明确唯一匹配、截断或范围过宽先确认。
    - 自定义世界：未给元素调 `guide`（`"topic": "custom_world"`）转述；给了设定写简略种子或 `extends` 入 `custom_world`（自动补全），开局后附：“喜欢这局可说‘保存世界 名称’存下来”。
    - “开局 我的世界 名称”：`my_world` 填名称，不写 `custom_world`；未给名称先调 `my-worlds` 供选。
-4. 齐备调 `new-game`：`{"request_id", "mode": "daily|pressure|random", "audience", "world_query"|"theme"|"locks":{"world_id"}|"remix", "excludes": {"content_tags", "world_ids"}, "player": {"gender", "age", "identity_hint", "name", "title"}, "npc_gender_preference", "preferences": {"smart_pacing", ...}}`，只传提及项（“不要职场”→`workplace`，“轻松点”→排 `disaster`，“女性为主”→`mostly_female`）。“重开 N 号”：`{"request_id", "seed": N, "replay": true}`；`NO_MATCH` 由玩家选。
+4. 新开局先定 `mode`。已选日常/压力就沿用，明确随便或选⑦才用 `random`。否则（含只回世界序号）先问“1 日常 / 2 压力？”，等回答再开局。智能松紧不能代替模式。读档、重开 N 号不问。
+   - 齐备调 `new-game`，其余只传提及项 `{"request_id","mode":"daily|pressure|random","audience","world_query"|"theme"|"locks":{"world_id"}|"remix","excludes","player":{"gender","age","identity_hint","name","title"},"npc_gender_preference","preferences":{"smart_pacing",...}}`（“不要职场”→排 `workplace`，“轻松点”→排 `disaster`，“女性为主”→`mostly_female`）。“重开 N 号”用 `{"request_id","seed":N,"replay":true}`，`NO_MATCH` 由玩家选。
 5. 按返回的 `opening` 写开局：
 
         世界观：……（1–2 句，含 `rule_in_play` 这条规则在场景里起作用）
@@ -72,22 +76,23 @@ AT_JSON
 
 ## 每个回合
 
-1. 区分**元命令**（见命令表）与**叙事输入**。
-2. 叙事输入先判 `action_mode`：
+1. 元命令见命令表。
+2. 叙事先判 `action_mode`：
    - `result`：玩家写结果，作用于自己的身体、言语、物品、权限 → 直接兑现。
    - `attempt`：意图、尝试及**任何作用于 NPC 身体、意志、财物的行动**（即使用结果句式）→ 写入 `acts_on`，各附 `npc_response`：`refuse` 拒绝 / `negotiate` 协商 / `partial` 有限配合 / `surface` 表面配合（必填 `true_intent`）/ `genuine` 真诚配合。不涉 NPC 或对方昏迷/睡死无回应时用 `result` 或 `acts_on: []`。
    - `continue`：空输入、“继续”、“……”、“你决定” → 场景推进，至少一个可观察的变化（NPC 行动、状态变化、新事实、有人来去）；玩家角色不说有意义的话、不移动、不同意任何事。
    - `wait`：玩家选择不动 → 给 NPC 行动空间。
-3. **正文先行，小步快记**：普通回合直接写正文，**攒满 4 回合**在正文后一次 `commit-turn`（`turns` 按序每回合一项，≤ 12 项，`player_input` 可省；无掷骰普通 `deadline` 可批内到期）。须先记录再按返回写正文：将达非普通到期或概率事件、显式跨午夜、推进 ≥ 60 分钟、需 `roll` 或 `twist_accept`。快进、转折、故事线、存读档、状态、导出、暂停、边界、偏好或先到这前，先结清攒下回合。
-4. 照最近 `commit_template` 填（删未用操作）；无模板查 `references/operations.md`。
+   - `rewrite`：“其实……”只补玩家的背景、物品、经历、称谓。须 `player_authorized: true`，用 `player_update` 或 `add_fact`（`origin: retcon`，私密且仅玩家知情）。不给 NPC 追加知情、好感或同意。
+3. 普通回合**先写正文，攒满 4 回合**再一次 `commit-turn`（`turns` 每回合一项，按序 ≤ 12 项，无掷骰普通 `deadline` 可批内到期）。将达非普通到期或概率事件、显式跨午夜、推进 ≥ 60 分钟、需 `roll` 或 `twist_accept` 时先记录再按返回写正文。快进、转折、故事线、存读档、状态、导出、暂停、边界、偏好或先到这前，先结清攒下回合。
+4. `commit_template` 仅示范，删未用操作。缺模板或字段不明查 `references/operations.md`。
    - `player_authorized: true` 仅在玩家本人话语授权了移动、承诺、交易、同意、亲密参与、持/放把柄、转折或改设定时置真。
    - 要点：`npc_action` 重大行动带 `significant: true`（查 `can_act`）；缺省 `advance_time` 默认推进 3 分钟；新关键细节用 `add_fact`；首提原创人物用 `introduce_character`（明示成年，名取 `name_pool`）；开局写出的首次记录补登。
-   - 仅模板出现 `chapter_summary`、`prologue` 时按提示填写。
+   - 仅 `turns[0]` 按最新 `context.requests` 填 `chapter_summary`、`prologue`。需前情且缺 `prologue_merge` 时查 `full`。
 5. 先记录时，严格按返回的 `context` 及末项 `applied`、`resolved_events`、`simulation` 写正文。
 6. 页脚：`【时间】……｜【地点】……｜回合：N`（记后取 `context`，未记顺推）。未关提示（`assistant: false`）时依 `plot_hooks` 附：`可以：① 眼下顺势升温 ② 转场/拉人搞事 ③ 掀起变局`（贴剧情写；日常仅摆选项不强推，压力自动接力危机，可切“智能松紧”）。
-7. 事实凭 `context`（参 `director_cue`、`exposure_cue`、`flashback_cue`）；压缩（`/compact`）禁盲写（`references/flows.md` §4），先调 `get-context`（`"depth": "full"`，含 `recent_micro_beats`、核心烙印、`standby_cast`、`world.scene_ideas`、`commit_template`；丢号先 `list-sessions`），核 `turn` 补记续写。
+7. 事实凭 `context`，参 `director_cue`、`exposure_cue`、`flashback_cue`。`/compact` 后必调 `get-context`（`"depth": "full"`，丢号先 `list-sessions`），核 `turn`，仅按序补记仍可见的未交回合，缺失不猜（`references/flows.md` §4）。
 
-记录被拒：按 `error.details` 的 `path`、`hint` 修正重交（最多 2 次，不露给玩家，不改已写正文）；仍败则去出错项。仅 `SAFETY_BLOCK`（年龄、硬边界、暂停）一句话告知玩家。`STALE_REVISION`：按附带 `context` **重新判断**再交，勿只换 revision。
+记录被拒按 `error.details` 的 `path`、`hint` 静默修正最多 2 次，不改正文。仍败不删项，告知「这一步没能记下，请换个说法」。`SAFETY_BLOCK` 一句说明年龄、硬边界或暂停。`STALE_REVISION` 依所附 `context` **重判**再交，勿只换 revision。
 
 ## 玩家主权
 
@@ -102,7 +107,6 @@ AT_JSON
 - `offscreen_beat` 只写不在场 NPC 自己的行动与去向（依其 `goal`、`knows`），不碰玩家；离屏推演关闭时不写。
 - 转折：出 `requests.twist_offer` 或玩家说“来点转折”（`get-context` 带 `"want_twist": true`）时正文后一句话列候选（空则按 `twist_note` 告知），选定记 `twist_accept`。
 - “撤销 / 刚才不算（改成 Y）”：未记录的直接改写正文；已记录的用 `undo-turn`，或立即记录、首项带 `replaces_turn`。
-- “其实……”只补玩家角色自己的背景、物品、经历、称谓，不给 NPC 追加知情、好感或同意。
 
 ## NPC
 
@@ -143,7 +147,7 @@ AT_JSON
 | 边界：不要 X / 撤销边界 X | `set-boundary`（`add` / `remove`） |
 | 暂停、安全词、pause / 换个场景 | `set-safety` |
 | 智能松紧 / 关闭提示 / 内心可见 / 离屏推演、语态 某人 表/里、人称、配对偏好、节奏、尺度 | `set-preferences`（`smart_pacing`、`assistant`、`inner_view`、`offscreen_simulation`、`voice`、`person`、`npc_gender_preference`、`pace`、`explicitness`） |
-| 撤销、刚才不算、其实……、快进到……、来点转折 | 见“时间、离屏、转折、撤销” |
+| 其实…… / 撤销、刚才不算、快进到……、来点转折 | `rewrite` / 见“时间、离屏、转折、撤销” |
 | 保存世界 名称 / 我的世界 / 删除世界 名称 | `save-world`（同名先问后 `overwrite: true`）/ `my-worlds` / 问确认后 `delete-world` 带 `"confirm": true` |
 | 怎么玩、玩法、新手指南 | `guide`（开局后带 `session_id`），`text` 原样转述，不增删 |
 | 帮助、h、? | 用自然中文列出上面的说法（不露 `NPC` 等内部词） |

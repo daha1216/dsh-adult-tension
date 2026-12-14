@@ -4,9 +4,12 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import unittest
+from unittest.mock import patch
 
 import _bootstrap  # noqa: F401
+import compile_content
 import new_world
 import preview_openings
 from adult_tension.application import service
@@ -52,9 +55,28 @@ class NewWorldTest(unittest.TestCase):
             self.assertEqual(quiet(new_world.main, args)[0], 2)
             self.assertEqual(quiet(new_world.main, args + ["--force"])[0], 0)
             self.assertEqual(quiet(new_world.main, ["Demo-World"] + args[1:])[0], 2)
+            self.assertEqual(quiet(new_world.main, ["a" * 40] + args[1:])[0], 0)
+            self.assertEqual(quiet(new_world.main, ["a" * 41] + args[1:])[0], 2)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "a" * 41 + ".json")))
 
 
 class VerifyFileTest(unittest.TestCase):
+    def test_custom_example_cannot_be_published_as_a_builtin(self):
+        world = compile_content.read_json(EXAMPLE)
+        world["status"] = "released"
+        with temp_dir() as tmp:
+            for name in ("content.json", "tags.json"):
+                shutil.copyfile(os.path.join(compile_content.SRC, name), os.path.join(tmp, name))
+            os.mkdir(os.path.join(tmp, "worlds"))
+            with open(os.path.join(tmp, "worlds", world["id"] + ".json"), "wb") as handle:
+                handle.write(compile_content.dump(world))
+            with patch.object(compile_content, "SRC", tmp):
+                files, problems = compile_content.compile_all()
+            paths = {p["path"] for p in problems if p["world"] == world["id"]}
+            self.assertIn("$.custom", paths)
+            self.assertIn("$.character_templates", paths)
+            self.assertEqual(files, {})
+
     def test_the_custom_example_verifies_with_its_openings(self):
         with temp_dir() as tmp:
             code, env, _raw = run_cli(["verify-content", "--file", EXAMPLE], os.path.join(tmp, "d"))

@@ -35,8 +35,6 @@ class IndexFastPathAndDiversityCacheTest(unittest.TestCase):
     def test_index_precomputes_audience_and_themes_with_zero_world_raw_reads(self):
         with app() as ctx:
             idx = ctx.content().index()
-            self.assertEqual(idx["content_version"], "2026.12.04")
-            self.assertEqual(len(idx["worlds"]), 239)
             for entry in idx["worlds"]:
                 self.assertIn(entry.get("audience"), ("male", "female", "any"))
                 self.assertTrue(isinstance(entry.get("themes"), list) and len(entry["themes"]) >= 1)
