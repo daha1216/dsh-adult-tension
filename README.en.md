@@ -255,7 +255,7 @@ spec/                    Requirements spec
 PROGRESS.md              Progress, actual numbers, open decisions
 ```
 
-The runtime uses only the Python standard library; SQLite is the only state store, with a single write path. Normal turns stream prose first (zero tool calls) and commit atomically in batches of up to 10 turns or at key checkpoints; every write carries a `request_id`, and writes inside a session also carry an `expected_revision`, so a retry never advances the story twice.
+The runtime uses only the Python standard library. SQLite is the only state store, with a single write path. Normal turns deliver prose first (zero tool calls) and commit atomically according to the batch and early commit rules in [SKILL.md](skill/adult-tension/SKILL.md). Every write carries a `request_id`, and writes inside a session also carry an `expected_revision`, so a retry never advances the story twice.
 
 ```bash
 python -B -m unittest discover -s tests/core

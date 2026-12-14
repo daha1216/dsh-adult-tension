@@ -249,7 +249,7 @@ spec/                    需求规范
 PROGRESS.md              进度、实际数字、待决事项
 ```
 
-运行时只用 Python 标准库；SQLite 是唯一的状态存储，只有一个写入口。普通回合正文先行（0 工具调用），攒满 10 回合或遇关键节点一次原子记账；每个写操作都带 `request_id`，会话内的还带 `expected_revision`，重试不会重复推进。
+运行时只用 Python 标准库。SQLite 是唯一的状态存储，只有一个写入口。普通回合正文先行（0 工具调用），按 [SKILL.md](skill/adult-tension/SKILL.md) 的批次和提前提交条件原子记账。每个写操作都带 `request_id`，会话内的还带 `expected_revision`，重试不会重复推进。
 
 ```bash
 python -B -m unittest discover -s tests/core
