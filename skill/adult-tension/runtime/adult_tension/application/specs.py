@@ -252,7 +252,7 @@ LIST_WORLDS = _obj(
             desc="换一批重随题材时排除已展示过的题材 ID（全部排空时自动回绕）",
         ),
         "sample": F(S.Nullable(S.Int(1, 10)), required=False, default=None, desc="跨时代与地域打散抽取 N 个候选世界（如开局抽 5 个供选）"),
-        "exclude_world_ids": F(S.List(S.Id(), max_items=50, unique=True), required=False, default=[], desc="换一批重随时排除已展示过的世界 ID"),
+        "exclude_world_ids": F(S.List(S.Id(), max_items=256, unique=True), required=False, default=[], desc="换一批重随时排除已展示过的世界 ID"),
         "seed": F(S.Nullable(S.Int(1, 999999)), required=False, default=None, desc="sample 抽样随机种子（省略时每次随机抽新的一批）"),
         "query": F(
             S.Nullable(S.Str(1, 40)),

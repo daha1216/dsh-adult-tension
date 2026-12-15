@@ -4,6 +4,11 @@
 
 ## 当前状态
 
+- **世界选单修复（基于 `ac94125`）**　`list-worlds` 的 `exclude_world_ids` 上限从 50 提至 256，搜索抽样与普通搜索共用已按受众、题材、标签过滤的候选。每批 5 个，男性向职场从第 12 批报错变为 14 批看完 68 个，前 11 批顺序不变。不限受众和题材时 48 批看完 239 个。36 组受众与题材组合都能遍历并回绕。对 206 个单一受众世界用相反受众搜完整标题，普通搜索没有而抽样出现该世界的用例从 205 个降到 0 个。此为定向测试。候选池超过 256 个时需复核累计排除上限。
+- **本轮验证**　两项新增回归测试先复现原问题，再通过。运行 `python -B tools/gen_references.py` 更新命令文档。通过 `tools/check_all.py` 的 `--quick` 入口执行四组测试及 Skill、引用文档、编译一致性检查。首轮系统 Bash 的中文输入测试解码失败，仅在测试进程优先使用 Git Bash 后以 `--only integration` 重跑 41 项通过。core 368、content 24、integration 41、e2e 框架 67 共 500 项通过。另用 CLI 复核完整换批、回绕和受众查询。日志在 `reports/tmp/menu-fix-ac94125/`。未改世界包、题材推断、开局和存档格式。
+
+## 基线与既有验证
+
 - **后续讨论和修改从本地 `baseline/verified` 当前提交继续。** 从 `origin/main` 的 `bb627fa` 取基线，`e412f76` 应用经复核的 9 文件补丁。原实验及计时工具保留在 `experiment/codex-protocol` 的 `b599724`。本地 `main` 未移动。
 - 核心运行架构继续冻结。普通回合按 [SKILL.md](skill/adult-tension/SKILL.md) 攒满 4 回合或遇提前提交条件时记账。摘要按最新请求填写，重试失败不删项，开局模式与玩家授权按协议确认。入口和发布模板的围栏内容同步。内置世界按内置标准校验，目录测试对照源文件 ID 与内容版本。239 个世界、存储和事务逻辑未变。
 - Windows 11、Python 3.12.10，临时数据目录。用 `python -B -m unittest discover -s tests/<套件>` 跑完 core 366、content 24、integration 41、e2e 框架 67，合计 498 项通过。`tools/validate_skill.py skill/adult-tension`、`tools/compile_content.py --check`、`tools/gen_references.py --check`、CLI 的 `doctor`、`verify-content` 和 `smoke --seed 42` 均通过。未调用真实模型或发布。

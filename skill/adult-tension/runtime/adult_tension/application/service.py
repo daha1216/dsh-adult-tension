@@ -1457,7 +1457,7 @@ def list_worlds(ctx, payload):
         return out
 
     if payload["sample"] is not None:
-        cand_worlds = worlds
+        cand_worlds = tag_pool
         if payload["query"] is not None:
             scored = world_query_matches(cand_worlds, payload["query"])
             cand_worlds = [entry for _score, entry in scored]

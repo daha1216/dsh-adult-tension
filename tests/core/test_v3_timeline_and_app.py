@@ -453,6 +453,32 @@ class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
             sf = service.list_worlds(ctx, {"audience": "female", "sample": 5, "seed": 7})
             self.assertEqual(len(sf["worlds"]), 5)
 
+    def test_reroll_reaches_every_world_before_wrapping(self):
+        with app() as ctx:
+            for filters in ({"audience": "male", "theme": "chaebol_workplace"}, {}):
+                with self.subTest(filters=filters):
+                    expected = {w["id"] for w in service.list_worlds(ctx, filters)["worlds"]}
+                    seen = []
+                    for start in range(0, len(expected), 5):
+                        page = service.list_worlds(ctx, dict(filters, sample=5, seed=101 + start // 5, exclude_world_ids=seen))
+                        self.assertFalse(page["worlds_wrapped"])
+                        seen.extend(w["id"] for w in page["worlds"])
+                        self.assertEqual(page["can_reroll_worlds"], len(seen) < len(expected))
+                    self.assertCountEqual(seen, expected)
+                    wrapped = service.list_worlds(ctx, dict(filters, sample=5, seed=101, exclude_world_ids=seen))
+                    self.assertTrue(wrapped["worlds_wrapped"])
+                    self.assertEqual([w["id"] for w in wrapped["worlds"]], seen[:5])
+
+    def test_query_sampling_respects_the_same_audience_as_search(self):
+        with app() as ctx:
+            for audience in ("male", "female"):
+                with self.subTest(audience=audience):
+                    query = {"audience": audience, "query": "寒山仙尊道心失守夜"}
+                    plain = service.list_worlds(ctx, query)
+                    sampled = service.list_worlds(ctx, dict(query, sample=5, seed=11))
+                    self.assertEqual(sampled["matched"], plain["matched"])
+                    self.assertCountEqual(sampled["worlds"], plain["worlds"])
+
     def test_three_step_theme_funnel_and_new_game_with_theme(self):
         from adult_tension.application import guide
         from adult_tension.domain import remix
