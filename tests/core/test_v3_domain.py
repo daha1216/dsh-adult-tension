@@ -1,7 +1,9 @@
 """Unit tests for v3 core domain & projection upgrades (Tasks 1-5)."""
 
+import json
 import re
 import unittest
+from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from adult_tension import schema as S
@@ -466,6 +468,23 @@ class AudienceAndRemixWorldTest(unittest.TestCase):
         with self.assertRaises(AppError):
             remix.build_remix_world(STORE, mode_type="invalid_mode")
 
+    def test_compiled_menu_respects_per_field_overrides_for_every_world(self):
+        path = Path(_bootstrap.REPO_ROOT) / "content-src" / "menu.json"
+        overrides = json.loads(path.read_bytes()) if path.exists() else {}
+        entries = STORE.index()["worlds"]
+        self.assertTrue(set(overrides) <= {w["id"] for w in entries})
+        for entry in entries:
+            wid = entry["id"]
+            with self.subTest(world=wid):
+                raw = STORE.world_raw(wid)
+                override = overrides.get(wid, {})
+                themes = override.get("themes", remix.classify_world_themes(raw))
+                audience = override.get("audience", remix.infer_world_audience(raw))
+                self.assertEqual(entry["themes"], themes)
+                self.assertEqual(entry["audience"], audience)
+                self.assertEqual(remix.classify_world_themes(entry, store=STORE), themes)
+                self.assertEqual(remix.infer_world_audience(entry, store=STORE), audience)
+
     def test_theme_catalog_zero_orphan_coverage_and_funnel_sampling(self):
         self.assertEqual(len(remix.THEME_CATALOG), 12)
         self.assertEqual(len(set(remix.THEME_IDS)), 12)
@@ -479,14 +498,9 @@ class AudienceAndRemixWorldTest(unittest.TestCase):
             themes = remix.classify_world_themes(w, store=STORE)
             self.assertGreaterEqual(len(themes), 1, w["id"])
             self.assertTrue(all(tid in remix.THEME_BY_ID for tid in themes), w["id"])
-        for sample_entry in all_worlds[:10]:
-            self.assertEqual(
-                remix.classify_world_themes(sample_entry, store=STORE),
-                remix.classify_world_themes(STORE.world_raw(sample_entry["id"])),
-            )
 
-        # Cross-era & substring anti-bleed guardrails across 239 official worlds
-        by_id = {w["id"]: remix.classify_world_themes(w, store=STORE) for w in all_worlds}
+        # Guard the automatic rules independently of editorial menu choices.
+        by_id = {w["id"]: remix.classify_world_themes(STORE.world_raw(w["id"])) for w in all_worlds}
         anti_bleed = (
             ("frontier_tavern_exiled_paladin", "republic_noir", "western_gothic"),
             ("librarian_atrium_ladder_choker_jam", "republic_noir", "chaebol_workplace"),

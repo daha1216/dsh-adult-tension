@@ -27,7 +27,7 @@ import _runtime  # noqa: E402
 _runtime.use_runtime()
 
 from adult_tension import schema as S  # noqa: E402
-from adult_tension.content.verify import TAG_TABLE as TAGS_SPEC  # noqa: E402
+from adult_tension.content.verify import MENU_FIELDS, TAG_TABLE as TAGS_SPEC  # noqa: E402
 from adult_tension.domain import structure as ST  # noqa: E402
 from adult_tension.domain import opening, remix, worldpack  # noqa: E402
 from adult_tension.errors import AppError  # noqa: E402
@@ -39,10 +39,7 @@ OUT = os.path.join(_runtime.SKILL_ROOT, "content")
 
 F = S.Field
 MENU_SPEC = S.Map(
-    S.Obj({
-        "themes": F(S.List(S.Enum(*remix.THEME_IDS), min_items=1, max_items=len(remix.THEME_IDS), unique=True), required=False),
-        "audience": F(S.Enum(*remix.AUDIENCES), required=False),
-    }),
+    S.Obj({name: F(spec, required=False) for name, spec in MENU_FIELDS.items()}),
     key_pattern=S.ID_PATTERN,
     key_hint=S.ID_HINT,
 )

@@ -270,7 +270,7 @@ def _plan_across(ctx, world_ids, seed, conditions, validate_chosen=True):
 MODE_ITEMS = (("daily", "daily_activities", "日常活动"), ("pressure", "pressures", "压力"))
 
 
-def _custom_world(ctx, raw, conditions):
+def _custom_world(ctx, raw, conditions, *, from_library=False):
     """Validate a player-described world with the same validator (CONTENT_BIBLE 5).
 
     The lowered minimum "daily activities or pressures, >= 2 by mode" depends
@@ -289,7 +289,8 @@ def _custom_world(ctx, raw, conditions):
     problems = [dict(p, path="$.custom_world" + p["path"][1:] if p["path"].startswith("$") else p["path"]) for p in problems]
     if raw.get("extends") is not None:
         problems.append(detail("$.custom_world.extends", "自定义世界不能引用底包", "把需要的命名池、风俗直接写进这个世界", CONTENT_ERROR))
-    if raw.get("id") in {w["id"] for w in ctx.content().index()["worlds"]}:
+    # A content upgrade can introduce an ID already used by a private snapshot.
+    if not from_library and raw.get("id") in {w["id"] for w in ctx.content().index()["worlds"]}:
         problems.append(detail("$.custom_world.id", "与现有世界重名：%s" % raw["id"], "换一个 ID，例如加 custom_ 前缀", CONTENT_ERROR))
     need = ST.CUSTOM_MINIMUMS["mode_items"]
     counts = {mode: len(raw[key]) if isinstance(raw.get(key), list) else 0 for mode, key, _label in MODE_ITEMS}
@@ -492,7 +493,7 @@ def new_game(ctx, payload):
         conditions["npc_gender_preference"] = "mostly_female"
     custom_raw = _my_world_pack(ctx, payload["my_world"]) if has_my_world else payload["custom_world"]
     if custom_raw is not None:
-        custom = _custom_world(ctx, custom_raw, conditions)
+        custom = _custom_world(ctx, custom_raw, conditions, from_library=has_my_world)
 
     def handler(conn, now):
         seed = payload["seed"]

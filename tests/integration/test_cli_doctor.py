@@ -135,6 +135,35 @@ class DoctorTest(unittest.TestCase):
             self.assertEqual(env["error"]["code"], "CONTENT_ERROR")
             self.assertTrue(any("ghost_world" in d["path"] for d in env["error"]["details"]))
 
+    def test_doctor_and_verify_reject_broken_index_classification_even_with_valid_world_hashes(self):
+        with temp_dir() as tmp:
+            skill = copy_skill(tmp)
+            entry = os.path.join(skill, "scripts", "adult_tension.py")
+            data = os.path.join(tmp, "data")
+            self.assertEqual(run_cli(["doctor"], data, entry=entry)[0], 0)
+            path = os.path.join(skill, "content", "index.json")
+            with open(path, encoding="utf-8") as handle:
+                index = json.load(handle)
+            worlds = index["worlds"]
+            worlds[1].update(audience="unknown", themes=["not_a_theme"])
+            del worlds[2]["themes"], worlds[2]["audience"]
+            worlds[3]["themes"] = []
+            worlds[4]["themes"] = ["stage_salon", "stage_salon"]
+            worlds[5]["themes"] = [{}]
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(index, handle, ensure_ascii=False)
+            for args, expected in (
+                (["doctor"], ["[1].audience", "[1].themes[0]", "[2].themes", "[2].audience", "[3].themes", "[4].themes[1]", "[5].themes[0]"]),
+                (["verify-content", "--world", worlds[1]["id"], "--stats"], ["[1].audience", "[1].themes[0]"]),
+                (["verify-content", "--world", worlds[5]["id"], "--stats"], ["[5].themes[0]"]),
+            ):
+                with self.subTest(args=args):
+                    code, env, _ = run_cli(args, data, entry=entry)
+                    self.assertEqual(code, 10)
+                    self.assertEqual(env["error"]["code"], "CONTENT_ERROR")
+                    paths = {e["path"] for e in env["error"]["details"]}
+                    self.assertEqual(paths, {"content/index.json $.worlds" + field for field in expected})
+
     def test_only_worlds_changed_since_compile_are_validated_again(self):
         # the compiler validated every world and recorded its digest; doctor
         # validates only what differs, an opening still validates its world

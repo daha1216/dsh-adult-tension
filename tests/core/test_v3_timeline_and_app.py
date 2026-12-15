@@ -487,6 +487,7 @@ class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
             ids = Ids()
             guide_text = guide.run(ctx, {})["text"]
             self.assertIn("五个题材与五个世界", guide_text)
+            menu_themes = {w["id"]: w["themes"] for w in ctx.content().index()["worlds"]}
             self.assertIn("换一批", guide_text)
 
             for aud in ("male", "female"):
@@ -523,8 +524,7 @@ class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
                 self.assertEqual(step3["theme"], chosen_theme)
                 self.assertIn("can_reroll_worlds", step3)
                 for w in step3["worlds"]:
-                    raw_pack = ctx.content().world_raw(w["id"])
-                    self.assertIn(chosen_theme, remix.classify_world_themes(raw_pack))
+                    self.assertIn(chosen_theme, menu_themes[w["id"]])
 
                 # Step 3 Option 7: direct random opening scoped to chosen theme + replay
                 opened = service.new_game(
@@ -539,7 +539,7 @@ class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
                 )
                 self.assertEqual(opened["turn"], 1)
                 opened_wid = session(ctx, opened["session_id"])["world_id"]
-                self.assertIn(chosen_theme, remix.classify_world_themes(ctx.content().world_raw(opened_wid)))
+                self.assertIn(chosen_theme, menu_themes[opened_wid])
 
                 replayed = service.new_game(
                     ctx,

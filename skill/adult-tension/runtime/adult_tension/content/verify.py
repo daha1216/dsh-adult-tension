@@ -1,9 +1,15 @@
 """Verification of the installed (compiled) content, used by doctor."""
 
 from .. import schema as S
+from ..domain import remix
 from ..errors import CONTENT_ERROR, AppError, detail
 
 F = S.Field
+MENU_FIELDS = {
+    "themes": S.List(S.Enum(*remix.THEME_IDS), min_items=1, max_items=len(remix.THEME_IDS), unique=True),
+    "audience": S.Enum(*remix.AUDIENCES),
+}
+INDEX_MENU = S.Obj({name: F(spec) for name, spec in MENU_FIELDS.items()})
 TAG_TABLE = S.Obj(
     {
         "schema_version": F(S.Int(1, 1)),
@@ -22,6 +28,13 @@ TAG_TABLE = S.Obj(
         ),
     }
 )
+
+
+def index_menu_problems(entry, position):
+    """The compiled index requires both fields even when the author specified neither."""
+    menu = {name: entry[name] for name in MENU_FIELDS if name in entry}
+    _, errors = S.validate(INDEX_MENU, menu, path="content/index.json $.worlds[%d]" % position)
+    return [dict(e, code=CONTENT_ERROR, world=entry["id"]) for e in errors]
 
 
 def verify_installed(store):
@@ -65,6 +78,7 @@ def verify_installed(store):
         if not isinstance(world_id, str):
             problems.append(detail("content/index.json $.worlds[%d].id" % position, "缺少世界 ID", "重新安装 Skill 目录", CONTENT_ERROR))
             continue
+        problems.extend(index_menu_problems(entry, position))
         digest = entry.get("sha256")
         if not (isinstance(digest, str) and store.world_digest(world_id) == digest):
             validated += 1

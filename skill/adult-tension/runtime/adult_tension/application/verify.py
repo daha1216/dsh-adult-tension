@@ -7,7 +7,7 @@ problem names the world, the JSON path, the reason and a hint.
 """
 
 from .. import schema as S
-from ..content.verify import TAG_TABLE
+from ..content.verify import TAG_TABLE, index_menu_problems
 from ..domain import opening_checks, remix, worldpack
 from ..domain import structure as ST
 from ..errors import CONTENT_ERROR, AppError, detail
@@ -33,7 +33,7 @@ def _stats(pack, entry=None):
     stats.update(inferred)
     stats["theme_inference"] = source
     if entry is not None:
-        menu = _classification(remix.infer_world_audience(entry), remix.classify_world_themes(entry))
+        menu = _classification(entry["audience"], entry["themes"])
         stats["menu"] = dict(menu, differs=menu != inferred)
     return stats
 
@@ -50,19 +50,22 @@ def run(ctx, payload):
     tag_ids = {t["id"] for t in (tags or {"tags": []})["tags"]}
     if payload["file"]:
         return _verify_file(payload, tag_ids, problems)
-    entries = index["worlds"]
+    entries = enumerate(index["worlds"])
     if payload["world"]:
-        entries = [w for w in entries if w["id"] == payload["world"]]
+        entries = [(i, w) for i, w in entries if w["id"] == payload["world"]]
         if not entries:
             raise AppError(CONTENT_ERROR, "没有这个世界：%s" % payload["world"], [detail("$.world", "世界不存在", None, CONTENT_ERROR)])
     packs = {}
     report = {"content_version": index["content_version"], "worlds": []}
-    for entry in entries:
+    for position, entry in entries:
         world_report = {"id": entry["id"], "status": entry["status"], "problems": 0}
+        menu_errors = index_menu_problems(entry, position)
+        problems.extend(menu_errors)
         try:
             raw = store.world_raw(entry["id"])
         except AppError as err:
             problems.extend(dict(d, code=CONTENT_ERROR, world=entry["id"]) for d in err.details)
+            world_report["problems"] = len(menu_errors) + len(err.details)
             report["worlds"].append(world_report)
             continue
         pack, errs = worldpack.validate_world(raw, tag_ids=tag_ids)
@@ -103,8 +106,8 @@ def run(ctx, payload):
                                 )
                             )
             if payload["stats"]:
-                world_report["stats"] = _stats(pack, entry)
-        world_report["problems"] = len(errs)
+                world_report["stats"] = _stats(pack, None if menu_errors else entry)
+        world_report["problems"] = len(menu_errors) + len(errs)
         problems.extend(errs)
         report["worlds"].append(world_report)
     cross = worldpack.cross_checks(packs, ST.generic_strings() + [t["label"] for t in (tags or {"tags": []})["tags"]])

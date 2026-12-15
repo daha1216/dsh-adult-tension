@@ -125,6 +125,7 @@ def _expected_marker(ctx):
         "skill_root": ctx.skill_root,
         "python": "%d.%d" % tuple(sys.version_info[:2]),
         "content_stamp": ctx.content().stamp(),
+        "content_check_version": 2,  # Older cached checks did not validate menu fields.
         # the content check counts unreleased worlds only under the switch
         "drafts_switch": ctx.drafts_switch(),
     }

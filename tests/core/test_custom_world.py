@@ -456,6 +456,24 @@ class PlayTest(unittest.TestCase):
 class MyWorldsTest(unittest.TestCase):
     """“保存世界 / 我的世界”: a custom world kept under a name opens again later."""
 
+    def test_new_builtin_id_does_not_shadow_a_saved_custom_world(self):
+        with app() as ctx:
+            ids = Ids()
+            catalog = ctx.content().index()["worlds"]
+            builtin = next(w for w in catalog if w["id"] == "harbor_night_shift")
+            catalog.remove(builtin)  # Before the content upgrade.
+            private = dict(example(), id=builtin["id"])
+            first = new_custom(ctx, ids, private, seed=5)
+            service.save_world(ctx, {"request_id": ids(), "session_id": first["session_id"], "name": "民宿"})
+            catalog.append(builtin)
+            again = service.new_game(ctx, {"request_id": ids(), "mode": "daily", "seed": 5, "my_world": "民宿"})
+            self.assertEqual(again["opening"]["signature"], first["opening"]["signature"])
+            self.assertEqual(session(ctx, again["session_id"])["content"]["world"], session(ctx, first["session_id"])["content"]["world"])
+            self.assertEqual(repo.opening_history(ctx.db()), [])
+            with self.assertRaises(AppError) as caught:
+                new_custom(ctx, ids, private)
+            self.assertIn("$.custom_world.id", paths(caught.exception))
+
     def test_a_saved_world_lists_reopens_and_deletes(self):
         with app() as ctx:
             ids = Ids()
