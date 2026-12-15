@@ -91,9 +91,9 @@ REMIX = S.Obj(
             default="same_era",
             desc="same_era 同年代圈层无缝混搭 / liminal_mansion 午夜轮回欲望公馆跨时代混搭",
         ),
-        "world_ids": F(S.List(S.Id(), max_items=6, unique=True), required=False, default=[], desc="指定抽取角色的世界 ID 列表（可省略）"),
-        "character_queries": F(S.List(S.Str(1, 40), max_items=6), required=False, default=[], desc="点名想同台登场的角色或身份关键词"),
-        "count": F(S.Int(2, 4), required=False, default=3, desc="混搭抽取的核心角色人数（2..4）"),
+        "world_ids": F(S.List(S.Id(), max_items=6, unique=True), required=False, default=[], desc="指定登场角色的来源世界 ID，已点名该世界角色时不重复占位。世界不可用时返回 NOT_FOUND"),
+        "character_queries": F(S.List(S.Str(1, 40), max_items=6), required=False, default=[], desc="点名同台的角色或身份关键词，完整身份或模板 ID 优先。未命中返回 NOT_FOUND，与开局条件冲突返回 NO_MATCH"),
+        "count": F(S.Int(2, 4), required=False, default=3, desc="混搭抽取的核心角色人数（2..4），须容纳全部点名角色和未覆盖的指定世界"),
     },
     name="全明星混搭",
 )

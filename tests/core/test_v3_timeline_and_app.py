@@ -585,6 +585,93 @@ class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
                 service.new_game(ctx, {"request_id": ids(), "mode": "random", "theme": "bad_theme_id"})
             self.assertEqual((bad_theme_ng.exception.code, bad_theme_ng.exception.details[0]["path"]), ("INVALID_INPUT", "$.theme"))
 
+    def test_remix_unavailable_requests_are_reported_together_without_starting_a_game(self):
+        with app() as ctx:
+            ids = Ids()
+            payload = dict(request_id=ids(), mode="daily", seed=7, remix={
+                "world_ids": ["harbor_night_shift", "echo_studio", "missing_world"],
+                "character_queries": ["夜班塔吊司机", "查无此人XYZ701"],
+            })
+            with self.assertRaises(AppError) as failed:
+                service.new_game(ctx, payload)
+            self.assertEqual(failed.exception.code, "NOT_FOUND")
+            self.assertEqual({p["path"] for p in failed.exception.details}, {
+                "$.remix.world_ids[1]", "$.remix.world_ids[2]", "$.remix.character_queries[1]",
+            })
+            self.assertFalse(repo.has_sessions(ctx.db()))
+            # A failed request must not consume the idempotency key.
+            payload.update(remix={"world_ids": ["echo_studio"]}, include_drafts=True)
+            game = service.new_game(ctx, payload)
+            self.assertIn("戏团拟音师", [n["role"] for n in game["opening"]["npcs"]])
+
+    def test_remix_invalid_or_excess_names_cannot_become_standbys(self):
+        with app() as ctx:
+            ids = Ids()
+            for request, path in (
+                ({"character_queries": ["  "]}, "character_queries[0]"),
+                ({"character_queries": ["摄影师", " 摄影师 "]}, "character_queries[1]"),
+                ({"character_queries": ["摄影师", "photographer"]}, "character_queries[1]"),
+                ({"character_queries": ["夜班塔吊司机", "独立纪实摄影师", "排字房领班"]}, "count"),
+                ({"world_ids": ["harbor_night_shift", "snowbound_onsen", "republic_press_street"]}, "count"),
+                ({"character_queries": ["夜班塔吊司机"], "world_ids": ["snowbound_onsen", "republic_press_street"]}, "count"),
+            ):
+                with self.subTest(request=request):
+                    with self.assertRaises(AppError) as failed:
+                        service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=7, remix=dict(count=2, **request)))
+                    self.assertEqual(failed.exception.code, "INVALID_INPUT")
+                    self.assertIn("$.remix." + path, [p["path"] for p in failed.exception.details])
+            self.assertFalse(repo.has_sessions(ctx.db()))
+
+    def test_remix_full_roles_outrank_background_title_and_partial_matches(self):
+        with app() as ctx:
+            ids = Ids()
+            for role in ("摄影师", "中之人", "合租室友", "团主"):
+                with self.subTest(role=role):
+                    game = service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=7, audience="male",
+                                                      remix={"character_queries": [role]}))
+                    self.assertIn(role, [n["role"] for n in game["opening"]["npcs"]])
+            # An earlier broad query must leave the explicitly named template available.
+            request = dict(count=2, world_ids=["harbor_night_shift"], character_queries=["夜班", "医务室夜班护士"])
+            game = service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=2, remix=request))
+            self.assertIn("医务室夜班护士", [n["role"] for n in game["opening"]["npcs"]])
+
+    def test_remix_shared_template_id_leaves_the_unique_role_available_in_either_order(self):
+        with app() as ctx:
+            ids = Ids()
+            for queries in (["pawn_broker", "典当行老板"], ["典当行老板", "pawn_broker"]):
+                with self.subTest(queries=queries):
+                    request = dict(mode_type="liminal_mansion", count=2, character_queries=queries,
+                                   world_ids=["registry_city", "neon_scrap_clinic"])
+                    game = service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=2, remix=request))
+                    self.assertCountEqual([n["role"] for n in game["opening"]["npcs"]], ["典当行老板", "神经质押公证人"])
+
+    def test_remix_named_cast_stays_onstage_without_overriding_locks(self):
+        names = ["夜班塔吊司机", "独立纪实摄影师", "排字房领班", "歌剧院首席特级芭蕾女台柱"]
+        with app() as ctx:
+            ids = Ids()
+            for seed, count, mode in ((2, 2, "daily"), (3, 2, "daily"), (4, 3, "pressure"), (3, 4, "random")):
+                with self.subTest(seed=seed, count=count):
+                    request = dict(count=count, character_queries=names[:count])
+                    game = service.new_game(ctx, dict(request_id=ids(), mode=mode, seed=seed, remix=request))
+                    self.assertCountEqual([n["role"] for n in game["opening"]["npcs"]], names[:count])
+            request = dict(count=2, character_queries=names[:2])
+            with self.assertRaises(AppError) as failed:
+                service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=2, remix=request,
+                                           locks={"combo_id": "rmx_combo_npc_high"}))
+            self.assertEqual(failed.exception.code, "NO_MATCH")
+            self.assertIn("$.remix", [p["path"] for p in failed.exception.details])
+            game = service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=2, remix=request,
+                                              locks={"combo_id": "rmx_combo_player_high"}))
+            self.assertEqual(session(ctx, game["session_id"])["state"]["opening"]["combo_id"], "rmx_combo_player_high")
+
+    def test_remix_character_covers_its_source_world_once(self):
+        with app() as ctx:
+            request = dict(count=2, character_queries=["夜班塔吊司机"], world_ids=["harbor_night_shift", "snowbound_onsen"])
+            game = service.new_game(ctx, dict(request_id="req_shared_world", mode="daily", seed=2, remix=request))
+            roles = {n["role"] for n in game["opening"]["npcs"]}
+            self.assertIn("夜班塔吊司机", roles)
+            self.assertTrue(roles & {t["public_role"] for t in ctx.content().world("snowbound_onsen")["character_templates"]})
+
     def test_new_game_all_star_remix_and_smart_pacing_toggle(self):
         with app() as ctx:
             ids = Ids()

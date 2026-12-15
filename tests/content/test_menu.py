@@ -91,11 +91,17 @@ class MenuPreviewTest(unittest.TestCase):
             ids = Ids()
             draft = ctx.content().world("echo_studio")
             roles = {t["public_role"] for t in draft["character_templates"]}
-            for source in ({"world_ids": [draft["id"]]}, {"character_queries": [draft["title"]]}):
-                for include in (False, True):
-                    game = service.new_game(ctx, {
-                        "request_id": ids(), "mode": "daily", "seed": 1, "include_drafts": include,
-                        "remix": dict(source, mode_type="same_era"),
-                    })
-                    world = session(ctx, game["session_id"])["content"]["world"]
-                    self.assertEqual(any(t["public_role"] in roles for t in world["character_templates"]), include)
+            for field, value in (("world_ids", draft["id"]), ("character_queries", draft["title"])):
+                request = {"mode": "daily", "seed": 1, "remix": {field: [value], "mode_type": "same_era"}}
+                with self.assertRaises(AppError) as hidden:
+                    service.new_game(ctx, dict(request, request_id=ids(), include_drafts=False))
+                self.assertEqual(hidden.exception.code, "NOT_FOUND")
+                self.assertEqual(hidden.exception.details[0]["path"], "$.remix.%s[0]" % field)
+                game = service.new_game(ctx, dict(request, request_id=ids(), include_drafts=True))
+                world = session(ctx, game["session_id"])["content"]["world"]
+                self.assertIn(world["character_templates"][0]["public_role"], roles)
+                self.assertTrue(roles & {n["role"] for n in game["opening"]["npcs"]})
+
+            random_game = service.new_game(ctx, dict(request_id=ids(), mode="daily", seed=1, remix={}))
+            random_world = session(ctx, random_game["session_id"])["content"]["world"]
+            self.assertFalse(roles & {t["public_role"] for t in random_world["character_templates"]})

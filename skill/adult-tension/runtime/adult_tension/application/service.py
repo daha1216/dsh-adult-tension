@@ -516,7 +516,7 @@ def new_game(ctx, payload):
                 seed = next(seed_stream())
             rmx = payload["remix"]
             eff_aud = eff_audience if eff_audience != "any" else "male"
-            rmx_raw = remix.build_remix_world(
+            rmx_raw, requested_slots = remix.prepare_remix(
                 ctx.content(),
                 mode_type=rmx["mode_type"],
                 audience=eff_aud,
@@ -532,6 +532,16 @@ def new_game(ctx, payload):
             if seed is None:
                 seed = next(seed_stream())
             pack, planned = local_custom, opening.plan(local_custom, seed, conditions)
+            if has_remix and not requested_slots.issubset(planned[1]["slots"]):
+                # Keep a successful original draw. On a miss, re-plan with all
+                # the same constraints and leave the stored world intact.
+                combos = [c for c in pack["cast_combos"] if requested_slots.issubset(c["slots"])]
+                try:
+                    planned = opening.plan(dict(pack, cast_combos=combos), seed, conditions)
+                except AppError as exc:
+                    if exc.code == NO_MATCH:
+                        exc.details.append(detail("$.remix", "当前开局条件无法让点名角色全部同台", "请调整点名或开局条件", NO_MATCH))
+                    raise
         else:
             worlds = _world_candidates(
                 ctx,

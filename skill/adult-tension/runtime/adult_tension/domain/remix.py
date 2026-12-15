@@ -8,7 +8,7 @@ worldpack.validate_world(custom=True).
 import copy
 import re
 
-from ..errors import CONTENT_ERROR, INVALID_INPUT, AppError, detail
+from ..errors import CONTENT_ERROR, INVALID_INPUT, NOT_FOUND, AppError, detail, fail
 from . import rng
 from . import structure as ST
 
@@ -1072,8 +1072,34 @@ def _collect_safe_names(source_packs, body_texts):
     }
 
 
-def build_remix_world(store, mode_type="same_era", audience="male", world_ids=(), character_queries=(), count=3, seed=1, include_drafts=False):
-    """Synthesize a cross-world All-Star Remix pack that 100% passes worldpack.validate_world.
+def _exact_characters(store, world_ids, queries):
+    """Find exact roles and template IDs before any substring search. Only
+    inspect eligible sources here. Selected packs still go through world()."""
+    hits = {q: set() for q in queries if q}
+    if not hits:
+        return hits
+    for wid in world_ids:
+        raw = store.world_raw(wid)
+        try:
+            for tpl in raw["character_templates"]:
+                for value in (tpl["public_role"], tpl["id"]):
+                    key = value.strip().lower()
+                    if key in hits:
+                        hits[key].add((wid, tpl["id"]))
+        except (KeyError, TypeError, AttributeError):
+            # Let the content validator supply the file and field paths.
+            store.world(wid)
+            raise
+    return hits
+
+
+def build_remix_world(store, *args, **kwargs):
+    """Build just the world pack for callers that do not plan an opening."""
+    return prepare_remix(store, *args, **kwargs)[0]
+
+
+def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), character_queries=(), count=3, seed=1, include_drafts=False):
+    """Return a validated world and the requested slots for this opening only.
 
     Parameters:
     - `store`: ContentStore (providing `index()`, `world_raw(id)` / `world(id)`, `tags()`).
@@ -1135,8 +1161,17 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
     used_tpl_keys = set()  # (world_id, tpl_id)
     used_world_ids = set()
 
-    explicit_wids = [w for w in (world_ids or ()) if w in by_id]
-    queries = [str(q).strip() for q in (character_queries or ()) if str(q).strip()]
+    problems = []
+    explicit_wids = []
+    for i, wid in enumerate(world_ids or ()):
+        if wid not in by_id:
+            reason = "世界尚未发布" if any(e["id"] == wid for e in idx_doc["worlds"]) else "找不到世界"
+            problems.append(detail("$.remix.world_ids[%d]" % i, "%s：%s" % (reason, wid), "请从 list-worlds 选择可用世界", NOT_FOUND))
+        else:
+            explicit_wids.append(wid)
+    queries = [q.strip().lower() for q in (character_queries or ())]
+    exact = _exact_characters(store, by_id, queries)
+    reserved = {next(iter(keys)) for keys in exact.values() if len(keys) == 1}
 
     # Search order for queries: explicit worlds first, then audience-filtered index order
     sampled_pool = sample_worlds_for_audience(
@@ -1149,64 +1184,66 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
     search_wids = list(dict.fromkeys(explicit_wids + [e["id"] for e in sampled_pool] + sorted(by_id)))
 
     anchor_era = None
-    for q in queries:
-        if len(chosen_pairs) >= max(3, count):
-            break
-        matched = None
-        for wid in search_wids:
-            if mode_type == "same_era" and anchor_era is not None:
-                if _era_bucket(by_id[wid].get("era")) != anchor_era:
-                    continue
+    for i, q in enumerate(queries):
+        path = "$.remix.character_queries[%d]" % i
+        if not q or q in queries[:i]:
+            problems.append(detail(path, "点名重复" if q else "点名不能为空", "请填写不同的角色或身份关键词", INVALID_INPUT))
+            continue
+        # An explicit identity outranks era and fuzzy matches.
+        exact_worlds = {wid for wid, _ in exact[q]}
+        candidates = [w for w in search_wids if not exact_worlds or w in exact_worlds]
+        if mode_type == "same_era" and anchor_era is not None:
+            candidates.sort(key=lambda w: _era_bucket(by_id[w].get("era")) != anchor_era)
+        for wid in candidates:
             pack = get_pack(wid)
-            cands = [
-                tpl
-                for tpl in pack.get("character_templates", [])
-                if (wid, tpl["id"]) not in used_tpl_keys and _matches_query(q, pack, tpl)
-            ]
+            cands = []
+            for tpl in pack["character_templates"]:
+                key = (wid, tpl["id"])
+                if key in used_tpl_keys:
+                    continue
+                # A keyword or a template ID shared across worlds must
+                # leave another request's sole exact match available.
+                if key in reserved and len(exact[q]) != 1:
+                    continue
+                if exact[q]:
+                    if key not in exact[q]:
+                        continue
+                elif not _matches_query(q, pack, tpl):
+                    continue
+                cands.append(tpl)
             if cands:
-                cands.sort(key=lambda t: (_template_priority(t, audience), t["id"]))
-                matched = (pack, cands[0])
+                tpl = min(cands, key=lambda t: (_template_priority(t, audience), t["id"]))
+                chosen_pairs.append((pack, tpl))
+                used_tpl_keys.add((wid, tpl["id"]))
+                used_world_ids.add(wid)
+                if anchor_era is None:
+                    anchor_era = _era_bucket(pack.get("era"))
                 break
-        if matched is None:
-            # Relax same_era constraint if the user explicitly asked for a cross-era character query
-            for wid in search_wids:
-                pack = get_pack(wid)
-                cands = [
-                    tpl
-                    for tpl in pack.get("character_templates", [])
-                    if (wid, tpl["id"]) not in used_tpl_keys and _matches_query(q, pack, tpl)
-                ]
-                if cands:
-                    cands.sort(key=lambda t: (_template_priority(t, audience), t["id"]))
-                    matched = (pack, cands[0])
-                    break
-        if matched is not None:
-            pack, tpl = matched
-            chosen_pairs.append((pack, tpl))
-            used_tpl_keys.add((pack["id"], tpl["id"]))
-            used_world_ids.add(pack["id"])
-            if anchor_era is None:
-                anchor_era = _era_bucket(pack.get("era"))
+        else:
+            if exact[q]:
+                problems.append(detail(path, "多项点名指向同一角色", "请只保留其中一项", INVALID_INPUT))
+            else:
+                problems.append(detail(path, "没有匹配“%s”的可用角色" % character_queries[i], "请更换角色或身份关键词", NOT_FOUND))
 
     for wid in explicit_wids:
-        if len(chosen_pairs) >= max(3, count):
-            break
+        if wid in used_world_ids:
+            continue
         pack = get_pack(wid)
         if anchor_era is None:
             anchor_era = _era_bucket(pack.get("era"))
-        cands = [
-            tpl
-            for tpl in pack.get("character_templates", [])
-            if (wid, tpl["id"]) not in used_tpl_keys and _template_fits_audience(tpl, audience)
-        ]
-        if not cands:
-            cands = [tpl for tpl in pack.get("character_templates", []) if (wid, tpl["id"]) not in used_tpl_keys]
-        if cands:
-            cands.sort(key=lambda t: (_template_priority(t, audience), 0 if t == pack["character_templates"][0] else 1))
-            tpl = cands[0]
-            chosen_pairs.append((pack, tpl))
-            used_tpl_keys.add((wid, tpl["id"]))
-            used_world_ids.add(wid)
+        templates = pack["character_templates"]
+        cands = [tpl for tpl in templates if _template_fits_audience(tpl, audience)] or templates
+        tpl = min(cands, key=lambda t: (_template_priority(t, audience), t != templates[0]))
+        chosen_pairs.append((pack, tpl))
+        used_tpl_keys.add((wid, tpl["id"]))
+        used_world_ids.add(wid)
+
+    requested_count = len(chosen_pairs)
+    if requested_count > count:
+        problems.append(detail("$.remix.count", "点名需要 %d 个名额，当前人数为 %d" % (requested_count, count),
+                               "请减少点名或将人数调至足够的范围（最多 4 人）", INVALID_INPUT))
+    if problems:
+        fail(problems)
 
     needed_templates = max(3, count)
     # Fill remaining slots from diverse worlds (same macro-era for same_era, cross-era for liminal_mansion)
@@ -1812,4 +1849,4 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
             "全明星混搭世界校验未通过",
             problems,
         )
-    return validated
+    return validated, set(slot_ids[:requested_count])
