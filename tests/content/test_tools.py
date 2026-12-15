@@ -1,6 +1,7 @@
 """Content tools (CONTENT_BIBLE 8.2): new-world, verify-content --file, preview-openings."""
 
 import contextlib
+import copy
 import io
 import json
 import os
@@ -83,6 +84,32 @@ class VerifyFileTest(unittest.TestCase):
             self.assertEqual(code, 0, json.dumps(env, ensure_ascii=False)[:1500])
             self.assertEqual(env["data"]["world"], "custom_guesthouse")
             self.assertEqual(env["data"]["fixed_seed_openings"], {"count": 20, "failures": []})
+            self.assertNotIn("stats", env["data"])
+
+    def test_stats_preview_the_menu_and_use_the_draft_even_for_an_existing_id(self):
+        entry = next(w for w in STORE.index()["worlds"] if w["id"] == "snowbound_onsen")
+        with temp_dir() as tmp:
+            data_dir = os.path.join(tmp, "d")
+            code, env, _ = run_cli(["verify-content", "--world", entry["id"], "--stats"], data_dir)
+            self.assertEqual(code, 0, env.get("error"))
+            stats = env["data"]["worlds"][0]["stats"]
+            self.assertEqual(stats["audience"], entry["audience"])
+            self.assertEqual([t["id"] for t in stats["themes"]], entry["themes"])
+            self.assertTrue(all(t["title"] for t in stats["themes"]))
+
+            # Move a neutral character to the front without recompiling the menu.
+            draft = copy.deepcopy(STORE.world_raw(entry["id"]))
+            cards = draft["character_templates"]
+            cards[0], cards[1] = cards[1], cards[0]
+            path = os.path.join(tmp, "draft.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(draft, handle, ensure_ascii=False)
+            code, env, _ = run_cli(["verify-content", "--file", path, "--stats"], data_dir)
+            self.assertEqual(code, 0, env.get("error"))
+            preview = env["data"]["stats"]
+            self.assertEqual((stats["audience"], preview["audience"]), ("male", "any"))
+            self.assertEqual(preview["audience_title"], "不限")
+            self.assertEqual(preview["themes"], stats["themes"])
 
     def test_a_broken_file_is_reported_with_paths_and_a_missing_file_is_named(self):
         with open(EXAMPLE, encoding="utf-8") as handle:

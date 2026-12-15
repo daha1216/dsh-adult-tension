@@ -8,13 +8,25 @@ problem names the world, the JSON path, the reason and a hint.
 
 from .. import schema as S
 from ..content.verify import TAG_TABLE
-from ..domain import opening_checks, worldpack
+from ..domain import opening_checks, remix, worldpack
 from ..domain import structure as ST
 from ..errors import CONTENT_ERROR, AppError, detail
 from . import specs
 
 GATE_BASES = (1, 2, 3)
 MAX_VERIFY_BYTES = 32 * 1024 * 1024
+
+
+def _stats(pack):
+    """Preview the same classification as compile_content, including for unpublished files."""
+    stats = worldpack.world_stats(pack)
+    audience = remix.infer_world_audience(pack)
+    stats["audience"] = audience
+    stats["audience_title"] = {"male": "男性向", "female": "女性向", "any": "不限"}[audience]
+    stats["themes"] = [
+        {"id": tid, "title": remix.THEME_BY_ID[tid]["title"]} for tid in remix.classify_world_themes(pack)
+    ]
+    return stats
 
 
 def run(ctx, payload):
@@ -82,7 +94,7 @@ def run(ctx, payload):
                                 )
                             )
             if payload["stats"]:
-                world_report["stats"] = worldpack.world_stats(pack)
+                world_report["stats"] = _stats(pack)
         world_report["problems"] = len(errs)
         problems.extend(errs)
         report["worlds"].append(world_report)
@@ -141,7 +153,7 @@ def _verify_file(payload, tag_ids, problems):
             for failure in failures:
                 problems.append(dict(detail("opening:%s:%d" % (failure["mode"], failure["seed"]), "；".join(failure["problems"][:3]), "修内容或开局规则", CONTENT_ERROR), world=label))
             if payload["stats"]:
-                report["stats"] = worldpack.world_stats(pack)
+                report["stats"] = _stats(pack)
         report["problems"] = len(problems)
         if not problems:
             report["ok"] = True

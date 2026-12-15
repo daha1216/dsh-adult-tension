@@ -4,6 +4,10 @@
 
 ## 当前状态
 
+- **世界分类预览（基于 `fe21dfc`）**　沿用 `verify-content --stats`。单文件草稿看 `data.stats`，已编译世界看 `data.worlds[].stats`。新增 `audience`、`audience_title` 和 `themes`（每项含 `id` 与 `title`）。用编译器相同的函数从本次校验的世界包推断，草稿与已入库世界同名时也能预览变动。未改默认输出、分类规则、世界包或存档格式。
+- **分类验证**　新增测试先复现缺少受众字段，再验证 `snowbound_onsen` 草稿调换前两张人物卡后受众由男性向变为不限，两个题材保留。`verify-content --stats --skip-diversity` 对照菜单索引，239/239 个世界受众及题材顺序一致，覆盖 12 类、45 个多题材世界，4,780 次固定开局无错误。`verify-content --file reports/tmp/world-240/echo_studio.json --stats` 通过 20 次固定开局，受众不限。该草稿未命中题材关键词，按当代兜底归到“现代豪门与高压职场”，仍未入库。后续可评估如何标明兜底分类。
+- **检查**　运行 `python -B tools/gen_references.py` 更新命令说明。Git Bash 环境下执行 `tools/check_all.py --quick` 的 7 步检查，core 368、content 25、integration 41、e2e 框架 67 共 501 项通过，Skill 校验、生成文档及编译一致性均通过。日志单独存放在 `reports/tmp/classification-fe21dfc/`。
+
 - **世界选单修复（基于 `ac94125`）**　`list-worlds` 的 `exclude_world_ids` 上限从 50 提至 256，搜索抽样与普通搜索共用已按受众、题材、标签过滤的候选。每批 5 个，男性向职场从第 12 批报错变为 14 批看完 68 个，前 11 批顺序不变。不限受众和题材时 48 批看完 239 个。36 组受众与题材组合都能遍历并回绕。对 206 个单一受众世界用相反受众搜完整标题，普通搜索没有而抽样出现该世界的用例从 205 个降到 0 个。此为定向测试。候选池超过 256 个时需复核累计排除上限。
 - **本轮验证**　两项新增回归测试先复现原问题，再通过。运行 `python -B tools/gen_references.py` 更新命令文档。通过 `tools/check_all.py` 的 `--quick` 入口执行四组测试及 Skill、引用文档、编译一致性检查。首轮系统 Bash 的中文输入测试解码失败，仅在测试进程优先使用 Git Bash 后以 `--only integration` 重跑 41 项通过。core 368、content 24、integration 41、e2e 框架 67 共 500 项通过。另用 CLI 复核完整换批、回绕和受众查询。日志在 `reports/tmp/menu-fix-ac94125/`。未改世界包、题材推断、开局和存档格式。
 
