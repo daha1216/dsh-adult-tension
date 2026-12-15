@@ -8,7 +8,7 @@ worldpack.validate_world(custom=True).
 import copy
 import re
 
-from ..errors import CONTENT_ERROR, INVALID_INPUT, NOT_FOUND, AppError, detail, fail
+from ..errors import CONTENT_ERROR, INVALID_INPUT, NO_MATCH, NOT_FOUND, AppError, detail, fail
 from . import rng
 from . import structure as ST
 
@@ -1093,12 +1093,57 @@ def _exact_characters(store, world_ids, queries):
     return hits
 
 
+def _remix_exclusion_error(reason, conflicts=()):
+    hint = "请调整点名或排除条件" if conflicts else "请调整排除条件或混搭模式"
+    problems = [detail("$.excludes.content_tags", reason, hint, NO_MATCH), *conflicts]
+    return AppError(NO_MATCH, reason, problems, relax=[hint])
+
+
+def _refill_remix(requested, entries, get_pack, needed, audience, mode_type, excluded):
+    """Retry only the random slots, using the original seeded audience order."""
+    pinned = {pack["id"] for pack, _ in requested}
+    same_era = mode_type == "same_era"
+    anchor = _era_bucket(requested[0][0]["era"]) if same_era and requested else None
+    groups = {}
+    for entry in entries:
+        if entry["id"] in pinned or excluded.intersection(entry.get("content_tags", ())):
+            continue
+        if audience != "any" and entry.get("audience") not in (audience, "any", None):
+            continue
+        era = _era_bucket(entry["era"]) if same_era else None
+        if anchor is None or era == anchor:
+            groups.setdefault(era, []).append(entry["id"])
+
+    # Without a pinned host, take the first era that can supply the entire cast.
+    # Never relax the era or borrow from outside the original pool on a retry.
+    for group in groups.values():
+        if len(group) + len(requested) < needed:
+            continue
+        pairs = list(requested)
+        for wid in group:
+            pack = get_pack(wid)
+            if excluded.intersection(pack["content_tags"]):
+                continue
+            templates = pack["character_templates"]
+            options = [t for t in templates if _template_fits_audience(t, audience) and not excluded.intersection(t["tags"])]
+            if not options:
+                continue
+            tpl = min(options, key=lambda t: (_template_priority(t, audience), t != templates[0]))
+            pairs.append((pack, tpl))
+            if len(pairs) == needed:
+                return pairs
+
+    scope = "当前受众和年代范围内" if same_era else "当前受众范围内"
+    raise _remix_exclusion_error("排除 %s 后，%s没有足够的不同世界补齐混搭阵容（含候补）" % ("、".join(sorted(excluded)), scope))
+
+
 def build_remix_world(store, *args, **kwargs):
     """Build just the world pack for callers that do not plan an opening."""
     return prepare_remix(store, *args, **kwargs)[0]
 
 
-def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), character_queries=(), count=3, seed=1, include_drafts=False):
+def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), character_queries=(), count=3, seed=1,
+                  include_drafts=False, excluded_tags=()):
     """Return a validated world and the requested slots for this opening only.
 
     Parameters:
@@ -1113,6 +1158,7 @@ def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), ch
       headline Shura-jang combo opens with the exact 2 requested leads.
     - `seed`: deterministic integer seed.
     - `include_drafts`: allow unreleased sources for development playtests.
+    - `excluded_tags`: opening exclusions for source worlds and all selected cards, including standby.
     """
     if mode_type not in REMIX_MODES:
         raise AppError(
@@ -1162,6 +1208,7 @@ def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), ch
     used_world_ids = set()
 
     problems = []
+    excluded = set(excluded_tags)
     explicit_wids = []
     for i, wid in enumerate(world_ids or ()):
         if wid not in by_id:
@@ -1233,6 +1280,10 @@ def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), ch
             anchor_era = _era_bucket(pack.get("era"))
         templates = pack["character_templates"]
         cands = [tpl for tpl in templates if _template_fits_audience(tpl, audience)] or templates
+        # Only the source was requested. A different eligible card in this
+        # world is allowed, but a character resolved above must stay fixed.
+        if excluded:
+            cands = [t for t in cands if not excluded.intersection(t["tags"])] or cands
         tpl = min(cands, key=lambda t: (_template_priority(t, audience), t != templates[0]))
         chosen_pairs.append((pack, tpl))
         used_tpl_keys.add((wid, tpl["id"]))
@@ -1244,6 +1295,25 @@ def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), ch
                                "请减少点名或将人数调至足够的范围（最多 4 人）", INVALID_INPUT))
     if problems:
         fail(problems)
+
+    if excluded:
+        conflicts = []
+        for i, (pack, tpl) in enumerate(chosen_pairs):
+            hits = excluded.intersection(pack["content_tags"] + tpl["tags"])
+            if not hits:
+                continue
+            if i < len(queries):
+                path = "$.remix.character_queries[%d]" % i
+                target = "点名角色“%s”" % tpl["public_role"]
+            else:
+                path = "$.remix.world_ids[%d]" % explicit_wids.index(pack["id"])
+                target = "指定世界《%s》或其可用角色" % pack["title"]
+            reason = "%s与排除标签 %s 冲突" % (target, "、".join(sorted(hits)))
+            conflicts.append(detail(path, reason, "请调整该项点名或排除条件", NO_MATCH))
+        if conflicts:
+            raise _remix_exclusion_error("。".join(p["reason"] for p in conflicts), conflicts)
+        if "intimate" in excluded and (not allowed_tags or "intimate" in allowed_tags):
+            raise _remix_exclusion_error("混搭世界固定包含被排除的标签 intimate")
 
     needed_templates = max(3, count)
     # Fill remaining slots from diverse worlds (same macro-era for same_era, cross-era for liminal_mansion)
@@ -1298,6 +1368,11 @@ def prepare_remix(store, mode_type="same_era", audience="male", world_ids=(), ch
 
     if len(chosen_pairs) < needed_templates:
         raise AppError(CONTENT_ERROR, "可用角色模板不足，无法构建全明星混搭世界", [])
+
+    # Avoid changing the draw (including its standby) when it already fits.
+    if excluded and any(excluded.intersection(p["content_tags"] + t["tags"]) for p, t in chosen_pairs[requested_count:]):
+        chosen_pairs = _refill_remix(chosen_pairs[:requested_count], fill_entries, get_pack,
+                                     needed_templates, audience, mode_type, excluded)
 
     source_packs = [p for p, _t in chosen_pairs]
     host_pack = source_packs[0]

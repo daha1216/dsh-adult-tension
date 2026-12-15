@@ -522,6 +522,7 @@ def new_game(ctx, payload):
                 audience=eff_aud,
                 world_ids=rmx["world_ids"],
                 character_queries=rmx["character_queries"],
+                excluded_tags=conditions["excludes"]["content_tags"],
                 count=rmx["count"],
                 seed=seed,
                 include_drafts=include_drafts(ctx, payload),
