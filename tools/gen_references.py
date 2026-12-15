@@ -210,15 +210,14 @@ def render_worlds():
         lines.append("| %s | `%s` | %d |\n" % (tag["label"], tag["id"], sum(tag["id"] in w["content_tags"] for w in released)))
     lines.append("\n")
     modes = {"daily": "日常", "pressure": "压力"}
-    worlds = index["worlds"]
-    if worlds and all(w["status"] == "released" and list(w["modes"]) == ["daily", "pressure"] for w in worlds):
-        lines.append("下表共 %d 个已发布（`released`）世界，均支持**日常**与**压力**两种模式。\n\n" % len(worlds))
+    if released and all(list(w["modes"]) == ["daily", "pressure"] for w in released):
+        lines.append("下表共 %d 个已发布（`released`）世界，均支持**日常**与**压力**两种模式。\n\n" % len(released))
         lines.append("| 世界 | ID | 一句话 |\n|---|---|---|\n")
-        for world in worlds:
+        for world in released:
             lines.append("| %s | `%s` | %s |\n" % (world["title"], world["id"], _escape(one_line(world["summary"]))))
     else:
         lines.append("| 世界 | ID | 一句话 | 模式 | 状态 |\n|---|---|---|---|---|\n")
-        for world in worlds:
+        for world in released:
             lines.append(
                 "| %s | `%s` | %s | %s | %s |\n"
                 % (world["title"], world["id"], _escape(one_line(world["summary"])), "、".join(modes[m] for m in world["modes"]), world["status"])

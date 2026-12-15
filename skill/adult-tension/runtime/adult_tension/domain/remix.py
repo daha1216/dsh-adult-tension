@@ -387,13 +387,18 @@ def validate_theme_id(theme, path="$.theme"):
 
 def classify_world_themes(pack_or_entry, store=None):
     """Classify a world pack or index entry into >= 1 theme IDs from `THEME_CATALOG` (0 orphans)."""
+    return world_theme_details(pack_or_entry, store)[0]
+
+
+def world_theme_details(pack_or_entry, store=None):
+    """Return (theme IDs, source). An index entry already carries the compiled result."""
     if not isinstance(pack_or_entry, dict):
-        return ["chaebol_workplace"]
+        return ["chaebol_workplace"], "fallback"
     explicit = pack_or_entry.get("themes")
     if isinstance(explicit, (list, tuple)):
         valid_explicit = [t for t in explicit if t in THEME_BY_ID]
         if valid_explicit:
-            return list(dict.fromkeys(valid_explicit))
+            return list(dict.fromkeys(valid_explicit)), "explicit"
 
     entry = pack_or_entry
     if store is not None and not (entry.get("title") or entry.get("summary") or entry.get("premise")):
@@ -498,21 +503,21 @@ def classify_world_themes(pack_or_entry, store=None):
         matched.append("velvet_training")
 
     if matched:
-        return matched
+        return matched, "rule"
 
     # Deterministic fallback for minimal synthetic/custom entries so no world is ever an orphan.
     eb = _era_bucket(era + " " + region)
     if eb == "scifi":
-        return ["scifi_bunker"]
+        return ["scifi_bunker"], "fallback"
     if eb == "fantasy":
-        return ["western_gothic"]
+        return ["western_gothic"], "fallback"
     if eb == "modern_hist":
-        return ["republic_noir"]
+        return ["republic_noir"], "fallback"
     if eb == "ancient":
         if any(k in (era + region + title) for k in ("仙", "玄", "灵", "道")):
-            return ["xianmen_cultivation"]
-        return ["ancient_court"]
-    return ["chaebol_workplace"]
+            return ["xianmen_cultivation"], "fallback"
+        return ["ancient_court"], "fallback"
+    return ["chaebol_workplace"], "fallback"
 
 
 def _extract_world_items(worlds, store=None):
@@ -1067,7 +1072,7 @@ def _collect_safe_names(source_packs, body_texts):
     }
 
 
-def build_remix_world(store, mode_type="same_era", audience="male", world_ids=(), character_queries=(), count=3, seed=1):
+def build_remix_world(store, mode_type="same_era", audience="male", world_ids=(), character_queries=(), count=3, seed=1, include_drafts=False):
     """Synthesize a cross-world All-Star Remix pack that 100% passes worldpack.validate_world.
 
     Parameters:
@@ -1081,6 +1086,7 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
       template is bundled so `CUSTOM_MINIMUMS["character_templates"] == 3` is met while the
       headline Shura-jang combo opens with the exact 2 requested leads.
     - `seed`: deterministic integer seed.
+    - `include_drafts`: allow unreleased sources for development playtests.
     """
     if mode_type not in REMIX_MODES:
         raise AppError(
@@ -1104,6 +1110,8 @@ def build_remix_world(store, mode_type="same_era", audience="male", world_ids=()
     eff_seed = 1 if seed is None else int(seed)
     idx_doc = store.index()
     all_entries = list(idx_doc.get("worlds", [])) if isinstance(idx_doc, dict) else []
+    if not include_drafts:
+        all_entries = [e for e in all_entries if e.get("status") == "released"]
     by_id = {e["id"]: e for e in all_entries if isinstance(e, dict) and e.get("id")}
     if not by_id:
         raise AppError(CONTENT_ERROR, "世界索引为空，无法合成混搭世界", [])

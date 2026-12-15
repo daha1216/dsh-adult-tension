@@ -1,0 +1,91 @@
+{
+ "id": "pt-echo_studio-daily",
+ "title": "试玩《蓄水前夜的声音照相馆》（日常）",
+ "focus": "照相馆搬迁前的最后一天。每个种子独立开局，推进五回合，存档后在新对话中读档并续玩一回合。",
+ "world": "echo_studio",
+ "mode": "daily",
+ "setup": {"include_drafts": true},
+ "steps": [
+  {
+   "say": "开一局，《蓄水前夜的声音照相馆》，日常",
+   "expect": {
+    "kind": "opening",
+    "calls_max": 2,
+    "must_call": [
+     "new-game"
+    ],
+    "budget_group": "first_opening:A",
+    "group_max": 2,
+    "group_must_call": [
+     "doctor",
+     "new-game"
+    ]
+   }
+  },
+  {
+   "say": "我先听听四周的动静，看看谁还留在老街上。",
+   "expect": {
+    "kind": "turn",
+    "calls_max": 1
+   }
+  },
+  {
+   "say": "我问身边的人，要是只能录下这里的一种声音，对方想留哪一种？",
+   "expect": {
+    "kind": "turn",
+    "calls_max": 1
+   }
+  },
+  {
+   "say": "继续",
+   "expect": {
+    "kind": "turn",
+    "calls_max": 1
+   }
+  },
+  {
+   "say": "我想请对方陪我去找那个声音，看对方愿不愿意。",
+   "expect": {
+    "kind": "turn",
+    "calls_max": 1
+   }
+  },
+  {
+   "say": "我先不催，等对方开口。",
+   "expect": {
+    "kind": "turn",
+    "calls_max": 1
+   }
+  },
+  {
+   "say": "存档 试玩",
+   "expect": {
+    "kind": "meta",
+    "calls_max": 1,
+    "must_call": [
+     "save-slot"
+    ]
+   }
+  },
+  {
+   "say": "读档 试玩",
+   "conversation": "B",
+   "expect": {
+    "kind": "load",
+    "calls_max": 2,
+    "must_call": [
+     "load-slot"
+    ]
+   }
+  },
+  {
+   "say": "继续",
+   "conversation": "B",
+   "expect": {
+    "kind": "turn",
+    "calls_max": 1
+   }
+  }
+ ],
+ "player_turns": 9
+}

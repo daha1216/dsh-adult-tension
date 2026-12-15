@@ -5,7 +5,8 @@
 
 Sources are JSON. Era base packs (content-src/bases/) are merged into the
 worlds that `extends` them at compile time; the runtime only sees complete
-packs. Output is deterministic (sorted keys, LF, trailing newline), so the
+packs. Optional menu.json overrides only index classifications, never the
+world snapshots persisted by the runtime. Output is deterministic, so the
 same sources always produce byte-identical files.
 
 The same content version and seed must give the same opening (DESIGN_DECISIONS
@@ -37,6 +38,14 @@ LOCK = os.path.join(SRC, "content.lock.json")
 OUT = os.path.join(_runtime.SKILL_ROOT, "content")
 
 F = S.Field
+MENU_SPEC = S.Map(
+    S.Obj({
+        "themes": F(S.List(S.Enum(*remix.THEME_IDS), min_items=1, max_items=len(remix.THEME_IDS), unique=True), required=False),
+        "audience": F(S.Enum(*remix.AUDIENCES), required=False),
+    }),
+    key_pattern=S.ID_PATTERN,
+    key_hint=S.ID_HINT,
+)
 BASE_SPEC = S.Obj(
     {
         "schema_version": F(S.Int(1, 1)),
@@ -177,6 +186,22 @@ def load_sources():
     return meta, tags, tag_ids, worlds, problems
 
 
+def read_menu(packs):
+    path = os.path.join(SRC, "menu.json")
+    if not os.path.exists(path):
+        return {}, []
+    raw = read_json(path)
+    menu, errors = S.validate(MENU_SPEC, raw)
+    problems = [dict(e, world="menu.json") for e in errors]
+    if isinstance(raw, dict):
+        for wid, entry in raw.items():
+            if wid not in packs:
+                problems.append(dict(world="menu.json", path="$." + wid, reason="没有对应的有效世界包"))
+            if entry == {}:
+                problems.append(dict(world="menu.json", path="$." + wid, reason="至少指定 themes 或 audience"))
+    return menu, problems
+
+
 def compile_all():
     meta, tags, tag_ids, sources, problems = load_sources()
     packs = {}
@@ -190,6 +215,8 @@ def compile_all():
                 problems.append({"world": pack["id"], "path": "$.id", "reason": "文件名应为 %s.json" % pack["id"], "hint": None})
             packs[pack["id"]] = pack
     problems.extend(worldpack.cross_checks(packs, ST.generic_strings() + [t["label"] for t in (tags or {"tags": []})["tags"]]))
+    menu, menu_problems = read_menu(packs)
+    problems.extend(menu_problems)
     files = {}
     if not problems:
         ordered_packs = sorted(packs.values(), key=lambda p: p["id"])
@@ -210,6 +237,7 @@ def compile_all():
                     "content_tags": pack["content_tags"],
                     "audience": remix.infer_world_audience(pack),
                     "themes": remix.classify_world_themes(pack),
+                    **menu.get(pack["id"], {}),
                     # doctor checks only the worlds whose bytes differ from what was validated here
                     "sha256": hashlib.sha256(dumped_worlds[pack["id"]]).hexdigest(),
                 }

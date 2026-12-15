@@ -523,6 +523,7 @@ def new_game(ctx, payload):
                 character_queries=rmx["character_queries"],
                 count=rmx["count"],
                 seed=seed,
+                include_drafts=include_drafts(ctx, payload),
             )
             local_custom = _custom_world(ctx, rmx_raw, conditions)
         if local_custom is not None:

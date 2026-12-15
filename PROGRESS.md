@@ -4,6 +4,11 @@
 
 ## 当前状态
 
+- **菜单分类和第 240 个世界（基于 `31a4a38`）**　内容版本 `2026.12.16`。可选的 `content-src/menu.json` 只控制编译索引中的题材与受众，未指定的字段按原逻辑推断。世界包、快照、导入校验和存档格式不变。`verify-content --stats` 用 `theme_inference` 标明规则命中或兜底，已编译包另列 `menu` 和差异标记。`echo_studio` 以 `draft` 入库，自动推断为职场兜底，菜单指定为“舞台艺术与私人沙龙”，受众不限。混搭的显式来源、角色搜索与随机补位一并遵守草稿开关。玩家参考列表只列已发布世界。
+- **分类与内容验收**　运行 `python -B tools/compile_content.py`、`python -B tools/gen_references.py`、`verify-content --stats`。240 个世界索引和报告全部对应，4,800 次固定开局、1,440 组多样性检查全通过。原 239 个世界文件逐字节相同，索引条目和安全标签表不变。对比 36 组受众与题材的默认候选和固定抽样，均与基线一致。开发模式 36 组与基线在同一草稿开关下比较，除新增草稿外一致。
+- **回归和兼容性**　`tools/check_all.py --quick` 首次发现缺少两份试玩剧本及校准样本的版本过期。补齐日常、压力剧本，用项目生成器重建 12 份校准样本并核对只有版本号改变。`--only e2e` 复测通过。core 368、content 29、integration 41、e2e 框架 67，共 505 项通过，Skill 校验、参考文档及编译一致性通过。用 Git 归档核对 `ac94125`、`31a4a38` 后，在临时数据目录进行 20 组跨版存档往返、8 组同库切换续玩，全通过。4 组重新计算校验值后违规添加题材或受众字段的存档都被旧版拒绝。
+- **草稿试玩边界**　脚本和验证数据位于 `reports/tmp/menu-implementation-31a4a38/`。用项目 FakeNarrator 通过真实 CLI 跑两种模式各 5 个种子，10/10 开局签名与预览一致，均完成 5 回合、存读档及再推进 1 回合。未进行付费或批量真实宿主试玩。晋级前仍需按 `spec/CONTENT_BIBLE.md` §8.2 和 `spec/ACCEPTANCE.md` §6 补齐真实试玩与评审。
+
 - **世界分类预览（基于 `fe21dfc`）**　沿用 `verify-content --stats`。单文件草稿看 `data.stats`，已编译世界看 `data.worlds[].stats`。新增 `audience`、`audience_title` 和 `themes`（每项含 `id` 与 `title`）。用编译器相同的函数从本次校验的世界包推断，草稿与已入库世界同名时也能预览变动。未改默认输出、分类规则、世界包或存档格式。
 - **分类验证**　新增测试先复现缺少受众字段，再验证 `snowbound_onsen` 草稿调换前两张人物卡后受众由男性向变为不限，两个题材保留。`verify-content --stats --skip-diversity` 对照菜单索引，239/239 个世界受众及题材顺序一致，覆盖 12 类、45 个多题材世界，4,780 次固定开局无错误。`verify-content --file reports/tmp/world-240/echo_studio.json --stats` 通过 20 次固定开局，受众不限。该草稿未命中题材关键词，按当代兜底归到“现代豪门与高压职场”，仍未入库。后续可评估如何标明兜底分类。
 - **检查**　运行 `python -B tools/gen_references.py` 更新命令说明。Git Bash 环境下执行 `tools/check_all.py --quick` 的 7 步检查，core 368、content 25、integration 41、e2e 框架 67 共 501 项通过，Skill 校验、生成文档及编译一致性均通过。日志单独存放在 `reports/tmp/classification-fe21dfc/`。

@@ -17,15 +17,24 @@ GATE_BASES = (1, 2, 3)
 MAX_VERIFY_BYTES = 32 * 1024 * 1024
 
 
-def _stats(pack):
-    """Preview the same classification as compile_content, including for unpublished files."""
+def _classification(audience, themes):
+    return {
+        "audience": audience,
+        "audience_title": {"male": "男性向", "female": "女性向", "any": "不限"}[audience],
+        "themes": [{"id": tid, "title": remix.THEME_BY_ID[tid]["title"]} for tid in themes],
+    }
+
+
+def _stats(pack, entry=None):
+    """Keep file inference independent of any compiled world with the same ID."""
     stats = worldpack.world_stats(pack)
-    audience = remix.infer_world_audience(pack)
-    stats["audience"] = audience
-    stats["audience_title"] = {"male": "男性向", "female": "女性向", "any": "不限"}[audience]
-    stats["themes"] = [
-        {"id": tid, "title": remix.THEME_BY_ID[tid]["title"]} for tid in remix.classify_world_themes(pack)
-    ]
+    themes, source = remix.world_theme_details(pack)
+    inferred = _classification(remix.infer_world_audience(pack), themes)
+    stats.update(inferred)
+    stats["theme_inference"] = source
+    if entry is not None:
+        menu = _classification(remix.infer_world_audience(entry), remix.classify_world_themes(entry))
+        stats["menu"] = dict(menu, differs=menu != inferred)
     return stats
 
 
@@ -94,7 +103,7 @@ def run(ctx, payload):
                                 )
                             )
             if payload["stats"]:
-                world_report["stats"] = _stats(pack)
+                world_report["stats"] = _stats(pack, entry)
         world_report["problems"] = len(errs)
         problems.extend(errs)
         report["worlds"].append(world_report)

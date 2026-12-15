@@ -276,7 +276,7 @@ SMOKE = _obj({"seed": F(S.Int(1, 999999), required=False, default=42), "turns": 
 VERIFY_CONTENT = _obj(
     {
         "world": F(S.Nullable(S.Id()), required=False, default=None),
-        "stats": F(S.Bool(), required=False, default=False, desc="列出内容数量、分布和推断的受众与题材（ID 和中文名）。可配合 --file 预览草稿在选单中的分类"),
+        "stats": F(S.Bool(), required=False, default=False, desc="列出数量、分布、推断受众和题材。theme_inference 为 rule 表示命中规则，fallback 表示兜底。已编译世界另列 menu 实际分类及 differs 差异标记。--file 只看文件本身"),
         "skip_diversity": F(S.Bool(), required=False, default=False),
         "file": F(S.Nullable(S.Str(1, 400)), required=False, default=None, desc="只校验这一个世界包文件（写作中的源文件或 tools/new_world.py 骨架）"),
     },

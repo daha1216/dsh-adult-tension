@@ -261,6 +261,16 @@ python -B tools/validate_skill.py skill/adult-tension
 
 加一个世界：按 `spec/CONTENT_BIBLE.md`，用 `tools/new_world.py` 起草，`tools/preview_openings.py` 逐条读开局，通过校验和开局多样性门禁，再经真实试玩，才从 `review` 转为 `released`。
 
+**检查选单分类**　`verify-content --file <源文件> --stats` 按文件内容推断受众和题材。`theme_inference` 为 `rule` 表示命中规则，为 `fallback` 表示使用兜底分类。若与创作意图不符，在 [content-src/menu.json](content-src/menu.json) 里按世界 ID 填写例外，例如 `"echo_studio": {"themes": ["stage_salon"]}`。`themes` 整体替换题材列表，`audience` 可单独指定为 `male`、`female` 或 `any`。省略的字段沿用推断。配置只进入菜单索引，世界包和存档格式不变。
+
+菜单结果变化时，更新 `content-src/content.json` 的 `content_version`，再依次运行以下命令。报告的 `stats.menu` 显示实际分类，`differs` 表示与推断值有差异。草稿仅在开发时通过 `--include-drafts` 参与选单和开局。
+
+```bash
+python -B tools/compile_content.py
+python -B tools/gen_references.py
+python -B skill/adult-tension/scripts/adult_tension.py verify-content --world echo_studio --stats
+```
+
 </details>
 
 <br>
