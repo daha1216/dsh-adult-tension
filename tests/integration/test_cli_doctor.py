@@ -68,6 +68,40 @@ class DoctorTest(unittest.TestCase):
             self.assertEqual(os.path.normcase(env["error"]["details"][0]["path"]), "$.data_dir")
             self.assertTrue(env["error"]["details"][0]["hint"])
 
+    def test_initialized_dir_losing_write_access_preserves_save_and_allows_retry(self):
+        with temp_dir() as tmp:
+            data_dir = os.path.join(tmp, "locked")
+            self.assertEqual(run_cli(["doctor"], data_dir)[0], 0)
+            code, env, _ = run_cli(["new-game"], data_dir, payload=dict(request_id="req_acl_new", mode="daily", seed=31))
+            self.assertEqual(code, 0, env)
+            sid = env["data"]["session_id"]
+            save = dict(session_id=sid, expected_revision=env["data"]["revision"], request_id="req_acl_save", name="原档")
+            self.assertEqual(run_cli(["save-slot"], data_dir, payload=save)[0], 0)
+            save["request_id"] = "req_acl_retry"
+            db_file = os.path.join(data_dir, "adult_tension.db")
+            with open(db_file, "rb") as f:
+                before = hashlib.sha256(f.read()).digest()
+            with unwritable_dir(tmp) as locked:
+                for command, payload in (("doctor", None), ("save-slot", save)):
+                    with self.subTest(command=command):
+                        code, env, _ = run_cli([command], locked, payload=payload)
+                        self.assertEqual(code, 20, env)
+                        error = env["error"]
+                        self.assertEqual(error["code"], "DATA_DIR_UNAVAILABLE")
+                        self.assertEqual(error["details"][0]["path"], "$.data_dir")
+                        self.assertTrue(error["details"][0]["hint"])
+                        self.assertEqual(os.path.normcase(error["tried"][0]["path"]), os.path.normcase(locked))
+                        if command == "doctor":
+                            checks = error["doctor"]["checks"]
+                            self.assertEqual([c["status"] for c in checks if c["id"] == "data_dir"], ["fail"])
+            with open(db_file, "rb") as f:
+                self.assertEqual(hashlib.sha256(f.read()).digest(), before)
+            code, env, _ = run_cli(["save-slot"], data_dir, payload=save)
+            self.assertEqual(code, 0, env)
+            self.assertFalse(env["data"]["replayed"])
+            self.assertEqual(env["data"]["slot"]["version"], 2)
+            self.assertTrue(run_cli(["save-slot"], data_dir, payload=save)[1]["data"]["replayed"])
+
     def test_data_dir_blocked_by_a_file(self):
         with temp_dir() as tmp:
             blocker = os.path.join(tmp, "blocker")

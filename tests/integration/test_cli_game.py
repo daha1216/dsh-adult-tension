@@ -14,7 +14,7 @@ import zlib
 
 import _bootstrap  # noqa: F401
 from adult_tension.application.fake_narrator import FakeNarrator, record
-from helpers.cli import ENTRY, clean_env, run_cli
+from helpers.cli import ENTRY, SKILL_ROOT, clean_env, run_cli
 from helpers.domain import state_digest
 from helpers.fs import temp_dir
 
@@ -77,6 +77,58 @@ def fill_template(value, data):
 
 
 class ConcurrencyAndCrashTest(unittest.TestCase):
+    def test_blocked_save_round_trip_and_cli_retries_across_processes(self):
+        from adult_tension.application import transfer
+
+        with temp_dir() as tmp:
+            data_dir = os.path.join(tmp, "data")
+            state, content, rev = db_state(data_dir, new_game(data_dir)["session_id"])
+            boundaries = [
+                dict(id="b%d" % i, text=("第%d条" % i + "核对原文。" * 16)[:80], tags=["custom"], created_turn=1)
+                for i in range(1, 141)
+            ]
+            state["safety"] = {"paused": True, "boundaries": boundaries}
+            state["counters"]["next"]["boundary"] = len(boundaries) + 1
+            doc = transfer.build(state, content, [], {}, "test")
+
+            def call(command, payload, expected=0):
+                code, env, raw = run_cli([command], data_dir, payload=payload, env=ENV)
+                self.assertEqual(code, expected, env.get("error"))
+                self.assertLessEqual(len(raw), 32768)
+                out = env["error" if expected else "data"]
+                self.assertTrue(out["context_blocked"]["paused"])
+                self.assertEqual((out["context_bytes"], out["context_blocked"]["boundary_count"]), (0, 140))
+                for key in ("context", "resume", "opening", "commit_template", "preview", "skip_template", "turns"):
+                    self.assertNotIn(key, out)
+                return out
+
+            request = dict(request_id="req_import_large", data=doc, slot="完整备份")
+            imported = call("import-save", request)
+            self.assertEqual(call("import-save", request), dict(imported, replayed=True))
+            loaded = call("load-slot", dict(request_id="req_load_large", name="完整备份"))
+            sid = loaded["session_id"]
+            call("get-context", dict(session_id=sid, depth="brief", preview_time={"minutes": 30}))
+            before = counts(data_dir, sid)
+            commit = FakeNarrator(7).commit(state, content, force_kind="continue")
+            denied = call("commit-turn", record(sid, "req_turn_large", rev, commit), 10)
+            self.assertEqual(denied["code"], "SAFETY_BLOCK")
+            self.assertEqual(counts(data_dir, sid), before)
+            offset, seen = 0, []
+            while offset is not None:
+                page = call("status", dict(session_id=sid, level="boundaries", offset=offset))
+                self.assertTrue(page["items"])
+                seen.extend(page["items"])
+                offset = page["next_offset"]
+                if offset is not None:
+                    self.assertEqual(offset, len(seen))
+            self.assertEqual(seen, boundaries)
+            save = dict(request_id="req_backup_large", session_id=sid, expected_revision=rev)
+            saved = call("save-slot", save)
+            self.assertEqual(saved["slot"]["version"], 2)
+            self.assertEqual(call("save-slot", save), dict(saved, replayed=True))
+            restored = call("load-slot", dict(request_id="req_reload_large", name="完整备份"))
+            self.assertEqual(db_state(data_dir, restored["session_id"])[0]["safety"], state["safety"])
+
     def test_two_processes_commit_the_same_revision(self):
         with temp_dir() as tmp:
             data_dir = os.path.join(tmp, "data")
@@ -137,8 +189,63 @@ class ConcurrencyAndCrashTest(unittest.TestCase):
             self.assertFalse(env["data"]["replayed"])
             self.assertEqual(env["data"]["revision"], revision + 1)
 
+    def test_process_dies_after_commit_before_returning_the_receipt(self):
+        with temp_dir() as tmp:
+            data_dir = os.path.join(tmp, "data")
+            sid = new_game(data_dir)["session_id"]
+            state, content, revision = db_state(data_dir, sid)
+            commit = FakeNarrator(2).commit(state, content, force_kind="continue")
+            payload = record(sid, "req_lost_receipt", revision, commit)
+            child = """
+import json, os, sys
+sys.path.insert(0, os.path.join(sys.argv[1], "runtime"))
+from adult_tension.application import service
+from adult_tension.application.context import Context
+ctx = Context(sys.argv[1], sys.argv[2])
+service.commit_turn(ctx, json.loads(sys.stdin.buffer.read()))
+os._exit(137)
+"""
+            proc = subprocess.run(
+                [sys.executable, "-B", "-c", child, SKILL_ROOT, data_dir],
+                input=json.dumps(payload).encode("utf-8"), capture_output=True, env=ENV, timeout=60,
+            )
+            self.assertEqual(proc.returncode, 137, proc.stderr)
+            self.assertEqual(proc.stdout, b"")
+            after = counts(data_dir, sid)
+            self.assertEqual(after[0], (revision + 1, state["turn"] + 1))
+            code, env, _raw = run_cli(["commit-turn"], data_dir, payload=payload, env=ENV)
+            self.assertEqual(code, 0, env)
+            self.assertTrue(env["data"]["replayed"])
+            self.assertEqual(env["data"]["revision"], revision + 1)
+            self.assertEqual(counts(data_dir, sid), after)
+
 
 class EncodingAndInputTest(unittest.TestCase):
+    def test_pretty_output_does_not_expand_a_near_limit_context_over_32_kb(self):
+        from adult_tension.application import transfer
+
+        with temp_dir() as tmp:
+            data_dir = os.path.join(tmp, "data")
+            state, content, _ = db_state(data_dir, new_game(data_dir)["session_id"])
+            state["safety"]["boundaries"] = [
+                dict(id="b%d" % i, text=("第%d条" % i + "原话" * 40)[:80], tags=["custom"], created_turn=1)
+                for i in range(1, 105)
+            ]
+            state["counters"]["next"]["boundary"] = 105
+            doc = transfer.build(state, content, [], {}, "test")
+            code, imported, _ = run_cli(["import-save"], data_dir, payload=dict(request_id="req_pretty_001", data=doc), env=ENV)
+            self.assertEqual(code, 0, imported.get("error"))
+            payload = dict(session_id=imported["data"]["session_id"], depth="full")
+            code, env, raw = run_cli(["get-context", "--pretty"], data_dir, payload=payload, env=ENV)
+            self.assertEqual(code, 0, env.get("error"))
+            text = raw.decode("utf-8")
+            body = text[text.index("{", text.index('"context"')):]
+            actual, end = json.JSONDecoder().raw_decode(body)
+            self.assertEqual(actual, imported["data"]["context"])
+            self.assertEqual(actual["depth"], "full")
+            self.assertEqual(len(actual["safety"]["boundaries"]), 104)
+            self.assertLessEqual(len(body[:end].encode("utf-8")), 32768)
+
     def test_chinese_through_file_and_stdin_under_the_default_code_page(self):
         with temp_dir() as tmp:
             data_dir = os.path.join(tmp, "data")
@@ -189,6 +296,13 @@ class EncodingAndInputTest(unittest.TestCase):
     def test_a_bash_here_document_carries_chinese_in_one_call(self):
         # SKILL.md: in bash the input follows the command as a quoted here-document.
         bash = shutil.which("bash")
+        if os.name == "nt":
+            # System32/bash.exe can be a WSL launcher without a distribution.
+            # Prefer Git's native shell, which can invoke this Windows Python.
+            git = shutil.which("git")
+            if git:
+                git_root = os.path.dirname(os.path.dirname(git))
+                bash = shutil.which("bash", path=os.path.join(git_root, "bin")) or bash
         self.assertIsNotNone(bash, "bash is needed for the here-document path")
         with temp_dir() as tmp:
             data_dir = os.path.join(tmp, "data")
@@ -196,10 +310,58 @@ class EncodingAndInputTest(unittest.TestCase):
             script = "%s %s new-game --json --data-dir %s --input-file - <<'AT_JSON'\n%s\nAT_JSON\n" % (
                 shlex.quote(sys.executable.replace("\\", "/")), shlex.quote(ENTRY.replace("\\", "/")), shlex.quote(data_dir.replace("\\", "/")), body)
             proc = subprocess.run([bash, "-c", script], stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, timeout=60)
+            self.assertEqual(proc.returncode, 0, (bash, proc.stderr[:300], proc.stdout[:300]))
             env = json.loads(proc.stdout.decode("utf-8"))
-            self.assertEqual(proc.returncode, 0, (env, proc.stderr[:300]))
             self.assertEqual(env["data"]["context"]["player"]["name"], "罗秀英")
             self.assertEqual(env["data"]["opening"]["player"]["title"], "罗师傅")
+
+    def test_first_game_with_long_player_fields_fits_the_wire_and_keeps_a_usable_template(self):
+        for name, title in (("长谷川正宗御前立会人特派", "特派立会大人阁下御前使者"), ("𠀀" * 12, "𠮷" * 12)):
+            with self.subTest(name=name):
+                self.check_long_opening(dict(name=name, title=title))
+
+    def check_long_opening(self, player):
+        locks = dict(world_id="izu_autumn_villa_debt_contract", pressure_id="p_false_ledger_secret_leverage",
+                     combo_id="combo_tea_pavilion_marriage_deed_reunion", location_id="villa_first_floor_grand_hearth_parlor",
+                     identity_id="pc_expelled_chief_steward_creditor", hook_id="hk_aunt_whisper_approach")
+        prefs = dict(pace="slow", explicitness="explicit", inner_view=True, assistant=True,
+                     smart_pacing=True, person="third")
+        payload = dict(mode="pressure", seed=123457, locks=locks, player=player, preferences=prefs,
+                       request_id="first_game_long", encoding_check="汉字")
+        with temp_dir() as tmp:
+            initial = None
+            for replayed in (False, True):
+                args = ["new-game"] if not replayed else ["new-game", "--pretty"]
+                code, env, raw = run_cli(args, tmp, payload=payload, env=ENV)
+                self.assertEqual(code, 0, env.get("error"))
+                self.assertLessEqual(len(raw), 32768)
+                data = env["data"]
+                if initial is None:
+                    initial = data
+                self.assertEqual(initial["context"], data["context"])
+                self.assertEqual(initial["opening"], data["opening"])
+                self.assertEqual(initial["commit_template"], data["commit_template"])
+                self.assertEqual(data["context_bytes"],
+                                 len(json.dumps(data["context"], ensure_ascii=False, separators=(",", ":")).encode("utf-8")))
+                self.assertEqual(data["replayed"], replayed)
+                self.assertIn("tip", data["opening"])
+                self.assertEqual(data["context"]["depth"], "full")
+                self.assertEqual(data["context"]["player"]["name"], player["name"])
+                self.assertEqual(data["opening"]["player"]["title"], player["title"])
+                self.assertEqual(len(data["context"]["plot_hooks"]), 3)
+            code, env, _ = run_cli(["get-context"], tmp, payload=dict(session_id=data["session_id"], depth="full"), env=ENV)
+            self.assertEqual(code, 0, env.get("error"))
+            view = env["data"]["context"]
+            for key, value in view.items():
+                if key not in ("size_bytes", "name_pool"):
+                    self.assertEqual(data["context"][key], value, key)
+            for key, names in view["name_pool"].items():
+                actual = data["context"]["name_pool"][key]
+                self.assertEqual(bool(actual), bool(names))
+                self.assertEqual(actual, names[:len(actual)])
+            body = fill_template(data["commit_template"], data)
+            code, env, _ = run_cli(["commit-turn"], tmp, payload=body, env=ENV)
+            self.assertEqual(code, 0, env.get("error"))
 
     def test_the_commit_template_passes_once_filled_in(self):
         # new-game hands back a commit-turn input to fill in; filled mechanically it must pass,

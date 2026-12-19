@@ -488,11 +488,11 @@
         }
       ],
       "situation": {
-        "trigger": "铜梯卡死高空，老馆长踩皮鞋巡检，伪拓与暗格随时穿帮。",
-        "pressure": "须立刻压下异响接住解围条件，哪怕亲手扣上黑绒匣里的玩意。",
+        "trigger": "铜梯一旦在高处卡住，老馆长循声来查就会发现伪拓和暗格。",
+        "pressure": "宁可接受黑绒匣里的解围条件，也不能让异响引来馆长。",
         "exits": [
           {
-            "option": "躲进密室用私藏筹码或折腰封口",
+            "option": "借密室掩护，用私藏筹码或折腰换取封口",
             "cost": "向知情人卸去清冷假面并留下长期受控把柄"
           },
           {
@@ -613,8 +613,8 @@
         }
       ],
       "situation": {
-        "trigger": "卡梯与缺页撞上突袭核验，须立刻压住事态并锁紧主动权。",
-        "pressure": "馆长与审计逼近，保谁、向谁讨代价只在几分钟内。",
+        "trigger": "突袭核验时若铜梯出故障，缺页就难再遮掩。",
+        "pressure": "馆长和审计要查的东西不同，决定保谁之前，得先想好向谁讨价。",
         "exits": [
           {
             "option": "替高台挡驾并带入书房摊开绒盒算账",
@@ -733,8 +733,8 @@
         }
       ],
       "situation": {
-        "trigger": "逆止齿死咬在夜读当口，楼上各路不约而同急着瞒天过海。",
-        "pressure": "老馆长随时绕过凹室拆锁，须立刻把筹码变现。",
+        "trigger": "夜读时逆止齿若咬死，楼上想息事宁人的各方都得求人开锁。",
+        "pressure": "馆长一旦绕过凹室自行拆锁，手里的筹码就不值钱了。",
         "exits": [
           {
             "option": "拿解锁和删监控换私室兑现黑绒盒筹码",
@@ -858,7 +858,7 @@
         }
       ],
       "situation": {
-        "trigger": "馆长与审计直奔五楼，挡驾最多拖五分钟。",
+        "trigger": "手里的录像能换来靠山，可一旦馆长与审计上五楼，挡驾最多只能拖五分钟。",
         "pressure": "记录随时过期作废，须尽快挑定靠山兑现收益。",
         "exits": [
           {
@@ -983,8 +983,8 @@
         }
       ],
       "situation": {
-        "trigger": "夜读生梯锁异响，学会审计二十分钟内核账。",
-        "pressure": "须抢先稳住局势或趁火按死关键下属。",
+        "trigger": "夜读时若听见升梯锁的异响，就有理由赶在学会审计核账前突查。",
+        "pressure": "是先稳住局势，还是借机把关键下属攥在手里，得看查出了什么。",
         "exits": [
           {
             "option": "以解聘相挟在书房折服核心下属",
@@ -1213,7 +1213,7 @@
       "location_ids": [
         "loc_mep_ladder_service_bay"
       ],
-      "line": "{npc.name}手电扫过屏风：“除湿机怎么跳闸，立柱那边谁在动阀门？”",
+      "line": "{npc.name}拿手电照看屏风后的立柱，若除湿机跳闸，第一个要问的就是谁在动阀门。",
       "gender": "any",
       "age_range": [
         32,
@@ -1254,7 +1254,8 @@
     },
     {
       "id": "te_ladder_jam_and_curfew",
-      "text": "五米铜梯锁死与馆长皮鞋逼近倒计时"
+      "text": "五米铜梯锁死与馆长皮鞋逼近倒计时",
+      "pressure_only": true
     },
     {
       "id": "te_top_study_threshold_bet",
@@ -1282,7 +1283,7 @@
       "stakes": {
         "resource_gap": "你握库底与钥匙，对方包里藏私密绒盒。",
         "limit_gap": "你要压服对方，对方伺机拖进书房讨利息。",
-        "meeting_reason": "进入密室夹道核对展品交接单。",
+        "meeting_reason": "两人避开耳目，核对密室夹道送来的展品交接单。",
         "irreplaceable_goal": "压对方签死联保单，顺手收缴暗牌。"
       },
       "relations": [
@@ -1320,13 +1321,14 @@
       ],
       "tension_engine_ids": [
         "te_counterfeit_audit_chips",
-        "te_silent_crowd_vs_hidden_desire"
+        "te_silent_crowd_vs_hidden_desire",
+        "te_top_study_threshold_bet"
       ],
-      "chemistry": "鉴定官戳穿补页瑕疵，逼得冷艳的{head_rare_book_librarian.name}退进书房关门。对方微红两颊拿黄铜书签硬撑，目光却死盯密码箱。",
+      "chemistry": "补页的瑕疵已在紫光下现了形。{head_rare_book_librarian.name}两颊微红，嘴上仍坚持照章办事，目光却死盯着密码箱。",
       "stakes": {
         "resource_gap": "你握定前途的审计笔，对方只有暗匣与嘴硬傲心。",
         "limit_gap": "你想看人拆开领口兑现私约；对方死守体面不甘投降。",
-        "meeting_reason": "紫光检测结束直奔顶层书房谈报告口径。",
+        "meeting_reason": "紫光刚灭，{head_rare_book_librarian.name}便拿黄铜书签压住报告，问补页那一栏能否留到书房再谈。",
         "irreplaceable_goal": "导读前拿下一纸签字或一场彻底卸防的私赔。"
       },
       "relations": [
@@ -1415,7 +1417,7 @@
       "stakes": {
         "resource_gap": "对方握续约权，你是唯一能动阀门删录像的人。",
         "limit_gap": "对方咬唇不愿失态，皮鞋声却一秒比一秒致命。",
-        "meeting_reason": "带维修箱和私货推开书房核查电路。",
+        "meeting_reason": "带着维修箱和私货，借核查书房电路的名义来见你。",
         "irreplaceable_goal": "把高冷姿态折下来换成筹码兑现。"
       },
       "relations": [
@@ -1526,7 +1528,8 @@
       "tags": [
         "intimate",
         "explicit"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "c7_equal_exhibition_vs_appraiser",
@@ -1548,7 +1551,7 @@
       "stakes": {
         "resource_gap": "一方握封条与通报，一方握假鉴黑史与展借权。",
         "limit_gap": "披文雅外皮的老狐狸互逼谁先交底牌。",
-        "meeting_reason": "密室夹道预演善本真伪核验。",
+        "meeting_reason": "两人预演如何在密室夹道里核验善本真伪。",
         "irreplaceable_goal": "压服审计抬手，哪怕用私下交易封住嘴。"
       },
       "relations": [
@@ -1592,7 +1595,7 @@
       "stakes": {
         "resource_gap": "你掌结款签字，对方捏死阀门与录像。",
         "limit_gap": "楼上时间流逝，硬拼两败俱伤，妥协屈辱。",
-        "meeting_reason": "借检查异响潜入凹室紧急疏通梯轨。",
+        "meeting_reason": "借检查异响的机会碰头，商量怎么疏通凹室里的梯轨。",
         "irreplaceable_goal": "抢到卸荷阀解锁并保住死角录像。"
       },
       "relations": [
@@ -1637,7 +1640,7 @@
       "chemistry": "安全门后你和{front_desk_archivist.name}各自摁住把柄——录像拷贝与静音盒子正面对撞，攻守看谁抢先拿传话权。",
       "stakes": {
         "resource_gap": "你持鉴定大权或梯控，对方留了出入记录。",
-        "limit_gap": "脚步近在耳畔，五分钟内攻守翻盘。",
+        "limit_gap": "脚步声隔着安全门，柜台的出入记录和录像拷贝却各缺了一段，谁先传话就得解释缺口。",
         "meeting_reason": "借索取登记表在档案间短兵相接。",
         "irreplaceable_goal": "逼交备份并戴筹码替楼上挡住馆长半小时。"
       },
@@ -1736,7 +1739,8 @@
         "intimate",
         "workplace_power",
         "coercion_theme"
-      ]
+      ],
+      "meeting_pressure_only": true
     }
   ],
   "daily_activities": [
@@ -1876,7 +1880,7 @@
         "minutes": 10
       },
       "near": {
-        "text": "十五分钟不下高台，保安必搬长梯打手电当众搜梯。",
+        "text": "二十五分钟不下高台，保安必搬长梯打手电当众搜梯。",
         "deadline_minutes": 25
       },
       "far": {
@@ -1924,7 +1928,7 @@
         "minutes": 15
       },
       "near": {
-        "text": "二十分钟不签妥协条件，学会正式函将传遍全省。",
+        "text": "三十分钟不签妥协条件，学会正式函将传遍全省。",
         "deadline_minutes": 30
       },
       "far": {
@@ -1975,7 +1979,7 @@
         "minutes": 10
       },
       "near": {
-        "text": "十三分钟后木门刷卡必响，衣衫歪半寸都难解释。",
+        "text": "再过二十分钟，馆长的门卡就会刷响木门，衣衫不整可没法解释。",
         "deadline_minutes": 20
       },
       "far": {
@@ -2024,7 +2028,7 @@
         "minutes": 15
       },
       "near": {
-        "text": "半小时不投诚响应，备份文件将群发馆内邮箱。",
+        "text": "三十五分钟不投诚响应，备份文件将群发馆内邮箱。",
         "deadline_minutes": 35
       },
       "far": {
@@ -2074,7 +2078,7 @@
         "minutes": 15
       },
       "near": {
-        "text": "十分钟无法调整衣冠上台，直播将捕捉所有异常。",
+        "text": "二十五分钟无法调整衣冠上台，直播将捕捉所有异常。",
         "deadline_minutes": 25
       },
       "far": {

@@ -264,9 +264,13 @@ def check_100_turn_milestone_retention():
             if retention_rate < 1.0:
                 problems.append("105 回合后核心烙印留存率不足 100%%：仅留存 %d/5" % retained)
 
-            brief_ms = [f for f in brief_ctx["known_facts"] if "核心烙印" in f["text"] or f.get("milestone")]
-            if len(brief_ms) < 3:
-                problems.append("brief 上下文保底核心烙印不足 3 条：%d" % len(brief_ms))
+            if brief_ctx["depth"] != "brief":
+                problems.append("简要请求升级为完整上下文，未能验证简要上下文的 3 条烙印保底")
+            else:
+                brief_ms = [f for f in brief_ctx["known_facts"] if not f.get("known_false")
+                            and ("核心烙印" in f["text"] or f.get("milestone"))]
+                if len(brief_ms) < 3:
+                    problems.append("brief 上下文保底核心烙印不足 3 条：%d" % len(brief_ms))
 
             micro = full_ctx.get("recent_micro_beats") or []
             if len(micro) < 8:

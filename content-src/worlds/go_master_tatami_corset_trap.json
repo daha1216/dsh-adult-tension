@@ -529,7 +529,7 @@
         "pressure": "既要稳住棋枰体面赢下决胜局，又须捂死暗屉丝绒秘盒不被曝光。",
         "exits": [
           {
-            "option": "由搭档握腕用玛瑙黑子割带绝杀，入静心阁谈封口",
+            "option": "由搭档握腕用玛瑙黑子割带绝杀，在静心阁谈封口",
             "cost": "贴身喘息与丝绒秘盒尽落人手，傲骨防线松动"
           },
           {
@@ -777,8 +777,8 @@
         }
       ],
       "situation": {
-        "trigger": "奉命入内巡检异常，静心阁丝绒秘盒与当年改档旧卷同时撞上台面。",
-        "pressure": "十五秒内须定门外放水还是硬闯玉石俱焚。",
+        "trigger": "奉命巡检异常时，得提防静心阁的丝绒秘盒和当年改档的旧卷一起见光。",
+        "pressure": "走到门前就要选，是放人一马，还是硬闯进去玉石俱焚。",
         "exits": [
           {
             "option": "门外拖十五秒救场，入阁抹暗屉页换回改档件",
@@ -903,8 +903,8 @@
         }
       ],
       "situation": {
-        "trigger": "长焦逼近汗透和服，静心阁她送的丝绒盒同时面临搜检。",
-        "pressure": "六秒内切屏送斗篷，并在屏风后揽下秘盒罪名。",
+        "trigger": "长焦会放大和服上的汗迹，静心阁那只赠出去的丝绒盒也怕被搜到。",
+        "pressure": "必要时先切屏送斗篷，若还要追查秘盒，宁愿自己认下。",
         "exits": [
           {
             "option": "抱斗篷切屏护驾，入阁自认秘盒之主领罚封口",
@@ -1029,8 +1029,8 @@
         }
       ],
       "situation": {
-        "trigger": "移门抱死且冷却阀被剪，模块亏空单正被核查。",
-        "pressure": "十秒内须撬槽救人并拿断线换压下亏空。",
+        "trigger": "移门一旦抱死，检修冷却阀就会牵出断线和模块亏空。",
+        "pressure": "救人得先撬开卡槽，还想拿被剪的线路作证，换对方压下亏空。",
         "exits": [
           {
             "option": "忍烫撬两毫米助割带，献断线换抹平库房账",
@@ -1192,7 +1192,7 @@
       "location_ids": [
         "loc_suspended_glass_studio"
       ],
-      "line": "{npc.name}死盯红字低呼：“读秒跳进最后十秒了，再不落子就超时了！”"
+      "line": "{npc.name}盯着计时器，等红字跳进最后十秒才低声催落子，生怕棋手超时。"
     },
     {
       "id": "bg_caster_helper_lei",
@@ -1298,11 +1298,12 @@
   "tension_engines": [
     {
       "id": "eng_tatami_door_corset_hook_jam",
-      "text": "紫光檀移门导槽死咬黑皮鱼骨束腰侧钩，十秒贴腰握腕以玛瑙黑子锋棱割带"
+      "text": "紫光檀移门导槽死咬黑皮鱼骨束腰侧钩，十秒贴腰握腕以玛瑙黑子锋棱割带",
+      "pressure_only": true
     },
     {
       "id": "eng_anteroom_velvet_drawer_discovery",
-      "text": "静心阁暗屉弹开，未拆封跳蛋、乳夹、项圈与蒙眼带装在丝绒秘盒里逼出失守"
+      "text": "静心阁的暗屉里藏着一只丝绒秘盒，里面的东西还没拆封，谁认下盒子，谁就先露了破绽"
     },
     {
       "id": "eng_sheer_sweat_kimono_vs_lens",
@@ -1336,8 +1337,8 @@
       "chemistry": "{defending_go_queen.name}和服背脊汗透，鱼骨胸衣侧钩被导槽死咬；你贴住{defending_go_queen.ta}发烫腰窝握冷手以黑子割带，退入静心阁时暗屉丝绒秘盒恰滑入掌心。",
       "stakes": {
         "resource_gap": "{defending_go_queen.name}顶圣手名，你握割带支点与秘盒。",
-        "limit_gap": "{defending_go_queen.ta}死守十秒与冰山体面，你借救驾翻身。",
-        "meeting_reason": "移门抱死，割带后扶汗透的{defending_go_queen.name}退入静心阁。",
+        "limit_gap": "{defending_go_queen.ta}既要守住棋钟上的用时，也要守住冷傲的体面，你想借解围翻身。",
+        "meeting_reason": "移门卡住那次，是你割断束带扶住了汗透的{defending_go_queen.name}。眼下两人又凑到了一起。",
         "irreplaceable_goal": "助{defending_go_queen.name}落子夺魁，再携秘盒赴客房讨息。"
       },
       "relations": [
@@ -1360,7 +1361,8 @@
         "intimate",
         "workplace_power",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_2_player_high_queen_drawer",
@@ -1383,7 +1385,7 @@
       "stakes": {
         "resource_gap": "你握切镜封存权，{defending_go_queen.name}空有桂冠却露私物。",
         "limit_gap": "{defending_go_queen.ta}不容秘盒入卷，你亦须女擂主赢下擂台。",
-        "meeting_reason": "巡检期间入静心阁与客房闭门核查物证。",
+        "meeting_reason": "巡检期间避开旁人，核查静心阁与酒店客房的物证。",
         "irreplaceable_goal": "以撕毁巡检笔录为价，令{defending_go_queen.name}在客房讨你解胸衣。"
       },
       "relations": [
@@ -1434,7 +1436,7 @@
       "stakes": {
         "resource_gap": "{ai_fund_sponsor_director.name}攥五千万尾款与罚单，你握送{ai_fund_sponsor_director.ta}入狱的实锤。",
         "limit_gap": "报警会让赛事停摆，谁先堵死退路便能替金主套上项圈。",
-        "meeting_reason": "外廊截停偷拍资方后押入静心阁或客房摊牌。",
+        "meeting_reason": "外廊截停偷拍的资方后，你押着人核对静心阁和客房的拍摄记录。",
         "irreplaceable_goal": "缴毁原卡，逼{ai_fund_sponsor_director.name}扣项圈录供并签无条件赞助。"
       },
       "relations": [
@@ -1484,7 +1486,7 @@
       "stakes": {
         "resource_gap": "{visiting_ninth_dan_challenger.name}握九段声望与录音，你握搜出的禁药原瓶。",
         "limit_gap": "{visiting_ninth_dan_challenger.ta}宁死不背禁药污名，你亦急需录音扳倒资方。",
-        "meeting_reason": "暂停期核查休整，随后入客房闭门处置药瓶与录音。",
+        "meeting_reason": "暂停期间两人核对药瓶和录音，约好休整后在客房私下处置。",
         "irreplaceable_goal": "压药检换录音，用黑天鹅绒蒙眼带在盲棋桌上令九段低头。"
       },
       "relations": [
@@ -1532,7 +1534,7 @@
       "stakes": {
         "resource_gap": "你攥秘盒与私签推广违约单，{official_stream_commentator.name}仅余话语权与孤勇。",
         "limit_gap": "{official_stream_commentator.ta}绝不容闺蜜塌房，只得把羞耻罚单全揽自己肩上。",
-        "meeting_reason": "于静心阁截获正欲锁回暗屉的官方女解说。",
+        "meeting_reason": "你截住官方女解说，对方正打算把东西锁回静心阁的暗屉。",
         "irreplaceable_goal": "顺水推舟成全顶包苦心，让{official_stream_commentator.name}按镜前受罚听令。"
       },
       "relations": [
@@ -1576,11 +1578,11 @@
         "eng_anteroom_velvet_drawer_discovery",
         "eng_sheer_sweat_kimono_vs_lens"
       ],
-      "chemistry": "{chief_arbitration_referee.name}门外放水十五秒后步入静心阁扣箱；你反手掀出三年前改档底档，主裁扶镜的指骨陡然一沉。",
+      "chemistry": "{chief_arbitration_referee.name}在门外停了停才进静心阁扣箱。箱角下露出三年前的改档底单，主裁扶镜的指骨陡然一沉。",
       "stakes": {
         "resource_gap": "{chief_arbitration_referee.name}握终局裁决与封存权，你握改档签名铁证。",
         "limit_gap": "{chief_arbitration_referee.ta}怕赛场爆雷又怕旧案翻出，只能锁门分赃。",
-        "meeting_reason": "落子后同入静心阁闭门合议故障与暗屉处理。",
+        "meeting_reason": "落子后，两人私下合议故障和静心阁暗屉的处理办法。",
         "irreplaceable_goal": "拉铁面主裁入共犯同盟，清出资方并抹除丝绒盒记录。"
       },
       "relations": [
@@ -1679,7 +1681,7 @@
       "stakes": {
         "resource_gap": "{defending_go_queen.name}披绝杀光环，你握割带恩情与缄口未提的秘盒。",
         "limit_gap": "绷到极限的弦与肋骨勒痕急待放松，两人都借复盘试探底线。",
-        "meeting_reason": "颁奖后避媒体携丝绒秘盒独入酒店客房深夜复盘。",
+        "meeting_reason": "颁奖后两人带着丝绒秘盒避开媒体，约好深夜在酒店客房复盘。",
         "irreplaceable_goal": "卸下{defending_go_queen.name}冰冷鱼骨，借秘盒令高傲女棋王软化。"
       },
       "relations": [
@@ -1723,11 +1725,11 @@
         "eng_anteroom_velvet_drawer_discovery",
         "eng_sheer_sweat_kimono_vs_lens"
       ],
-      "chemistry": "静心阁镜前，{defending_go_queen.name}裹黑金斗篷掩住汗透胸衣，{official_stream_commentator.name}急推合弹开的暗屉；反手落栓的你把双姝一并拦进镜中。",
+      "chemistry": "{defending_go_queen.name}裹紧黑金斗篷掩住汗透的胸衣，{official_stream_commentator.name}急忙伸手去合丝绒秘盒弹开的暗屉。盒盖卡在半途，两人同时看向你。",
       "stakes": {
         "resource_gap": "双姝握盛名与直播权，你握门锁、丝绒秘盒与推广线索。",
         "limit_gap": "擂主待更衣遮汗，解说抢顶包，门外主裁脚步已抵过廊。",
-        "meeting_reason": "压哨落子后护送双姝退入屏风静心阁整理衣冠。",
+        "meeting_reason": "压哨落子后，解说员赶来接应擂主，三人刚避开直播镜头。",
         "irreplaceable_goal": "借丝绒秘盒拿捏擂主与解说，令闺蜜双姝共成密室同盟。"
       },
       "relations": [
@@ -1953,11 +1955,11 @@
         "loc_go_master_rest_anteroom",
         "loc_challenger_hotel_room"
       ],
-      "trigger": "静心阁暗屉弹开，搜出装有未拆封跳蛋、乳夹、项圈与蒙眼带的丝绒秘盒。",
+      "trigger": "从静心阁暗屉搜出的丝绒秘盒里，藏着未拆封跳蛋、乳夹、项圈与蒙眼带。",
       "objective": "封条贴上前谈妥秘盒封口与客房解衣复盘。",
-      "choice": "带回客房迫{defending_go_queen.ta}解胸衣试探，还是上交？",
+      "choice": "在客房迫{defending_go_queen.ta}解胸衣试探，还是上交？",
       "immediate": {
-        "text": "丝绒盒敞在案前，女擂主指尖骤紧发白。",
+        "text": "女擂主一把扣住盒盖，指尖用力到发白。",
         "minutes": 5
       },
       "near": {
@@ -1971,7 +1973,7 @@
       },
       "exits": [
         {
-          "option": "反锁静心阁压下笔录，携秘盒赴客房解胸衣复盘",
+          "option": "压下搜查笔录，带着秘盒在客房锁门解胸衣复盘",
           "cost": "擂主与解说双服软，全盒秘具掌控权归你"
         },
         {
@@ -2074,7 +2076,7 @@
       },
       "exits": [
         {
-          "option": "切大屏递斗篷，入静心阁收顶包誓言与担保",
+          "option": "切大屏递斗篷，在静心阁收顶包誓言与担保",
           "cost": "旗袍解说为保闺蜜低头，推广把柄全落掌心"
         },
         {
@@ -2125,7 +2127,7 @@
       },
       "exits": [
         {
-          "option": "递改档底单迫拖延，入静心阁压死暗屉记录",
+          "option": "递改档底单迫拖延，在静心阁压死暗屉记录",
           "cost": "铁面主裁被迫入局，仲裁大权转为闭门所用"
         },
         {
@@ -2389,7 +2391,7 @@
       "id": "tw_anteroom_thermal_sensor_lock",
       "category": "意外",
       "requires": [],
-      "text": "静心阁热感防作弊监测误报双人聚集异常，触发三分钟清场倒计时——门外特勤即将刷卡推门，案上丝绒秘盒已无处可藏！"
+      "text": "静心阁热感监测把两个人的身影录成了一次作弊警报。特勤在门外问要不要调阅原片，画面一角正好拍到了案上的丝绒秘盒。"
     },
     {
       "id": "tw_sponsor_trapped_in_hotel_room",

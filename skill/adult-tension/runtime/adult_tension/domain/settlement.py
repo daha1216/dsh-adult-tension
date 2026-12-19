@@ -10,6 +10,7 @@
 
 from . import clock as CL
 from . import rng
+from . import state as SS
 from . import structure as ST
 
 
@@ -34,9 +35,7 @@ def tier_for(minutes, crossed_day=False):
 
 
 def new_scene(state, reason):
-    counters = state["counters"]["next"]
-    scene_id = "sc%d" % counters["scene"]
-    counters["scene"] += 1
+    scene_id = SS.next_id(state, "scene", "sc")
     state["scene"]["id"] = scene_id
     state["scene"]["since"] = dict(state["clock"])
     # Interaction judgments never outlive their scene (NARRATIVE_RULES.md 7.1).
@@ -50,7 +49,7 @@ def settle_events(state, until_clock, turn):
         for e in state["events"].values()
         if e["state"] == "pending" and CL.to_abs(e["due"]) <= CL.to_abs(until_clock)
     ]
-    due.sort(key=lambda e: (CL.to_abs(e["due"]), int(e["id"][1:])))
+    due.sort(key=SS.event_order)
     resolved = []
     for event in due:
         if event["kind"] == "chance":

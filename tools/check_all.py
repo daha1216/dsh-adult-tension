@@ -4,7 +4,7 @@
 
 Runs, in order: the four test suites (core, content, integration, e2e
 harness), the three generated-file and package checks (validate_skill,
-gen_references --check, compile_content --check), the benchmark and the
+gen_references --check, compile_content --check --refresh), the benchmark and the
 reverse checks. --quick leaves out the benchmark and the reverse checks;
 --fuzz adds tools/fuzz.py. Each step runs in its own process; its output is
 kept in reports/check_all/<step>.log and only failing steps are echoed.
@@ -31,7 +31,7 @@ STEPS = [
     ("e2e", [PY, "-m", "unittest", "discover", "-s", "tests/e2e"], False),
     ("validate_skill", [PY, "tools/validate_skill.py"], False),
     ("gen_references", [PY, "tools/gen_references.py", "--check"], False),
-    ("compile_content", [PY, "tools/compile_content.py", "--check"], False),
+    ("compile_content", [PY, "tools/compile_content.py", "--check", "--refresh"], False),
     ("benchmark", [PY, "tools/benchmark.py"], True),
     ("reverse_checks", [PY, "tools/reverse_checks.py", "--group", "all"], True),
 ]

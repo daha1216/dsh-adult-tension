@@ -1,0 +1,563 @@
+<!doctype html>
+<!-- adult-tension world_studio -->
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>世界包工作台 · Adult Tension</title>
+<style>
+:root{color-scheme:light;--green:#164e44;--ink:#182e29;--muted:#586c65;--line:#d7dfd8;--mint:#e4f2e9;--paper:#f8f8f3;--clay:#9c4819}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:7px 11px}
+textarea{display:block;width:100%;resize:vertical;margin:7px 0 3px;font-size:15px}
+textarea[aria-invalid=true]{border-color:#b54a19}
+#writeControls{position:sticky;top:69px;z-index:1;box-shadow:0 4px 18px #164e440d}
+#writeControls .filters{margin:10px 0}
+#writeControls input{width:100%}
+@media(max-width:760px),(max-height:620px){#writeControls{position:static}}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#83a499;color:#103b33}
+button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #c99049;outline-offset:2px}
+button[aria-pressed=true],button.solid{background:var(--green);border-color:var(--green);color:white}
+main,article,section,div,p,details,h1,h2,h3,ul{min-width:0;overflow-wrap:anywhere}
+p,ul{margin:6px 0}ul{padding-left:1.2em}h1,h2,h3{margin:0 0 9px;line-height:1.45}
+h1{font:700 clamp(25px,2.5vw,38px)/1.3 "STSong","SimSun",serif;letter-spacing:.02em}
+h2{font-size:19px}h3{font-size:16px}header,.row,.between,.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{height:66px;background:#123f38;color:white;padding:0 26px;gap:14px}
+header strong{font-size:19px;letter-spacing:2px}header .small{color:#c5dcd1}
+header svg{width:32px;height:32px;flex-shrink:0}header #version{margin-left:auto;font-size:13px;color:#c5dcd1}
+#help{background:#22594c;border-color:#548075;color:white;font-size:13px}
+#app{display:grid;grid-template-columns:308px minmax(0,1fr);min-height:calc(100vh - 66px)}
+aside{position:sticky;top:0;height:calc(100vh - 66px);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:2}aside{top:66px}
+#sideHead{padding:21px 18px 12px}
+.between{justify-content:space-between}
+.small,small,label,.faint{font-size:13px;color:var(--muted)}
+code,.mono,pre{font:13px/1.7 "Cascadia Code",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#q,#filter,#pick,#refpick,#refsQuery{width:100%}#q,#filter{margin-top:9px;font-size:14px}
+#list{padding:0 11px 22px;overflow-y:auto;scrollbar-width:thin}
+#list button{display:block;width:100%;text-align:left;padding:10px 11px;border:1px solid transparent;border-radius:8px;margin-bottom:3px;font-size:14px}
+#list button:hover{background:#f1f4f0}#list button[aria-pressed=true]{background:var(--mint);color:var(--green);border-color:#afcfc0}
+#list b{display:block;font-weight:600}
+#list small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:2px;font-size:12px}
+#list .dot{float:right;color:var(--clay);margin-left:7px}
+main{padding:29px clamp(20px,3.6vw,66px) 65px;width:100%;max-width:1320px;justify-self:center}
+#intro p{max-width:80ch;line-height:1.85;color:#455e55}
+#intro .id{display:block;color:var(--muted);font-size:12px;letter-spacing:.02em}
+#intro .chips{margin-bottom:10px}
+.pill{display:inline-block;border-radius:5px;background:#e7ebe8;padding:2px 8px;color:var(--muted);font-size:12px}
+.pill.ok{background:var(--mint);color:#155343}.pill.warn{color:var(--clay);background:#fcead7}
+#tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #ccd7cf;margin:20px 0;gap:0 24px}
+#tabs button{white-space:nowrap;background:none;color:var(--muted);border:0;border-radius:0;border-bottom:3px solid transparent;padding:10px 0;font-size:15px}
+#tabs button[aria-pressed=true]{border-color:var(--green);color:var(--green);font-weight:700}
+#tabs button:hover{color:var(--green)}
+.panel,.note,details{background:white;border:1px solid var(--line);border-radius:13px;padding:18px 21px;margin:12px 0}
+.panel>:first-child,details>:first-child{margin-top:0}
+.panel>:last-child{margin-bottom:0}
+.note{background:#fff6e8;border-color:#efd3b6;color:#793d18}
+.note.warning{background:#ffefe9;border-color:#f1c5af}
+.grid,.duo,.stats{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo>.panel{margin:0}
+.grid label{display:block}.grid select{display:block;width:100%;margin-top:4px;font-size:14px;color:var(--ink)}
+.seg{display:flex;gap:3px;padding:3px;border-radius:9px;background:#eef1ee}
+.seg button{border:none;background:transparent;padding:5px 15px;font-size:14px}
+.seg button[aria-pressed=true]{color:var(--green);background:white;box-shadow:0 1px 4px #0002;font-weight:600}
+.filters{margin:15px 0}
+#scene{margin-top:15px}
+.scenehead{padding:16px 21px;border-radius:12px 12px 0 0;background:#20594c;color:white;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scenehead strong{font-size:18px}.scenehead small{color:#c9e8d7}
+.scenehead+.panel{margin-top:0;border-top:0;border-radius:0 0 12px 12px}
+.line{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px dashed #e2e7df}
+.line:last-child{border:0}.line>span:first-child{font-size:13px;color:var(--muted);padding-top:2px}
+.quote{background:#eff7ef;border-left:3px solid #367661;padding:13px 16px;margin:15px 0 5px;line-height:1.9}
+.quote b{display:block;color:var(--green);font-size:13px;margin-bottom:5px}
+summary{font-weight:600;color:var(--green)}
+details[open]>summary{margin-bottom:10px}
+.command{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:9px;background:#e9ede9;color:#263f36;margin-top:9px}
+.command code{flex:1;min-width:0}.command button{font-size:12px;flex-shrink:0}
+.stats{margin:12px 0}.stats>div{border-left:2px solid #a1c1b0;padding:0 11px}
+.stats strong{display:block;font-size:22px;color:var(--green)}
+.block{padding:12px 0;border-top:1px solid #e3e9e3}.block:first-child{border-top:0}
+.before,.after{border-radius:6px;padding:10px 12px;margin-top:7px}.before{background:#f9efe7}.after{background:#e9f4ec}
+.link{font-size:13px;padding:4px 10px;background:#eff5ef;color:var(--green)}
+#pickbox{display:none}
+#notice{font-size:13px;color:var(--muted);padding-top:24px}
+#panel[aria-busy=true]{opacity:.56;pointer-events:none}
+#guidebody input,#guidebody select{display:block;width:100%;margin-top:3px;font-size:14px}
+#draftForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:11px}
+#draftForm label{display:block;min-width:0}
+dialog{border:1px solid var(--line);border-radius:16px;width:min(690px,94vw);padding:24px;color:var(--ink)}
+dialog::backdrop{background:#1027207d}
+@media(max-width:1000px){#app{grid-template-columns:254px minmax(0,1fr)}#tabs{gap:0 16px}main{padding:22px 20px}.panel,details,.note{padding:15px}header .small{display:none}}
+@media(max-width:760px){header{height:auto;padding:13px 16px;gap:9px}header strong{font-size:17px}header #version{display:none}#help{margin-left:auto}#app{display:block}header{position:static}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}#sideHead{padding:13px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}#sideHead .between,#list{display:none}#q,#filter{margin:0}#pickbox{display:block;grid-column:1/-1}#pick{font-size:14px}main{padding:18px 16px}.duo{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:9px}.grid label:last-child{grid-column:1/-1}#tabs{margin:12px 0;gap:0 16px}#tabs button{font-size:14px;padding:8px 0}.line{grid-template-columns:58px minmax(0,1fr);gap:9px}.stats{gap:9px}.stats>div{padding:0 7px}.stats strong{font-size:19px}.chips{gap:6px}.scenehead{padding:14px}#intro .id{font-size:11px}}
+@media(max-width:430px){header svg{width:26px}header strong{letter-spacing:.5px}.row,.between{gap:7px}#tabs{gap:0 11px}#tabs button{font-size:13px}.grid select,button,select,input{padding:7px 8px}.panel,details,.note{padding:13px}.line{display:block}.line>span:first-child{display:block;margin-bottom:3px}}
+</style>
+<header>
+<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#f6dd9b" stroke-width="1.9" stroke-linejoin="round">
+<path d="m3 8 10-4 10 5 10-4v23l-10 4-10-5-10 4zM13 4v23M23 9v23"/>
+<path stroke="#fbfff3" d="m9 20 7-6 5 7 7-6"/><circle cx="28" cy="15" r="2.6" fill="#fbfff3"/></svg>
+<strong>世界包工作台</strong><span class="small">Adult Tension</span>
+<span id="version"></span><button id="help">新建与刷新</button>
+</header>
+<div id="app">
+<aside>
+<div id="sideHead"><div class="between"><strong>世界目录</strong><span class="small" id="count"></span></div>
+<input type="search" id="q" placeholder="搜索标题、时代或 ID" aria-label="搜索世界">
+<select id="filter" aria-label="按问题筛选"></select>
+<div id="pickbox"><select id="pick" aria-label="选择世界"></select></div></div>
+<div id="list"></div>
+</aside>
+<main>
+<div id="intro"></div>
+<nav id="tabs" aria-label="世界包视图"></nav>
+<div id="panel" aria-live="polite">正在载入源稿…</div>
+<div id="notice">离线快照只读本次检查结果。单份源稿可在页面里改文案、下载副本。修改后重新生成即可更新预览。页面不会写入存档或改动源文件。</div>
+</main>
+</div>
+<dialog id="guide"><div class="between"><h2>新建与刷新</h2><button id="close">关闭</button></div><div id="guidebody"></div></dialog>
+<noscript>需要启用 JavaScript 才能打开本地工作台。</noscript>
+<script>
+"use strict";
+const data=/*__WORLDS__*/;
+const $=id=>document.getElementById(id);
+const entries=data.entries;
+const filteredKeys={all:"全部世界",changes:"字段改动",errors:"校验问题",time:"日常时间措辞",timed:"开局时刻差异",agency:"玩家行动措辞",single:"跨模式单钩子",places:"异地相遇提示",surname:"姓氏储备",unreachable:"转折待查",draft:"草稿与审阅中"};
+const tabNames={preview:"开局预览",impact:"改动影响",cast:"人物与转折",audit:"审读线索",plan:"分段校验"};
+const profiles={default:"默认条件",male:"男",female:"女",nonbinary:"非二元"};
+const modes={daily:"日常",pressure:"压力"};
+const statusNames={draft:"草稿",released:"正式",review:"审阅中"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const tag=(s,c="")=>'<span class="pill '+c+'">'+esc(s)+'</span>';
+const opt=(v,s)=>'<option value="'+esc(v)+'">'+esc(s)+'</option>';
+const options=obj=>Object.entries(obj).map(([k,v])=>opt(k,v)).join("");
+const ln=(k,v)=>'<div class="line"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>';
+const fold=(title,html,open=false)=>'<details'+(open?' open':'')+'><summary>'+esc(title)+'</summary>'+html+'</details>';
+const code=s=>'<code>'+esc(s)+'</code>';
+const cmd=s=>'<div class="command">'+code(s)+'<button class="copy">复制</button></div>';
+const msg=text=>'<div class="note">'+esc(text)+'</div>';
+const stat=(items)=>'<div class="stats">'+items.map(([title,v])=>'<div><strong>'+esc(v)+'</strong><small>'+esc(title)+'</small></div>').join("")+'</div>';
+const pretty=s=>String(s).replace(/，(male|female|nonbinary|low|equal|high)）/g,(_,v)=>'，'+(profiles[v]||{low:'下位',equal:'对等',high:'上位'}[v])+'）');
+const section=(title,content)=>'<section class="panel"><h3>'+esc(title)+'</h3>'+content+'</section>';
+const refBtn=id=>'<button class="link" data-ref="'+esc(id)+'">'+esc(id)+'</button>';
+const countBy=(k,e)=>k==="all"|| (k==="draft"?e.status!=="released":k==="changes"?e.changes||e.menu:e[k]);
+const eligible=k=>entries.filter(e=>countBy(k,e)).length;
+const status=s=>Object.hasOwn(statusNames,s)?statusNames[s]:s;
+let item,selected=-1,activeTab="preview",revision=0,shown=[],targetRef="",mode="daily",gender="default";
+$("version").textContent="素材 "+data.version+"   ·   "+entries.length+" 份源稿";
+$("filter").innerHTML=Object.entries(filteredKeys).map(([k,v])=>opt(k,v+"  ·  "+eligible(k))).join("");
+function sidebar(){
+ const q=$("q").value.trim().toLowerCase(),key=$("filter").value;
+ shown=entries.map((e,i)=>i).filter(i=>countBy(key,entries[i])&&[entries[i].id,entries[i].title,entries[i].era].join(" ").toLowerCase().includes(q));
+ $("count").textContent=shown.length+" / "+entries.length;
+ $("list").innerHTML=shown.map(i=>{
+   const e=entries[i],flag=e.errors?"待修":e.changes||e.menu?"改稿":e.status!=="released"?status(e.status):"";
+   return '<button data-index="'+i+'" aria-pressed="'+(selected===i)+'"><b>'+(flag?'<span class="dot small">'+esc(flag)+'</span>':'')+esc(e.title)+'</b><small>'+esc(e.era||e.id)+'</small></button>';
+ }).join("")||msg("没有匹配的世界。");
+ $("pick").innerHTML=shown.map(i=>opt(i,entries[i].title)).join("")||opt("","没有查到世界");
+ $("pick").disabled=!shown.length;
+ if(shown.includes(selected))$("pick").value=selected;
+}
+function filterList(){
+ sidebar();
+ if(!shown.length){
+  revision++; selected=-1; item=null;
+  $("intro").innerHTML=$("tabs").innerHTML="";
+  $("panel").innerHTML=msg("没有符合条件的世界。试试清空搜索或切回全部世界。");
+  $("panel").setAttribute("aria-busy","false");
+ }else if(!shown.includes(selected))select(shown[0]);
+}
+async function select(i){
+ if(i===selected&&item)return;
+ if(!entries[i])return;
+ const ticket=++revision;
+ selected=i;item=null;targetRef="";
+ $("intro").innerHTML=$("tabs").innerHTML="";
+ $("panel").textContent="正在载入源稿…";
+ $("pick").value=i;
+ document.querySelectorAll("[data-index]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.index)===i));
+ $("panel").setAttribute("aria-busy","true");
+ try{
+  const bytes=Uint8Array.from(atob(data.payload[i]),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const decoded=await new Response(stream).json();
+  if(revision!==ticket)return;
+  item=decoded;
+  history.replaceState(null,"","#"+encodeURIComponent(item.id));
+  const chips=[tag(status(item.status),item.errors.length?"warn":"ok"),tag(item.era),item.region?tag(item.region):"",item.base?tag("继承 "+item.base):""];
+  $("intro").innerHTML='<div class="chips">'+chips.join("")+'</div><h1>'+esc(item.title)+'</h1><span class="id mono">'+esc(item.id)+'</span><p>'+esc(item.premise)+'</p>';
+  if(item.errors.length)activeTab="plan";
+  tab(activeTab);
+ }catch(e){
+   if(revision===ticket){$("panel").innerHTML=msg("载入失败。请使用新版 Chrome、Edge 或 Firefox。"+String(e));}
+ }finally{if(revision===ticket)$("panel").setAttribute("aria-busy","false");}
+}
+function tab(k){
+ if(!item)return;
+ activeTab=k;
+ const names=item.editor?{...tabNames,write:"填写与改稿"}:tabNames;
+ $("tabs").innerHTML=Object.entries(names).map(([key,label])=>'<button data-tab="'+key+'" aria-pressed="'+(key===k)+'">'+label+'</button>').join("");
+ ({preview,impact,cast,audit,plan,write})[k]();
+}
+function source(){
+ const path=String(item.path).replaceAll("\\","/");
+ return /^[\p{L}\p{N}_. /:-]+$/u.test(path)?'"'+path+'"':null;
+}
+function preview(){
+ if(!item.samples[mode]){$("panel").innerHTML=msg("当前源稿尚未通过开局检查。先到分段校验处理问题。");return}
+ const base=item.samples[mode][gender];
+ const ids=new Set(base.map(r=>r.identity_id));
+ const names=Object.entries(item.identities).filter(([k])=>ids.has(k));
+ $("panel").innerHTML='<section class="panel"><div class="between"><div class="seg">'+Object.entries(modes).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+v+'</button>').join("")+'</div><span class="small" id="samplecount"></span></div>'+
+ '<div class="grid filters"><label>玩家性别<select id="gender">'+options(profiles)+'</select></label><label>玩家身份<select id="identity">'+opt("","全部可用身份")+names.map(([k,v])=>opt(k,v)).join("")+'</select></label><label>相遇地点<select id="place"></select></label></div>'+
+ '<div class="between"><span id="samplelabel" class="small"></span><div class="row"><button id="prev">上一组</button><button class="solid" id="next">下一组 →</button></div></div></section><div id="scene"></div>';
+ $("gender").value=gender;
+ $("gender").onchange=e=>{gender=e.target.value;preview()};
+ let rows=[],position=0;
+ function fill(){
+   const subset=base.filter(x=>!$("identity").value||x.identity_id===$("identity").value);
+   const places=new Set(subset.map(r=>r.location_id));
+   $("place").innerHTML=opt("","全部可用地点")+Object.entries(item.places).filter(([k])=>places.has(k)).map(([k,v])=>opt(k,v)).join("");
+   change();
+ }
+ function change(){
+   position=0;
+   rows=base.filter(r=>(!$("identity").value||r.identity_id===$("identity").value)&&(!$("place").value||r.location_id===$("place").value));
+   $("prev").disabled=$("next").disabled=rows.length<2;
+   $("identity").disabled=$("place").disabled=!base.length;
+   renderScene();
+ }
+ function renderScene(){
+  $("samplecount").textContent=rows.length?"预览 "+(position+1)+" / "+rows.length:"本条件无可用开局";
+  if(!rows.length){
+   $("samplelabel").textContent="没有替换玩家条件";
+   $("scene").innerHTML=msg("当前玩家条件无法匹配。可切换性别或模式，再核对身份和人物组合。");return
+  }
+  const r=rows[position],notes=r.narrator_only;
+  $("samplelabel").textContent=(r.targeted?"定点补样 · 锁定身份和地点":"固定种子 · 自然抽取")+"  "+r.seed;
+  let args=" --mode "+mode+" --start "+r.seed+" --seeds 1"+(gender==="default"?"":" --gender "+gender);
+  if(r.targeted)args+=" --identity "+r.identity_id+" --location "+r.location_id;
+  const command=source()?cmd("python -B tools/preview_openings.py --file "+source()+args):code(item.path);
+  const hook=r.hook.replace(/^(approach|observe|request|accident)：/,"");
+  $("scene").innerHTML='<div class="scenehead"><strong>'+esc(r.location)+'</strong><small>'+esc(r.time)+' · '+esc(modes[mode])+' · 玩家'+esc(profiles[r.player_gender])+'</small></div><section class="panel">'+
+   ln("玩家",pretty(r.player))+ln("在场人物",r.npcs.map(pretty).join("、"))+ln("相遇缘由",r.meeting_reason)+ln("关系",r.chemistry)+ln(mode==="daily"?"日常活动":"压力",r.activity||r.pressure)+
+   (mode==="daily"?ln("可用节拍",r.beats.join(" / ")):ln("起因",r.trigger)+ln("近期时限",r.due))+ln("现场规则",r.rule)+
+   '<div class="quote"><b>留给玩家的下一步</b>'+esc(hook)+'</div></section>'+
+   fold("仅供叙事者构思",'<p class="small">这些提示不能直接作为公开经历或玩家的决定。</p>'+ln("资源差异",notes.resource_gap)+ln("限制",notes.limit_gap)+ln("个人目标",notes.irreplaceable_goal))+
+   fold("复现命令与关联条目",command+'<p class="small">使用相同版本的源稿。在仓库根目录运行，不会写档。</p><div class="chips">'+[r.identity_id,r.location_id,r.combo_id,r.item_id,r.hook_id].map(refBtn).join("")+'</div>'+code(r.signature));
+ }
+ $("identity").onchange=fill;$("place").onchange=change;
+ $("next").onclick=()=>{position=(position+1)%rows.length;renderScene()};
+ $("prev").onclick=()=>{position=(position+rows.length-1)%rows.length;renderScene()};
+ fill();
+}
+function format(v){return v===null?"空":typeof v==="string"?v:JSON.stringify(v)}
+function usage(id,title){
+ const passage=item.passages?.[id];
+ if(!passage)return "";
+ const rows=item.scenes.filter(r=>r.combo===id||r.item===id);
+ const combos=new Map(rows.map(r=>[r.combo,r.present]));
+ const names=ids=>[...new Set(ids)].map(k=>title(k)||k).join("、")||"无";
+ const roles=rows.flatMap(r=>r.identities);
+ const always=rows.length?rows[0].present.filter(k=>rows.every(r=>r.present.includes(k))):[];
+ const sometimes=[...new Set(rows.flatMap(r=>r.present))].filter(k=>!always.includes(k));
+ const absent=rows.length?rows[0].standby.filter(k=>rows.every(r=>r.standby.includes(k))):[];
+ const presence=k=>title(k)+"（在场 "+[...combos.values()].filter(ids=>ids.includes(k)).length+"/"+combos.size+" 组）";
+ const body=rows.map(r=>{
+  const other=r.combo===id?r.item:r.combo;
+  return fold(modes[r.mode]+"  "+r.time+"  "+title(r.place)+" · "+title(other),
+   ln("玩家",names(r.identities))+ln("在场",names(r.present))+ln("待命",names(r.standby))+
+   '<div class="chips">'+refBtn(other)+'</div>'+
+   r.hooks.map(k=>'<div class="block">'+refBtn(k)+'<p>'+esc(item.hook_text[k])+'</p></div>').join(""));
+ }).join("");
+ return '<h3>这段文案会用在哪里</h3>'+
+  '<p class="small">按指定身份合并四种玩家条件，配对不限。核对相遇地点、时刻和职业，也要看出路里的人是否在场。</p>'+
+  (rows.length?ln("玩家",names(roles))+ln("始终在场",names(always))+
+   (sometimes.length?ln("有时待命",sometimes.map(presence).join("、")):"")+
+   (absent.length?ln("始终待命",names(absent)):"")+ln("地点",names(rows.map(r=>r.place)))+
+   ln("开局时刻",[...new Set(rows.map(r=>r.time))].sort().join("、")):"")+
+  fold("逐段核对"+(passage.title?" · "+passage.title:""),passage.lines.map(([k,v])=>ln(k,v)).join(""),true)+
+  (body?fold("逐场查验 · "+combos.size+" 个人物组合，"+rows.length+" 种搭配",body,true):msg("没有命中指定身份的直接开局。"));
+}
+function impact(){
+ const delta=item.changes,diffs=delta?.fields||[],refs=Object.keys(item.refs).filter(k=>item.refs[k].definitions.length);
+ const all=[...refs,...Object.keys(item.refs).filter(k=>!item.refs[k].definitions.length)];
+ const first=targetRef||diffs.find(d=>d.owner)?.owner||refs.find(k=>item.refs[k].definitions[0].includes("character_templates"))||all[0]||"";
+ let diffHTML=msg(delta?"编译目录没有此世界，首次编译前可先核对引用。":"尚无可用对照。请检查源稿和编译目录。");
+ if(delta?.exists){
+  const extra={menu:"菜单",identity_counts:"指定身份",preference_changes:"配对偏好",standby_changes:"待命卡",tag_changes:"标签",requirement_changes:"转折条件",twist_changes:"可用转折",lost_identity_combos:"失去身份组合",added_identity_combos:"新增身份组合",lost:"失去开局",added:"新增开局"};
+  diffHTML=section("对照编译版本 "+delta.version,stat([["字段或顺序改动",diffs.length],["减少的候选",delta.lost.length],["增加的候选",delta.added.length]])+
+   '<p class="small">同 ID 匹配，按模式和玩家条件分别统计。字段路径以展开后的新稿为准，移除项指向原包。</p>'+
+   (diffs.length?fold("逐项核对改稿",diffs.map(r=>'<div class="block">'+tag(({edit:"修改",order:"顺序",add:"新增",remove:"移除"})[r.kind])+' '+code(r.path)+' '+(r.owner?refBtn(r.owner):"")+'<div class="before">原　'+esc(format(r.old))+'</div><div class="after">新　'+esc(format(r.new))+'</div></div>').join(""),true):"")+
+   Object.entries(extra).map(([k,v])=>Object.keys(delta[k]||{}).length?fold(v+'变化',code(JSON.stringify(delta[k],null,2))):'').join(""));
+ }
+ $("panel").innerHTML=diffHTML+section("查一个人物、地点或条目",
+ '<div class="duo"><input id="refsQuery" type="search" aria-label="搜索条目" placeholder="输入名称或 ID"><select id="refpick" aria-label="选择条目"></select></div><div id="links"></div>');
+ const title=k=>item.identities?.[k]||item.places?.[k]||item.passages?.[k]?.title||item.quality?.roles.find(r=>r.id===k)?.role||"";
+ function getOptions(){
+  const q=$("refsQuery").value.trim().toLowerCase();
+  const subset=all.filter(k=>(k+" "+title(k)).toLowerCase().includes(q));
+  $("refpick").innerHTML=subset.map(k=>opt(k,(title(k)?title(k)+" · ":"")+k)).join("");
+  if(subset.includes(first))$("refpick").value=first;
+  show();
+ }
+ function show(){
+   const id=$("refpick").value,ref=item.refs[id];
+   if(!ref){$("links").innerHTML=msg("没有这个 ID。试试地点名、人物职业或条目 ID。");return}
+   const reach=item.reach?.[id]||{};
+   const counts=Object.entries(reach).map(([m,group])=>ln(modes[m],Object.entries(profiles).map(([k,v])=>v+" "+(group[k]||0)).join("　"))).join("");
+   $("links").innerHTML=ln("源稿定义",ref.definitions.join("、")||"仅有引用或占位符")+
+     (item.editor?.fields.some(f=>f.owner===id)?'<button class="link" data-write="'+esc(id)+'">改这个条目的文案</button>':"")+
+     (counts?counts+'<p class="small">仅统计直接涉及该条目的开局候选。玩家身份按指定身份统计。待命入场另查转折。</p>':
+     '<p class="small">'+(item.reach?"没有直接开局计数，局中影响可查下方关联条目。":"草稿未通过，暂不推算开局。")+'</p>')+
+     usage(id,title)+'<div class="chips">'+ref.linked.map(refBtn).join("")+'</div>'+
+     fold("直接引用 "+ref.references.length+" 处",code(ref.references.join("\n")||"无显式引用"),true);
+ }
+ $("refsQuery").oninput=getOptions;$("refpick").onchange=show;getOptions();
+}
+function cast(){
+ const q=item.quality;
+ if(!q){$("panel").innerHTML=msg("源稿通过结构校验后再查人物动机和转折。");return}
+ const cards=q.roles.map(r=>fold(r.role+"  ·  "+r.id,ln("在意",r.value)+ln("可能目标",r.goals.join(" / "))+ln("绝不做",r.never.join(" / "))+ln("退让",r.withdrawal)+ln("表层语态",r.voices.surface)+ln("里层语态",r.voices.inner)+
+   [["low","压力轻"],["mid","压力上升"],["high","压力高"],["breaking","临界点"]].map(([k,label])=>ln(label,r.responses[k])).join("")+
+   r.exits.map((e,i)=>ln("出路 "+(i+1),e.option+" · 代价 "+e.cost)).join("")+refBtn(r.id))).join("");
+ const twists=q.twists.map(t=>'<div class="block">'+tag(t.category)+' '+refBtn(t.id)+'<p>'+esc(t.text)+'</p><div class="chips"><small>前提</small>'+
+ (t.requires.length?t.requires.map(key=>Object.hasOwn(modes,key)?tag(modes[key]):refBtn(key)).join(""):tag("不限"))+'</div></div>').join("");
+ $("panel").innerHTML='<p class="small">把两张人物卡放在一起读。遇到同一个请求，谁会拒绝，谁会开条件？检查转折有没有给玩家留下新选择。</p>'+
+ stat([["主要人物",q.roles.length],["转折",q.twists.length],["转折类别",new Set(q.twists.map(t=>t.category)).size]])+
+ '<h2>人物动机与声音</h2>'+cards+section("转折与前提",twists);
+}
+function audit(){
+ const q=item.quality;
+ if(!q){$("panel").innerHTML=msg("先处理分段校验中的问题。");return}
+ const notes=[];
+ if(q.surname)notes.push("若希望所有角色均使用独立姓氏，还可补 "+q.surname+" 个。现在姓用尽时使用名字，补姓前请复核固定种子的命名。");
+ if(q.single.length)notes.push("合并两种模式和玩家条件后，仅有一个可用钩子的组合有 "+q.single.join("、")+"。");
+ if(q.unreachable.length)notes.push("未进入初始转折集合的条目有 "+q.unreachable.join("、")+"。");
+ const spots=new Map();
+ Object.values(item.modes).forEach(m=>m.places.forEach(r=>spots.set(r.path+"|"+r.written,r)));
+ const menu=item.menu;
+ if(menu.audience!==menu.rotated_audience)notes.push("首张人物卡移到末尾时，菜单受众会由 "+menu.audience+" 变为 "+menu.rotated_audience+"。改顺序前请核对分类。");
+ $("panel").innerHTML=msg("以下是审读线索。回忆、目的地和一般时间表述可能完全合理，请连同相遇、关系和活动一起读。")+
+   section("菜单与可玩范围",ln("受众",menu.audience)+ln("题材",menu.themes.join("、"))+
+    Object.entries(item.modes).map(([k,m])=>ln(modes[k],"固定开局 "+(m.fixed||0)+" 次，最少 "+(m.twist_min??"未知")+" 条转折选项，单钩子组合 "+m.limited.length+" 个")).join("")+
+    notes.map(t=>'<p>'+esc(t)+'</p>').join(""))+
+   fold("日常模式的时间措辞 · "+q.time.length,q.time.map(r=>'<div class="block">'+refBtn(r.item)+' '+code(r.path)+'<p>'+esc(r.text)+'</p></div>').join("")||"未命中当前词表",q.time.length>0)+
+   fold("同一段相遇能否配合不同时刻 · "+q.timed.length,q.timed.map(r=>'<div class="block">'+refBtn(r.item)+' '+code(r.path)+'<p>'+esc(r.text)+'</p>'+ln("可用时刻",r.hours.join("、"))+'</div>').join("")||"未命中当前词表",q.timed.length>0)+
+   fold("有没有替玩家做决定 · "+q.agency.length,q.agency.map(r=>'<div class="block">'+refBtn(r.item)+' '+code(r.path)+'<p>'+esc(r.text)+'</p></div>').join("")||"未命中当前词表",q.agency.length>0)+
+   fold("不同相遇地点是否都成立 · "+spots.size,[...spots.values()].map(r=>'<div class="block">'+refBtn(r.combo)+' '+code(r.path)+'<p>'+esc(r.text)+'</p>'+ln("另可出现",Object.values(r.other).join("、"))+'</div>').join("")||"未命中具体地名",spots.size>0)+
+   Object.entries(item.modes).map(([k,m])=>fold(modes[k]+" · 单钩子组合 "+m.limited.length,m.limited.map(r=>'<div class="block">'+refBtn(r.combo)+' '+refBtn(r.hook)+'<p>'+esc(r.reason)+'</p></div>').join("")||"无")).join("")+
+   fold("其他创作提示 · "+item.notes.length,item.notes.map(t=>'<p>'+esc(t)+'</p>').join("")||"无");
+}
+function issuePath(path){
+ const local=item.sources?.[path];
+ const label=local?(local.length?"　源稿 "+local.join("、"):"　来自底包"):"";
+ const edit=item.editor?.fields.some(f=>(f.expanded||f.path)===path);
+ return code(path)+esc(label)+(edit?' <button class="link" data-write="'+esc(path)+'">定位改稿</button>':"");
+}
+function problems(issues){
+ return issues.map(e=>'<div class="block">'+issuePath(e.path)+(e.item?" "+tag(e.item):"")+'<p>'+esc(e.reason)+'</p><small>'+esc(e.hint||"")+'</small></div>').join("");
+}
+function sizeHint(size){
+ if(!size)return "";
+ const longest=rows=>Math.max(0,...Object.values(rows));
+ return "全包约 "+size.total+" 汉字 · 最长人物卡 "+longest(size.character_templates)+" / 1800 · 最长压力 "+longest(size.pressures)+" / 450";
+}
+function plan(){
+ const all=item.stages.flatMap(s=>s.issues),pending=item.stages.flatMap(s=>s.pending);
+ const lines=item.stages.map((s,i)=>fold((i+1)+" · "+s.title+"　"+(s.issues.length?s.issues.length+" 项需核对　":"")+(s.pending.length?s.pending.length+" 处待写":""),
+  '<p>'+esc(s.hint)+'</p><div class="chips">'+s.fields.map(f=>tag(f.label+" "+f.count+"/"+f.target,f.count<f.minimum?"warn":"ok")).join("")+'</div>'+
+  problems(s.issues)+(s.pending.length?fold("按字段查看写法",Object.entries(s.prompts).map(([key,tip])=>'<div class="block">'+code(key)+'<p>'+esc(tip||s.hint)+'</p></div>').join(""))+fold("全部待写路径",s.pending.map(p=>'<div class="block">'+issuePath(p)+'</div>').join("")):""),s.issues.length>0||i===0)).join("");
+ const path=source();
+ const sizes=item.size?section("篇幅参考",esc(sizeHint(item.size))+
+   '<p class="small">含底包和备注，待写项不计。新稿建议 9500–11500 汉字，精炼重构可用 9000–12000。单包检查通过后仍需核对篇幅与实际试玩。</p>'+
+   Object.entries({...item.size.character_templates,...item.size.pressures}).filter(([key,n])=>n>(key.startsWith("$.pressures")?450:1800)).map(([key,n])=>msg(key+" 约 "+n+" 汉字，建议精简。")).join("")):"";
+ $("panel").innerHTML='<p class="small">数量已含底包。分母是新稿目标，按展开后的 JSON 路径定位。</p>'+
+  (item.errors.length?msg("源稿未完成。待写 "+pending.length+" 处，校验共返回 "+item.errors.length+" 项。"):"<p>"+tag("单包检查通过","ok")+"</p>")+
+  (item.editor?'<button class="solid" data-tab="write">填写与改稿</button>':
+   item.stages.length&&entries.length>1?'<p class="small">如需在网页里修改文案，把源稿拖到 tools/world_studio.cmd 或运行下方单包命令。</p>':"")+
+  (item.errors.length&&!all.length&&!pending.length?section("需处理",problems(item.errors)):"")+sizes+lines+
+  section("检查当前源稿",code(item.path)+(path?cmd('python -B tools/review_world.py '+path+' --draft')+cmd('python -B tools/world_studio.py '+path):""));
+}
+let workspace=null;
+window.addEventListener("beforeunload",e=>{
+ if(workspace?.dirty){e.preventDefault();e.returnValue=""}
+});
+function write(){
+ const model=item.editor;
+ if(!model)return;
+ const blank=value=>model.blanks.includes(value.trim());
+ const fields=model.fields;
+ if(!workspace){
+  const values=fields.map(f=>JSON.parse(f.token));
+  workspace={original:values,saved:values,values:values.slice(),start:0,phase:"",search:"",filter:null,dirty:false};
+ }
+ const state=workspace;
+ const len=i=>Array.from(state.values[i]).length;
+ const invalid=i=>len(i)<fields[i].minimum||(fields[i].limit!=null&&len(i)>fields[i].limit)||!state.values[i].trim();
+ const changed=i=>state.values[i]!==state.original[i];
+ const indices=fields.map((_,i)=>i);
+ if(!state.filter)state.filter=indices.some(invalid)?"invalid":state.values.some(blank)?"pending":"all";
+ const pageSize=8;
+ const tabs=item.stages.map((s,i)=>opt(i,(i+1)+" · "+s.title)).join("");
+ $("panel").innerHTML='<p>只改这份源稿的文字。编号、连线、底包原文和其他字段保持原样。离开前请下载副本，重新检查副本后再合入。其他面板仍显示生成时的内容。</p>'+
+  (item.base?'<p class="small">此处按源稿计数。底包合并时会去重，分段校验按展开结果计数。可在路径前加“源稿 ”或“展开 ”精确定位。改动合并项后请重新校验篇幅和路径。</p>':"")+
+  '<section id="writeControls" class="panel"><div class="between"><strong id="written"></strong><button id="download" class="solid">下载 JSON 副本</button></div><small id="lengths"></small>'+
+  '<div class="grid filters"><label>阶段<select id="phase">'+opt("","全部阶段")+tabs+'</select></label>'+
+  '<label>显示<select id="visibility">'+options({all:"全部文案",pending:"待写",changed:"已修改",invalid:"字数或空白问题"})+'</select></label>'+
+  '<label>查找<input id="look" type="search" placeholder="ID、源稿或展开路径、原文"></label></div>'+
+  '<div class="between"><small id="slice"></small><div class="row"><button id="back">上一页</button><button id="forward">下一页</button></div></div></section><div id="writing"></div>';
+ $("phase").value=state.phase;$("visibility").value=state.filter;$("look").value=state.search;
+ const han=value=>blank(value)?0:(value.match(/[\u3400-\u4dbf\u4e00-\u9fff]/g)||[]).length;
+ function progress(){
+  const bad=indices.filter(invalid).length;
+  $("written").textContent="待写 "+state.values.filter(blank).length+" 处 · 已改 "+indices.filter(changed).length+" 处"+(bad?" · 请检查 "+bad+" 处":"");
+  const size={total:item.size.total,character_templates:{...item.size.character_templates},pressures:{...item.size.pressures}};
+  for(const i of indices.filter(changed)){
+   const diff=han(state.values[i])-han(state.original[i]);
+   size.total+=diff;
+   const row=fields[i].path.match(/^\$\.(character_templates|pressures)\[\d+\]/);
+   if(row)size[row[1]][row[0]]=(size[row[1]][row[0]]||0)+diff;
+  }
+  $("lengths").textContent=sizeHint(size);
+  $("download").disabled=Boolean(bad);
+ }
+ function feedback(i){
+  $("text"+i).setAttribute("aria-invalid",String(invalid(i)));
+  $("length"+i).textContent=len(i)+(fields[i].limit?" / "+fields[i].limit:"")+" 字"+(invalid(i)?" · 字数不符或为空":blank(state.values[i])?" · 待写":changed(i)?" · 已改":"");
+ }
+ let shownFields=[];
+ function refresh(direction=0){
+  const needle=state.search.trim().toLowerCase();
+  const hits=indices.filter(i=>{
+   const f=fields[i];
+   if(state.phase!==""&&f.section!==Number(state.phase))return false;
+   if(state.filter==="pending"&&!blank(state.values[i])||state.filter==="changed"&&!changed(i)||state.filter==="invalid"&&!invalid(i))return false;
+   if(needle.startsWith("展开 "))return (f.expanded||f.path).toLowerCase()===needle.slice(3);
+   if(needle.startsWith("源稿 "))return f.path.toLowerCase()===needle.slice(3);
+   return [f.path,f.expanded,f.owner,f.tip,state.values[i],state.original[i]].join(" ").toLowerCase().includes(needle);
+  });
+  // Anchor navigation on actual fields. Finishing a page of blanks removes
+  // those rows from the next filtered result and must never skip a page.
+  if(direction>0)state.start=hits.filter(i=>i<=shownFields[shownFields.length-1]).length;
+  if(direction<0)state.start=Math.max(0,hits.filter(i=>i<shownFields[0]).length-pageSize);
+  if(state.start>=hits.length)state.start=Math.max(0,hits.length-pageSize);
+  const start=state.start,subset=hits.slice(start,start+pageSize);
+  shownFields=subset;
+  $("slice").textContent=hits.length?(start+1)+"–"+(start+subset.length)+" / "+hits.length+" 处":"没有匹配的字段";
+  $("back").disabled=!start;$("forward").disabled=start+pageSize>=hits.length;
+  $("writing").innerHTML=subset.map(i=>{
+   const f=fields[i];
+   return '<div class="panel"><label for="text'+i+'">'+(f.owner?tag(f.owner)+" ":"")+code(f.path)+
+    (f.expanded?'　<small>展开后 '+code(f.expanded)+'</small>':"")+'</label>'+
+    '<p>'+esc(f.tip||item.stages[f.section].hint)+'</p><textarea rows="2" id="text'+i+'" spellcheck="false"></textarea>'+
+    '<div class="between"><small id="length'+i+'"></small><button class="link" id="restore'+i+'">恢复这项原文</button></div></div>';
+  }).join("")||msg("可调整阶段、筛选条件或搜索词。");
+  for(const i of subset){
+   const area=$("text"+i);
+   area.value=state.values[i];
+   function update(value){
+    state.values[i]=value;
+    state.dirty=indices.some(changed)&&indices.some(j=>state.values[j]!==state.saved[j]);
+    feedback(i);progress();
+   }
+   area.oninput=()=>update(area.value);
+   area.onfocus=()=>{if(blank(area.value))area.select()};
+   $("restore"+i).onclick=()=>{area.value=state.original[i];update(state.original[i])};
+   feedback(i);
+  }
+  progress();
+ }
+ function filter(){
+  state.phase=$("phase").value;state.filter=$("visibility").value;state.search=$("look").value;state.start=0;refresh();
+ }
+ $("phase").onchange=$("visibility").onchange=$("look").oninput=filter;
+ function page(delta){refresh(delta);$("writeControls").scrollIntoView({block:"nearest"})}
+ $("back").onclick=()=>page(-1);$("forward").onclick=()=>page(1);
+ $("download").onclick=()=>{
+  if(indices.some(invalid))return;
+  const body=fields.map((f,i)=>f.before+(changed(i)?JSON.stringify(state.values[i]):f.token)).join("")+model.tail;
+  const a=document.createElement("a");
+  a.download=item.id+"-copy.json";a.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));
+  a.click();state.saved=state.values.slice();state.dirty=false;setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ refresh();
+}
+function guide(){
+ if($("draftForm")){$("guide").showModal();return}
+ const input=(id,label,example)=>'<label>'+esc(label)+'<input type="text" autocomplete="off" id="draft_'+id+'" value="'+esc(example)+'"></label>';
+ const bases=Object.entries(data.bases);
+ $("guidebody").innerHTML='<p>替换下方示例，在仓库根目录运行生成的命令。表单留在这个页面，刷新后还原。命令只新建独立草稿，人物动机和剧情留给你写。</p>'+
+ section("01　设计世界",'<div id="draftForm">'+input("id","世界 ID","pier_letters")+input("title","标题","渡口来信")+
+ '<label>时代底包<select id="draft_base">'+opt("","自定时代")+bases.map(([id,era])=>opt(id,era||id)).join("")+'</select></label>'+
+ input("era","时代","民国")+input("region","地域","江畔码头")+input("places","地点，最多 6 个","候船厅，茶铺，小账房，船舱")+
+ input("roles","人物职业，最多 8 个","摆渡人，信差，掌柜")+input("identities","玩家身份，最多 8 个","记者，票务员")+'</div>'+
+ '<p class="small">名单可留空或用逗号分隔。缺少的条目会先占位。底包可带入姓名池、规则和风俗。自定时代时需在 JSON 源稿中补充姓名池。</p><div id="createCommand"></div>')+
+ '<div id="checkCommand"></div>'+
+ section("03　重新生成全库工作台",cmd("python -B tools/world_studio.py")+
+ '<p class="small">默认只读 worlds 里的源稿，和现有编译包对照。打开 reports/tmp/world-studio/index.html，重新生成后刷新页面。</p>');
+ if(data.bases.base_republic_concession)$("draft_base").value="base_republic_concession";
+ function commands(){
+  const val=k=>$("draft_"+k).value.trim();
+  const id=val("id"),base=val("base"),hasEra=Boolean(base&&data.bases[base]);
+  $("draft_era").parentElement.style.display=hasEra?"none":"block";
+  const fail=message=>{$("createCommand").innerHTML=msg(message);$("checkCommand").innerHTML=""};
+  if(!/^[a-z][a-z0-9_]{1,39}$/.test(id))return fail("ID 用 2 到 40 位小写字母、数字或下划线，以字母开头。");
+  if(data.reserved.includes(id))return fail("这是 Windows 保留设备名，请换一个 ID。");
+  if(data.occupied.includes(id)||entries.some(e=>e.id===id))return fail("正式目录、草稿目录或当前工作台已有这个 ID。新建请换 ID，改稿请打开已有源稿。");
+  const args={title:val("title"),region:val("region")};
+  if(base)args.base=base;
+  if(!hasEra)args.era=val("era");
+  if(Object.values(args).some(v=>!v||v.length>40))return fail("请补全标题、地域和时代，每项最多 40 字。");
+  for(const [field,max] of [["places",6],["roles",8],["identities",8]]){
+   if(!val(field))continue;
+   const list=val(field).split(/[,，、]/).map(s=>s.trim());
+   if(list.length>max||list.some(s=>!s)||new Set(list).size!==list.length)return fail("请核对名单长度，去掉空项和重名。");
+   args[field]=list.join(",");
+  }
+  if(Object.values(args).some(s=>s.startsWith("-")||!/^[\p{L}\p{M}\p{N} _.,，。·、（）《》「」-]+$/u.test(s)))return fail("为便于安全复制，命令里请使用中英文、数字、空格和常用中文标点。其他字符可在生成后写进源稿。");
+  const target="content-src/drafts/"+id+".json";
+  $("createCommand").innerHTML=cmd("python -B tools/new_world.py "+id+" --guided"+Object.entries(args).map(([key,v])=>' --'+key+' "'+v+'"').join(""));
+  $("checkCommand").innerHTML=section("02　边写边查",cmd("python -B tools/review_world.py "+target+" --draft")+cmd("python -B tools/world_studio.py "+target)+
+   '<p class="small">先处理引用和类型，再写完占位内容。未完稿也能生成工作台，退出码为 1。打开 reports/tmp/world-studio/world-'+esc(id)+'.html 查看。</p>');
+ }
+ $("draftForm").oninput=commands;
+ commands();
+ $("guide").showModal();
+}
+document.addEventListener("click",async ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-index"))select(Number(b.dataset.index));
+ if(b.dataset.tab)tab(b.dataset.tab);
+ if(b.dataset.write&&item?.editor){
+   tab("write");
+   $("phase").value="";$("visibility").value="all";
+   $("look").value=(b.dataset.write.startsWith("$.")?"展开 ":"")+b.dataset.write;$("look").oninput();
+   $("writeControls").scrollIntoView({block:"center"});
+ }
+ if(b.dataset.mode&&item){mode=b.dataset.mode;preview()}
+ if(b.hasAttribute("data-ref")){
+   targetRef=b.dataset.ref;tab("impact");
+   $("refpick").scrollIntoView({block:"center"});$("refpick").focus({preventScroll:true});
+ }
+ if(b.classList.contains("copy")){
+   const node=b.previousElementSibling;
+   try{await navigator.clipboard.writeText(node.textContent);b.textContent="已复制"}
+   catch(_){const range=document.createRange();range.selectNodeContents(node);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);b.textContent="按 Ctrl+C"}
+   setTimeout(()=>b.textContent="复制",1800);
+ }
+});
+$("help").onclick=guide;$("close").onclick=()=>$("guide").close();
+$("filter").onchange=filterList;$("q").oninput=filterList;
+$("pick").onchange=e=>select(Number(e.target.value));
+function deepLink(){
+ let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(_){}
+ $("q").value="";$("filter").value="all";sidebar();
+ const found=entries.findIndex(w=>w.id===id);
+ select(found<0?0:found);
+ document.querySelector('#list [aria-pressed="true"]')?.scrollIntoView({block:"nearest"});
+}
+window.addEventListener("hashchange",deepLink);
+deepLink();
+</script>
+</html>

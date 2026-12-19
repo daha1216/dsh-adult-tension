@@ -631,8 +631,8 @@
         }
       ],
       "situation": {
-        "trigger": "门禁脉冲仪进入最后三分钟试错倒数，指挥官贴着防弹窗要求立刻验看三号柜旧专利编号。",
-        "pressure": "再拖延不答，武装手下就要强行切断金库备用电源。",
+        "trigger": "要查三号柜的旧专利编号，门禁脉冲仪一旦开始最后试错，隔着防弹窗也得问个明白。",
+        "pressure": "拿不到答复，就有理由让武装手下切断金库备用电源。",
         "exits": [
           {
             "option": "亮出旧专利编号换对方暂缓拉闸",
@@ -758,8 +758,8 @@
         }
       ],
       "situation": {
-        "trigger": "暴雨潮气卡死二号新风电动风门，必须探身进窄风道手动扳正连杆。",
-        "pressure": "风门卡住不动，金库里本来稀薄的空气正越来越闷热窒息。",
+        "trigger": "二号新风电动风门怕暴雨返潮，连杆卡死时只能探身进窄风道扳正。",
+        "pressure": "金库本就缺新风，任由风门闭着，里面的人迟早会窒息。",
         "exits": [
           {
             "option": "从身后揽稳腰侧抵住风道铁壁，合力掰开电动连杆",
@@ -886,8 +886,8 @@
         }
       ],
       "situation": {
-        "trigger": "特搜部卫星电话正接收瑞士最终回执，倒灌雨水已漫向走廊弱电中继盒。",
-        "pressure": "中继盒进水短路将令冻结令延迟半小时落地，正巧卡过开盘时点。",
+        "trigger": "特搜部要靠卫星电话收瑞士的最终回执，最怕雨水倒灌进走廊的弱电中继盒。",
+        "pressure": "中继盒一旦短路，冻结令落地就要晚半小时，正好错过开盘。",
         "exits": [
           {
             "option": "托高接线盒接入迈巴赫车载电瓶续命信号",
@@ -1017,7 +1017,7 @@
         "pressure": "暗账若进检方手，天亮即是停职羁押。",
         "exits": [
           {
-            "option": "亮出两页暗账逼对方交出外厅主卡并撤走雇佣哨",
+            "option": "凭两页暗账换到外厅主卡，让雇佣哨兵撤岗",
             "cost": "独自承担私下密会叛徒高管的巨大猜忌"
           },
           {
@@ -1285,7 +1285,8 @@
   "tension_engines": [
     {
       "id": "te_oxygen_depletion_vs_heartbeat_overloa",
-      "text": "密闭金库备用新风降频运转的幽闭死线。"
+      "text": "密闭金库备用新风降频运转的幽闭死线。",
+      "pressure_only": true
     },
     {
       "id": "te_heiress_pride_vs_tie_bound_vulnerabil",
@@ -1293,7 +1294,8 @@
     },
     {
       "id": "te_thermite_torch_penetration_vs_dawn_su",
-      "text": "门外武装人员强行破译钛金门禁的紧迫读秒。"
+      "text": "门外武装人员强行破译钛金门禁的紧迫读秒。",
+      "pressure_only": true
     },
     {
       "id": "te_hostage_parley_vs_billions_equity_gam",
@@ -1344,7 +1346,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_eunchae_hostile_bid_parley",
@@ -1388,7 +1391,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_eunchae_midnight_audit_seal",
@@ -1435,7 +1439,8 @@
       "tags": [
         "intimate",
         "workplace"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_jisoo_crawlspace_blueprint",
@@ -1458,7 +1463,7 @@
       "stakes": {
         "resource_gap": "你带了工程副卡与富氧喷雾，对方拿着地铁暗道密码。",
         "limit_gap": "夹层狭热逼人，主控台还闪着未被擦除的工程后门提示。",
-        "meeting_reason": "新风降频后在通风夹层汇合，抢通二号备用风门。",
+        "meeting_reason": "新风降频，两人对照通风夹层的布置，商量怎么抢通二号备用风门。",
         "irreplaceable_goal": "擦净后门日志，撬开直通地铁井的逃生暗门。"
       },
       "relations": [
@@ -1480,7 +1485,9 @@
       "tags": [
         "intimate",
         "workplace"
-      ]
+      ],
+      "meeting_pressure_only": true,
+      "daily_tension_rule_id": "r_subterranean_electromagnetic_shield"
     },
     {
       "id": "combo_dohyun_warrant_shadow",
@@ -1503,7 +1510,7 @@
       "stakes": {
         "resource_gap": "你握着回扣密码本，检察官握着高等法院冻结令。",
         "limit_gap": "检方非拿到未改动的纸质原始暗账不可。",
-        "meeting_reason": "按暗约在减压前厅外柱影后秘密交接洗钱铁证。",
+        "meeting_reason": "按暗约避开减压前厅的耳目，私下交接洗钱铁证。",
         "irreplaceable_goal": "开盘前封存回扣原件冻海外仓。"
       },
       "relations": [
@@ -1546,8 +1553,8 @@
       "chemistry": "监控死角亮出三千万回扣底单，{traitorous_managing_director_sung.name}摘下起雾金丝眼镜塞进你掌心低声求饶。",
       "stakes": {
         "resource_gap": "你捏着让对方入狱的底单，对方捏着外厅防爆门禁主卡。",
-        "limit_gap": "法警已在上面集结，对方只有几十分钟翻盘平账。",
-        "meeting_reason": "前厅角落单独堵住副专务，拿回扣账本摊牌。",
+        "limit_gap": "法警守着上层出口，对方想平掉亏空，手里的旧账却少了最后一页。",
+        "meeting_reason": "趁副专务落单，堵住对方拿回扣账本摊牌。",
         "irreplaceable_goal": "逼出外厅主卡并撤回伪造股权质押协议。"
       },
       "relations": [
@@ -1592,7 +1599,7 @@
       "stakes": {
         "resource_gap": "你守着核心股权原件，老司机握着破障车与斜坡权限。",
         "limit_gap": "外人面前是不言苟笑的前辈近卫，车内才露出护短本色。",
-        "meeting_reason": "电梯废廊车厢内碰头封箱底单，随时切断外厅电源。",
+        "meeting_reason": "两人碰头核对电梯废廊的封箱底单，随时准备切断外厅电源。",
         "irreplaceable_goal": "把债券底单封入恒温箱，杀出暴雨坡道。"
       },
       "relations": [
@@ -1614,7 +1621,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "daily_tension_rule_id": "r_subterranean_electromagnetic_shield"
     },
     {
       "id": "combo_minjun_patent_vault_parley",
@@ -2124,7 +2132,7 @@
         "minutes": 20
       },
       "near": {
-        "text": "错过六点窗口，伪造质押协议将自动交割。",
+        "text": "三十五分钟后关闭双签通道。错过这班递件，六点开盘时质押协议就会自动交割。",
         "deadline_minutes": 35
       },
       "far": {

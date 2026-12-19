@@ -13,6 +13,7 @@ from . import clock as CL
 from . import rng
 from . import state as SS
 from . import structure as ST
+from . import worldpack
 from .text import binding, full_name, render, render_name_pattern, split_name
 
 LOCK_KEYS = ("world_id", "location_id", "combo_id", "activity_id", "pressure_id", "hook_id", "identity_id")
@@ -60,6 +61,32 @@ def signature(plan):
 
 def _excluded(tags, excluded):
     return bool(set(tags or ()) & excluded)
+
+
+def blocked_tags(state):
+    """Tags unavailable for newly selected world material, including standby cards."""
+    conditions = (state.get("opening") or {}).get("conditions") or {}
+    excludes = conditions.get("excludes") or {}
+    tags = set(excludes.get("content_tags") or ())
+    safety = state.get("safety") or {}
+    for boundary in safety.get("boundaries", ()):
+        tags.update(boundary.get("tags") or ())
+    tags.discard("custom")  # Free-text boundaries are interpreted by the narrator.
+    if safety.get("paused"):
+        tags.update(ST.INTIMACY_TAGS)
+        tags.update(ST.CONFLICT_TAGS)
+    return tags
+
+
+def standby_conflicts(state, world):
+    """Only unintroduced templates are candidates. Keep existing characters and history."""
+    blocked = blocked_tags(state)
+    if not blocked:
+        return {}
+    return {
+        t["id"]: hits for t in (world or {}).get("character_templates", ())
+        if t["id"] not in state["characters"] and (hits := blocked.intersection(t.get("tags") or ()))
+    }
 
 
 _COMPOUND_SURNAMES = (
@@ -318,8 +345,10 @@ def plan_candidates(pack, mode, conditions):
         if not hooks:
             reasons.append("锁定的钩子不存在")
     tuples = []
+    excluded_card_tags = set()
     for combo in combos:
         slots = set(combo["slots"])
+        hits = {tag for slot in slots for tag in (templates[slot].get("tags") or ()) if tag in excluded} if excluded else set()
         combo_hooks = [h for h in hooks if h["slot"] in slots]
         for item in items:
             if mode == "pressure" and item["leverage"]:
@@ -335,11 +364,17 @@ def plan_candidates(pack, mode, conditions):
                 for hook in item_hooks:
                     if hook.get("location_ids") and location not in hook["location_ids"]:
                         continue
+                    # A card is a reason for NO_MATCH only if the rest of the row fits.
+                    if hits:
+                        excluded_card_tags.update(hits)
+                        continue
                     tuples.append((combo, item, location, hook))
     if preference == "mixed" and not locks.get("combo_id"):
         mixed_tuples = [t for t in tuples if combo_can_mix(t[0], templates)]
         if mixed_tuples:
             tuples = mixed_tuples
+    if not tuples and excluded_card_tags:
+        reasons.append("出场人物带有被排除的标签：%s" % "、".join(sorted(excluded_card_tags)))
     if not tuples and not reasons:
         reasons.append("锁定与排除条件组合起来没有可用的开局（人物组合、%s、地点与钩子互相配不上）" % ("活动" if mode == "daily" else "压力"))
     return tuples, reasons
@@ -390,6 +425,13 @@ def plan(pack, seed, conditions):
                 if reason not in reasons:
                     reasons.append(reason)
     if not tuples:
+        # Do not ask for unrelated exclusions to be relaxed when the locks
+        # would still be impossible with every exclusion lifted.
+        if conditions["locks"] and any(conditions["excludes"].values()):
+            without = dict(conditions, excludes=normalize_conditions({})["excludes"])
+            modes = ("daily", "pressure") if conditions["mode"] == "random" else (mode,)
+            if not any(plan_candidates(pack, m, without)[0] for m in modes):
+                conditions = without
         raise no_match(reasons, pack["id"], conditions, world_title=pack.get("title"))
     combo, item, location_id, hook = _choose(seed, tuples)
     identities = [i for i in _identity_candidates(pack, conditions) if _identity_fits(i, combo)]
@@ -771,14 +813,17 @@ def instantiate(pack, seed, conditions, planned, content_version):
     add_fact("player.baseline", "%s：%s" % (player["name"], identity["baseline"]) if identity["baseline"] else "%s是%s" % (player["name"], identity["role"]), ["player"])
     for index, risk in enumerate(identity["risks"]):
         add_fact("player.risk.%d" % (index + 1), "%s：%s" % (player["name"], risk), ["player"])
-    stakes = _render_tree(combo["stakes"], scopes)
-    add_fact("combo.meeting", stakes["meeting_reason"], present, "public")
-    engines = {e["id"]: e for e in pack["tension_engines"]}
+    location = next(loc for loc in pack["locations"] if loc["id"] == result["location_id"])
+    meeting, sources = worldpack.public_opening_sources(pack, combo, mode)
+    # The activity may describe a future choice or a discovery. Only the
+    # actual place is already public when the scripted meeting does not apply.
+    meeting_text = render(meeting, scopes) if meeting is not None else "在%s碰面。" % location["name"]
+    add_fact("combo.meeting", meeting_text, present, "public")
     engine_texts = []
-    for engine_id in combo["tension_engine_ids"]:
-        text = render(engines[engine_id]["text"], scopes)
+    for source in sources:
+        text = render(source["text"], scopes)
         engine_texts.append(text)
-        add_fact("tension.%s" % engine_id, text, present, "public")
+        add_fact("tension.%s" % source["id"], text, present, "public")
 
     # -- pressure: events and leverage ------------------------------------------
     events = {}
@@ -837,7 +882,6 @@ def instantiate(pack, seed, conditions, planned, content_version):
                 "release_reason": None,
             }
 
-    location = next(loc for loc in pack["locations"] if loc["id"] == result["location_id"])
     person = pack["default_person"]
     preferences = {
         "inner_view": False,
@@ -942,7 +986,17 @@ def instantiate(pack, seed, conditions, planned, content_version):
             "affordances": location["affordances"],
             "time_label": CL.label(now, pack.get("clock_style", "hm")),
         },
-        "tension": {"engines": engine_texts, "chemistry": render(combo["chemistry"], scopes), "meeting_reason": stakes["meeting_reason"]},
+        "tension": {
+            "engines": engine_texts,
+            "chemistry": render(combo["chemistry"], scopes),
+            "meeting_reason": meeting_text,
+            "narrator_only": {
+                "guidance": "只据此构思试探，按各人所知写。别照抄、揭密或替玩家作主。日常模式不引入倒计时。",
+                "resource_gap": render(combo["stakes"]["resource_gap"], scopes),
+                "limit_gap": render(combo["stakes"]["limit_gap"], scopes),
+                "irreplaceable_goal": render(combo["stakes"]["irreplaceable_goal"], scopes),
+            },
+        },
         "hook": {"kind": hook["kind"], "text": hook_text},
         "person": person,
     }
@@ -1037,11 +1091,13 @@ def standby_previews(state, world):
     for tpl in initial_standby:
         slot = tpl["id"]
         g = genders[slot]
-        fam = names.next_family(allow_reuse=True)
+        # Once the pool is exhausted, keep the given name. Recycling a
+        # surname here makes one guest change names as another activates.
+        fam = names.next_family() or ""
         giv = names.given(g, "standby." + slot)
         drawn.append((tpl, slot, g, fam, giv))
     all_taken_fams = (
-        {c.get("family") for cid, c in state["characters"].items() if cid != player_id and c.get("tier") in ("major", "supporting") and c.get("family")}
+        {c.get("family") for cid, c in state["characters"].items() if cid != player_id and c.get("family")}
         | ({init_p_fam} if init_p_fam else set())
         | {fam for _tpl, s, _g, fam, _giv in drawn if s in missing_ids and fam and fam not in midgame_fams}
     )
@@ -1052,17 +1108,17 @@ def standby_previews(state, world):
         name = full_name(world["name_pools"], fam, giv)
         if (fam and fam in midgame_fams) or name in active_names:
             free_fams = sorted(f for f in world["name_pools"]["family"] if f not in all_taken_fams)
-            if free_fams:
-                fam = rng.pick(seed, "standby.family.rebind", free_fams, slot)
-                all_taken_fams.add(fam)
-                name = full_name(world["name_pools"], fam, giv)
+            fam = rng.pick(seed, "standby.family.rebind", free_fams, slot) if free_fams else ""
+            all_taken_fams.add(fam)
+            name = full_name(world["name_pools"], fam, giv)
             if name in active_names:
                 pool_key = {"female": "given_female", "male": "given_male"}.get(g, "given_neutral")
                 alt_givens = [gv for gv in sorted(world["name_pools"][pool_key] + world["name_pools"]["given_neutral"]) if full_name(world["name_pools"], fam, gv) not in active_names]
                 if alt_givens:
                     giv = rng.pick(seed, "standby.given.rebind", alt_givens, slot)
                     name = full_name(world["name_pools"], fam, giv)
-        call = names.call(fam, giv, g, "standby." + slot)
+        active_names.add(name)
+        call = names.call(fam, giv, g, "standby." + slot) if fam else giv
         loc_id = CL.schedule_location(tpl, minute) or rng.pick(seed, "standby.loc", other_locs, slot)
         out[slot] = {
             "id": slot,
@@ -1078,6 +1134,10 @@ def standby_previews(state, world):
             "public_role": tpl["public_role"],
             "location_id": loc_id,
         }
+    # Reserve every original name before filtering. Toggling a boundary must
+    # not reroll unrelated NPCs, even when two of them need a replacement name.
+    for slot in standby_conflicts(state, world):
+        out.pop(slot, None)
     return out
 
 
@@ -1134,8 +1194,15 @@ def instantiate_standby(state, world, slot, location_id=None, turn=None, fact_co
     # Import preset relationships & chemistry from world.cast_combos so standby
     # rivals / confidants enter with established history instead of as strangers.
     player_id = state["player_id"]
-    p_pos = player.get("social_position")
-    matching_combos = [c for c in world.get("cast_combos", []) if slot in c.get("slots", ())]
+    # A standby NPC can enter regardless of the opening. A preset history,
+    # however, is true only for the identities and ranks its author selected.
+    identity = {"id": player.get("identity_id"), "social_position": player.get("social_position")}
+    blocked = blocked_tags(state)
+    matching_combos = [
+        c for c in world.get("cast_combos", [])
+        if slot in c["slots"] and _identity_fits(identity, c)
+        and not _excluded(c.get("tags"), blocked) and all(s in scopes for s in c["slots"])
+    ]
     if matching_combos:
         active_set = set(state["characters"])
         unactive_slots = {
@@ -1147,7 +1214,6 @@ def instantiate_standby(state, world, slot, location_id=None, turn=None, fact_co
             key=lambda c: (
                 0 if set(c["slots"]) <= active_set else 1,
                 -sum(1 for s in c["slots"] if s != slot and s in active_set),
-                0 if (not p_pos or p_pos in c.get("player_positions", ())) else 1,
                 c["id"],
             )
         )

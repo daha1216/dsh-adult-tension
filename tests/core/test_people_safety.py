@@ -4,7 +4,9 @@ import re
 import unittest
 
 import _bootstrap  # noqa: F401
+from adult_tension.domain import facts as FA
 from adult_tension.domain import meta
+from adult_tension.errors import AppError
 from adult_tension.projections import status as STATUS
 from helpers.domain import apply, commit, content, new_state, npcs, rejected
 
@@ -92,6 +94,164 @@ class KnowledgeTravelTest(unittest.TestCase):
         self.assertEqual(result["applied"][0]["corrected"], [{"character_id": self.b, "false_fact_id": false_id}])
         self.assertNotIn(self.b, new["facts"][false_id]["believed_by"])
         self.assertIn(self.b, new["facts"][true_id]["known_by"])
+
+    def test_legacy_duplicate_beliefs_are_corrected_once_without_changing_other_people(self):
+        rumor = dict(op="add_fact", key="train.time", text="周六发车", truth=False,
+                     believed_by=[self.b, "player"], visibility="private", origin="told")
+        truth = dict(op="add_fact", key="train.time", text="周五发车", known_by=[self.a],
+                     visibility="private", origin="observed")
+        state, result = apply(self.state, commit("continue", [rumor, truth]))
+        fid, tid = [item["fact_id"] for item in result["applied"][:2]]
+        original = state["facts"][fid]
+        original["believed_by"].append(self.b)
+        reveal = {"op": "reveal_fact", "fact_id": tid, "from": self.a, "to": [self.b]}
+        new, result = apply(state, commit("continue", [reveal]))
+        expected = [{"character_id": self.b, "false_fact_id": fid}]
+        self.assertEqual(result["applied"][0]["corrected"], expected)
+        self.assertEqual(new["facts"][fid]["believed_by"], ["player"])
+        self.assertEqual(new["facts"][fid]["known_by"], [self.b])
+        self.assertEqual(original["believed_by"], [self.b, "player", self.b])
+        work = FA.working_copy(state)
+        same = FA.of(work).by_key("train.time")
+        self.assertEqual(FA.correct_beliefs(work, same, [self.b, self.b]), expected)
+        self.assertEqual(FA.correct_beliefs(work, same, [self.b]), [])
+        self.assertEqual(FA.full_state(work)["facts"][fid], new["facts"][fid])
+
+    def test_detail_marks_a_debunked_rumor_without_spoiling_it_before_reveal(self):
+        rumor = {"op": "spread_rumor", "from": self.a, "key": "train.day", "text": "周六发车", "believed_by": ["player"]}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "visibility": "private",
+                 "origin": "observed", "known_by": [self.a]}
+        state, result = apply(self.state, commit("continue", [rumor, truth]))
+        tid = result["applied"][1]["fact_id"]
+        sections = STATUS.detail_sections(state, content())
+        before = [s for section in sections for s in section["items"] if "发车" in s]
+        self.assertTrue(before)
+        self.assertTrue(all("周六发车" in s and "不实" not in s and "周五发车" not in s for s in before))
+        state, _ = apply(state, commit("continue", [{"op": "reveal_fact", "from": self.a, "to": ["player"], "fact_id": tid}]))
+        sections = {s["title"]: s["items"] for s in STATUS.detail_sections(state, content())}
+        for section in ("隔墙耳目与风声", "你知道的秘密"):
+            lines = [s for s in sections[section] if "周六发车" in s]
+            self.assertTrue(lines and all("不实" in s for s in lines))
+        self.assertIn("周五发车", sections["你知道的秘密"])
+
+    def test_hearing_the_same_false_claim_after_the_truth_does_not_reverse_knowledge(self):
+        from adult_tension.domain import facts, simulation
+
+        claim = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False, "spread": True,
+                 "believed_by": [self.a], "visibility": "private", "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": [self.b],
+                 "visibility": "private", "origin": "observed"}
+        state, result = apply(self.state, commit("continue", [claim, truth]))
+        fid = result["applied"][0]["fact_id"]
+        reveal = {"op": "reveal_fact", "from": self.a, "to": [self.b, "player"], "fact_id": fid}
+        told, _ = apply(state, commit("continue", [reveal]))
+        spread = facts.working_copy(state)
+        simulation.propagation(spread, {"minutes": 1440}, state["turn"] + 1)
+        for path in (told, spread):
+            record = path["facts"][fid]
+            self.assertIn(self.b, record["known_by"])
+            self.assertNotIn(self.b, record["believed_by"])
+            self.assertIn(self.a, record["believed_by"])
+        self.assertIn("player", told["facts"][fid]["believed_by"])
+        self.assertNotIn("player", spread["facts"][fid]["believed_by"])
+
+    def test_explicit_believers_must_not_already_know_the_same_key_truth(self):
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": [self.b, "player"],
+                 "visibility": "private", "origin": "observed"}
+        state, _ = apply(self.state, commit("continue", [truth]))
+        for op in ({"op": "add_fact", "truth": False, "visibility": "private", "origin": "told"},
+                   {"op": "spread_rumor", "from": self.a}):
+            with self.subTest(op=op["op"]):
+                bad = dict(op, key="train.day", text="周六发车", believed_by=["player", self.b])
+                err = rejected(state, commit("continue", [bad]))
+                self.assertEqual({d["path"] for d in err.details},
+                                 {"$.operations[0].believed_by[0]", "$.operations[0].believed_by[1]"})
+                apply(state, commit("continue", [dict(bad, key="train.other")]))
+
+    def test_standby_exposure_respects_knowers_of_either_truth(self):
+        from adult_tension.domain import facts
+
+        state, _ = new_state("daily", seed=42)
+        a, b = npcs(state)[:2]
+        nurse = "clinic_nurse"
+        key = nurse + ".exposure"
+        first = {"op": "add_fact", "key": key, "text": "值班记录还在。", "known_by": [a],
+                 "visibility": "private", "origin": "observed"}
+        state, _ = apply(state, commit("continue", [first]))
+        state, _ = apply(state, commit("continue", [
+            {"op": "enter_scene", "character_id": nurse},
+            {"op": "npc_action", "npc_id": nurse, "action": "翻开登记本"},
+        ]))
+        original, second = facts.of(state).by_key(key)
+        self.assertTrue(original["truth"] and second["truth"])
+        state, _ = apply(state, commit("continue", [
+            {"op": "reveal_fact", "from": nurse, "to": ["player"], "fact_id": second["id"]},
+        ]))
+        claim = {"op": "add_fact", "truth": False, "visibility": "private", "origin": "told"}
+        for op in (claim, {"op": "spread_rumor", "from": b}):
+            with self.subTest(op=op["op"]):
+                bad = dict(op, key=key, text="记录不见了", believed_by=[a, "player"])
+                err = rejected(state, commit("continue", [bad]))
+                self.assertEqual(err.code, "INVARIANT_VIOLATION")
+                self.assertEqual({d["path"] for d in err.details},
+                                 {"$.operations[0].believed_by[0]", "$.operations[0].believed_by[1]"})
+        state, result = apply(state, commit("continue", [dict(claim, key=key, text="记录不见了", believed_by=[b])]))
+        fid = result["applied"][0]["fact_id"]
+        state, _ = apply(state, commit("continue", [
+            {"op": "reveal_fact", "from": b, "to": ["player"], "fact_id": fid},
+        ]))
+        self.assertEqual(state["facts"][fid]["known_by"], ["player"])
+        self.assertEqual(state["facts"][fid]["believed_by"], [b])
+
+    def test_offscreen_preview_distinguishes_debunked_claims_for_each_npc(self):
+        from adult_tension.domain import simulation
+
+        claim = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False,
+                 "believed_by": [self.a, self.b], "visibility": "private", "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": [self.a],
+                 "visibility": "private", "origin": "observed"}
+        state, result = apply(self.state, commit("continue", [claim, truth]))
+        fid, tid = (a["fact_id"] for a in result["applied"] if a["op"] == "add_fact")
+        for npc, marker in ((self.a, "known_false"), (self.b, "believed_not_true")):
+            known = {f["id"]: f for f in simulation.preview_npc(state, npc)["knows"]}
+            self.assertEqual(known[fid], {"id": fid, "text": "周六发车", marker: True})
+            self.assertEqual(tid in known, npc == self.a)
+
+    def test_preview_and_settlement_report_the_same_automatic_correction(self):
+        from adult_tension.domain import simulation
+
+        initial, _ = new_state("daily", seed=11)
+        a, b = npcs(initial)[:2]
+        claim = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False,
+                 "believed_by": [b], "visibility": "private", "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": [a],
+                 "visibility": "private", "origin": "observed", "spread": True}
+        state, result = apply(initial, commit("continue", [claim, truth]))
+        fid, tid = (a["fact_id"] for a in result["applied"] if a["op"] == "add_fact")
+        preview = simulation.preview(state, content()["world"], {"minutes": 30})
+        self.assertIn(b, state["facts"][fid]["believed_by"])
+        after, result = apply(state, commit("continue", [{"op": "advance_time", "minutes": 30},
+                                                       {"op": "npc_action", "npc_id": b, "action": "核对车票"}]))
+        self.assertIn(b, after["facts"][fid]["known_by"])
+        self.assertEqual(preview["spread"], result["simulation"]["spread"])
+        spread = next(row for row in preview["spread"] if row["fact_id"] == tid and b in row["to"])
+        self.assertEqual(spread.get("corrected"), [{"character_id": b, "false_fact_id": fid}])
+
+    def test_legacy_conflicting_claim_does_not_keep_spreading(self):
+        from adult_tension.domain import facts, simulation
+
+        claim = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False,
+                 "believed_by": [self.a], "spread": True, "visibility": "private", "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": ["player"],
+                 "visibility": "private", "origin": "observed"}
+        state, result = apply(self.state, commit("continue", [claim, truth]))
+        fid, tid = (a["fact_id"] for a in result["applied"] if a["op"] == "add_fact")
+        # Earlier releases could record a truth without clearing the old belief.
+        state["facts"][tid]["known_by"].append(self.a)
+        work = facts.working_copy(state)
+        report = simulation.propagation(work, {"minutes": 1440}, state["turn"] + 1)
+        self.assertFalse(any(e["fact_id"] == fid for e in report["spread"]))
+        self.assertEqual(state["facts"][fid]["believed_by"], [self.a])
 
     def test_rumor_is_a_new_false_fact_and_the_original_is_untouched(self):
         before = dict(self.secret)
@@ -494,6 +654,20 @@ class SafetyTest(unittest.TestCase):
         from adult_tension.projections import context as CX
 
         self.assertIn("不要写到海里的东西", CX.brief(state, self.content)["safety"]["boundaries"])
+
+    def test_legacy_colliding_boundary_ids_never_remove_another_rule(self):
+        self.state["safety"]["boundaries"] = [
+            dict(id="b1", text="保留甲", tags=["custom"], created_turn=1),
+            dict(id="b1", text="保留乙", tags=["death"], created_turn=1),
+        ]
+        with self.assertRaises(AppError) as ambiguous:
+            meta.set_boundary(self.state, self.content, "remove", boundary_id="b1")
+        self.assertEqual(ambiguous.exception.code, "INVALID_INPUT")
+        changed, _ = meta.set_boundary(self.state, self.content, "remove", text="保留甲")
+        self.assertEqual([b["text"] for b in changed["safety"]["boundaries"]], ["保留乙"])
+        added, _ = meta.set_boundary(changed, self.content, "add", "保留丙", [])
+        self.assertEqual([b["id"] for b in added["safety"]["boundaries"]], ["b1", "b2"])
+        self.assertEqual(len(self.state["safety"]["boundaries"]), 2)
 
     def test_pause_blocks_intimacy_and_conflict_but_not_plot(self):
         state, _ = meta.set_safety(self.state, True)

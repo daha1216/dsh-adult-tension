@@ -440,7 +440,7 @@
       "decision": {
         "core_value": "宁在密舱咽下镇压器具，绝不在机库士兵前撕衣求饶。",
         "goal_options": [
-          "二十秒灭火前拧退棘爪衣冠端正出舱",
+          "遇险时赶在灭火装置启动前拧退棘爪，衣冠端正地出舱",
           "抢回监测原片与债务图纸反制挟制之人"
         ],
         "pressure_responses": {
@@ -519,8 +519,8 @@
         }
       ],
       "situation": {
-        "trigger": "吊臂断折座舱倾斜，抗荷服咬死兼神经反噬骤然爆表。",
-        "pressure": "灭火二十秒催命，急需破拆并启用共感同步塞抑震。",
+        "trigger": "若吊臂折断、座舱倾斜，抗荷服可能咬死，连带引起神经反噬。",
+        "pressure": "真被困住，得赶在灭火装置启动前脱困，靠共感同步塞抑震。",
         "exits": [
           {
             "option": "反握扳手硬撬滑轨并独自含痛强忍脉冲贴稳脉",
@@ -896,8 +896,8 @@
         }
       ],
       "situation": {
-        "trigger": "监测同步过载欲进气闸拿数据，卖数据铁证恰巧漏底。",
-        "pressure": "灭火倒数逼近，既须救人又怕加密记录曝光。",
+        "trigger": "监测到同步过载就有理由调阅气闸数据，里面也藏着自己倒卖数据的铁证。",
+        "pressure": "救人不能等，调出的加密记录却可能让自己身败名裂。",
         "exits": [
           {
             "option": "锁气闸上脉冲贴共感塞稳脉兼索要封口",
@@ -1193,7 +1193,7 @@
         "loc_gantry_catwalk",
         "loc_hydraulic_pit"
       ],
-      "line": "{npc.name}按无线电吼道：“穹顶灭火还剩最后二十秒启动！”",
+      "line": "{npc.name}守着无线电，等穹顶灭火装置进入启动前最后二十秒就向舱内喊话。",
       "gender": "any",
       "age_range": [
         22,
@@ -1291,11 +1291,12 @@
   "tension_engines": [
     {
       "id": "te_sync_overload_suppression",
-      "text": "双座神经同步飙红诱发感官反噬，非靠共感同步塞与微电流脉冲贴不能稳脉"
+      "text": "双座神经同步一旦过载，感官反噬就得靠共感同步塞和微电流脉冲贴才能压住"
     },
     {
       "id": "te_cockpit_tilt_suit_jam",
-      "text": "三十度悬空座舱咬死导电服，握十四公分扳手在灭火二十秒内决出生死体面"
+      "text": "三十度悬空座舱咬死导电服，握十四公分扳手在灭火二十秒内决出生死体面",
+      "pressure_only": true
     },
     {
       "id": "te_mutual_blackmail_dossier",
@@ -1330,7 +1331,7 @@
       "chemistry": "三十度斜舱阻燃大氅遮严外光，{ace_valkyrie_pilot.name}因过载浑身发抖仍握十四公分扳手冷斥；你偏巧握着{ace_valkyrie_pilot.ta}借债抵图单与校准器。",
       "stakes": {
         "resource_gap": "你掌底层密钥或抵债原件，{ace_valkyrie_pilot.name}握冷锻扳手与尊严。",
-        "limit_gap": "灭火二十秒后灌满座舱，谁硬撑谁陪葬神经烧毁。",
+        "limit_gap": "灭火剂会灌满座舱，硬撑着不断开连接又可能损伤双方的神经。",
         "meeting_reason": "吊臂骤断时上斜舱核查，正撞见{ace_valkyrie_pilot.name}同步过载发作。",
         "irreplaceable_goal": "趁大氅掩护启用共感同步塞稳脉，逼{ace_valkyrie_pilot.ta}吞下宿舍清账约。"
       },
@@ -1353,7 +1354,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_2_switchable_medic_airlock",
@@ -1381,7 +1383,7 @@
       "stakes": {
         "resource_gap": "{flight_medical_officer.name}攥气闸与套件，你捏泄密叛军铁证。",
         "limit_gap": "无影灯下互咬死穴，门外抢险队只差几分钟破闸。",
-        "meeting_reason": "随警报撞进医疗气闸，堵住正收实验记录的{flight_medical_officer.name}。",
+        "meeting_reason": "警报声里，你循着医疗气闸的线索堵住了正收实验记录的{flight_medical_officer.name}。",
         "irreplaceable_goal": "抢过开关，叫冷面军医亲试脉冲贴与锁扣项圈讨饶。"
       },
       "relations": [
@@ -1449,7 +1451,8 @@
         "intimate",
         "workplace_power",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_4_player_high_corner_engineer",
@@ -1474,7 +1477,7 @@
       "stakes": {
         "resource_gap": "你握军事检察直报线，{chief_hangar_engineer.name}掌配电泄压阀。",
         "limit_gap": "油雾渐浓随时窒息，总长须在气闸落锁前低头。",
-        "meeting_reason": "吊臂刚折直奔液压站，将{chief_hangar_engineer.name}堵在总闸前。",
+        "meeting_reason": "吊臂刚折，你就为液压站总闸的事堵住了{chief_hangar_engineer.name}。",
         "irreplaceable_goal": "逼{chief_hangar_engineer.ta}立刻泄压救舱，并交出全部底账密钥。"
       },
       "relations": [
@@ -1496,7 +1499,8 @@
       "tags": [
         "intimate",
         "coercion_theme"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_5_npc_high_auditor_warrant",
@@ -1520,8 +1524,8 @@
       "chemistry": "{military_auditor_major.name}扬停飞禁闭令将你逼进气闸墙角；等你抽出{military_auditor_major.ta}掩盖三十吨亏空的签字密单，高官顿时脚软。",
       "stakes": {
         "resource_gap": "{military_auditor_major.name}掌军法逮捕棒，你握贪腐入狱密单。",
-        "limit_gap": "二十秒灭火声震耳，高官怕死更怕密单传给宪兵。",
-        "meeting_reason": "气闸门前狭路相逢，{military_auditor_major.name}正欲拿你当替罪羊。",
+        "limit_gap": "遇上灭火警报，高官既怕死，更怕密单传给宪兵。",
+        "meeting_reason": "为气闸的事撞到一处，{military_auditor_major.name}正欲拿你当替罪羊。",
         "irreplaceable_goal": "撕破大衣威严，拿箱内项圈反制逼签免罪令。"
       },
       "relations": [
@@ -1568,7 +1572,7 @@
       "stakes": {
         "resource_gap": "{armorer_ordnance_captain.name}握安全销与器具，你握黑市出库铁证。",
         "limit_gap": "电弧逼近油渍，上尉也不敢让你拎出库单走出去。",
-        "meeting_reason": "取起子时在军械气闸撞破{armorer_ordnance_captain.name}藏匿账页。",
+        "meeting_reason": "取起子时，你撞破{armorer_ordnance_captain.name}藏匿军械气闸的账页。",
         "irreplaceable_goal": "缴下钥匙与约束套件，逼上尉赴宿舍任凭试器抵账。"
       },
       "relations": [
@@ -1615,8 +1619,8 @@
       "chemistry": "大氅底下，{cockpit_navigator.name}紧贴发烫的{ace_valkyrie_pilot.name}贴微电流脉冲贴；掀开大氅撞进来的你瞬间握住了两人的命门。",
       "stakes": {
         "resource_gap": "二人握航电与大氅，你握三十公斤垫铁或相机底片。",
-        "limit_gap": "灭火二十秒读秒紧逼，三人挤在斜舱容不得喊破。",
-        "meeting_reason": "送垫铁或拍特写钻上栈桥，正掀开阻燃大氅一角。",
+        "limit_gap": "座舱一旦倾斜，三人得合力应付灭火装置，谁也不能把隐情喊破。",
+        "meeting_reason": "借送垫铁或拍特写的机会靠近，正掀开阻燃大氅一角。",
         "irreplaceable_goal": "接入双人同步搭档的过载暗局，接管秘密校准夜。"
       },
       "relations": [
@@ -1688,7 +1692,7 @@
       "chemistry": "大氅罩头隔出炽热暗室，{ace_valkyrie_pilot.name}后腰卡滑轨咬唇忍痛，脉冲贴沿锁骨轻跳，强撑傲气狠瞪近在咫尺的你。",
       "stakes": {
         "resource_gap": "你握底片或接地销，{ace_valkyrie_pilot.name}握扳手与宿舍密约。",
-        "limit_gap": "二十秒不退出座舱，昏厥便要任地勤剪开抗荷服。",
+        "limit_gap": "若在脱离座舱前昏厥，就只能任由地勤剪开抗荷服。",
         "meeting_reason": "第一时间扑上斜舱口接应，与{ace_valkyrie_pilot.ta}同困阻燃大氅下。",
         "irreplaceable_goal": "陪死不讨饶的王牌压下过载脱困，直奔宿舍算旧账。"
       },
@@ -1710,7 +1714,8 @@
       ],
       "tags": [
         "intimate"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_9_equal_navigator_cloak",
@@ -1734,7 +1739,7 @@
       "chemistry": "{cockpit_navigator.name}偷篡同步基线芯片被你抓个正着；这只护主领航员瞬间拎紧大氅把你拽进气闸暗格低声求稳。",
       "stakes": {
         "resource_gap": "{cockpit_navigator.name}握同步器与大氅，你捏篡改基线铁证。",
-        "limit_gap": "警报灯狂闪随时来人，两分钟必须敲定怎么封口。",
+        "limit_gap": "警报灯一亮就可能有人来，封口条件只能私下谈。",
         "meeting_reason": "查航电面板时撞见{cockpit_navigator.name}藏加密芯片。",
         "irreplaceable_goal": "揭穿偏执占有欲，用同期共感测试逼{cockpit_navigator.ta}服管。"
       },
@@ -1936,7 +1941,7 @@
         "minutes": 4
       },
       "near": {
-        "text": "十五分钟后再不脱钩，灭火雾加探照灯照透全库。",
+        "text": "十八分钟后再不脱钩，灭火雾加探照灯照透全库。",
         "deadline_minutes": 18
       },
       "far": {
@@ -2272,7 +2277,7 @@
         "loc_gantry_catwalk",
         "loc_decompression_airlock"
       ],
-      "text": "{military_auditor_major.name}戴白手套挡栈桥口，晃停飞令冷笑：“剩二十秒，想免上军事法庭，去气闸等我。”"
+      "text": "{military_auditor_major.name}戴着白手套，晃了晃停飞令，冷笑道：“这道令一生效，你就得上军事法庭。还想谈吗？”"
     },
     {
       "id": "hk_auditor_collar_approach",
@@ -2302,7 +2307,7 @@
         "loc_decompression_airlock",
         "loc_pilot_quarters"
       ],
-      "text": "{armorer_ordnance_captain.name}拎拘束箱挡住宿舍门沉声道：“螺栓单子要是没人漏，里头的金属扣件随你选。”"
+      "text": "{armorer_ordnance_captain.name}拎拘束箱挡住舱门沉声道：“螺栓单子要是没人漏，里头的金属扣件随你选。”"
     },
     {
       "id": "hk_navigator_quarters_approach",
@@ -2312,7 +2317,7 @@
         "loc_pilot_quarters",
         "loc_decompression_airlock"
       ],
-      "text": "{cockpit_navigator.name}在落锁宿舍里抛起共感同步塞：“外头警报解了——陪我测完最后一组同频，不准逃。”"
+      "text": "{cockpit_navigator.name}听见舱门落锁，随手抛起共感同步塞：“外头警报解了——陪我测完最后一组同频，不准逃。”"
     },
     {
       "id": "hk_ace_catwalk_approach",

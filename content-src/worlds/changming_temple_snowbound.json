@@ -549,8 +549,8 @@
         }
       ],
       "situation": {
-        "trigger": "左肩箭毒发作，名册失落残页偏在大殿被人拾获。",
-        "pressure": "毒气攻心只剩不到半个时辰。",
+        "trigger": "左肩留着箭毒，还得防备有人捡到落在大殿的名册残页。",
+        "pressure": "箭毒一发作就得赶在毒气攻心前求救，偏又不能让人趁虚追问残页。",
         "exits": [
           {
             "option": "割开腐肉用烈酒浇洗硬扛内伤",
@@ -682,8 +682,8 @@
         }
       ],
       "situation": {
-        "trigger": "积雪压塌油布，雪水从箱缝冲出一截火药引线。",
-        "pressure": "巡逻缇骑一刻钟内就会折返中庭搜检。",
+        "trigger": "押运的箱子里藏着火药，最怕积雪压破油布，雪水冲出引线。",
+        "pressure": "巡逻缇骑折返中庭时若搜箱，一截引线就能坐实嫌疑。",
         "exits": [
           {
             "option": "冒雪割断引线，抓冰雪死死糊住箱缝",
@@ -1214,8 +1214,8 @@
         }
       ],
       "situation": {
-        "trigger": "皮货袋被风刮落，兵部白牛皮带被炭火烫出焦痕引起缇骑警觉。",
-        "pressure": "缇骑一刻钟内便会上前搜检。",
+        "trigger": "皮货袋里那条兵部白牛皮带见不得人，沾上炭火更会留下焦痕。",
+        "pressure": "缇骑一旦起疑搜检，行商的身份就难再掩护这批货。",
         "exits": [
           {
             "option": "纵火烧马厩，借乱翻出山门奔向断桥",
@@ -1360,7 +1360,8 @@
     },
     {
       "id": "te_avalanche_isolation",
-      "text": "后山积雪闷响连连，雪崩随时压塌屋脊，唯有一条绳索能横渡深渊逃生。"
+      "text": "后山积雪闷响连连，雪崩随时压塌屋脊，唯有一条绳索能横渡深渊逃生。",
+      "pressure_only": true
     },
     {
       "id": "te_powder_keg_crossfire",
@@ -1388,7 +1389,7 @@
       "stakes": {
         "resource_gap": "{emaciated_officer.name}握生杀勘合与名册，你腕上还扣着铁锁",
         "limit_gap": "名册字迹已洇花，{emaciated_officer.name}今夜必交出一名钦犯",
-        "meeting_reason": "{emaciated_officer.name}借提审单独带你上偏阁",
+        "meeting_reason": "{emaciated_officer.name}借偏阁提审的名目单独带你出来",
         "irreplaceable_goal": "洗清钦犯同党之嫌，也不让对方独扛毒伤"
       },
       "tags": [],
@@ -1552,7 +1553,7 @@
       "stakes": {
         "resource_gap": "你会验毒用药，{blind_guqin_mistress.name}听得出全庙心跳",
         "limit_gap": "琴匣蜡丸见不得光，你的验尸结论亦不能乱写",
-        "meeting_reason": "你上楼送药，{blind_guqin_mistress.name}照例在偏阁等你",
+        "meeting_reason": "你照例给偏阁送药，{blind_guqin_mistress.name}早已等着你",
         "irreplaceable_goal": "熬过雪夜杀局，开春一道回江南"
       },
       "tags": [],
@@ -1593,7 +1594,7 @@
       "stakes": {
         "resource_gap": "你的牙牌能掣肘缇骑，{mute_itinerant_scholar.name}却哑口难辩",
         "limit_gap": "牙牌一旦亮明，你在荒山便成活靶子",
-        "meeting_reason": "你借提审将{mute_itinerant_scholar.name}带入偏阁",
+        "meeting_reason": "你拿偏阁的提审作掩护，单独约见{mute_itinerant_scholar.name}",
         "irreplaceable_goal": "护{mute_itinerant_scholar.name}带出血书，听对方唤一次你的名字"
       },
       "tags": [],
@@ -1721,7 +1722,7 @@
       "stakes": {
         "resource_gap": "{emaciated_officer.name}握勘合密报，{veteran_caravan_head.name}有银两，你仅一把刀与交情",
         "limit_gap": "子时前密报不妥善处置，车队便要当众开箱",
-        "meeting_reason": "应{veteran_caravan_head.name}所托，将两人约至偏阁摊牌",
+        "meeting_reason": "应{veteran_caravan_head.name}所托，把两人约到一处当面摊牌",
         "irreplaceable_goal": "保住两人性命，不令任何一方死在对方刀下"
       },
       "tags": [],
@@ -1991,14 +1992,14 @@
         "monastery_courtyard"
       ],
       "trigger": "{emaciated_officer.name}亮密报限{veteran_caravan_head.name}子时交名册，囊中镂空缅铃与催情香膏摆上桌角。",
-      "objective": "子时前替这份密报定下去处",
+      "objective": "在当众开箱之前，替这份密报定下去处。",
       "choice": "替哪方压下密报或押出筹码？",
       "immediate": {
         "text": "{emaciated_officer.name}按刀逼近，{veteran_caravan_head.name}攥着暗账退向窗边",
         "minutes": 20
       },
       "near": {
-        "text": "子时一到，镖箱须当众开箱验看",
+        "text": "入了子时，押镖人就要当众开箱验看。",
         "deadline_minutes": 90
       },
       "far": {

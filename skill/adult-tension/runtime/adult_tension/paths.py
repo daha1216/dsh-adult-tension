@@ -75,6 +75,27 @@ def db_path(data_dir):
     return os.path.join(data_dir, DB_FILE)
 
 
+def claim_file(temp, target, *, numbered=False):
+    """Publish a closed file without replacing an existing one.
+
+    The caller owns the temporary path and cleans it up on POSIX or failure.
+    """
+    base, ext = os.path.splitext(target)
+    counter = 1
+    while True:
+        try:
+            if os.name == "nt":
+                os.rename(temp, target)  # Windows rejects an existing target
+            else:
+                os.link(temp, target)  # POSIX rename would replace it
+            return target
+        except FileExistsError:
+            if not numbered:
+                raise
+            counter += 1
+            target = "%s-%d%s" % (base, counter, ext)
+
+
 def inputs_dir(data_dir):
     """Where the host writes the runtime's input files (SKILL.md). They carry
     what the player said, so they are user data: in the data directory,

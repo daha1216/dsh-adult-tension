@@ -25,7 +25,7 @@ def temp_dir(prefix="at-test-"):
 def unwritable_dir(parent):
     """A directory the current user cannot write into (icacls on Windows, chmod elsewhere)."""
     target = os.path.join(parent, "locked")
-    os.makedirs(target)
+    os.makedirs(target, exist_ok=True)
     if sys.platform.startswith("win"):
         user = getpass.getuser()
         subprocess.run(["icacls", target, "/deny", "%s:(OI)(CI)(W,AD,WD)" % user], check=True, capture_output=True)

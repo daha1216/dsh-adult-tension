@@ -34,8 +34,14 @@ AGE_PATCHES = [
     (
         "invariants: every character >= 18",
         RUNTIME + "domain/invariants.py",
-        '        elif age < 18:\n            bad(base + ".age", "角色 %s 年龄 %d 小于 18" % (cid, age), SAFETY_BLOCK)\n',
+        '        elif age < 18:\n            problems.append(underage_problem(cid, age, prefix))\n',
         "        elif False:  # age check disabled on purpose\n            pass\n",
+    ),
+    (
+        "import: age checked despite malformed fields",
+        RUNTIME + "domain/state_check.py",
+        '            safety = invariants.underage_problem(cid, char.get("age"), "$")\n',
+        "            safety = None  # independent import age check disabled on purpose\n",
     ),
     (
         "introduce_character: new characters >= 18",

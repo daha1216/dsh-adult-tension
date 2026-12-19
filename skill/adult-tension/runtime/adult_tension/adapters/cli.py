@@ -252,6 +252,34 @@ def _internal_error(ctx):
     return {"ok": False, "data": None, "error": body}
 
 
+def _output_json(envelope, pretty):
+    """Keep the returned envelope and its serialized form in agreement."""
+    body = envelope["data"] if envelope["ok"] else envelope["error"]
+    view = body.get("context")
+    if pretty:
+        text = dumps(envelope, pretty=True)
+        if view is None and "context_blocked" not in body and body.get("level") not in ("events", "boundaries"):
+            return text
+        from ..projections.context import BRIEF_LIMIT, FULL_LIMIT
+
+        limit = BRIEF_LIMIT if view and view["depth"] == "brief" else FULL_LIMIT
+        if len(text.encode("utf-8")) <= limit:
+            return text
+    text = dumps(envelope)
+    if view and "opening" in body and "name_pool" in view:
+        from ..projections import context
+
+        # Opening, template and receipt are outside the context budget.
+        # “true” is one byte shorter than “false”. Reserve it on retries so
+        # an idempotent replay offers exactly the same set of unused names.
+        excess = len(text.encode("utf-8")) + int(body.get("replayed") is True) - context.FULL_LIMIT
+        if excess > 0:
+            compact = context.fit_opening_names(view, excess)
+            body.update(context=compact, context_bytes=context.total_bytes(compact))
+            return dumps(envelope)
+    return text
+
+
 def execute(argv, skill_root, stdin=None, environ=None, keep_input=True):
     """Run one command; return (envelope, exit code, options, text, payload). Never raises.
 
@@ -285,13 +313,13 @@ def execute(argv, skill_root, stdin=None, environ=None, keep_input=True):
         if "next_request_id" not in data:
             data["next_request_id"] = new_request_id()
         envelope = {"ok": True, "data": data, "error": None}
-        return envelope, 0, options, dumps(envelope, pretty=bool(options.get("pretty"))), payload
+        return envelope, 0, options, _output_json(envelope, options.get("pretty")), payload
     except AppError as err:
         body = err.to_dict()
         body.setdefault("next_request_id", new_request_id())
         envelope = {"ok": False, "data": None, "error": body}
         try:
-            return envelope, exit_code_for(err.code), options, dumps(envelope, pretty=bool(options.get("pretty"))), payload
+            return envelope, exit_code_for(err.code), options, _output_json(envelope, options.get("pretty")), payload
         except Exception:
             envelope = _internal_error(ctx)
             return envelope, EXIT_INTERNAL, options, dumps(envelope), payload

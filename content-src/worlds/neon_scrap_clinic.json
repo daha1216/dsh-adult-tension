@@ -387,7 +387,7 @@
     {
       "id": "airlock_gate",
       "name": "水密防暴气闸",
-      "detail": "通往外层甲板的圆形水密门，合金框覆满辐射结晶，粗大液压插销死死咬合。",
+      "detail": "通往外层甲板的圆形水密门，合金框覆满辐射结晶。粗大的液压插销对准锁孔。",
       "privacy": "semi",
       "visibility": "红警灯旋转，水泵轰鸣，门镜能望见外海掀起的黑色浊浪。",
       "witnesses": [
@@ -679,8 +679,8 @@
         }
       ],
       "situation": {
-        "trigger": "门外难民砸门求生而气闸阀压骤降，{npc.ta}肺部痉挛引发腰间脉冲止痛贴警报连闪",
-        "pressure": "距风暴主核心横扫海湾仅剩二十五分钟，内舱人随时暴动",
+        "trigger": "得在门外求生的难民和气闸阀压之间作取舍，{npc.ta}一犯肺痉挛，腰间脉冲止痛贴就会报警",
+        "pressure": "风暴主核心扫过海湾前若稳不住内舱，巡查队可能先面对暴动",
         "exits": [
           {
             "option": "死守闸门开高压纯氧硬扛暴动",
@@ -812,8 +812,8 @@
         }
       ],
       "situation": {
-        "trigger": "体内芯片进入超频共振，高热溢出烧焦铺单且强迫神经系统产生强烈感官过载",
-        "pressure": "距电磁脉冲摧毁全舱维生系统不到二十分钟，必须接入神经共感同步塞强行分频",
+        "trigger": "体内芯片若超频共振，高热能烧焦铺单，神经系统也会感官过载",
+        "pressure": "要在电磁脉冲损坏全舱维生系统前，借神经共感同步塞分频",
         "exits": [
           {
             "option": "接神经共感同步塞与微电流脉冲贴分流",
@@ -945,8 +945,8 @@
         }
       ],
       "situation": {
-        "trigger": "中央水塔冷凝管遭凿穿漏水，{npc.ta}败血症神经痛骤发导致腿软险些在吧台失态",
-        "pressure": "离蓄水池排空不足半小时，必须立即贴上外伤止血凝胶贴镇痛并稳住护卫队",
+        "trigger": "中央水塔冷凝管一旦遭人凿穿就会漏水，{npc.ta}还得防着败血症神经痛发作，腿软失态",
+        "pressure": "若管道破损，蓄水池不到半小时就会排空，得尽快用外伤止血凝胶贴镇痛，稳住护卫队",
         "exits": [
           {
             "option": "派护卫暴力驱散抢水人群强封管口",
@@ -1077,8 +1077,8 @@
         }
       ],
       "situation": {
-        "trigger": "船底双层隔舱渗水坍塌卡死浮筏，{npc.ta}急性减压痛骤袭几乎失去潜游意识",
-        "pressure": "距海水彻底淹没竖井底座仅剩十五分钟，必须靠高频止痛稳压贴强镇神经痛潜下去",
+        "trigger": "船底隔舱若渗水坍塌卡住浮筏，{npc.ta}就得冒着减压痛引起失神的风险潜水",
+        "pressure": "要赶在海水淹没竖井底座前下潜，又离不开高频止痛稳压贴",
         "exits": [
           {
             "option": "塞稳压终端压骨痛独潜辐射水拆龙骨",
@@ -1204,8 +1204,8 @@
         }
       ],
       "situation": {
-        "trigger": "暴徒砸碎吧台冲来并掷燃烧瓶，铁笼浓烟堵死通风且电控抑制项圈母盘过热失控乱闪",
-        "pressure": "笼内温度剧飙且母盘乱频，随时误触发自己与笼外负债者的项圈及脉冲贴高压电击",
+        "trigger": "若暴徒冲破吧台纵火，浓烟会堵住铁笼的通风，电控抑制项圈母盘也可能过热",
+        "pressure": "最怕母盘乱频，误触自己和笼外负债者的项圈及脉冲贴",
         "exits": [
           {
             "option": "接通铁网高压电并强切母盘镇暴徒",
@@ -1310,7 +1310,7 @@
       "location_ids": [
         "airlock_gate"
       ],
-      "line": "{npc.name}守在液压阀门旁，手里掐着秒表，冷冷报出铁门还有几分钟落锁。",
+      "line": "{npc.name}守在液压阀门旁，接到落锁令才掐下秒表，冷冷报出铁门关闭前还剩几分钟。",
       "gender": "any",
       "age_range": [
         24,
@@ -1337,7 +1337,8 @@
   "tension_engines": [
     {
       "id": "te_shared_respirator",
-      "text": "单人呼吸面罩只剩最后一副滤芯，两个人必须在暴风雨灌入大舱前轮流分用残存的氧气。"
+      "text": "单人呼吸面罩只剩最后一副滤芯，两个人必须在暴风雨灌入大舱前轮流分用残存的氧气。",
+      "pressure_only": true
     },
     {
       "id": "te_neural_blackmail",
@@ -1345,15 +1346,18 @@
     },
     {
       "id": "te_storm_lockdown",
-      "text": "风暴倒计时一旦归零，水密气闸机械落锁六小时，门外的人皆被视为弃子。"
+      "text": "风暴倒计时一旦归零，水密气闸机械落锁六小时，门外的人皆被视为弃子。",
+      "pressure_only": true
     },
     {
       "id": "te_single_dose_cure",
-      "text": "唯一一管未开封的抗畸变血清被两人同时扣在指下，谁先松手，谁的坏疽便不可逆转。"
+      "text": "唯一一管未开封的抗畸变血清被两人同时扣在指下，谁先松手，谁的坏疽便不可逆转。",
+      "pressure_only": true
     },
     {
       "id": "te_submerged_hatch",
-      "text": "水下逃生浮筏的副座只能再坐一个人，两张带着水压勒痕的脸在积水里近距离对峙。"
+      "text": "水下逃生浮筏的副座只能再坐一个人，两张带着水压勒痕的脸在积水里近距离对峙。",
+      "pressure_only": true
     }
   ],
   "cast_combos": [
@@ -1373,11 +1377,11 @@
         "te_single_dose_cure",
         "te_neural_blackmail"
       ],
-      "chemistry": "手术室铅门反锁，{black_medic.name}摘下口罩俯身靠近台沿，温热掌心覆住你发烫的后颈接口迟迟不撤。",
+      "chemistry": "{black_medic.name}摘下口罩，温热的手掌覆住你发烫的后颈接口，迟迟不撤。",
       "stakes": {
         "resource_gap": "{black_medic.name}攥着你体内抑制剂调配权，你连止痛泵都靠对方施舍",
         "limit_gap": "凌晨一点前得完成今晚的神经校准",
-        "meeting_reason": "打烊后你钻进手术室做校准，{black_medic.name}却关掉了门外指示灯",
+        "meeting_reason": "轮到你进手术室校准了。{black_medic.name}按灭叫号灯，示意你靠近。",
         "irreplaceable_goal": "求{black_medic.name}换高纯度抑制剂，更想在恒温灯下把人拉进怀里"
       },
       "relations": [
@@ -1437,7 +1441,8 @@
           "reason": "{water_baroness.name}每次给你打水都多加两片薄荷叶，刚才隔着吧台点着你嘴唇说“今晚留下来陪我擦酒杯”"
         }
       ],
-      "tags": []
+      "tags": [],
+      "daily_tension_rule_id": "r_serum_currency"
     },
     {
       "id": "combo_runner_shaft_solo",
@@ -1456,12 +1461,12 @@
         "te_neural_blackmail",
         "te_shared_respirator"
       ],
-      "chemistry": "废弃排风井暖风呼啸，{circuit_runner.name}把分线器插进你终端，半压身侧盯紧跑码。",
+      "chemistry": "铁铺窄得放不下两块屏幕，{circuit_runner.name}把分线器插进你的终端，肩头挨着你盯紧跑码。",
       "stakes": {
-        "resource_gap": "{circuit_runner.name}能黑进电子锁，你熟知老旧管廊全部物理暗门",
-        "limit_gap": "巡逻无人机换班前只剩半小时窗口期",
-        "meeting_reason": "约在排风井暗格核对明晚潜入下层库的线路",
-        "irreplaceable_goal": "跟{circuit_runner.name}平分芯片，也想在暖和井道里把人抱紧"
+        "resource_gap": "{circuit_runner.name}能打开电子锁，你有一份旧管廊的暗门图。",
+        "limit_gap": "无人机换班会交接两段巡逻录像，避开一架并不能避开另一架。",
+        "meeting_reason": "吊铺间的氧气管响个不停，{circuit_runner.name}趁四下嘈杂来核对明晚潜入下层库的线路。",
+        "irreplaceable_goal": "跟{circuit_runner.name}平分芯片，也想知道上回绕在你腕上的那条线究竟算不算一句承诺。"
       },
       "relations": [
         {
@@ -1498,11 +1503,11 @@
         "te_submerged_hatch",
         "te_shared_respirator"
       ],
-      "chemistry": "双层胶囊舱卷帘扣合，{salvage_diver.name}刚卸肩甲便带着热汗挤进你身侧窄垫。",
+      "chemistry": "那只匣子上的锁是从你们合租的舱门上卸下来的。{salvage_diver.name}一身冷水，开口却先问你还留着钥匙没有。",
       "stakes": {
-        "resource_gap": "{salvage_diver.name}敢下强酸井捞货，你有翻新零件的全套工具销路",
+        "resource_gap": "{salvage_diver.name}敢下强酸井捞货，你知道谁肯收这批零件，还不问来路。",
         "limit_gap": "天亮前得把今晚捞上来的货拆解藏好",
-        "meeting_reason": "收工洗漱后，{salvage_diver.name}抱着密封匣钻进你舱铺",
+        "meeting_reason": "竖井里传来三下熟悉的敲管声。{salvage_diver.name}带着密封匣来赴约。",
         "irreplaceable_goal": "跟{salvage_diver.name}签长期搭档，更想在窄舱里相拥而眠"
       },
       "relations": [
@@ -1521,7 +1526,8 @@
           "reason": "半年前废料井塌方你拉了{salvage_diver.name}一把，从此合租双人舱"
         }
       ],
-      "tags": []
+      "tags": [],
+      "daily_tension_rule_id": "r_air_tax"
     },
     {
       "id": "combo_enforcer_gate_solo",
@@ -1539,11 +1545,11 @@
         "te_storm_lockdown",
         "te_single_dose_cure"
       ],
-      "chemistry": "气闸岗亭幽暗，高大魁梧的{hulk_enforcer.name}卸下武装单膝蹲在你椅边，仰头任你调校颈后过载阀。",
+      "chemistry": "隔着重甲也听得见过载阀的颤响。{hulk_enforcer.name}还端着队长的架子，目光却几次落在你装芯片的口袋上。",
       "stakes": {
         "resource_gap": "你握着军规稳压芯片，{hulk_enforcer.name}受困旧重装义体排异剧痛",
         "limit_gap": "下半夜换岗铃响前得调好稳压参数",
-        "meeting_reason": "夜深后{hulk_enforcer.name}反锁岗亭，主动露出了后颈控制槽",
+        "meeting_reason": "{hulk_enforcer.name}的后颈控制槽又亮起红灯，换岗前得找你核对稳压参数。",
         "irreplaceable_goal": "收服这位重装打手为心腹，让对方只肯在你手下卸下防备"
       },
       "relations": [
@@ -1562,7 +1568,8 @@
           "reason": "上周{hulk_enforcer.name}排异倒在暗巷你守了一夜，缓过气便将你按胸口索吻"
         }
       ],
-      "tags": []
+      "tags": [],
+      "daily_tension_rule_id": "r_weapon_peace"
     },
     {
       "id": "combo_pawn_cage_solo",
@@ -1580,11 +1587,11 @@
         "te_neural_blackmail",
         "te_storm_lockdown"
       ],
-      "chemistry": "防弹铁笼小门头一回敞开，{pawn_broker.name}摘下验货目镜靠在保险柜边，任你翻看私账。",
+      "chemistry": "{pawn_broker.name}摘下验货目镜，隔着防弹窗亮了亮私账，翻到抽成那页却停了手。",
       "stakes": {
         "resource_gap": "你有上层黑市走私渠道，{pawn_broker.name}满仓脏货全指望你变现",
         "limit_gap": "明早货运升降机封井前要定下这批货的抽成比例",
-        "meeting_reason": "打烊后{pawn_broker.name}开铁笼后门请你进去验看压箱尖货",
+        "meeting_reason": "{pawn_broker.name}把一张货单夹进登记簿，示意你私下验看压箱货。",
         "irreplaceable_goal": "压下三成抽成，看看这精明典当商被戳中心事时怎么改口"
       },
       "relations": [
@@ -1644,7 +1651,8 @@
           "reason": "你逃到地下街这半年一直找{black_medic.name}做隐秘体检，对方连你偏爱哪款薄荷味冷却凝胶都记得一清二楚"
         }
       ],
-      "tags": []
+      "tags": [],
+      "daily_tension_rule_id": "r_serum_currency"
     },
     {
       "id": "combo_baroness_switch_solo",
@@ -1666,11 +1674,11 @@
         "te_storm_lockdown",
         "te_shared_respirator"
       ],
-      "chemistry": "打烊后吧台霓虹迷离，{water_baroness.name}撑腮坐在内侧，把两枚铜水阀钥匙推到你手边。",
+      "chemistry": "霓虹照着两枚铜钥匙。{water_baroness.name}把其中一枚推到你手边，却迟迟不肯说哪枚能开副水箱。",
       "stakes": {
-        "resource_gap": "{water_baroness.name}握着净水储罐，你有绕开水务巡检的改表暗道手艺",
+        "resource_gap": "{water_baroness.name}握着净水储罐，你手里有一张标出巡检盲区的旧管线图。",
         "limit_gap": "午夜巡检哨经过前得把副水箱的铅封扣好",
-        "meeting_reason": "散场后你留在吧台里座，{water_baroness.name}端着两杯甜水坐到对面",
+        "meeting_reason": "{water_baroness.name}在吧台内侧给你留了个位子，隔帘背后正是副水箱的阀门。",
         "irreplaceable_goal": "在净水分成占一半干股，试探这风情老板究竟有几分真心"
       },
       "relations": [
@@ -1689,7 +1697,8 @@
           "reason": "昨晚收摊结账时，{water_baroness.name}把一枚私人储水间的钥匙扣在你杯底，似笑非笑地问你敢不敢半夜来取水"
         }
       ],
-      "tags": []
+      "tags": [],
+      "daily_tension_rule_id": "r_serum_currency"
     },
     {
       "id": "combo_clinic_chip_leverage",
@@ -1713,11 +1722,11 @@
         "te_neural_blackmail",
         "te_single_dose_cure"
       ],
-      "chemistry": "{black_medic.name}先拉你进手术室做保，你随即召来{pawn_broker.name}，把读卡器拍在手术台上三方对质。",
+      "chemistry": "读卡器只认一份底档，医生和公证人报出的编号却差一位。谁都不肯先把芯片插进去。",
       "stakes": {
         "resource_gap": "{pawn_broker.name}握拆义体底档，{black_medic.name}攥着手术刀，只有你能做保平账",
-        "limit_gap": "晚十一点帮派收账队下井前得处理掉那枚底档芯片",
-        "meeting_reason": "{black_medic.name}向你求助后，你出面把{pawn_broker.name}约进手术室关门谈判",
+        "limit_gap": "收账队一旦下井核账，底档芯片的序列号就瞒不住了。",
+        "meeting_reason": "{black_medic.name}请你给一枚底档芯片做保，{pawn_broker.name}也带着契约来核账。",
         "irreplaceable_goal": "替{black_medic.name}拿回底档，顺手把{pawn_broker.name}销赃渠道攥进手里"
       },
       "relations": [
@@ -1788,11 +1797,11 @@
         "te_neural_blackmail",
         "te_shared_respirator"
       ],
-      "chemistry": "滤芯后的私接铜管本是三人合谋所装，流量报警后{circuit_runner.name}与{water_baroness.name}聚在吧台后座等你拍板。",
+      "chemistry": "滤芯后的铜管是三个人合装的。{circuit_runner.name}亮出一只旧接头，{water_baroness.name}却只肯认表上的数。",
       "stakes": {
         "resource_gap": "{circuit_runner.name}截获日志，{water_baroness.name}掌水阀收益，当初改图的人是你",
-        "limit_gap": "零点水务中继站自动上传数据前得抹平这段流量差",
-        "meeting_reason": "按三人偷接水管旧约，流量跳警便在打烊后吧台碰头分摊风险",
+        "limit_gap": "水务中继站一上传记录，这段流量差就要落到帮派手里。",
+        "meeting_reason": "流量表跳警了。照当年偷接水管的约定，三个人得碰面，商量这笔水钱该算在谁头上。",
         "irreplaceable_goal": "保住这条暗管分成，让{water_baroness.name}与{circuit_runner.name}全听你调度"
       },
       "relations": [
@@ -1977,13 +1986,13 @@
       ],
       "trigger": "{pawn_broker.name}验货导出记录，指证{black_medic.name}私拆军用义体，并锁定经手的电控抑制项圈回流暗码",
       "objective": "在收账队下井前赎回底档芯片",
-      "choice": "赎回底档芯片，还是带{pawn_broker.name}进手术室挑件义体抵账",
+      "choice": "拿备用芯片赎回底档，还是用一季的义体调试换公证人当面销档？",
       "immediate": {
-        "text": "{pawn_broker.name}隔防弹铁笼敲响终端叫你过去",
+        "text": "{pawn_broker.name}敲了敲终端，屏幕上两行编号只差一位。",
         "minutes": 25
       },
       "near": {
-        "text": "晚十一点收账队对账，序列号外流手术室即被砸穿",
+        "text": "收账队再过三小时就下井。序列号一旦外流，手术室就保不住了。",
         "deadline_minutes": 180
       },
       "far": {
@@ -1997,7 +2006,7 @@
           "cost": "下半月维生配额押进铁笼，连项圈钥匙也被扣留"
         },
         {
-          "option": "带{pawn_broker.name}进手术室借共感同步塞当面销档",
+          "option": "用手术室的共感同步塞替{pawn_broker.name}调试义体，换取当面销档",
           "cost": "免费替对方调试整季义体并留下手术室私密把柄"
         }
       ],
@@ -2025,7 +2034,7 @@
       ],
       "trigger": "警报拉响，巡查队将气闸合到最后一条缝，宣布内舱客满落锁",
       "objective": "在插销砸下前挤进内舱",
-      "choice": "拿纯净水买通守卫，还是从通风井滑入",
+      "choice": "交出净水和核电池买通守卫，还是冒险抢穿最后一道闸缝？",
       "immediate": {
         "text": "液压杆飞快合拢只余侧身缝，暴雨已倒灌入廊",
         "minutes": 15
@@ -2068,13 +2077,13 @@
       ],
       "trigger": "净水总管以污染为由切断大舱公用冷凝水，每人须交电池才准买水",
       "objective": "脱水前为自己和同伴弄到撑过天亮的水",
-      "choice": "潜入吧台偷水，还是钻进高辐射暗沟修管换水",
+      "choice": "冒着辐射下暗沟修管换水，还是直接喝未经过滤的冷凝水？",
       "immediate": {
         "text": "公用水嘴只剩嘶嘶放气声，口渴的人双目发红",
         "minutes": 30
       },
       "near": {
-        "text": "暴风雨夜失水极快，断水数小时即休克",
+        "text": "九十分钟后，最后一轮配水就要结束，空桶只能等到天亮。",
         "deadline_minutes": 90
       },
       "far": {
@@ -2114,7 +2123,7 @@
       "objective": "脉冲烧毁维生系统前剥离芯片或分频降温",
       "choice": "强行剥离芯片丢入死水，还是贴脉冲贴接同步塞分担电流",
       "immediate": {
-        "text": "焦糊味弥漫大舱，芯片持有者痛得蜷成一团",
+        "text": "芯片插槽冒出焦糊味，持有者痛得蜷成一团。",
         "minutes": 15
       },
       "near": {
@@ -2132,7 +2141,7 @@
           "cost": "高频共振令两人浑身酥麻失控，短时视物模糊"
         },
         {
-          "option": "请黑市医生就地强行剥离芯片",
+          "option": "设法请黑市医生紧急剥离芯片，把它沉进死水",
           "cost": "持有者大出血，必须耗尽最后一管纯血清保命"
         }
       ],
@@ -2155,8 +2164,8 @@
         "ventilation_shaft"
       ],
       "trigger": "高浓度酸雨溶穿战舰焊缝，荧光绿雨水从天花板倾泻而下",
-      "objective": "酸液烧穿储药冰柜前抢救血清并堵漏",
-      "choice": "顶铅皮堵漏，还是抱物资撤进竖井",
+      "objective": "在酸液烧穿储药冰柜前，决定抢救血清还是先护送物资撤离。",
+      "choice": "冒着酸雨护住冰柜、补上铅皮，还是抱紧物资沿竖井撤离？",
       "immediate": {
         "text": "刺鼻酸雾翻滚，铁格栅被蚀得嘶嘶作响",
         "minutes": 20
@@ -2172,11 +2181,11 @@
       },
       "exits": [
         {
-          "option": "脱防酸雨衣盖住冰柜抢救血清",
+          "option": "赶到冰柜旁，脱下防酸雨衣盖住血清，腾出手顶紧铅皮",
           "cost": "后背与双臂遭飞溅酸液大面积灼伤"
         },
         {
-          "option": "抱紧物资顺通气管滑进竖井",
+          "option": "抱紧物资，沿通风竖井的铁梯往下撤",
           "cost": "漆黑里撞上铁梯，肋骨骨裂呼吸剧痛"
         }
       ],
@@ -2200,14 +2209,14 @@
         "bunk_dormitory"
       ],
       "trigger": "{circuit_runner.name}截获{water_baroness.name}在主滤芯后私接暗管倒卖净水的后台日志",
-      "objective": "零点水务中继站上传前把记录抹平",
-      "choice": "帮改写流量表，还是逼总管开私人水罐封口",
+      "objective": "赶在水务中继站上传记录前，谈妥怎么处理暗管的账。",
+      "choice": "帮忙改写流量表，还是要总管拿出三成收益封口？",
       "immediate": {
-        "text": "{circuit_runner.name}蹲在吧台接线盒旁冲你招手",
+        "text": "{circuit_runner.name}把截下的两条流量曲线并在一起，指向突然岔开的那一段。",
         "minutes": 20
       },
       "near": {
-        "text": "零点自动同步，暗管坐实即遭帮派接管",
+        "text": "四小时后中继站自动同步。暗管一旦坐实，帮派就会接管水阀。",
         "deadline_minutes": 240
       },
       "far": {

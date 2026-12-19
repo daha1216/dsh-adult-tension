@@ -282,7 +282,7 @@
     {
       "id": "loc_panic_room_core",
       "name": "装甲安全屋",
-      "detail": "衣帽间夹壁内的防弹钢舱，断电触发钢栓死咬香槟真丝吊带睡裙后腰银扣，氧气告急。",
+      "detail": "衣帽间夹壁内的防弹钢舱。断电时钢栓会迅速回弹，容易咬住睡裙后腰的银扣，舱内余氧有限。",
       "privacy": "private",
       "visibility": "应急红光昏暗，乙炔火星穿透门缝，仅容两人贴身操作。",
       "witnesses": [],
@@ -520,15 +520,15 @@
         }
       ],
       "situation": {
-        "trigger": "钢栓死咬睡裙银扣，气割火星逼近且对赌底稿存外泄之危。",
-        "pressure": "须挑开离合器进密道封山，并谈妥筹码封口。",
+        "trigger": "密道钢栓容易咬住睡裙银扣，气割破门时怕被困，也怕对赌底稿外泄。",
+        "pressure": "受阻时得挑开离合器才能借密道封山，底稿的事还要另谈封口筹码。",
         "exits": [
           {
             "option": "贴身稳腕挑通触点进密道，应下回主卧戴小牛皮腕扣与变频震动塞抵救命筹码",
             "cost": "傲骨在密室赌约中缴械，暗扣与筹码主动权尽失"
           },
           {
-            "option": "宁可撕裂吊带睡裙也要硬闯滚入密道",
+            "option": "宁可撕裂吊带睡裙也要从密道硬闯过去",
             "cost": "肩带崩断走光，若被拍下瞬间引爆百亿股价风暴"
           }
         ]
@@ -646,8 +646,8 @@
         }
       ],
       "situation": {
-        "trigger": "喷枪将熔穿大门，私挪预付款替弟还债回单恰落你手。",
-        "pressure": "二十秒内须挡住走廊推进，并谈妥平账条件。",
+        "trigger": "大门挡不住喷枪，走廊就是下一道防线，偏有私挪预付款替弟还债的回单在外。",
+        "pressure": "真有人攻进来，既要挡住推进，还得拿守住防线的本事谈平账条件。",
         "exits": [
           {
             "option": "顶盾展氅护小姐进密道，随后交回单戴项圈抵账封口",
@@ -767,8 +767,8 @@
         }
       ],
       "situation": {
-        "trigger": "外电被内鬼切断，五年前私批基建回扣印鉴恰落你手。",
-        "pressure": "二十秒内须助小姐进密道报警，并保住自身。",
+        "trigger": "内鬼若切断外电，只有熟悉密道的人能领路，五年前私批回扣的印鉴却是个把柄。",
+        "pressure": "得护送小姐借密道报警，不能让旧印鉴毁了自己。",
         "exits": [
           {
             "option": "报秒接应进密道封山，随后交出贪墨账册并背身画押效忠",
@@ -888,8 +888,8 @@
         }
       ],
       "situation": {
-        "trigger": "车队突封山道且金主切断联络，手中藏着买凶音频芯片。",
-        "pressure": "不立刻反水交芯片撤兵，数分钟内将被围歼。",
+        "trigger": "带队封山却留着买凶音频芯片，怕金主切断联络，把突击队当弃子。",
+        "pressure": "一旦被围，是交芯片倒戈撤兵，还是替雇主送命，必须选一边。",
         "exits": [
           {
             "option": "当场反水交音频芯片，接受扣契书充当人质换留置从轻",
@@ -1184,7 +1184,7 @@
       "location_ids": [
         "loc_bedroom_walkin_closet"
       ],
-      "line": "{npc.name}扛着高压气瓶狞笑：“队长！防弹门框只剩五毫米，铁栓马上熔断！”"
+      "line": "{npc.name}扛着高压气瓶盯防弹门框，若只剩五毫米就向队长报信，提醒铁栓即将熔断。"
     },
     {
       "id": "bg_bastian_plumber",
@@ -1274,19 +1274,21 @@
   "tension_engines": [
     {
       "id": "eng_latch_bite_silk_slip",
-      "text": "断电钢栓死咬香槟真丝吊带睡裙后腰银扣，须贴身稳腕借半秒自检以纯钛修甲锉挑通触点"
+      "text": "香槟真丝吊带睡裙的银扣一旦被钢栓咬住，就得有人稳住手腕，借自检的半秒空当用纯钛修甲锉挑通触点",
+      "pressure_only": true
     },
     {
       "id": "eng_torch_breach_and_voiceprint",
-      "text": "乙炔喷枪熔门与浓烟死线，须退入密道念出声纹口令调动快反车队封山反杀"
+      "text": "乙炔喷枪熔门与浓烟死线，须退入密道念出声纹口令调动快反车队封山反杀",
+      "pressure_only": true
     },
     {
       "id": "eng_velvet_chips_mode3_bargain",
-      "text": "围绕对赌协议、挪用回单与买凶录音谈判，丝绒盒内小牛皮腕扣、真皮金属锁扣项圈、雕花金属贞操带与变频震动塞当场导入兑现"
+      "text": "对赌协议、挪用回单和买凶录音决定谁能开价，谁得照着丝绒盒里的条件兑现承诺"
     },
     {
       "id": "eng_mirror_pearl_clasp_unhook",
-      "text": "围猎平息反锁海景主卧后，背对镜墙拆开变形珍珠暗扣并在赌约中令千金寸寸失守"
+      "text": "等围猎平息，海景主卧的镜墙前还有一场赌约，要亲手拆开那枚变形的珍珠暗扣才见分晓"
     }
   ],
   "cast_combos": [
@@ -1313,8 +1315,8 @@
       "stakes": {
         "resource_gap": "{heiress_trust_successor.name}握信托印信，你握挑栓巧劲、内鬼铁证与筹码。",
         "limit_gap": "{heiress_trust_successor.ta}死守股价体面不敢撕裙，你急需借救主翻身。",
-        "meeting_reason": "断电困于同一安全屋，反包围后再赴主卧闭门清账。",
-        "irreplaceable_goal": "助{heiress_trust_successor.name}反杀叛董，并令其戴小牛皮腕扣与变频震动塞兑现赌约。"
+        "meeting_reason": "两人核对安全屋断电时的脱身办法，约好反包围后在主卧闭门清账。",
+        "irreplaceable_goal": "帮{heiress_trust_successor.name}扳倒叛董，再让对方在主卧按赌约戴好腕扣和变频塞。"
       },
       "relations": [
         {
@@ -1411,7 +1413,7 @@
       "stakes": {
         "resource_gap": "{bodyguard_captain.name}握布防图与武力，你握审计回单与筹码主导权。",
         "limit_gap": "审计暴雷将连累亲弟，{bodyguard_captain.ta}须拿顺从抵债。",
-        "meeting_reason": "危局平息后在密道偏室核对安保器材损耗账单。",
+        "meeting_reason": "约好危局一平息，就在密道偏室核对安保器材损耗账单。",
         "irreplaceable_goal": "抹平预付款亏空，令{bodyguard_captain.name}戴小牛皮腕扣与真皮锁扣项圈交出全部警卫私权。"
       },
       "relations": [
@@ -1459,7 +1461,7 @@
       "stakes": {
         "resource_gap": "{raider_breach_commander.name}握买凶音频芯片，你握快反拦截权与活命退路。",
         "limit_gap": "双方急于天亮前钉死叛董罪证并捞足筹码。",
-        "meeting_reason": "围剿合拢时在衣帽间走廊展开隔门策反。",
+        "meeting_reason": "围剿合拢时，一道门把双方隔开，你听见了策反的条件。",
         "irreplaceable_goal": "截获买凶芯片扳倒叛董，令狂徒戴真皮金属锁扣项圈录口供。"
       },
       "relations": [
@@ -1509,7 +1511,7 @@
       "stakes": {
         "resource_gap": "你握决定{personal_dressing_maid.ta}去留的话语权，{personal_dressing_maid.name}握内鬼铁证。",
         "limit_gap": "小侍女死不愿被赶出主家，宁可戴上筹码替小姐平事。",
-        "meeting_reason": "千金去验证声纹时，二人在密道转角交接披肩与存储卡。",
+        "meeting_reason": "趁千金验证声纹的空当，二人避开视线交接披肩与存储卡。",
         "irreplaceable_goal": "拿下存储卡实锤，令{personal_dressing_maid.name}戴小牛皮腕扣与真皮锁扣项圈严守今夜秘密。"
       },
       "relations": [
@@ -1603,11 +1605,11 @@
         "eng_velvet_chips_mode3_bargain",
         "eng_mirror_pearl_clasp_unhook"
       ],
-      "chemistry": "{rebel_board_envoy.name}在回廊拐角删改闸刀指纹，被你掏出存储卡踩住腕脉；高参脸色惨白跪进海景主卧求私了。",
+      "chemistry": "{rebel_board_envoy.name}坚称自己从未碰过闸刀，瞥见你手里的存储卡，立刻改口问能不能私下了结。",
       "stakes": {
         "resource_gap": "{rebel_board_envoy.name}握叛党账户委托，你握拉闸铁证与真皮项圈。",
         "limit_gap": "天亮移交警方即是十年铁窗，{rebel_board_envoy.ta}愿拿一切换免罪。",
-        "meeting_reason": "挑空回廊截获毁证暗桩并押入主卧清账。",
+        "meeting_reason": "闸刀的指纹记录刚被人动过，驻宅代表就匆忙赶来索要备份。",
         "irreplaceable_goal": "逼{rebel_board_envoy.name}扣项圈录口供，交出离岸账户与叛党授权。"
       },
       "relations": [
@@ -1654,9 +1656,9 @@
       ],
       "chemistry": "底层身份的你摸清闸刀与门轴破绽；你隔红光向受困门内的{heiress_trust_successor.name}开出条件——救出后主卧须按筹码盒连本带利还清。",
       "stakes": {
-        "resource_gap": "{heiress_trust_successor.name}地位悬殊却困于钢舱，体面尽悬你掌中。",
-        "limit_gap": "气割火星逼近十秒，大小姐别无选择只能含怒应下赌注。",
-        "meeting_reason": "断电夜在三平米安全屋以密钥与录像完成阶级倒转。",
+        "resource_gap": "{heiress_trust_successor.name}与你地位悬殊，一旦困于钢舱，体面便全悬在你手上。",
+        "limit_gap": "气割若逼到门前，大小姐再不甘心也得掂量那份赌注。",
+        "meeting_reason": "两人对照密钥与录像，争论三平米的安全屋一旦断电，究竟谁该听谁的。",
         "irreplaceable_goal": "倒转主从尊卑，让傲慢千金在主卧亲自取用变频震动塞与小牛皮腕扣兑诺。"
       },
       "relations": [
@@ -2221,7 +2223,7 @@
         "loc_bedroom_walkin_closet",
         "loc_panic_room_core"
       ],
-      "text": "{bodyguard_captain.name}按住衣帽间防弹暗门，反手展开耐火黑大氅低喝：“外廊监控盲区只留二十秒——躲进大氅贴紧我！”"
+      "text": "{bodyguard_captain.name}反手展开耐火黑大氅低喝：“等外廊镜头转开，贴紧我！”"
     },
     {
       "id": "hk_captain_receipt_plea_approach",
@@ -2241,7 +2243,7 @@
         "loc_hallway_upper_balcony",
         "loc_secret_escape_tunnel"
       ],
-      "text": "{mansion_chief_butler.name}贴在对讲机旁紧盯秒表报秒：“再撑十秒就是断电自检空档！大小姐脱困即刻顺暗梯下来！”"
+      "text": "{mansion_chief_butler.name}攥着对讲机，盯紧秒表：“等断电自检露出空当，大小姐一脱困就顺暗梯下来！”"
     },
     {
       "id": "hk_butler_ledger_deal_approach",

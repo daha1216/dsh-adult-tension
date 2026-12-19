@@ -11,7 +11,7 @@ from ..errors import INVARIANT_VIOLATION, NOT_FOUND, detail
 from . import simulation
 from . import state as SS
 from . import structure as ST
-from .ops import SPECS, _flush, apply_op, register
+from .ops import SPECS, _activate_standby, _flush, _is_standby, _standby_block, apply_op, register
 
 F = S.Field
 BEAT_OPS = (
@@ -167,7 +167,10 @@ def op_twist_accept(ctx, op, path):
             errs.append(detail(path, "引用候选时不要再写 category 与 text", None, INVARIANT_VIOLATION))
         twist = simulation.eligible_twist(state, ctx.world, op["twist_id"])
         if twist is None:
-            errs.append(detail(path + ".twist_id", "这个转折不可用：%s" % op["twist_id"], "用上下文给出的候选，或让玩家口述一个", NOT_FOUND))
+            original = next((t for t in ctx.world.get("twists", ()) if t["id"] == op["twist_id"]), None)
+            blocks = [block for token in (original or {}).get("requires", ())
+                      if (block := _standby_block(ctx, token, path + ".twist_id"))]
+            errs.extend(blocks or [detail(path + ".twist_id", "这个转折不可用：%s" % op["twist_id"], "用上下文给出的候选，或让玩家口述一个", NOT_FOUND)])
         else:
             entry = dict(simulation.render_twist(state, twist, ctx.world), twist_id=twist["id"])
     elif not (op["category"] and op["text"]):
@@ -176,6 +179,13 @@ def op_twist_accept(ctx, op, path):
         entry = {"twist_id": None, "id": None, "category": op["category"], "text": op["text"]}
     if not _flush(ctx, errs):
         return
+    # Accepting a twist activates the bound cards offstage. A later
+    # enter_scene reuses them without creating a second set of setup facts.
+    if twist:
+        for slot in twist["requires"]:
+            if slot not in ("daily", "pressure") and _is_standby(ctx, slot) and not _activate_standby(ctx, slot):
+                ctx.error(path + ".twist_id", "转折绑定的待命角色当前不可用", "重新获取转折候选")
+                return
     entry.update(day=day, turn=ctx.turn)
     twists["accepted"].append(entry)
     twists["accepted_days"].append(day)

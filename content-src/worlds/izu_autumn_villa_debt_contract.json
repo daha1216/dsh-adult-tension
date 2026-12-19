@@ -12,7 +12,7 @@
     "和风幽玄",
     "契约拉扯"
   ],
-  "style_hint": "多写煤气壁灯、榻榻米、紫檀匣与秋雨断桥声；用矜持雅致的昭和华族腔反衬主从倒转后强撑体面却寸寸失守的窒息张力。",
+  "style_hint": "煤气壁灯照着榻榻米和紫檀匣，秋雨打在断桥上。主从易位，昭和华族的措辞越矜持，越显体面难撑。",
   "clock_start": {
     "label": "昭和三年，深秋红叶时节",
     "minute": 1290
@@ -105,15 +105,15 @@
   "rules": [
     {
       "id": "r_debt_liquidation_midnight_deadline",
-      "text": "正金银行特使在时限前享有核查别庄动产、账簿及封存库房之权。"
+      "text": "限期前正金银行特使可查别庄动产、账簿，封存库房。"
     },
     {
       "id": "r_family_ancestral_heirloom_pledge",
-      "text": "列祖丹波古砚严禁私押外流，违者由宗族评议会削夺当主印权。"
+      "text": "私押祖传丹波古砚，宗族评议会即夺当主印权。"
     },
     {
       "id": "r_typhoon_curfew_iron_gate_seal",
-      "text": "暴雨断桥期间铁花门落锁，夜里严禁私自出入庄院。"
+      "text": "暴雨断桥，铁花门上锁，入夜不得私自出入。"
     },
     {
       "id": "r_private_audience_chambers_curtain",
@@ -121,10 +121,10 @@
     }
   ],
   "customs": [
-    "入茶室议事须于廊下换上干燥白足袋。",
-    "签宗族公文须以银剪剪断封蜡红绳并各盖私印。",
-    "雷雨夜走廊煤气灯调至半明，外人不得在主卧门外久留。",
-    "奉茶更衣随从递袍前须先向先祖像行礼。"
+    "入茶室议事，先在廊下换干白足袋。",
+    "签宗族公文须用银剪断封蜡红绳，各盖私印。",
+    "雷雨夜廊下煤气灯半明，外人不得久留主卧门口。",
+    "奉茶更衣，随从先拜祖像再递袍。"
   ],
   "player_identities": [
     {
@@ -292,7 +292,7 @@
         "在壁炉微光下追问三年前的真相"
       ],
       "pressure_modifiers": {
-        "p_bank_midnight_foreclosure_deadline": "壁炉摆钟闷响，离午夜只余两刻。",
+        "p_bank_midnight_foreclosure_deadline": "壁炉摆钟闷响，离收取草案只余两刻。",
         "p_ancestral_inkstone_damp_inspection": "妆台旁摆着封条受潮的紫檀砚匣。",
         "p_typhoon_mudslide_blackout_crisis": "狂风拍窗，只靠炉火照亮一角。"
       },
@@ -1061,11 +1061,11 @@
         }
       ],
       "situation": {
-        "trigger": "少佐长廊堵截，限半小时内替委任状背书。",
+        "trigger": "少佐要律师替委任状背书，若被堵在长廊，就只有半小时周旋。",
         "pressure": "法典里藏着行贿存根，一被搜走再无护身符。",
         "exits": [
           {
-            "option": "将支票存根与保全草案交你保管，入茶室闭门办公",
+            "option": "将支票存根与保全草案交你保管，在茶室闭门办公",
             "cost": "两人需共同面对分家随后的兴师问罪。"
           },
           {
@@ -1339,19 +1339,19 @@
   "tension_engines": [
     {
       "id": "te_patrician_pride_vs_financial_ruin",
-      "text": "华族门楣的傲气体面，与银行清算本票之间的冰冷冲突。"
+      "text": "华族的体面抵不过一纸银行清算本票。"
     },
     {
       "id": "te_master_servant_reversal_retribution",
-      "text": "昔日被逐执事化身债主特使归来，与旧主在密室筹码前尊卑倒转。"
+      "text": "被逐的执事以债主特使之身归来，主从易位。"
     },
     {
       "id": "te_ancestral_heirloom_vs_survival_pawn",
-      "text": "列祖古砚信物不可轻让，与眼下保庄活路的两难权衡。"
+      "text": "抵押祖传古砚能保山庄，却要违背祖训。"
     },
     {
       "id": "te_military_coercion_vs_legal_remedy",
-      "text": "分家少佐仗势逼印，与公证法理钢印在封山洋馆内正面交锋。"
+      "text": "分家少佐仗势逼印，公证钢印却自有法度。"
     }
   ],
   "cast_combos": [
@@ -1375,7 +1375,7 @@
       "stakes": {
         "resource_gap": "当主握家督印鉴与清册；你握正金债权与当年底单。",
         "limit_gap": "当主宁可逐条死磕也不向分家开口。",
-        "meeting_reason": "当主在主寝室摆开底单与砚匣邀你单独核账。",
+        "meeting_reason": "当主抱着砚匣来找你，底单压在匣盖上，只肯与你单独核账。",
         "irreplaceable_goal": "谈出体面展期，追问当夜为何追到马厩。"
       },
       "tags": [
@@ -1415,11 +1415,11 @@
         "te_ancestral_heirloom_vs_survival_pawn",
         "te_patrician_pride_vs_financial_ruin"
       ],
-      "chemistry": "人前威严当主，茶室落栓后却让你拨旺地炉听箱底秘事。",
+      "chemistry": "人前威严的{patrician_arrogant_female_head.name}只准你一个人碰这方古砚。每当匣子一响，当主便有意把话音抬高几分。",
       "stakes": {
         "resource_gap": "当主握古砚与庄产；你握内宅钥匙与匣中秘密。",
         "limit_gap": "当主仅在茶室落栓后才肯撤下高傲面具。",
-        "meeting_reason": "当主唤你入悬崖茶室贴身看护古砚匣。",
+        "meeting_reason": "当主唤你贴身看护古砚匣，匣底有件东西一路磕得轻响。",
         "irreplaceable_goal": "守住古砚秘密撑到契约谈妥。"
       },
       "tags": [
@@ -1458,11 +1458,11 @@
         "te_master_servant_reversal_retribution",
         "te_patrician_pride_vs_financial_ruin"
       ],
-      "chemistry": "特使携查封令而来，见你烹茶仍下意识替你试碗温。",
+      "chemistry": "特使开口只谈查封，手却习惯性地探向茶碗，想替你试试烫不烫。",
       "stakes": {
         "resource_gap": "你握家督签字权；特使握三千万债权与查封令。",
         "limit_gap": "特使摆出查封令，沏茶却还记得你的水温。",
-        "meeting_reason": "你以当主身份召特使入茶室，赶在午夜前核清债权底牌。",
+        "meeting_reason": "特使携查封令来见你这位新当主，要在午夜前核清债权。",
         "irreplaceable_goal": "逼特使交底，再讨那枚慢了三年的怀表账。"
       },
       "tags": [
@@ -1506,7 +1506,7 @@
       "stakes": {
         "resource_gap": "特使握垫付回执；你掌主卧与茶室门禁。",
         "limit_gap": "特使在外冷若冰霜，独敢在长廊找你商议。",
-        "meeting_reason": "特使在廊角拦住你，摊出私人垫付回执。",
+        "meeting_reason": "特使避开旁人的视线，向你摊开一张私人垫付回执。",
         "irreplaceable_goal": "守住内宅门禁熬到午夜签约。"
       },
       "tags": [
@@ -1550,7 +1550,7 @@
       "stakes": {
         "resource_gap": "少佐握联署书与随从；你握军需亏空与行贿线索。",
         "limit_gap": "少佐满嘴行伍狠话，死穴被点破只得坐下谈。",
-        "meeting_reason": "少佐屏退正厅兵卒，将联署书与你的调查底档拍在一起划道。",
+        "meeting_reason": "少佐挥退随从，把联署书和你的调查底档叠在一起，让你开价。",
         "irreplaceable_goal": "逼少佐撤出走廊兵卒并放弃夺印。"
       },
       "tags": [
@@ -1593,7 +1593,7 @@
       "stakes": {
         "resource_gap": "你掌家督之权；掌事握密牒与全套内宅主匙。",
         "limit_gap": "掌事背了三年内疚，始终不敢开口讨谅。",
-        "meeting_reason": "掌事借奉茶请你留步茶室，落栓后从暗袋取出老当主密牒。",
+        "meeting_reason": "掌事借奉茶请你留步，等脚步声远了，才从暗袋取出老当主密牒。",
         "irreplaceable_goal": "接下密牒卸去掌事三年重担。"
       },
       "tags": [
@@ -1637,7 +1637,7 @@
       "stakes": {
         "resource_gap": "律师握公证钢印与存根；你能护住公证席。",
         "limit_gap": "这位年长律师素来胆怯，遭少佐一逼便阵脚大乱。",
-        "meeting_reason": "律师避开巡查把你拉入书架内侧，摊开存根与保全草案。",
+        "meeting_reason": "律师趁巡查的人走远，向你摊开存根与保全草案。",
         "irreplaceable_goal": "保着律师把信托保全公证书稳妥盖印。"
       },
       "tags": [
@@ -1676,11 +1676,11 @@
         "te_patrician_pride_vs_financial_ruin",
         "te_ancestral_heirloom_vs_survival_pawn"
       ],
-      "chemistry": "分家长辈推拉三句看清形势，主动把丝绢暗账推过桌。",
+      "chemistry": "几句话过后，分家长辈便从袖里抽出了丝绢暗账。",
       "stakes": {
         "resource_gap": "你握老当主旧函；宗亲长辈握否决票与暗账。",
         "limit_gap": "宗亲老辣只算利害，绝不先亮底牌。",
-        "meeting_reason": "你携旧函在主卧召见分家长辈，开门见山讨那张否决票。",
+        "meeting_reason": "分家长辈瞥见你手里的旧函，先问你是不是冲着那张否决票来的。",
         "irreplaceable_goal": "拿回否决票，给西翼留一条体面退路。"
       },
       "tags": [
@@ -1723,12 +1723,12 @@
         "te_master_servant_reversal_retribution",
         "te_ancestral_heirloom_vs_survival_pawn"
       ],
-      "chemistry": "血指印密牒与紫檀佛珠隔地炉相对，三年前执事被逐的罗生门在茶烟里层层剥开。",
+      "chemistry": "紫檀佛珠顿住了。密牒上的血指印，牵出执事被逐的旧事。",
       "stakes": {
         "resource_gap": "掌事握密牒，长辈握经手字据，当主握赤金印鉴。",
         "limit_gap": "当主防丑闻，掌事怕揭底，长辈怕私债败露。",
-        "meeting_reason": "掌事先将密牒托你，你随即聚齐当主与长辈同入茶室对证。",
-        "irreplaceable_goal": "在茶室剥清三年罗生门，还当年一个公道。"
+        "meeting_reason": "掌事带密牒来找你，请当主与长辈对证。",
+        "irreplaceable_goal": "查清三年前执事被逐的原委，还你公道。"
       },
       "tags": [
         "intimate"
@@ -1746,7 +1746,7 @@
             "trust": 4,
             "tension": 4
           },
-          "reason": "入席前当主在屏风后交出印鉴副匙，约定无论查出谁都共同裁决。"
+          "reason": "当主暗授印鉴副匙，约你共同裁决，绝不徇私。"
         },
         {
           "a": "player",
@@ -1760,7 +1760,7 @@
             "trust": 4,
             "tension": 4
           },
-          "reason": "掌事借递热帕塞出密信，誓以二十年名分洗清三年冤屈。"
+          "reason": "掌事借热帕递信，赌上二十年名分为你雪冤。"
         },
         {
           "a": "player",
@@ -1774,7 +1774,7 @@
             "trust": 3,
             "tension": 3
           },
-          "reason": "你握着分家长辈挪用公款填私债的票据底稿，步步试探对方让步底价。"
+          "reason": "你有长辈挪公款还私债的票据底稿。"
         },
         {
           "a": "patrician_widow_dowager_aunt",
@@ -1788,7 +1788,7 @@
             "trust": 2,
             "tension": 1
           },
-          "reason": "分家长辈察觉掌事频入暗格，翻出当年经手假账旧事敲打封口。"
+          "reason": "长辈发觉掌事翻暗格，拿当年做假账的事逼其封口。"
         },
         {
           "a": "silent_tea_master_maid_confidante",
@@ -1802,7 +1802,7 @@
             "trust": 4,
             "tension": 4
           },
-          "reason": "掌事侍奉当主二十年，当主落难后仍每晚替其温好一碗安神汤"
+          "reason": "掌事侍奉当主二十年，落难后仍夜夜温汤安神。"
         },
         {
           "a": "patrician_widow_dowager_aunt",
@@ -1816,7 +1816,7 @@
             "trust": 2,
             "tension": 1
           },
-          "reason": "分家长辈手握宗族否决票，一直在等当主开口求自己"
+          "reason": "长辈握着宗族否决票，等当主来求。"
         }
       ]
     },
@@ -1841,11 +1841,11 @@
         "te_military_coercion_vs_legal_remedy",
         "te_patrician_pride_vs_financial_ruin"
       ],
-      "chemistry": "银行查封令、联署状与行贿存根同处一桌，三方围着公证钢印寸步不让。",
+      "chemistry": "查封令、联署状、行贿存根一齐亮出。谁敢先动公证钢印？",
       "stakes": {
         "resource_gap": "特使握授权书，少佐握联署，律师握存根与钢印。",
         "limit_gap": "少佐怕军纪，律师怕逼签，特使怕垫付穿帮。",
-        "meeting_reason": "律师托你收好存根，你约齐特使与少佐入正厅公开验印。",
+        "meeting_reason": "律师请你见证，特使和少佐前来核验钢印与存根。",
         "irreplaceable_goal": "保住公证钢印稳落保全契约而非分家委任状。"
       },
       "tags": [
@@ -1864,7 +1864,7 @@
             "trust": 4,
             "tension": 4
           },
-          "reason": "开席前你在转角核过私垫本票，特使把展期授权副件塞进你口袋。"
+          "reason": "私垫本票核过后，特使悄悄给了你展期授权副件。"
         },
         {
           "a": "player",
@@ -1878,7 +1878,7 @@
             "trust": 4,
             "tension": 4
           },
-          "reason": "开会前律师悄悄托付钢印盒密码，有你坐镇才敢念出民法条款。"
+          "reason": "律师把钢印盒密码托给你，有你在才敢念民法条款。"
         },
         {
           "a": "player",
@@ -1892,7 +1892,7 @@
             "trust": 3,
             "tension": 3
           },
-          "reason": "你早看透少佐虽带兵撑门面，实则极怕违纪传回联队。"
+          "reason": "你知道少佐虽有兵，却怕联队查违纪。"
         },
         {
           "a": "destitute_family_notary_solicitor",
@@ -1906,7 +1906,7 @@
             "trust": 2,
             "tension": 1
           },
-          "reason": "律师备好行贿存根，冷眼试探少佐还敢不敢强逼盖印。"
+          "reason": "律师备好行贿存根，等少佐逼印。"
         },
         {
           "a": "expelled_chief_steward_creditor",
@@ -1920,7 +1920,7 @@
             "trust": 2,
             "tension": 1
           },
-          "reason": "特使握着少佐军油贴现流水，少佐也察觉特使私下垫付了本金。"
+          "reason": "特使查到少佐军油贴现，少佐也看出特使私垫本金。"
         },
         {
           "a": "destitute_family_notary_solicitor",
@@ -1934,7 +1934,7 @@
             "trust": 3,
             "tension": 3
           },
-          "reason": "律师替九条家办过多年公证，当年也见过还是执事时的特使"
+          "reason": "律师多年替九条家公证，认得当执事时的特使。"
         }
       ]
     }
@@ -2057,7 +2057,7 @@
       ],
       "duration_minutes": 20,
       "beats": [
-        "拔开主卧传声管木塞，窃听底层密谋。",
+        "拔开黄铜传声管的木塞，窃听底层密谋。",
         "身旁同伴低眉交汇眼神，默契定下应对手段。"
       ],
       "hook_ids": [],
@@ -2103,7 +2103,7 @@
       "objective": "在分家长辈发难前，把密牒交到可信的人手里。",
       "choice": "亮出密牒借水屋秘物压服对方交出否决票，还是暂锁进主卧保险柜？",
       "immediate": {
-        "text": "假账旧事若被片面抖出，掌事清誉受损，密牒也会。",
+        "text": "长辈抖开假账字据，掌事立刻按住了藏密牒的茶盘。",
         "minutes": 15
       },
       "near": {
@@ -2241,15 +2241,15 @@
         "villa_first_floor_grand_hearth_parlor",
         "villa_detached_bamboo_tea_pavilion"
       ],
-      "trigger": "摆钟逼近十一点半，三千万债务重组将至午夜死线。",
+      "trigger": "银行催交三千万债务的展期草案，午夜前须正式签约。",
       "objective": "午夜前敲定别庄生死展期契约。",
       "choice": "接下特使箱底镂空缅铃与腕扣苛约换展期，还是暂押玉器另签备忘录？",
       "immediate": {
-        "text": "长桌摊着本票与空白公证书，超时未签明早即刻拍。",
+        "text": "本票压着空白公证书。今晚不签，明早别庄就要拍卖。",
         "minutes": 15
       },
       "near": {
-        "text": "分家正等着谈崩接盘，距敲钟仅余两刻。",
+        "text": "半小时后收草案。若谈崩，分家就来接盘。",
         "deadline_minutes": 30
       },
       "far": {
@@ -2334,7 +2334,7 @@
       "objective": "添炭关窗免得众人受寒失神。",
       "choice": "两边炉灶添炭分披肩热茶，还是全员拢入内室守夜？",
       "immediate": {
-        "text": "窗外竹林狂舞，室内只剩壁炉微光，潮湿衣衫透骨。",
+        "text": "窗外竹林狂舞，炉火将熄，潮湿衣衫透着寒意。",
         "minutes": 15
       },
       "near": {

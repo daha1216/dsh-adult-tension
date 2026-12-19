@@ -522,8 +522,8 @@
         }
       ],
       "situation": {
-        "trigger": "底舱核账遇魔导风暴咬死棘爪，溢流触发灵契暴走发软。",
-        "pressure": "硬笔撬销并回小屋用锁灵淫纹颈环或白玉势泄压保密。",
+        "trigger": "核对底舱账目最怕撞上魔导风暴，棘爪一旦卡住，溢流会让灵契失控。",
+        "pressure": "脱险要靠硬笔撬销，之后还得在小屋用锁灵淫纹颈环或白玉势泄压保密。",
         "exits": [
           {
             "option": "脱扣退小屋戴锁灵淫纹颈环与蒙眼带由同伴导泄",
@@ -653,8 +653,8 @@
         }
       ],
       "situation": {
-        "trigger": "私卖合金致棘爪咬死，热雾迷眼间箱底凭条却将败露。",
-        "pressure": "助压棘爪兼导泄热潮，死保私卖收据不泄。",
+        "trigger": "私卖合金留下的隐患会让棘爪咬死，检修时更怕人翻出箱底凭条。",
+        "pressure": "若有热雾溢出，既要帮忙压住棘爪导泄热潮，也不能让私卖收据见光。",
         "exits": [
           {
             "option": "在棘爪箱抹油亮寒晶石索要私下抵债封口",
@@ -1204,7 +1204,7 @@
       "location_ids": [
         "loc_equalizer_wheel_niche"
       ],
-      "line": "{npc.name}提矿灯敲响铁栅喊道：“氧气只剩十分钟了！里面谁在喘？”",
+      "line": "{npc.name}提矿灯沿铁栅听动静，若氧气只剩十分钟，便敲栅喊话，听里面还有谁能应声。",
       "gender": "male",
       "age_range": [
         34,
@@ -1317,11 +1317,13 @@
   "tension_engines": [
     {
       "id": "te_alloy_pen_pawl_release",
-      "text": "三万磅钢缆咬死偏心棘爪，唯借二十厘米合金账务硬笔与胸背紧贴压手轮脱困"
+      "text": "三万磅钢缆咬死偏心棘爪，唯借二十厘米合金账务硬笔与胸背紧贴压手轮脱困",
+      "pressure_only": true
     },
     {
       "id": "te_mana_overload_body_surge",
-      "text": "魔导溢流触发总务长高敏灵契热潮暴走，汗湿贴肤急需入小屋借锁灵颈环或白玉势导泄"
+      "text": "魔导溢流触发总务长高敏灵契热潮暴走，汗湿贴肤急需入小屋借锁灵颈环或白玉势导泄",
+      "pressure_only": true
     },
     {
       "id": "te_counter_bell_stamp_walk",
@@ -1357,7 +1359,7 @@
       "stakes": {
         "resource_gap": "你握导泄器械或考评，{guild_clerk.name}掌钢印规与黑账。",
         "limit_gap": "热潮逼得{guild_clerk.ta}站立发颤，最怕大厅船主撞破失仪。",
-        "meeting_reason": "挤进一米四狭槽合力压硬笔抢救卡死转台。",
+        "meeting_reason": "转台若卡死，就得挤进一米四的狭槽合力压住硬笔。两人先对好手势。",
         "irreplaceable_goal": "挑脱防坠棘爪并将慢半拍女官请回小屋导泄共谋。"
       },
       "relations": [
@@ -1380,7 +1382,9 @@
         "intimate",
         "workplace_power",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true,
+      "daily_tension_rule_id": "r_alloy_pen_pawl_release"
     },
     {
       "id": "cc_2_player_high_clerk_quarters_drain",
@@ -1402,7 +1406,7 @@
       "stakes": {
         "resource_gap": "你握银印与免检罪证，{guild_clerk.name}体热无处退让。",
         "limit_gap": "你需{guild_clerk.ta}安抚船主，{guild_clerk.ta}死保孤儿院密账。",
-        "meeting_reason": "借清点事故账册把总务独留三楼值班小屋。",
+        "meeting_reason": "你借清点事故账册单独留下总务。",
         "irreplaceable_goal": "击穿温婉防线，在窄床扣紧颈环按规导泄。"
       },
       "relations": [
@@ -1450,7 +1454,7 @@
       "stakes": {
         "resource_gap": "{guild_clerk.name}掌盖章终审权，你掌润滑脂、白玉势与暗钥。",
         "limit_gap": "{guild_clerk.ta}软脚难出底舱，你却被滚烫气息拽进怀里。",
-        "meeting_reason": "进棘爪箱抵住硬笔脱险后顺势关门稳频。",
+        "meeting_reason": "两人商量好，先靠硬笔抵住棘爪箱里的机关脱险，再关门稳频。",
         "irreplaceable_goal": "借擦拭润滑与导压把上下尊卑烧成底舱滚烫依赖。"
       },
       "relations": [
@@ -1472,7 +1476,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "daily_tension_rule_id": "r_guild_stamp_liability"
     },
     {
       "id": "cc_4_player_high_inspector_quota",
@@ -1497,7 +1502,7 @@
       "stakes": {
         "resource_gap": "你握抄家受贿密约，对方只剩银印考评换命。",
         "limit_gap": "楼下船主等交代，{crown_inspector.ta}绝不敢让丑闻回皇都。",
-        "meeting_reason": "呈递免赔单入小屋直接翻开银印匣暗格。",
+        "meeting_reason": "你递上免赔单，当面翻开银印匣的暗格。",
         "irreplaceable_goal": "剥净钦差体面，逼签满分考评戴颈环效命。"
       },
       "relations": [
@@ -1740,7 +1745,7 @@
       "stakes": {
         "resource_gap": "{crown_inspector.name}握银印，你握密约抄本与导泄开关。",
         "limit_gap": "王都信使就在楼下，撕破脸直闹皇城问斩。",
-        "meeting_reason": "呈交魔导检修单之际夺取小屋谈话主导。",
+        "meeting_reason": "呈交魔导检修单时抢先发问，拿回谈话的主导权。",
         "irreplaceable_goal": "逼钦差亲自戴回自带颈环交出全盘核查豁免。"
       },
       "relations": [
@@ -1789,7 +1794,7 @@
       "stakes": {
         "resource_gap": "女总务握钢印，钦差握银印颈环，你握导泄与黑账。",
         "limit_gap": "楼下船主与风暴逼死，三人在窄室互掐软肋。",
-        "meeting_reason": "护送体热总务回三楼撞见监察官守株待兔。",
+        "meeting_reason": "你护着发热的总务，正商量回三楼，撞见早有准备的监察官。",
         "irreplaceable_goal": "切入施压与抵抗临界点，将两方纳进掌心契约。"
       },
       "relations": [
@@ -2396,7 +2401,7 @@
         "loc_pawl_gearbox",
         "loc_clerk_quarters"
       ],
-      "text": "学者袍宽袖意外刮翻工具盘，一张偷换极品稳压魔晶换取黑市巨款的原始收据正飘落油渍地面被你稳稳踩住。"
+      "text": "{npc.name}的宽袖刮翻了工具盘。扳手砸在脚边，一张收据飘到你鞋面上，极品稳压魔晶的黑市成交价朝上。那只宽袖又伸了过来。"
     }
   ],
   "twists": [

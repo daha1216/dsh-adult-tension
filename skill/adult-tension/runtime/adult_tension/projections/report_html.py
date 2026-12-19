@@ -21,6 +21,7 @@ from ..domain import opening
 from ..domain import state as SS
 from ..domain import structure as ST
 from ..errors import INVALID_INPUT, AppError, detail
+from . import label_claims
 
 VALID_KINDS = ("graph", "poster", "all")
 
@@ -673,10 +674,11 @@ def _collect_hidden_and_known_for_actor(
             known_clues.append(cleaned)
 
     # Check facts first so player-discovered secrets appear openly, while unknown ones stay veiled
-    fact_by_key: dict[str, list[dict]] = {}
+    known_truths: set[str] = set()
     for fact in facts:
         fk = str(fact.get("key") or "")
-        fact_by_key.setdefault(fk, []).append(fact)
+        if fact.get("truth") is True and player_id in (fact.get("known_by") or ()):
+            known_truths.add(fk)
         vis = fact.get("visibility", "private")
         text = str(fact.get("text") or "").strip()
         if not text:
@@ -702,13 +704,11 @@ def _collect_hidden_and_known_for_actor(
     # Direct card fields (if not already known to player via setup facts)
     identity = raw.get("identity") or {}
     hidden_text = identity.get("hidden_mismatch") or identity.get("hidden")
-    hidden_known = any(_player_knows_fact(f, player_id) for f in fact_by_key.get(cid + ".hidden", ()))
-    if hidden_text and not hidden_known:
+    if hidden_text and cid + ".hidden" not in known_truths:
         add_veiled("隐藏底牌", hidden_text)
 
     exposure_text = identity.get("exposure_risk") or identity.get("exposure")
-    exposure_known = any(_player_knows_fact(f, player_id) for f in fact_by_key.get(cid + ".exposure", ()))
-    if exposure_text and not exposure_known:
+    if exposure_text and cid + ".exposure" not in known_truths:
         add_veiled("暗藏软肋", exposure_text)
 
     decision = raw.get("decision") or {}
@@ -1171,7 +1171,7 @@ def _collect_open_hooks(state: dict, world: dict, player_id: str) -> list[str]:
         and ev.get("kind") in ("promise", "deadline", "opportunity")
         and player_id in (ev.get("participants") or ())
     ]
-    visible_events.sort(key=lambda e: CL.to_abs(e.get("due") or clock))
+    visible_events.sort(key=lambda e: SS.event_order(e, clock))
     for ev in visible_events[:3]:
         due = ev.get("due")
         rem_txt = ""
@@ -2167,7 +2167,7 @@ def render_report_html(
     actor_by_key = {a["key"]: a for a in actors}
     edges = _iter_relationships(state)
     grips = _iter_grips(state)
-    facts = _iter_facts(state)
+    facts = label_claims(_iter_facts(state), player_id)
     fact_lookup = {f.get("id"): f for f in facts if f.get("id")}
 
     svg_markup = _build_svg_graph(player_id, actors, edges, grips, facts)

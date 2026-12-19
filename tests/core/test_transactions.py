@@ -569,6 +569,27 @@ class NewGameCommandTest(unittest.TestCase):
             self.assertTrue(changed["replay_changed"])
             self.assertTrue(changed["opening"]["footer"].endswith("（内容已更新，和之前的 4242 号开局不同）"))
 
+    def test_cross_version_replay_notifies_only_affected_daily_openings_with_the_same_signature(self):
+        cases = (
+            ("rocket_turbopump_valve_jam_crisis", "daily", 1, True),
+            ("villainess_greenhouse_barrier_collapse", "daily", 1, True),
+            ("rocket_turbopump_valve_jam_crisis", "pressure", 1, False),
+            ("harbor_night_shift", "daily", 1, False),
+        )
+        for wid, mode, seed, expected in cases:
+            with self.subTest(world=wid, mode=mode), app() as ctx:
+                ids = Ids()
+                first = open_game(ctx, ids, mode=mode, seed=seed, locks={"world_id": wid})
+                conn = ctx.db()
+                with conn:
+                    conn.execute("UPDATE opening_history SET content_version = '2026.12.18.11' WHERE seed = ?", (seed,))
+                for changed in (expected, False):
+                    replay = service.new_game(ctx, {"request_id": ids(), "seed": seed, "replay": True})
+                    self.assertTrue(replay["conditions_restored"])
+                    self.assertEqual(replay["opening"]["signature"], first["opening"]["signature"])
+                    self.assertEqual(replay["replay_changed"], changed)
+                    self.assertEqual("内容已更新" in replay["opening"]["footer"], changed)
+
     def test_unreleased_worlds_need_include_drafts(self):
         # CONTENT_BIBLE 7: a world under review opens only with --include-drafts (or the
         # development switch), is not listed, and random openings never land on it

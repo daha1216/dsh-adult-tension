@@ -112,9 +112,12 @@ def render_commands():
     lines.append("- 输入是一个 JSON 对象，来自 `--input-file \"<文件>\"`（UTF-8，可带 BOM）。需要输入的命令在没有 `--input-file` 且 stdin 不是终端时读取 stdin；可选输入只从 `--input-file` 读取（`--input-file -` 表示 stdin）。Windows 环境或 JSON 载荷含反斜杠 `\\`（如文件路径，防 `bash -c` 折叠 `\\\\`）时，一律写入 UTF-8 临时文件并用 `--input-file \"<文件>\"` 传入。\n")
     lines.append("- 任何输入都可以带 `\"encoding_check\": \"汉字\"`。值不对说明中文在传入途中被终端改坏（例如 PowerShell 5.1 的管道把中文变成 `?`），命令被拒（`INVALID_INPUT`，路径 `$.encoding_check`），改用 `--input-file \"<文件>\"` 传 UTF-8 文件。这个字段在命令处理之前去掉。\n")
     lines.append("- 输出是一个信封 `{\"ok\", \"data\", \"error\"}`，以 UTF-8 字节写到 stdout。成功与失败都附带 `next_request_id`（成功在 `data` 里，失败在 `error` 里），下一次写操作直接用它。\n")
-    lines.append("- 全局参数：`--json`（输出 JSON，默认行为，保留兼容）、`--pretty`（缩进输出）、`--debug`、`--input-file \"<文件>\"`、`--data-dir \"<目录>\"`。\n")
-    lines.append("- 写操作都带 `request_id`；会话内的写操作还带 `session_id` 与 `expected_revision`。同一 `request_id` + 同一输入重放时返回原响应并标记 `replayed: true`。\n")
-    lines.append("- 开局、读档、导入（`new-game`、`load-slot`、`import-save`）与带 `\"depth\": \"full\"` 的 `get-context` 另外返回 `commit_template`：会话号已填好的一次记录，`turns` 内含单回合骨架（在场的人和最常用的操作），每个攒下的回合照它写一项；尖括号是要写的内容，`a|b` 表示选一个，用不上的操作删掉。带 `preview_time` 的 `get-context` 另外返回 `skip_template`：快进这一回合的记录，`advance_time` 与每条必需的 `offscreen_beat` 已排好（攒下的回合要先记录，再预览）。\n")
+    lines.append("- 全局参数：`--json`（输出 JSON，默认行为，保留兼容）、`--pretty`（缩进输出，含上下文、超限提示或查验页的响应过大时自动改用紧凑格式）、`--debug`、`--input-file \"<文件>\"`、`--data-dir \"<目录>\"`。\n")
+    lines.append("- 写操作都带 `request_id`，会话内的写操作还带 `session_id` 与 `expected_revision`。同一 `request_id` 和同一输入重放时标记 `replayed: true`，不重复执行。当前局或旧回执超限时保留操作回执，移除叙事内容，按 `context_blocked` 处理。\n")
+    lines.append("- 本机数据库中的会话内写入（含 `commit-turn`、撤销、边界、暂停和存档）以及指定 `slot` 的导入会等待 SQLite 同步。未交给引擎的正文仍只在对话中。写入或同步失败时保留原请求，按 `troubleshooting.md` 处理。\n")
+    lines.append("- `context_bytes` 是同级 `context` 的紧凑 UTF-8 JSON 总字节数，包含 `size_bytes` 自身。兼容字段 `context.size_bytes` 只计去掉自身后的字节数。回执、模板、查验页和存档文件单独计算。\n")
+    lines.append("- **先查 `data.context_blocked` 或 `error.context_blocked`。** 出现时没有叙事上下文，`context_bytes` 为 0。停止写正文、前情和选项，告知玩家原因。仍按 `ok` 和 `receipt` 确认存档或设定是否生效，不要重复提交。详见下方 `get-context`。\n")
+    lines.append("- 开局、读档、导入（`new-game`、`load-slot`、`import-save`）与实际返回完整上下文的 `get-context`（含自动升级）另外返回 `commit_template`。模板已填好会话号，`turns` 内含单回合骨架（在场的人和最常用的操作），每个攒下的回合照它写一项。尖括号是要写的内容，`a|b` 表示选一个，用不上的操作删掉。带 `preview_time` 的 `get-context` 另外返回 `skip_template`，其中 `advance_time` 与每条必需的 `offscreen_beat` 已排好（攒下的回合要先记录，再预览）。\n")
     lines.append("- 开发开关（环境变量，由测试环境设置，玩家不需要）：`ADULT_TENSION_HOME` 指定数据目录；`ADULT_TENSION_INCLUDE_DRAFTS=1` 让未发布的世界参与开局与世界列表；`ADULT_TENSION_TRACE=<文件>` 把每次调用（参数、输入、信封、耗时）追加到该文件，供端到端评测采集。\n")
     lines.append(TYPE_LEGEND_COMMANDS + "\n")
     lines.append("## 命令一览\n\n| 命令 | 类别 | 输入 | 作用 | 专用参数 |\n|---|---|---|---|---|\n")
@@ -134,13 +137,39 @@ def render_commands():
             lines.append(render_spec(getattr(specs, cmd.spec), skip_nested=("turns[]",)))
         else:
             lines.append(render_spec(getattr(specs, cmd.spec)))
+        if name == "new-game":
+            lines.append("\n普通开局按 `excludes.content_tags` 筛选世界、地点、组合、出场人物卡及活动或压力。只有待命卡命中时可用其他组合开局。混搭还会在抽取时检查候补卡。\n")
+            lines.append("\n待命卡命中开局排除标签、已登记硬边界或暂停限制时，不推荐、不激活，也不能接受绑定它的转折。局中新增边界后，旧候选同样受限。撤销边界不影响开局排除。已登场人物和历史保留。接受可用转折会建立关联人物卡，入场另用 `enter_scene`。文字边界与未标注的剧情仍须自行遵守，每回合如实声明 `content_tags`。\n")
+            lines.append("\n候补人物只继承符合当前玩家身份和社会位置的组合背景。没有匹配背景时，实际碰面才建立陌生关系。用待命名单里的名字，姓氏用尽时只用名。\n")
+            lines.append("\n`opening.tension.meeting_reason` 和 `engines` 是本局在场人共同知道的相遇与张力。若只给出碰面地点，用当前活动和钩子展开，保留玩家选择。日常模式下，勿将 `chemistry`、人物处境或规则里的事故设想写成正在发生的危机。"
+                         "`narrator_only` 中的资源差异、限制和可能目标只供构思开局，按人物各自所知写可见的试探。不要照抄、提前揭密、登记为已知事实，或替玩家设定意愿与行动。日常模式下，勿把 `limit_gap` 中的时间描述自行升级为倒计时。\n")
+        if name == "export-save":
+            lines.append("\n显式覆盖前先校验存档能否通过当前导入检查。文件上限与叙事上下文分开计算。超过 32 MiB 的完整 JSON 只能另存为查验副本，不能覆盖原文件。若返回 `importable: false`，明确告知玩家该副本无法导入恢复，请用 `save-slot` 保留完整进度。\n")
+        if name == "import-save":
+            lines.append("\n文件上限为 32 MiB。若响应丢失，用同一 `request_id` 和原输入查回执，已成功的路径导入不依赖文件仍在原处。要重新导入同一位置的新文件，使用新请求。\n")
+        if name == "get-context":
+            lines.append(
+                "\n以返回的 `context.depth` 为准。若简要上下文无法在 6 KB 内保留玩家边界、关键事实、最近待办和在场把柄，`get-context` 会返回完整上下文和 `commit_template`。\n"
+                "\n完整上下文上限是 32,768 字节。保留所有玩家边界原文。同一时间到期的事件按编号数值排序。若有 `event_titles_omitted`，较远待办仍列出 ID、类别、剩余分钟和玩家关联，用 `status` 的 `level: events` 核对完整标题。有 `prologue_merge` 时，`previous` 已含前情。\n"
+                "\n若精简后仍超限，完整和简要都只返回 `context_blocked` 及必要回执。禁止按旧上下文、摘要或查验页续写。可分页核对、存档、导出存档、暂停，或按玩家明确指示调整边界、偏好或撤销回合。禁止自行删改边界。调整后再用 `get-context` 请求 `full`，取到上下文后仍遵守原暂停状态。\n"
+                "\n`context_blocked.reason` 为 `proposed_record` 时，整批回合没有写入，`error.details[].path` 标出首次超限的 `$.turns[i]`。查验当前状态后再调整这次记录。为 `legacy_receipt` 时，旧操作已生效，重新查当前局即可。\n"
+                "\n简要上下文的 `known_facts` 和完整上下文的 `player_facts` 中，"
+                "`believed_not_true: true` 表示玩家角色仍信以为真，`known_false: true` 表示玩家角色已知这条消息为假。"
+                "两个标记互斥。真事实不带这两个标记。旧档中若同一角色同时知道同键真相并留有误信记录，按已识破显示，不改原记录。"
+                "知道任一条同键真相即可识破。已识破的消息保留原有 `milestone` 标记，按普通事实排序，不占关键事实的保留位置。"
+                "快进预览的 `required_beats[].knows` 按各自 NPC 的认知使用相同标记。真相自动传开时，预览和结算的 `spread[].corrected` 列出被纠正的角色和假事实，仅在有纠正时返回。"
+                "要确认当前认知，重新调用 `get-context`。\n"
+            )
+        if name == "status":
+            lines.append("\n分页核对用 `level: boundaries`（按登记顺序，含 ID、原话与标签）或 `level: events`（按到期顺序）。首请求省略 `offset`。逐页读取 `items`，把 `next_offset` 作为下一页的 `offset`，为 `null` 时结束。每页最多 32 条。若 `revision` 改变，从头核对。旧档单条记录过长时返回 `oversized_index`，用 `export-save` 核对原文。\n")
+            lines.append("\n调试级别的 `debug.brief_depth` 是请求简要上下文时实际返回的深度。`debug.context_bytes` 按请求分别统计 `brief` 和 `full` 返回的上下文对象的 UTF-8 JSON 字节数，包含 `size_bytes` 字段本身。\n")
         if name == "commit-turn":
             lines.append(
                 "\n**一次记录**：一次 `commit-turn` 记录 `turns` 里的回合（1–%d 项，按发生的顺序）。"
                 "引擎逐项应用，每项是一个回合，各自可以撤销；任何一项不合法，整次记录被拒、状态不变，错误路径以 `$.turns[i]` 开头。"
                 "只有第一项可以写 `replaces_turn`；无随机掷骰的普通 `deadline` 到期可在批内顺滑结算，含 `roll`、`twist_accept` 或其他到期事件的回合只能作为 `turns` 的最后一项（须按引擎裁定结果续写正文）。"
                 "上下文 `requests` 要求的章节摘要、前情写在第一项；记录中途引擎新提出的要求在记录结束时才出现，由下一次记录的第一项补上。"
-                "返回 `turns`（每项的 `turn`、`applied`、`resolved_events`、`simulation`）、时钟和下一回合的上下文（单次提交多于 1 个回合时返回 `full`；单回合默认返回 `brief`，但在以下 6 种情形亦返回 `full`：上次提交失败后、地点变化、有新角色入场/登场、跨日、出现 `requests.prologue`、或当前回合为 5 的倍数）。\n" % specs.RECORD_MAX_TURNS
+                "返回 `turns`（每项的 `turn`、`applied`、`resolved_events`、`simulation`）、时钟和下一回合的上下文。单次提交多于 1 个回合时返回 `full`。单回合默认返回 `brief`，上次提交失败后、地点变化、有新角色入场/登场、跨日、出现 `requests.prologue` 或当前回合为 5 的倍数时返回 `full`。简要上下文还可能因容量不足自动升级，以 `context.depth` 为准。\n" % specs.RECORD_MAX_TURNS
             )
     lines.append("\n## 错误码\n\n| 码 | 含义 | 退出码 |\n|---|---|---|\n")
     for code, text in errors.ERROR_DESCRIPTIONS.items():
@@ -192,11 +221,11 @@ def render_operations():
     return "".join(lines)
 
 
-def render_worlds():
+def render_worlds(content_dir=None):
     from adult_tension.application.service import one_line
     from adult_tension.content.store import ContentStore
 
-    store = ContentStore(os.path.join(_runtime.SKILL_ROOT, "content"))
+    store = ContentStore(content_dir or os.path.join(_runtime.SKILL_ROOT, "content"))
     index = store.index()
     lines = [GENERATED_NOTE, "# 世界列表\n\n"]
     lines.append("内容版本：`%s`。只有 `released` 的世界参与随机开局、出现在 `list-worlds` 里。" % index["content_version"])
@@ -228,7 +257,7 @@ def render_worlds():
 CUSTOM_EXAMPLE = os.path.join(_runtime.REPO_ROOT, "content-src", "examples", "custom_world.json")
 
 
-def render_custom_world():
+def render_custom_world(content_dir=None):
     from adult_tension.content.store import ContentStore
     from adult_tension.domain import structure as ST
     from adult_tension.domain import worldpack
@@ -268,6 +297,15 @@ def render_custom_world():
         "其余列表（风俗、背景人物、关系渠道、转折、昵称规则）可以为空；写了就按同样的规则检查。"
         "名池小的世界，同性别的名用完后引擎先用中性名，再重复；每种性别各写 4 个名最稳妥。\n\n"
     )
+    lines.append(
+        "## 两种开局怎样共用素材\n\n"
+        "默认共用相遇理由和张力。优先写两种模式都成立的日常往来、关系和规矩。单场事故写在对应压力的 `trigger` 里。"
+        "已有文字确实只适合压力开局时，才使用以下可选字段。\n\n"
+        "- 在 `tension_engines[]` 标 `pressure_only: true`，引用它的组合在日常开局会跳过这条张力。"
+        "若某组合因此一条也不剩，优先给它引用另一条日常张力，也可以在组合上用 `daily_tension_rule_id` 引用一条本世界公开的长期规矩。\n"
+        "- 在 `cast_combos[]` 标 `meeting_pressure_only: true`，压力开局保留原相遇理由，日常只登记实际碰面地点，"
+        "由选中的活动和钩子展开相遇。不要把秘密、未完成的行动或某场事故的结果提前写成共同事实。\n\n"
+    )
     lines.append("## 不降低的规则\n\n")
     lines.append("- **成年**：人物模板、背景人物、玩家身份的 `age_range` 下限 ≥ 18；人物模板与背景人物写明 `adult_context`（成年身份与处境）。\n")
     lines.append(
@@ -303,7 +341,7 @@ def render_custom_world():
         "- **人名**：人物的名字由引擎从名字池抽取，正文里不写名字池里的名字（两个字以上的名），用 `{npc.name}`、`{槽位.given}` 这类占位或身份称呼；"
         "名字池里也不放会在正文里当普通词用的名（秋水、斥候），也不放背景人物已经用掉的名。\n"
     )
-    tags = [t for t in ContentStore(os.path.join(_runtime.SKILL_ROOT, "content")).tags()["tags"] if t.get("kind") != "custom"]
+    tags = [t for t in ContentStore(content_dir or os.path.join(_runtime.SKILL_ROOT, "content")).tags()["tags"] if t.get("kind") != "custom"]
     lines.append("- **标签**：`content_tags` 与各处 `tags` 只能用内容标签表里的 ID：%s（`custom` 仅用于玩家边界，不用于世界筛选与内容标签）。\n\n" % "、".join("`%s` %s" % (t["id"], t["label"]) for t in tags))
     lines.append("## 字段\n\n")
     lines.append(TYPE_LEGEND_ID)
@@ -312,22 +350,23 @@ def render_custom_world():
     return "".join(lines)
 
 
-def generated_files():
+def generated_files(content_dir=None):
     """Map of reference file name -> expected content."""
     _runtime.use_runtime()
     return {
         "commands.md": render_commands(),
         "operations.md": render_operations(),
-        "worlds.md": render_worlds(),
-        "custom_world.md": render_custom_world(),
+        "worlds.md": render_worlds(content_dir),
+        "custom_world.md": render_custom_world(content_dir),
     }
 
 
 def main(argv):
     check = "--check" in argv
-    target_dir = os.path.join(_runtime.SKILL_ROOT, "references")
+    root = _runtime.opt_value(argv, "--stage") if "--stage" in argv else _runtime.SKILL_ROOT
+    target_dir = os.path.join(root, "references")
     stale = []
-    for name, content in generated_files().items():
+    for name, content in generated_files(os.path.join(root, "content")).items():
         path = os.path.join(target_dir, name)
         current = None
         if os.path.exists(path):

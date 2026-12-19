@@ -2,6 +2,8 @@
 
 `SKILL.md` 只放触发条件和要点；用到下面这些流程时再读对应一节。
 
+**所有流程先检查 `data.context_blocked` 和 `error.context_blocked`。** 一旦出现，停止叙事，不凭历史回执或压缩摘要续写。告知玩家可以查验、保存或调整，按 `references/commands.md` 的 `get-context` 与 `status` 处理。不得擅自删除边界。恢复完整上下文后仍遵守暂停状态。
+
 ## 1. 快进与离屏片段
 
 - 快进只在玩家要求时预览：`get-context` 带 `preview_time`（`until`: `morning`/`noon`/`evening`/`night`/`next_morning`，或 `days`、`minutes`，只给一个）。只预览一次，照返回的 `skip_template` 记录（时间与必需的离屏片段已排好）；途中分开的人必须在 `advance_time` **之后**再 `exit_scene`（勿放其前，以免触发未预览的必需离屏片段）。
@@ -22,10 +24,11 @@
 
 ## 4. 读档、继续上次、导出导入
 
-- 读档：玩家给了名称就直接 `load-slot` `{"request_id", "name"}`；没给名称才先 `list-slots`。回执后用返回的 `resume` 写两三句前情，从未决动作的前一刻接着写，不重复开局。
-- 继续上次、恢复：`list-sessions`。只有一个就接上，多个就列出让玩家选（没有未完的局时提示开局或读档）；接上时 `get-context` 带 `"depth": "full"`，写两三句前情再接续。当前局暂停中说“恢复”：问“解除当前暂停 / 继续其他未完的局 / 读取存档”。
+- 会话、存档或分支列表中某项有 `"context_blocked": true` 时，只用名称、回合和时间帮玩家辨认这一项。选中后可打开查验、保存或调整。不要用其他副本的摘要替它续写。
+- 读档时，玩家给了名称就直接调用 `load-slot`，传入 `request_id` 和 `name`。没给名称才先调用 `list-slots`。仅在拿到 `context` 和 `resume` 后写两三句前情，从未决动作的前一刻接着写，不重复开局。
+- 继续上次时，先用 `list-sessions` 找到目标会话。只有一个就选它，多个就列出让玩家选。没有未完的局时提示开局或读档。用 `get-context` 带 `"depth": "full"` 查验，通过后再接续。暂停中说“恢复”时先问玩家是解除当前暂停、继续其他未完的局，还是读取存档。
 - 删除存档：先问“确定删除「名称」吗？”，确认后 `delete-slot` 带 `"confirm": true`（属会话内写操作，须在当前会话上下文中执行，带 `session_id` 与 `expected_revision`）。
-- 导出：`export-save`，把返回的文件路径告诉玩家。导入：`import-save`（路径或玩家粘贴的内容），回执后写两三句前情接续。
+- 导出用 `export-save`，把返回的实际文件路径告诉玩家。同名的自动导出会另加编号。若返回 `importable: false`，说明文件仅供查验，不能用来恢复，用 `save-slot` 保留进度。导入用 `import-save`，可传文件路径或玩家粘贴的内容。先确认导入结果，取到完整上下文后才能接续。
 - 存档冲突（`SLOT_CONFLICT`）、导入被拒：照 `troubleshooting.md` 的“存档冲突”处理。
 - 对话压缩（如 `/compact`）后恢复：严禁凭压缩摘要猜测人设、边界或 `revision`。先用 `list-sessions` 找回 `session_id`（若已丢失），再调 `get-context` 带 `"depth": "full"` 拉取 ≤ 32 KB 完整快照与 `commit_template`。对比返回的 `turn` 与上文可见的最后页脚回合号：若有压缩前攒下未交且上文仍可见的回合，先按序 `commit-turn` 补齐；若早先细节已被压缩隐去，则直接以引擎 `context` 当前回合与事实为准往下接续，绝不凭印象补造未记录的承诺、亲密或事实。
 

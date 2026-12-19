@@ -16,10 +16,14 @@ import shutil
 import sqlite3
 import unittest
 import zlib
+from contextlib import closing
+from unittest.mock import patch
 
 import _bootstrap  # noqa: F401
 from adult_tension import DB_SCHEMA_VERSION
 from adult_tension.application.fake_narrator import record
+from adult_tension.errors import AppError
+from adult_tension.persistence import db as storage
 from helpers.cli import REPO_ROOT, clean_env, run_cli
 from helpers.fs import temp_dir
 
@@ -234,6 +238,63 @@ class MigrationTest(unittest.TestCase):
             code, env, _raw = run_cli(["list-slots"], data_dir)
             self.assertEqual(code, 0, env)
             self.assertEqual(schema(db), DB_SCHEMA_VERSION)
+
+    def test_failed_migrator_does_not_overwrite_a_save_after_releasing_the_lock(self):
+        with temp_dir() as tmp:
+            data_dir = old_data_dir(tmp, FIXTURE_V3)
+            path = os.path.join(data_dir, "adult_tension.db")
+            with closing(connect(path)) as reader:
+                sid, rev = reader.execute("SELECT session_id, revision FROM sessions").fetchone()
+            request = {"session_id": sid, "expected_revision": rev, "request_id": "req_second_writer", "name": "新的存档"}
+            saved = []
+
+            class InterleavedConnection(sqlite3.Connection):
+                def execute(self, sql, *args):
+                    result = super().execute(sql, *args)
+                    if sql == "ROLLBACK" and not saved:
+                        # A real writer can now migrate successfully and receive
+                        # a durable save confirmation before this process resumes.
+                        saved.append(run_cli(["save-slot"], data_dir, payload=request, env=ENV))
+                    return result
+
+            with closing(sqlite3.connect(path, isolation_level=None, factory=InterleavedConnection)) as writer:
+                with patch.dict(os.environ, {"ADULT_TENSION_FAULT": "migration_fail"}):
+                    with self.assertRaises(AppError) as caught:
+                        storage.ensure_schema(writer, os.path.join(data_dir, "backups"))
+                self.assertEqual(caught.exception.code, "MIGRATION_FAILED")
+                self.assertEqual(schema(caught.exception.extra["backup"]), 3)
+            self.assertEqual(len(saved), 1)
+            code, response, _ = saved[0]
+            self.assertEqual(code, 0, response)
+            self.assertFalse(response["data"]["replayed"])
+            self.assertEqual(schema(path), DB_SCHEMA_VERSION)
+            with closing(connect(path)) as reader:
+                self.assertEqual(reader.execute("SELECT version FROM slots WHERE name=?", (request["name"],)).fetchone(), (1,))
+            code, replay, _ = run_cli(["save-slot"], data_dir, payload=request, env=ENV)
+            self.assertEqual(code, 0, replay)
+            self.assertEqual(replay["data"], dict(response["data"], replayed=True))
+
+    def test_doctor_reports_the_original_failure_without_retrying_an_upgrade(self):
+        for cached in (False, True):
+            with self.subTest(cached=cached), temp_dir() as tmp:
+                data_dir = old_data_dir(tmp, FIXTURE_V2)
+                if cached:
+                    # A current installation marker can coexist with an older restored database.
+                    current = os.path.join(tmp, "current")
+                    self.assertEqual(run_cli(["doctor"], current)[0], 0)
+                    shutil.copyfile(os.path.join(current, "version.json"), os.path.join(data_dir, "version.json"))
+                code, reply, _ = run_cli(["doctor"], data_dir, env=clean_env(ADULT_TENSION_FAULT="migration_fail"))
+                self.assertEqual(code, 20, reply)
+                error = reply["error"]
+                self.assertEqual(error["code"], "MIGRATION_FAILED")
+                self.assertEqual(schema(os.path.join(data_dir, "adult_tension.db")), 2)
+                backups = os.listdir(os.path.join(data_dir, "backups"))
+                self.assertEqual(len(backups), 1)
+                self.assertTrue(error["restored"])
+                self.assertEqual(error["backup"], os.path.join(data_dir, "backups", backups[0]))
+                self.assertEqual(schema(error["backup"]), 2)
+                self.assertEqual(run_cli(["doctor"], data_dir)[0], 0)
+                self.assertEqual(schema(error["backup"]), 2)
 
 
 if __name__ == "__main__":

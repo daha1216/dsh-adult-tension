@@ -649,8 +649,8 @@
         }
       ],
       "situation": {
-        "trigger": "摇柄卡死且魔雾诱发圣焰暴走，倒卖账单疑落人手。",
-        "pressure": "导火索逼近火药堆，钢闸随时热胀焊死。",
+        "trigger": "魔雾会让圣焰失控，若摇柄也卡住，检修就可能翻出倒卖账单。",
+        "pressure": "火药堆见不得火星，钢闸受热还可能彻底焊死。",
         "exits": [
           {
             "option": "拼烫伤压断限位棘爪硬扛审查",
@@ -1283,7 +1283,7 @@
         "loc_vent_crank_niche",
         "loc_fortress_parade_ground"
       ],
-      "line": "{npc.name}抹黑灰吼道：“排烟百叶外面卡死了，只能靠你们自己撬开钢闸！”",
+      "line": "{npc.name}抹着黑灰提醒：“要是排烟百叶从外面卡死，就只能靠你们自己撬开钢闸！”",
       "gender": "any",
       "age_range": [
         34,
@@ -1299,7 +1299,7 @@
       "location_ids": [
         "loc_vent_crank_niche"
       ],
-      "line": "{npc.name}提灯惊呼：“引信烧过第三根石柱了！再有十分钟就要炸库！”",
+      "line": "{npc.name}提灯盯着石柱：“引信一烧过第三根柱子，再有十分钟就要炸库！”",
       "gender": "any",
       "age_range": [
         48,
@@ -1396,7 +1396,8 @@
   "tension_engines": [
     {
       "id": "te_fuse_vs_mana_overload",
-      "text": "引信逼近火药堆与圣焰魔纹过载暴走同爆，躯体在铁甲下寸寸溃防"
+      "text": "引信逼近火药堆与圣焰魔纹过载暴走同爆，躯体在铁甲下寸寸溃防",
+      "pressure_only": true
     },
     {
       "id": "te_paladin_oath_vs_unsent_letter",
@@ -1431,11 +1432,11 @@
         "te_fuse_vs_mana_overload",
         "te_paladin_oath_vs_unsent_letter"
       ],
-      "chemistry": "硫磺魔雾诱发{knight_commander.name}体内圣焰魔纹暴走。{knight_commander.ta}银甲滚烫仍咬牙冷斥，你却一眼摸透武弁服下亟待疏导的燥热与枕下秘密。",
+      "chemistry": "硫磺魔雾催得{knight_commander.name}体内的圣焰魔纹忽明忽暗。银甲烫得不能碰，骑士长还在冷声催人换防，唯独把那枚解甲的扣针递向你。",
       "stakes": {
         "resource_gap": "你握棘爪门道、佣兵或密令，{knight_commander.name}握重剑与印信。",
         "limit_gap": "引信逼近火药堆，{knight_commander.ta}绝不在守军前露失控狼狈。",
-        "meeting_reason": "围城夜同困地下军械坑道，热浪将胸背紧紧挤贴一起。",
+        "meeting_reason": "围城的烽火再起，{knight_commander.name}刚从军械坑道撤出来，肩甲上的硫磺雾还没散。",
         "irreplaceable_goal": "趁{knight_commander.name}魔纹失控撕碎清高，定下密室疏焰盟约。"
       },
       "relations": [
@@ -1480,7 +1481,7 @@
       "stakes": {
         "resource_gap": "你掌死守密令与镇压纹章，{knight_commander.name}剩残甲与密信。",
         "limit_gap": "你须{knight_commander.ta}压住哗变，{knight_commander.ta}死保圣殿清名不被掀翻。",
-        "meeting_reason": "入营房核对印信，顺手抽出了枕下那封解誓信。",
+        "meeting_reason": "你带来从枕下取出的解誓信，正好赶上核验营房印信。",
         "irreplaceable_goal": "逼{knight_commander.name}卸甲扣上魅魔贞操纹章听命画押。"
       },
       "relations": [
@@ -1573,7 +1574,7 @@
       "stakes": {
         "resource_gap": "{armory_engineer.name}掌钢闸构造，你握倒卖死穴或镇压药剂。",
         "limit_gap": "引信燃烧分秒必争，谁也耗不起先乱阵脚。",
-        "meeting_reason": "留守军械库修门，一同被魔雾与钢闸死锁困住。",
+        "meeting_reason": "两人留守检修军械库的门，魔雾一起，才发现退路已被钢闸锁死。",
         "irreplaceable_goal": "拿下{armory_engineer.name}暗道图与镇压项圈控制权。"
       },
       "relations": [
@@ -1596,7 +1597,8 @@
         "intimate",
         "disaster",
         "coercion_theme"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_5_player_high_adjutant_ledger",
@@ -1621,7 +1623,7 @@
       "stakes": {
         "resource_gap": "你掌克扣军粮死罪铁证，{knight_adjutant.name}握花名册与备用钥。",
         "limit_gap": "你需要门钥与解誓信，{knight_adjutant.ta}怕明晨上校场斩首。",
-        "meeting_reason": "连廊拐角截住{knight_adjutant.name}盘查花名册缺口。",
+        "meeting_reason": "你截住{knight_adjutant.name}，盘问花名册上缺了哪些名字。",
         "irreplaceable_goal": "逼{knight_adjutant.name}戴小牛皮腕扣交出门钥与全部秘密。"
       },
       "relations": [
@@ -1672,7 +1674,7 @@
       "stakes": {
         "resource_gap": "{field_nun.name}握压焰药匣与银链，你握黑市卖药罪证。",
         "limit_gap": "圣焰烧垮理智，私售药剂败露则是火刑绝路。",
-        "meeting_reason": "讨压焰圣药踏入地牢暗室，帘幕拉严互掀底牌。",
+        "meeting_reason": "为讨地牢暗室里的压焰圣药，两人避开耳目，互掀底牌。",
         "irreplaceable_goal": "剥开{field_nun.name}假面，夺下药匣反以其器具立规。"
       },
       "relations": [
@@ -1767,7 +1769,7 @@
       "stakes": {
         "resource_gap": "{mercenary_captain.name}掌二十佣兵与绞盘，你握通敌罪证。",
         "limit_gap": "掀桌子满城皆灭，唯私下拿捏换取喘息。",
-        "meeting_reason": "夜深闹饷前独身截入连廊火影与佣兵头领密谈。",
+        "meeting_reason": "夜深闹饷前，你避开连廊的火把，单独与佣兵头领密谈。",
         "irreplaceable_goal": "压住{mercenary_captain.name}撤走噪反佣兵，化恶斧为利刃。"
       },
       "relations": [
@@ -1867,7 +1869,7 @@
       "stakes": {
         "resource_gap": "{knight_commander.name}掌重剑，{armory_engineer.name}熟棘爪，你握药匣或密令。",
         "limit_gap": "引信与反噬逼至极点，三人谁也不敢先露怯。",
-        "meeting_reason": "军械库震爆，三人同困地下五十米玄武岩死角。",
+        "meeting_reason": "三人核对军械库的退路，若遇震爆，地下五十米那处玄武岩死角最容易困住人。",
         "irreplaceable_goal": "压服两位死犟骨头，脱困并拿捏住彼此秘辛。"
       },
       "relations": [
@@ -1918,7 +1920,8 @@
         "intimate",
         "disaster",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     }
   ],
   "daily_activities": [
@@ -2368,7 +2371,7 @@
         "loc_munitions_tunnel",
         "loc_vent_crank_niche"
       ],
-      "text": "{armory_engineer.name}拎铜网提灯贴进湿热岩缝，撕下麻布缠紧你腕脉：“棘爪卡死了——贴紧我背发力，出去再算提灯人情。”"
+      "text": "{armory_engineer.name}拎铜网提灯贴进湿热岩缝，撕下麻布缠紧你腕脉：“这棘爪可别再卡住了——贴紧我背发力，出去再算提灯人情。”"
     },
     {
       "id": "hk_engineer_quarters_approach",

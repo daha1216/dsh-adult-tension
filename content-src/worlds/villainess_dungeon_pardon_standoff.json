@@ -526,8 +526,8 @@
         }
       ],
       "situation": {
-        "trigger": "铁闸卡死长裙滑轨，冷水涨逼使往暗道石室搜毯翻出黑檀匣。",
-        "pressure": "外有叛兵逼诏，内有通敌密约与私匣双危机。",
+        "trigger": "铁闸若卡住长裙滑轨，涨水时要找毯子就可能翻出暗道石室里的黑檀匣。",
+        "pressure": "叛兵想逼出诏书，通敌密约和私匣都不能让他们拿到。",
         "exits": [
           {
             "option": "纯金印柄硬撬轴销并死保体面脱困",
@@ -1185,7 +1185,7 @@
         "pressure": "洪水政变并催，卖批捞足还是交双印保命？",
         "exits": [
           {
-            "option": "亮真假批文逼在场强权或千金进密室赔付",
+            "option": "亮真假批文，逼在场强权或千金在密室赔付",
             "cost": "冒生死顶住外廊叛兵盘查护密"
           },
           {
@@ -1311,11 +1311,11 @@
         }
       ],
       "situation": {
-        "trigger": "卡死减压手轮逼人开匣，反遇耳室贪污赎金账本被搜出。",
-        "pressure": "水势漫顶与贪账露馅并逼，拿手轮抢压还是反遭按榻？",
+        "trigger": "想用减压手轮逼人开匣，又怕有人搜出耳室里那本贪污赎金的账。",
+        "pressure": "水位若涨到头顶，还得在抢占手轮和保住贪账之间做个选择。",
         "exits": [
           {
-            "option": "卡死铜轮逼进干燥石室启黑檀匣三件偿付",
+            "option": "扣住铜轮，逼对方在干燥石室打开黑檀匣，以匣内三件物品偿付",
             "cost": "必须冒险涉水去烧耳室贪污账本"
           },
           {
@@ -1452,11 +1452,12 @@
   "tension_engines": [
     {
       "id": "te_flood_guillotine_jam",
-      "text": "配重铁闸咬死滑轨兼长裙，暗河冷水漫腰迫使金印硬撬轴销"
+      "text": "配重铁闸咬死滑轨兼长裙，暗河冷水漫腰迫使金印硬撬轴销",
+      "pressure_only": true
     },
     {
       "id": "te_dark_ebony_chest_discovery",
-      "text": "暗道石碑与石室壁柜翻出封存秘银合欢铃、纯银细链乳夹和黑丝绒束缚带的黑檀匣"
+      "text": "暗道石碑和石室壁柜都指向同一只黑檀匣，里面封存的东西一旦见光，便多了一份谈判的筹码"
     },
     {
       "id": "te_treason_treaty_fake_pardon",
@@ -1487,11 +1488,11 @@
         "te_flood_guillotine_jam",
         "te_dark_ebony_chest_discovery"
       ],
-      "chemistry": "{villainess_noble_cecilia.name}冷水漫腰仍握血诏大印硬斥你退开，却不知你在石室暗柜早盯死{villainess_noble_cecilia.ta}家族抵押的黑檀木匣和密约抄本。",
+      "chemistry": "{villainess_noble_cecilia.name}攥紧血诏大印，厉声喝你退开。你却早已查到{villainess_noble_cecilia.ta}家族抵押的黑檀木匣和密约抄本藏在哪。",
       "stakes": {
         "resource_gap": "{villainess_noble_cecilia.name}握兵符与血诏，你手握特赦鉴证或秘匣铜钥。",
-        "limit_gap": "浑水齐胸须合撬，上了石室亦躲不开火盆拆账。",
-        "meeting_reason": "铁闸砸落双双困入底牢兼随后避难石室。",
+        "limit_gap": "闸外水势正急，破闸得靠两个人。到了避难处也得把旧账算清。",
+        "meeting_reason": "重闸落下，通往上层的路断了，两人都得另找出路。",
         "irreplaceable_goal": "将硬颈恶千金按到火盆旁，叫{villainess_noble_cecilia.ta}红眼开匣讨活命。"
       },
       "relations": [
@@ -1513,7 +1514,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_02_switchable_legate",
@@ -1537,7 +1539,7 @@
       "stakes": {
         "resource_gap": "{usurper_legate_kurt_vane.name}掌甲兵兼匣钥，你捏通敌死证和元老院印。",
         "limit_gap": "浑水漫涨兼近卫攻楼，撕破脸同归绞架。",
-        "meeting_reason": "上层冲突撞进耳室翻信，逼出石室对赌。",
+        "meeting_reason": "上层起了冲突，一封卖城密信引出了黑匣上的赌约。",
         "irreplaceable_goal": "掀掉冷酷特派长官凶面按入石榻平分全权。"
       },
       "relations": [
@@ -1583,9 +1585,9 @@
       "chemistry": "{villainess_noble_cecilia.name}喝令你这卑微看守弯腰拿金印撬闸。",
       "stakes": {
         "resource_gap": "{villainess_noble_cecilia.name}靠公爵威望与血诏压人，你握撬棒兼避难暗格钥。",
-        "limit_gap": "水深膝上兼踝痛，嘴硬也非扶紧你才站得稳。",
-        "meeting_reason": "送饭碰上重闸砸死成唯一抓得住的臂膀。",
-        "irreplaceable_goal": "顶住叱骂扛人遁入石室再亮出黑檀匣叫{villainess_noble_cecilia.ta}软下冷眼。"
+        "limit_gap": "闸落时伤了脚踝，再嘴硬也得扶紧你才站得稳。",
+        "meeting_reason": "你来送饭时重闸砸下，眼前人一把抓住你的胳膊。",
+        "irreplaceable_goal": "顶住叱骂护住伤者，再亮出黑檀匣叫{villainess_noble_cecilia.ta}软下冷眼。"
       },
       "relations": [
         {
@@ -1606,7 +1608,8 @@
       "tags": [
         "intimate",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_04_npc_high_guard",
@@ -1627,7 +1630,7 @@
         "te_treason_treaty_fake_pardon",
         "te_refuge_brazier_redemption"
       ],
-      "chemistry": "{royal_guard_captain_bruno.name}按战斧将你压上走廊石柱，冷问私藏何种密卷，想爬救生索去暖室须先受{royal_guard_captain_bruno.ta}贴身盘查。",
+      "chemistry": "{royal_guard_captain_bruno.name}用战斧拦住石室出口，冷声追问你私藏了什么密卷。想用救生索离开，须先过{royal_guard_captain_bruno.ta}这一关。",
       "stakes": {
         "resource_gap": "{royal_guard_captain_bruno.name}握麻索与军权，你须抓死私藏密约欺君罪。",
         "limit_gap": "涛声震耳欲聋，不夺把柄即刻沦为阶下鱼肉。",
@@ -1674,11 +1677,11 @@
         "te_dark_ebony_chest_discovery",
         "te_refuge_brazier_redemption"
       ],
-      "chemistry": "{prison_chaplain_inquisitor.name}卡死暗道泄压铜手轮，晃动黑檀木匣铜匙冷冷宣告不进石室开匣赎罪便同淹暗渠。",
+      "chemistry": "{prison_chaplain_inquisitor.name}晃着泄压手轮的锁匙和黑檀木匣的铜匙，冷冷开价。要保暗渠不被水淹，就得开匣赎罪。",
       "stakes": {
         "resource_gap": "{prison_chaplain_inquisitor.name}掌铜闸及秘匣匙，你寻耳室私吞赎金罪证。",
-        "limit_gap": "水汽闷呛窒息，再不决断皆要呛死渠道底。",
-        "meeting_reason": "顺暗渠脱险撞死握闸执事阴沉灰袍影前。",
+        "limit_gap": "暗河水位还在涨，再不决断，泄洪通道就会被淹。",
+        "meeting_reason": "你循着闸门的异响，撞上了手握闸钥的灰袍执事。",
         "irreplaceable_goal": "夺过赎金账册反压阴森执事交出全部钥匙。"
       },
       "relations": [
@@ -1720,11 +1723,11 @@
         "te_dark_ebony_chest_discovery",
         "te_refuge_brazier_redemption"
       ],
-      "chemistry": "冷水令{villainess_noble_cecilia.name}抖若秋叶却死不向你求救，直到你在{villainess_noble_cecilia.ta}眼前拍响石室翻出的黑檀木匣与邻国密约。",
+      "chemistry": "寒意令{villainess_noble_cecilia.name}抖若秋叶，却仍不肯开口求你。直到你把黑檀木匣与邻国密约摆到{villainess_noble_cecilia.ta}眼前。",
       "stakes": {
         "resource_gap": "你握戒严特赦印并攥秘匣密约，{villainess_noble_cecilia.name}全凭傲气撑。",
         "limit_gap": "暗河涨涌，除赴石室开匣履约再无他途。",
-        "meeting_reason": "亲下底牢收服贵女恰撞重闸兼暗屉黑匣现身。",
+        "meeting_reason": "你亲自来查贵女的案子，重闸落下时，暗屉里的黑匣也露了出来。",
         "irreplaceable_goal": "熬碎恶千金硬嘴按进火盆羊毛毯亲戴三件赎罪器。"
       },
       "relations": [
@@ -1747,7 +1750,8 @@
         "intimate",
         "explicit",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_07_player_high_maid",
@@ -1772,7 +1776,7 @@
       "stakes": {
         "resource_gap": "你抓偷匙兼抄卷双死罪，对方只能卖身求饶。",
         "limit_gap": "廊兵已近，快严刑拷清小姐与黑匣下落后路。",
-        "meeting_reason": "暗道截住送油布的小女仆当场搜出物证。",
+        "meeting_reason": "送油布的小女仆被你截住，随身的包裹里竟藏着物证。",
         "irreplaceable_goal": "吓破女侍胆量，叫{maid_companion_claire.ta}老实引路并侍奉火盆罚戏。"
       },
       "relations": [
@@ -1814,11 +1818,11 @@
         "te_treason_treaty_fake_pardon",
         "te_refuge_brazier_redemption"
       ],
-      "chemistry": "你揪住紫袍领将伪造特赦副批原底拍上铁柜，逼精明的{chancery_archive_notary.name}当面打开羊皮盒交出真假双印。",
+      "chemistry": "你攥住紫袍衣领，亮出伪造特赦副批的底稿，逼精明的{chancery_archive_notary.name}当面打开羊皮盒，交出真假双印。",
       "stakes": {
         "resource_gap": "你攥伪批诛九族实锤，对方握公证印及密室暗门。",
         "limit_gap": "钟响前须一纸定音，不容狐狸继续抬价。",
-        "meeting_reason": "搜耳室铁柜意外翻出公证官改印墨迹底稿。",
+        "meeting_reason": "核查铁柜里取出的文书时，你翻出了公证官改印的墨迹底稿。",
         "irreplaceable_goal": "拆毁文官算盘按在石室火光前老实落墨签字。"
       },
       "relations": [
@@ -1887,7 +1891,8 @@
       "tags": [
         "intimate",
         "workplace"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_10_equal_duo_standoff",
@@ -1909,12 +1914,12 @@
         "te_flood_guillotine_jam",
         "te_dark_ebony_chest_discovery"
       ],
-      "chemistry": "冷水漫腰瞬息，门前困着握大印撑尊严的{villainess_noble_cecilia.name}和兜揣匣匙背主抄卷的{maid_companion_claire.name}。",
+      "chemistry": "水声轰响，{villainess_noble_cecilia.name}握着大印强撑体面，{maid_companion_claire.name}却把匣匙和背主的抄卷藏得更深了。",
       "stakes": {
         "resource_gap": "千金握血诏，女仆握匣匙抄卷，你掌钢针撬法兼逃路。",
         "limit_gap": "大水迫眉，主仆旧怨一触即爆掀穿避难石室。",
-        "meeting_reason": "送油布排险把主仆连己锁进底牢和暗道。",
-        "irreplaceable_goal": "借女侍铜匙兼千金把柄反客为主，一并押入石室分裁。"
+        "meeting_reason": "你送油布来排险，重闸一落，把你和主仆二人困在了一起。",
+        "irreplaceable_goal": "借女侍的铜匙和千金的把柄反客为主，让两人分头交代。"
       },
       "relations": [
         {
@@ -1963,22 +1968,23 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     }
   ],
   "daily_activities": [
     {
       "id": "act_search_refuge_chest",
-      "title": "石室搜毯撞出黑檀暗匣",
+      "title": "翻找干毯时发现黑檀暗匣",
       "location_ids": [
         "loc_dry_refuge_chamber",
         "loc_substage_sluice_channel"
       ],
       "duration_minutes": 30,
       "beats": [
-        "避难石室翻干羊毛毯撞松暗屉，搜出黑檀木匣内秘银合欢铃、纯银细链乳夹和黑丝绒束缚带。",
+        "掀开干羊毛毯，一只黑檀暗匣滑出来，露出秘银合欢铃、纯银细链乳夹和黑丝绒束缚带。",
         "匣盖落开一刻冷白脸颊烧红至耳尖。",
-        "反扣木门把黑匣揣入怀侧，借烤裙揉伤贴身审问来历。"
+        "脚步声近了。黑匣被裹回毯里，问话的人压低嗓音，不肯放过匣子的来历。"
       ],
       "hook_ids": [],
       "start_minute": 1410,
@@ -2097,14 +2103,14 @@
         "loc_substage_sluice_channel"
       ],
       "trigger": "暴雨决堤倒灌石厅，冷水每半刻漫高半尺。",
-      "objective": "半小时撬开重闸或拧铜轮逃上干燥避难石室。",
+      "objective": "二十分钟内撬开重闸或拧动铜轮，逃上干燥的避难石室。",
       "choice": "割碎长裙狼狈脱逃，还是合撬金印险保体面？",
       "immediate": {
         "text": "刺骨冷水漫齐小腹，湿重裙摆死拖步履。",
         "minutes": 8
       },
       "near": {
-        "text": "半刻再涨便吞灭火把淹死石厅底槽。",
+        "text": "二十分钟后，水会吞没火把，彻底淹没石厅底槽。",
         "deadline_minutes": 20
       },
       "far": {
@@ -2150,7 +2156,7 @@
         "minutes": 10
       },
       "near": {
-        "text": "天明不平息风声便由副官传遍王庭。",
+        "text": "二十二分钟后副官就要递交密报，风声一旦入册，天明就会传遍王庭。",
         "deadline_minutes": 22
       },
       "far": {
@@ -2328,7 +2334,7 @@
     },
     {
       "id": "p_dawn_coup_execution_bell",
-      "title": "黎明政变钟鸣强拆封牢倒数",
+      "title": "午夜政变钟鸣与强拆封牢倒数",
       "source": "institution",
       "flags": [
         "timed"
@@ -2380,7 +2386,7 @@
       "location_ids": [
         "loc_basalt_dungeon_hall"
       ],
-      "text": "寒雾漫上石阶，你用滚烫手掌包住{villainess_noble_cecilia.name}冻红十指，合力将纯金印柄抵入三号轴销槽。"
+      "text": "寒雾漫上石阶。{villainess_noble_cecilia.name}冻红的十指扣紧纯金印柄，几次都没能把它抵进三号轴销槽。印柄往你这边偏了偏。“一起用力？”"
     },
     {
       "id": "hk_villainess_velvet_skirt_lift",
@@ -2390,7 +2396,7 @@
         "loc_basalt_dungeon_hall",
         "loc_substage_sluice_channel"
       ],
-      "text": "急流扑来瞬息你抱稳{villainess_noble_cecilia.name}湿重腰肢抬离水面，撕破绒裙露出冷白脚踝。"
+      "text": "急流扑来，{villainess_noble_cecilia.name}攀住凸起的石沿，湿重的绒裙却勾在水下。露出水面的脚踝又往下一沉，{villainess_noble_cecilia.ta}伸手向你。“拉我一把！”"
     },
     {
       "id": "hk_villainess_ankle_ointment_rub",
@@ -2399,7 +2405,7 @@
       "location_ids": [
         "loc_dry_refuge_chamber"
       ],
-      "text": "插紧石室木栓半跪火前，你挤鲸脂膏替{villainess_noble_cecilia.name}揉紫肿右踝，拇指顺小腿向上试探。"
+      "text": "木栓一响，{villainess_noble_cecilia.name}在火边坐下，把紫肿的右踝往前挪了挪。装鲸脂膏的小罐滚到你膝边。“你会处理扭伤吗？”"
     },
     {
       "id": "hk_villainess_ebony_chest_reveal",
@@ -2438,7 +2444,7 @@
         "loc_torture_archive_alcove",
         "loc_dry_refuge_chamber"
       ],
-      "text": "你反将耳室搜到的卖城黄金密信拍上{usurper_legate_kurt_vane.name}胸甲，笑问特派长官还抢不抢。"
+      "text": "{usurper_legate_kurt_vane.name}拔剑半寸，目光忽然落在你身旁那封卖城密信的黄金封印上。剑尖垂了下去，另一只手却伸向信封。“开个价。”"
     },
     {
       "id": "hk_blacksmith_water_shoulder",
@@ -2466,7 +2472,7 @@
       "location_ids": [
         "loc_dry_refuge_chamber"
       ],
-      "text": "你贴近{royal_guard_captain_bruno.name}胸甲抽走欺君密约抄本，挑眉笑问擅扣军情值几晚赔罪。"
+      "text": "{royal_guard_captain_bruno.name}卸下胸甲，欺君密约的抄本从衬皮间滑出。甲片还横在你们中间，那人已经俯身压住了纸页。“擅扣军情的罪，你打算报给谁？”"
     },
     {
       "id": "hk_maid_apron_key_seize",
@@ -2523,7 +2529,17 @@
         "loc_torture_archive_alcove",
         "loc_dry_refuge_chamber"
       ],
-      "text": "拎贪污赎金账逼喉，你伸手扯松{prison_chaplain_inquisitor.name}灰袍领扣问那把黑檀匣匙谁拿。"
+      "text": "赎金账上少了一大笔。{prison_chaplain_inquisitor.name}把灰袍领扣往上扣紧，黑檀匣匙却在领口下撞出一声轻响。“你还要查哪一栏？”"
+    },
+    {
+      "id": "h_forge_listen",
+      "kind": "approach",
+      "slot": "senior_dungeon_blacksmith_albert",
+      "location_ids": [
+        "loc_basalt_dungeon_hall",
+        "loc_substage_sluice_channel"
+      ],
+      "text": "{npc.name}把铁锤的木柄抵到你耳边，抬手轻敲铁栅。嗡鸣散尽，栅后有人极轻地回敲了一记。"
     }
   ],
   "twists": [

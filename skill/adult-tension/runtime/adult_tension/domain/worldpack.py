@@ -183,7 +183,14 @@ CHANNEL = S.Obj(
     },
     name="关系渠道",
 )
-ENGINE = S.Obj({"id": F(S.Id()), "text": F(_str(1, 120), desc="不靠外部压力也持续制造张力的结构")}, name="张力引擎")
+ENGINE = S.Obj(
+    {
+        "id": F(S.Id()),
+        "text": F(_str(1, 120), desc="不靠外部压力也持续制造张力的结构"),
+        "pressure_only": F(S.Bool(), required=False, desc="仅在压力开局公开这条张力，日常不登记为事实"),
+    },
+    name="张力引擎",
+)
 RULE = S.Obj({"id": F(S.Id()), "text": F(_str(1, 200), desc="能在回合里改变一个选择的规则")}, name="世界规则")
 EDGE_VALUES = S.Obj({"trust": F(S.Int(-5, 5), desc="信任"), "tension": F(S.Int(0, 5), desc="张力")})
 
@@ -195,6 +202,8 @@ COMBO = S.Obj(
         "identity_ids": F(S.List(S.Id(), unique=True), required=False, default=[], desc="只配这些玩家身份；省略表示不限"),
         "slots": F(S.List(S.Id(), 1, 4, unique=True), desc="同场的人物模板 ID"),
         "tension_engine_ids": F(S.List(S.Id(), min_items=1, unique=True), desc="用到的张力引擎"),
+        "daily_tension_rule_id": F(S.Id(), required=False, desc="仅当本组合全部张力限压力使用时，引用一条本世界公开规则作为日常张力"),
+        "meeting_pressure_only": F(S.Bool(), required=False, desc="相遇理由只用于压力开局，日常仅公开实际碰面地点"),
         "chemistry": F(_str(1, 200), desc="人物之间的化学反应，用 {槽位.name}"),
         "stakes": F(
             S.Obj(
@@ -397,6 +406,29 @@ def _problem(path, reason, hint=None):
     return detail(path, reason, hint, CONTENT_ERROR)
 
 
+def meeting_template(combo, mode):
+    """None leaves only the actual meeting place public."""
+    if mode == "daily" and combo.get("meeting_pressure_only"):
+        return None
+    return combo["stakes"]["meeting_reason"]
+
+
+def public_opening_sources(pack, combo, mode):
+    """Select public sources after planning. None means a meeting at the actual site.
+
+    No prose classification, RNG or fallback to private material. The validator
+    requires an explicit public rule if all referenced engines are pressure-only.
+    """
+    engines = {e["id"]: e for e in pack["tension_engines"]}
+    sources = [engines[key] for key in combo["tension_engine_ids"]]
+    if mode == "daily":
+        sources = [e for e in sources if not e.get("pressure_only")]
+        if not sources:
+            rule_id = combo["daily_tension_rule_id"]
+            sources = [next(rule for rule in pack["rules"] if rule["id"] == rule_id)]
+    return meeting_template(combo, mode), sources
+
+
 def walk_texts(pack):
     """(path, text) for every string in the pack except ids and enums, in
     document order."""
@@ -430,6 +462,7 @@ def walk_texts(pack):
         "requires",
         "slots",
         "tension_engine_ids",
+        "daily_tension_rule_id",
         "location_ids",
         "hook_ids",
         "exits",
@@ -784,6 +817,7 @@ class _Checker:
             for j, slot in enumerate(tpl["schedule"]):
                 if slot["location_id"] not in self.locations:
                     self.add("$.character_templates[%d].schedule[%d].location_id" % (i, j), "地点不存在：%s" % slot["location_id"], None)
+        rule_ids = {rule["id"] for rule in p["rules"]}
         combo_slots = set()
         for i, combo in enumerate(p["cast_combos"]):
             base = "$.cast_combos[%d]" % i
@@ -805,6 +839,16 @@ class _Checker:
             for j, engine in enumerate(combo["tension_engine_ids"]):
                 if engine not in self.engines:
                     self.add("%s.tension_engine_ids[%d]" % (base, j), "张力引擎不存在：%s" % engine, None)
+            rule = combo.get("daily_tension_rule_id")
+            only_pressure = all(self.engines.get(key, {}).get("pressure_only") for key in combo["tension_engine_ids"])
+            if rule:
+                if rule not in rule_ids:
+                    self.add(base + ".daily_tension_rule_id", "找不到本世界的公开规则：%s" % rule, "引用 rules 中的 ID")
+                if not p["daily_activities"] or not only_pressure:
+                    self.add(base + ".daily_tension_rule_id", "此组合没有用规则补足日常张力的需要", "去掉 daily_tension_rule_id")
+            elif p["daily_activities"] and only_pressure:
+                self.add(base + ".tension_engine_ids", "全部张力都只供压力开局使用，日常缺少张力",
+                         "引用一条日常也成立的张力，或用 daily_tension_rule_id 指向一条公开常规")
             members = ["player"] + list(combo["slots"])
             covered = set()
             for j, rel in enumerate(combo["relations"]):

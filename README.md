@@ -242,6 +242,7 @@ cp -r dsh-adult-tension/skill/adult-tension ~/.dsh/skills/
 ```
 skill/adult-tension/     可安装的 Skill：SKILL.md、references/、runtime/、编译好的世界包
 content-src/worlds/      世界包源文件
+content-src/drafts/      可选的独立草稿，写第一份草稿时创建，不参与编译
 tools/                   编译、校验、开局预览、模拟、基准测试
 tests/                   core · content · integration · e2e
 reports/                 试玩记录、评审、基准与验收证据
@@ -259,17 +260,164 @@ python -B -m unittest discover -s tests/core
 python -B tools/validate_skill.py skill/adult-tension
 ```
 
-加一个世界：按 `spec/CONTENT_BIBLE.md`，用 `tools/new_world.py` 起草，`tools/preview_openings.py` 逐条读开局，通过校验和开局多样性门禁，再经真实试玩，才从 `review` 转为 `released`。
+#### 新增或修复世界包
+
+**让 AI 维护，自己只看故事方向。** 在能读写本仓库的 AI 会话里，给出一个想法或现有世界名即可。比如直接发下面这段。
+
+> 新增一个世界，主题是渡口停航前的最后一封信。摆渡人想留住信差，掌柜知道信是谁寄的。让玩家决定要不要拆信。请负责起草、自查和验证。给我看的摘要只写主题、关键人物与各自的打算、故事可能怎么走。保留结局选择，技术明细另存。
+
+> 修复《假面蜜月女卧底》。保留假婚潜伏、搭档关系和胶卷任务。检查角色还没登场就被当成在场、身份串了、时间地点对不上、玩家还没选择就被写成已经行动等问题。能复现的直接修。向我说明故事方向有没有变，以及哪些选择需要我决定。
+
+**给维护 AI 的创作分工**
+
+同一个事实由一处决定。各场可以用自己的口吻提起它，改动条件和代价时从原处改起。
+
+| 先写什么 | 哪些地方要一起核对 |
+| --- | --- |
+| 人物的长期诉求、限制、义务和个人出路 | 换地点、未触发事故或从待命进入时仍能成立。某一局才会掉落的物件留给现场。 |
+| 组合里的相遇原因和共享张力 | 选中的内容会成为在场众人共同知道的事实。不要提前公布秘密、事故结果或谁已作了承诺。 |
+| 危机的起因、期限和各条出路的代价 | 地点补充只写当地差异。先写出路，再提炼短问句。时间按游戏时钟复核。 |
+| 地点可做的事、日常第一拍和收尾钩子 | 让动作能指向不同线索。第一拍只写此处能展开的事，钩子把决定留给玩家。 |
+
+**日常与压力共用素材时，先写一份两边都成立的关系。** 例如两人轮值同一班，排班能持续影响彼此的选择。单次事故写在对应压力的 `trigger` 里。旧稿有明确冲突时，按需使用以下标记。普通组合无需新增字段。
+
+| 需要处理的内容 | AI 维护时怎样选材 |
+| --- | --- |
+| 张力只在压力模式成立 | 在 `tension_engines[]` 上加 `pressure_only: true`。所有引用它的组合都会在日常跳过它。核对它在每种可达压力下也能成立。 |
+| 日常失去最后一条张力 | 优先引用已有的日常张力。若同一组合的张力都只供压力使用，也可在 `cast_combos[]` 上用 `daily_tension_rule_id` 指向本包 `rules` 里一条涉及在场人物的公开常规，例如必须两人签字。检查这条规矩不会泄密或启动事故。 |
+| 相遇理由预设危机 | 在 `cast_combos[]` 上加 `meeting_pressure_only: true`。日常只登记实际碰面地点，由当地活动和钩子展开。压力保留原来的 `stakes.meeting_reason`。 |
+
+运行 `python -B tools/review_world.py ID --continuity --json`，让维护 AI 逐条读 `daily_public` 中实际能写入日常事实的源稿，包括没有关键词提示的项。每条附路径、触达场景数和一组可复现的 `example`。场景按组合、活动、地点合并。用 `--impact 素材ID --json` 展开全部场景，按 `scenes[].engines`、`meeting_source` 或 `shared[组合ID].by_mode` 核对当局实际来源。查规则 ID 时，这里统计其直接充当张力的开局，世界背景里的常规展示另计。最后用 `preview_openings.py` 对照两种模式的相遇与张力。只有主题、动机、走向或重要代价需要取舍时才找创作者。
+
+例如，药圃的重剪需要两个人配合，是否卡住裙尾由危机决定。改蒸馏室的药草吊架时，先查 `--impact p_train_pinned --json`。按场景读对应的 `tensions`、`cards` 和 `pressures`。如果 `clues` 给出 `example`，先复现，再对照花架廊和普通日常。地点、往事和相似物件都可能触发提示，别据此自动改稿。
+
+改动贯穿全包的道具时，另用 `python -B tools/review_world.py open_pit_coal_excavator_fire --find 摇把 --json` 查原文。优先搜短而明确的词，再查别称。它在当前源文件的字符串值中按字面匹配，每个命中字段列一次，附路径、原文与次数。未编译草稿也能查。若设定来自继承的底稿，另查底稿。命中处可以有意复用同一件道具。
+
+用 `python -B tools/preview_openings.py --file 源文件路径 --seeds 1` 加上示例条件复现。将 `place` 传给 `--location`，其余非空值用同名选项传入，包括 `--mode`、`--combo`、`--item`、`--identity` 和 `--gender`。采用同一条示例中的身份和性别。先看日常开局是否已有危机倒数，再看人物身处目的地时出路是否仍能成立。`standby_clues` 单列待命人物的疑点，复现开局后还要验证该人物入场。不要把待命预览里的名字、未触发的共享张力或地点动作的结果直接写进给玩家的建议。
+
+**试玩复核**　日常开场先核对钩子里的 `slot` 和 `kind`，看是谁发起了什么互动。多人同场时，发起人可能排在其他人后面。再追问一件具体物品，试拒绝、等待、转场和读档。回合建议根据已记录的动作、公开观察和仍有效的期限选材。普通回合攒批期间，优先接住对话里最新的未决动作。场景灵感中的另择时段和转场提示只供以后选用，不代表事件已经发生。读旧档时沿用该局快照。
+
+**让 AI 按实际开局复读世界包**
+
+运行 `python -B tools/review_world.py ID --scenes --json`，也可把 ID 换成源稿路径。适用于已通过结构校验的单包。命令只读，给出提示时仍可通过，校验错误返回非零。
+
+先用 `shared_meetings` 对照多地点共用的公开相遇。每条原文的 `locations` 按地点列出可用组合数和一个复现样例，用 `location_names` 查地名。即使句子没写地名，也要看其中的动作和道具在每一处是否成立。
+
+再检查 `background_lines`。背景人物即使不在场，其描写也可能进入完整上下文。把即时口令写清楚，例如指挥员只在发射进入读秒时才提醒检查阀门。每条都附日常开局样例，优先选人物的初始地点 `location_id`，该地无法日常开局才取异地样例。开局地点见 `example.locks.location_id`。人物描写本身不能证明台词已说出口。这两张对照表都不计入问题提示。按下列顺序读 `findings`。
+
+| 先检查 | 改稿时保留什么 |
+| --- | --- |
+| `place`、`return` | 先看 `places` 及对应的 `location_names`。若危机可以从金库展厅或中控室开始，共同起因可写金库区闭锁，展柜或监视屏的变化留在各自的地点。出路要让已经到场的人也能执行。核实隔窗目击、异地来信和请别人进门。别为了消除提示就删地点。 |
+| `timer`、`incident` | 人物卡写想要什么、为何担心、触发后怎么办。日常开局、等候、换地点和晚到时都要成立。真正的读秒由当前危机和事件决定，片长、每班间隔和过去发生的事故可以保留。 |
+| `repeat`、`fragment` | 对读 `path` 与 `second`。例如，相遇时先谈旧案，钩子再掏出铜烟嘴。选择交代取舍，出路交代手段和代价。保留专名、关键物件和相似路线各自的条件。 |
+
+每组按模式、人物组合、活动或压力、地点和钩子去重，保留一套相容的身份与性别。用 `example` 复现时，给 `tools/preview_openings.py --file 源稿路径 --seeds 1` 传 `--start` 对应的种子、`--mode` 和非空的 `--gender`。将同一条 `locks` 中的组合、身份、地点、钩子和活动或压力分别传给 `--combo`、`--identity`、`--location`、`--hook`、`--item`。改完用原条件再试，也看另一个地点和模式。
+
+检查只覆盖可关联到开局的部分写作字段。字符串去掉标点并统一占位符，至少 12 个实字才参与比对。双字集合相似度达到 0.60 列入 `repeat`，其余有连续 12 个共用实字的列入 `fragment`。两段可以在同一组里取用，不代表当前目标一定选中、玩家一定读到，或需要删掉其中一段。地名和险情也有误报、漏报。提示只供维护 AI 复读，保留原文还是修改要看情境。
+
+**给维护 AI 的检查顺序**
+
+1. 只看故事方向时，运行 `python -B tools/review_world.py ID --story`。它从通过结构校验的源稿提取精简 JSON，也接受文件路径。人物目标是备选项，转折有前提，人物可能待命。按素材理解原文和占位符，别把所有角色写进同一场戏。新包先用几句话定方向，用 `--guided` 写入草稿目录，按 `--draft --json` 补齐。修旧包先复现问题，保留修改前的源稿和编译基线。
+2. 编译前用 `python -B tools/review_world.py ID --continuity --json`。先看 `clues` 提示的断句、时间、地点和到场疑点，再逐组核对 `shared` 与 `roles`。同一组合的每种可用身份，都要能解释相遇原因、共同经历、手里的资源与目标。即使没有提示也要读一遍。对多个地点共用的相遇，逐一看实际地点和时段。只在某处成立的道具或动作，写进该处已有的 `pressure_modifiers` 或专属钩子。把这些检查结果和 `--story` 留在创作环节，不拼进玩家上下文。
+3. 用 `--compare --json` 对照编译基线。用 `--impact 条目ID --json` 连读各场的角色、地点和钩子。可以查地点、在场人物、张力来源、组合、玩家身份、活动、压力或钩子的 ID。查人物时只列本人在场的开局。要查其他条目中对这个人物的引用，用 `--refs`。把 `scenes` 中的日常场景与 `activities` 里的标题和每段动作对读。例如，同一场温药可以发生在回廊和内殿，标题可写「在铜灯下温药」，只属于回廊的风雨留给该处的钩子。逐条对照压力的选择、出路和代价，避免承诺一件事却兑现另一件事。`pressure_times` 按开局时钟列出眼前事件、近期时限和远期伏笔。区分巡查频率、提交材料的时间和晚些时候的审判。后续幕从当前游戏时间起算。只修能复现的冲突。
+4. 用 `preview_openings.py --file 源稿路径 --matrix --json` 跑两种模式，再锁定原反例复查。保留未经要求变动的身份、剧情分支、候选顺序和版本状态。新包核实首张人物卡推断的受众，必要时在 `content-src/menu.json` 明确指定。按下文完成编译、校验与适用的试玩。另存复现条件、改稿差异和未测项，区分程序验证与真实试玩。
+
+**给创作者的答复**　每个世界用两三句话讲清主题、谁想做什么，以及玩家的选择会让故事走向哪里。有实质分歧时再提出要定的方向。批量修复中只校正时限等细节的世界合并说明。默认省去字段列表、原始 JSON 和操作步骤。
+
+<details>
+<summary>可选的离线工作台与手工改稿</summary>
+
+**Windows 快捷入口**　双击 [tools/world_studio.cmd](tools/world_studio.cmd) 生成并打开全库离线工作台。把一份世界包源稿 `.json` 拖到同一个入口，可单独检查、填写和导出。需本机 Python 和支持 `DecompressionStream` 的新版浏览器。命令行也能用，以下命令在仓库根目录运行。
+
+```bash
+python -B tools/world_studio.py
+python -B tools/world_studio.py art_season_studios --open
+python -B tools/world_studio.py content-src/drafts/pier_letters.json --open
+```
+
+全库默认读 `content-src/worlds/`，生成 `reports/tmp/world-studio/index.html`。单包生成同目录的 `world-文件名.html`。重新生成会更新同名工作台，想留对照请用 `--out 另存.html`。可用 `--baseline` 指定留存的旧编译目录，里面要有 `index.json` 和 `worlds/`。生成和打开页面不调用模型、不写存档、不编译发布。
+
+全库检查默认最多使用 4 个本地进程。电脑忙时可加 `--jobs 1`，单包始终只用一个进程。分段校验和改稿页估算整包、最长人物卡及最长单条压力的汉字数，含继承内容和备注，待写项不计。篇幅只是写作参考，叙事上下文另按 UTF-8 字节检查。
+
+| 想做的事 | 在工作台里操作 |
+| --- | --- |
+| 新建世界 | 打开「新建与刷新」，选时代底包，填标题、地点、角色和身份。在仓库根目录运行表单生成的命令，未完成的草稿单独存放。 |
+| 写正文 | 打开单包的「填写与改稿」，按阶段、条目 ID、原文或字段路径查找。每页 8 项，可筛选待写和已改。先下载 JSON 副本，再用副本重建工作台。 |
+| 看一次开局 | 「开局预览」可切日常和压力，按性别、身份、地点筛选，核对时刻、现场规则、相遇和未决动作。底部可复制复现命令。 |
+| 改旧包 | 编译前看「改动影响」，对比正文、顺序、默认与指定条件下的开局、菜单和转折。点条目 ID 可看定义、直接引用和候选数量。 |
+| 查一段文案能否通用 | 在「改动影响」搜人物组合 ID、活动名或压力标题。先看允许的玩家身份、时刻、地点和在场比例，再展开「逐场查验」，对照每组钩子、待命角色和出路。 |
+| 判断是否需要改 | 「人物与转折」可对读角色的目标、表里语态、四档压力反应、出路及代价。「审读线索」提示相遇时空、玩家行动、单钩子和姓氏储备，需按语境判断。 |
+
+**保存改稿**　单包编辑器只改本文件已有的文案，未改部分保留原格式。输入留在当前页面，刷新或关闭前请下载 `<id>-copy.json`。编辑时提示字数和空白问题，其他面板仍显示原快照。把下载的副本再拖到 `tools/world_studio.cmd`，查看校验和对照结果，确认后再合入。增删人物、修改 ID、调整连线和补充姓名池仍需编辑源稿。结构有错的文件先修正「分段校验」里的字段问题。
+
+遇到可编辑文案超长或为空时，进入「填写与改稿」会先显示这些字段，修好后才能下载。恢复全部原文会清除未保存提示。继承底包时，「分段校验」按合并去重后的路径计数，点击「定位改稿」会找到对应的本地行。如果两条原文合并成一条，需要一起核对。也可搜索 `展开 $.rules[4].text` 或 `源稿 $.rules[0].text` 区分同名路径。
+
+</details>
+
+**改旧包先改源文件，编译前对照一次**，就能知道原来能抽到的组合、活动或压力、地点和收尾钩子有没有消失。以下命令在仓库根目录运行。
+
+```bash
+python -B tools/review_world.py art_season_studios --compare
+python -B tools/review_world.py retired_hero --continuity --json
+python -B tools/review_world.py rocket_turbopump_valve_jam_crisis --scenes --json
+python -B tools/review_world.py demon_slayer_kagura_hall_purification --impact inner_sanctuary_lattice_room --json
+python -B tools/review_world.py cruise_spy_honeymoon_suite --impact h_clara_cigarette_offer
+python -B tools/review_world.py art_season_studios --impact critic
+python -B tools/review_world.py cruise_spy_honeymoon_suite --impact p_casino_counter_detainment
+python -B tools/review_world.py art_season_studios --refs critic
+python -B tools/preview_openings.py --file content-src/worlds/art_season_studios.json --matrix
+python -B tools/preview_openings.py --file content-src/worlds/art_season_studios.json --mode daily --combo combo_critic_rooftop_sketch --seeds 5
+```
+
+- `--compare` 按日常和压力两种模式，分别检查默认、显式男性、女性和非二元玩家的开局。默认条件可随身份回退，所以要单独查显式男性。工具逐个锁定身份，另查 NPC 配对偏好、候补名单、标签、移除的 ID 和菜单变化。用 `--json` 看全部差异。
+- 对转折，既看可用 ID 与类别，也看实际能列几项。压力模式按每条可达压力分别检查。换绑人物即使不改变选项数量，也会列出 `requires` 变化。差异供作者取舍，命令成功只说明通过机器检查。文案改动请读预览。
+- `--impact` 查 ID 的定义、直接引用和关联条目，源稿通过时还会按模式和性别分列可用开局数量。指定身份和候补登场的含义不同。同一开局可同时属于多个条目，不能相加。只想定位引用可用 `--refs`，草稿还没写完也能用。另用 `--copies` 对照其他已编译世界的相同长文本。
+- `--continuity` 与 `--compare` 中的 `clues` 供作者复读。工具按词语和可达场景提示疑点，可能把传闻、回忆、未来行程或另一队人当作当前场面，也可能漏掉隐含冲突。有效源稿有提示时仍可通过。校验失败会返回非零。
+- 查地点、在场人物、张力来源、组合、玩家身份、日常活动、压力或钩子时，`--impact` 还会按实际可用的场景列出玩家身份、时刻、在场与待命人物、钩子原文和共享经历。`pressures` 只列这些场景涉及的压力，附原文、时限、出路、代价和可达地点的补充描述。结果合并默认、男、女和非二元条件，配对不限。比如邮轮的求庇名片涉及 8 个组合，精算师只在 1 组开场。写起因和出路时，两种情况都要说得通。
+- `--matrix` 在两种模式和四组玩家条件下各跑 5 个固定种子，另锁定尚未采到的可用身份与地点组合。定点补样与自然抽取分别标注。无可用开局的条件保留空组。加 `--json` 可查看完整预览。
+- 预览用 `--file` 读改稿，用 `--world` 读编译结果。复现具体一局可加 `--start`、`--gender`、`--combo`、`--item`、`--location`、`--hook` 和 `--identity`。`--item` 在日常模式指活动，在压力模式指压力。
+
+**写新包时先单独起草**，按 [内容规范](spec/CONTENT_BIBLE.md) §3、§3.1 补齐素材。
+
+```bash
+python -B tools/new_world.py pier_letters --guided --title 渡口来信 --base base_republic_concession --region 江畔码头 --places "候船厅,茶铺,小账房,船舱" --roles "摆渡人,信差,掌柜" --identities "记者,票务员"
+python -B tools/review_world.py pier_letters --draft
+```
+
+`--guided` 默认写入 `content-src/drafts/`。底包可提供时代、姓名池、规则和风俗，也可改用 `--era` 自定时代。引导稿生成 6–8 个主要人物、4–6 个地点、4–8 个玩家身份、8 组关系、每人两条钩子、日常活动和压力各 6 条、6 条转折，并连好引用。年龄、作息、社会位置、关系、期限及标签都要按题材核对。
+
+新 ID 避开 Windows 设备名 `con`、`prn`、`aux`、`nul`、`com1` 至 `com9`、`lpt1` 至 `lpt9`。新建工具会检查正式目录和草稿目录的同名文件，`--force` 也不能跨目录重名。想改旧包时直接打开对应源稿。`--tone` 和名单都可用英文逗号、中文逗号或顿号分隔。
+
+`review_world.py --draft` 将待写内容和错误按五个阶段列出，统计包含继承项，错误路径以展开后的包为准。单包编辑器按本地源稿定位，底包字段不会被复制进子包。未完成的草稿检查返回 1，仍可打开工作台继续写。要从空骨架开始，可沿用下面的命令。
+
+```bash
+python -B tools/new_world.py demo_world --title 示例 --era 当代 --region 江南 --draft
+python -B tools/review_world.py demo_world
+```
+
+普通空骨架加 `--draft` 写入 `content-src/drafts/`，省略时沿用原来的 `content-src/worlds/`。两边同名时请传完整文件路径。检查通过后可用 `--compact-to content-src/drafts/demo_short.json` 另存省略默认项的副本。工具会验证编译字节一致，目标必须是新文件。正式目录里只放选定的一份，文件名与包内 ID 一致。
+
+**读检查结果时**，先处理报错，再逐条判断写作提示。重点核对相遇理由能否在每个候选地点成立，同一人物有几种收尾，日常能否选到不同类别的转折。地点名称也可能来自回忆或目的地。组合的 `meeting_reason` 会写入公开相遇事实，其余三项动机只供叙事者构思，不能当成所有人物已知的信息或玩家已作的决定。
+
+**容易漏掉的字段**
+
+- `character_templates[].gender` 固定时要写 `gender_reason`。给可变性别人物写台词和称呼时，分别读不同性别下的预览。想让所有角色都有独立姓氏，按玩家、人物模板和随机取名的背景人物总数准备姓。姓用尽时，待命角色只用名。
+- `pressures[].flags` 包含 `leverage` 时必须填写 `leverage.holder`、`subject`、`basis`。没有这个标记时不填该对象。持有人和对象须为玩家或出场人物。
+- `cast_combos[].identity_ids`、`player_positions` 同时限制开局和候补带入的关系背景。没有合适的组合，角色仍可入场并从陌生关系开始。人物卡上的 `tags` 会影响开局、候补和绑定转折。只适用于某个组合的题材写在组合上。
+- `extends` 按底包内的 `id` 解析。建议底包与 ID 同名。单包预览只报告相关底包的问题，全库编译也检查无人引用的底包。底包的数组追加去重，子包写空数组不会清掉继承的内容。
 
 **检查选单分类**　`verify-content --file <源文件> --stats` 按文件内容推断受众和题材。`theme_inference` 为 `rule` 表示命中规则，为 `fallback` 表示使用兜底分类。若与创作意图不符，在 [content-src/menu.json](content-src/menu.json) 里按世界 ID 填写例外，例如 `"echo_studio": {"themes": ["stage_salon"]}`。`themes` 整体替换题材列表，`audience` 可单独指定为 `male`、`female` 或 `any`。省略的字段沿用推断。配置只进入菜单索引，世界包和存档格式不变。
 
-菜单结果变化时，更新 `content-src/content.json` 的 `content_version`，再依次运行以下命令。报告的 `stats.menu` 显示实际分类，`differs` 表示与推断值有差异。草稿仅在开发时通过 `--include-drafts` 参与选单和开局。
+**合入与验收**　新包写完后以 `review` 状态加入正式目录。世界内容、菜单结果或固定开局指纹变化时，更新 `content-src/content.json` 的 `content_version`。`--refresh` 先在临时目录生成世界包、参考文档和校准样本。生成成功后逐文件替换，最后更新版本锁。生成失败不会发布本批结果。替换期间中断可能只更新了部分文件，修复原因后重跑 `--refresh`，再用 `--check --refresh` 只读核对全套结果。以下命令中的 `echo_studio` 可换成要检查的 ID。
 
 ```bash
-python -B tools/compile_content.py
-python -B tools/gen_references.py
+python -B tools/compile_content.py --refresh
 python -B skill/adult-tension/scripts/adult_tension.py verify-content --world echo_studio --stats
+python -B skill/adult-tension/scripts/adult_tension.py verify-content
+python -B tools/check_all.py --quick
 ```
+
+`check_all.py --quick` 已包含全套产物核对。单用 `python -B tools/compile_content.py --check` 只查编译文件和版本锁。不加参数仍只编译世界包。`stats.menu` 显示实际分类，`differs` 表示与推断值有差异。开发时 `--include-drafts` 仅让已编译的非正式世界参与选单与开局。按内容规范 §8.2，每个新世界日常和压力各预览 5 个种子，并分别完成至少 5 个种子的真实 Skill 试玩。记录结果后再改为 `released`，同步更新版本并重新编译验收。
 
 </details>
 

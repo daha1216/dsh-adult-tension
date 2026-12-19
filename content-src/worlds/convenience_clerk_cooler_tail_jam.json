@@ -1039,7 +1039,7 @@
         "hidden": "这家店的考核分一直很好，督导怀疑是店长做了手脚，想找个由头查一查。"
       },
       "decision": {
-        "core_value": "规矩就是规矩。",
+        "core_value": "哪怕只扣一分，也得在巡查表上写得出缘由。",
         "goal_options": [
           "今晚找到这家店的一个问题",
           "看看这家店的夜班到底有没有猫腻"
@@ -1619,7 +1619,7 @@
       "stakes": {
         "resource_gap": "主播握着那一帧和几十万粉丝，你握着秘密，店员只有暗号。",
         "limit_gap": "主播不能明着要挟，店员不能在镜头前慌，你不能让主播知道你也知情。",
-        "meeting_reason": "主播进店买水，笑着把手机屏幕朝店员晃了一下，你正好在收银台边。",
+        "meeting_reason": "买水的主播提起前几晚的回放，店员脸色一变，急急向离得最近的你使眼色。",
         "irreplaceable_goal": "店员要让那一帧消失，又不让秘密多一个人知道。"
       },
       "relations": [
@@ -2203,6 +2203,42 @@
         "loc_cashier_counter_front_desk"
       ],
       "text": "{npc.name}翻着交接本，抬头似笑非笑地问：“{player.title}，这几宿怎么回回都赶在夜班当口过来？”"
+    },
+    {
+      "id": "h_two_closings",
+      "kind": "approach",
+      "slot": "cashier_wen_ruo_xi",
+      "location_ids": [
+        "loc_cashier_counter_front_desk"
+      ],
+      "text": "{npc.name}把下周排班表摊在收银机边，用笔圈住两个相邻的空格，笔尾轻轻碰了碰你手背。"
+    },
+    {
+      "id": "h_receipt_time",
+      "kind": "approach",
+      "slot": "night_supervisor_jiang_lin_chuan",
+      "location_ids": [
+        "loc_cashier_counter_front_desk"
+      ],
+      "text": "{npc.name}撕下小票，递给你时却没松手。背面是明晚的交班时间，旁边画了一把伞和一个问号。"
+    },
+    {
+      "id": "h_date_sticker",
+      "kind": "observe",
+      "slot": "supervisor_xue_tian_cheng",
+      "location_ids": [
+        "loc_convenience_cooler_aisle_center"
+      ],
+      "text": "{npc.name}在冷柜前蹲下，拇指掀起临期贴纸的一角，朝你招手。下面还有一张日期，墨迹没褪。"
+    },
+    {
+      "id": "h_frost_receipt",
+      "kind": "approach",
+      "slot": "mechanic_du_tie_jun",
+      "location_ids": [
+        "loc_walk_in_cooler"
+      ],
+      "text": "{npc.name}把手电递到你掌边，光束停在一处崭新的封条上：“去年我签那张单子时，这条缝还在另一边。”"
     }
   ],
   "twists": [
@@ -2244,7 +2280,7 @@
       "requires": [
         "street_vlogger_ye_xiao_zhou"
       ],
-      "text": "{street_vlogger_ye_xiao_zhou.name}刚在直播间挂出限时倒数标题“凌晨两点便利店独家彩蛋”，马路对面的手机镜头已经推近到冷柜下层。"
+      "text": "{street_vlogger_ye_xiao_zhou.name}把“便利店独家彩蛋”排进下一场直播的片尾。马路对面，手机镜头悄悄对准了冷柜下层。"
     },
     {
       "id": "tw_relation_mechanic_knew",

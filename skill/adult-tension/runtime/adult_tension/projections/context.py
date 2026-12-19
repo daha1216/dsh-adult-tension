@@ -1,9 +1,9 @@
 """Context projections for the model (DATA_CONTRACTS.md section 7).
 
-Pure functions of (state, content, save info). Lists are bounded so the
-brief context stays <= 6 KB and the full context <= 32 KB (UTF-8 JSON) no
-matter how long the game runs or how many people a world puts on stage.
-The brief context trims lists in a fixed order. The full context degrades
+Pure functions of (state, content, save info). The brief context trims lists
+in a fixed order and upgrades to full when essential information exceeds
+6 KB (UTF-8 JSON). If the full context cannot fit in 32 KB, both depths
+return only a recovery notice. The full projection degrades
 detail step by step (_full_steps), least relevant first, and never drops a
 section the contract names: every major or supporting NPC keeps at least a
 summary card, every pending event and active leverage, every world rule and
@@ -21,8 +21,9 @@ from ..domain import opening
 from ..domain import simulation
 from ..domain import state as SS
 from ..domain import structure as ST
-from ..domain.text import binding, render
+from ..domain.text import binding, placeholders, render
 from ..domain.turn import chapter_start
+from . import player_fact_text
 
 BRIEF_LIMIT = 6 * 1024
 FULL_LIMIT = 32 * 1024
@@ -39,6 +40,40 @@ _EXPOSURE_KEYWORDS = (
 
 def size_of(obj):
     return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def total_bytes(context):
+    """Include the final member without serializing the projection again."""
+    base = context["size_bytes"]
+    return base + len(',"size_bytes":') + len(str(base))
+
+
+def blocked(state):
+    """No narrative data. The application exposes this outside context."""
+    notice = {
+        "depth": "blocked",
+        "limit_bytes": FULL_LIMIT,
+        "boundary_count": len(state["safety"]["boundaries"]),
+        "pending_count": sum(e["state"] == "pending" for e in state["events"].values()),
+        "paused": state["safety"]["paused"],
+        "actions": ["status", "save-slot", "export-save", "set-boundary", "set-safety", "set-preferences", "undo-turn"],
+        "hint": "完整上下文超过 32 KB，停止叙事。用 status 的 boundaries 或 events 分页查验，可存档、导出或暂停。仅按玩家明确要求调整，之后用 get-context 重新检查。",
+    }
+    notice["size_bytes"] = size_of(notice)
+    return notice
+
+
+def _exceeds_minimum(state):
+    """Skip narrative projection when the mandatory data alone cannot fit."""
+    boundaries = state["safety"]["boundaries"]
+    if boundaries and size_of([b["text"] for b in boundaries]) >= FULL_LIMIT:
+        return True
+    # Even an empty id and kind and a one-digit deadline need these bytes.
+    per_event = len('{"id":"","kind":"","in_minutes":0}')
+    events = state["events"]
+    return len(events) * per_event >= FULL_LIMIT and sum(
+        e["state"] == "pending" for e in events.values()
+    ) * per_event >= FULL_LIMIT
 
 
 def _clock(state, world):
@@ -76,33 +111,36 @@ def _npc_brief(state, world, cid):
     return entry
 
 
-def player_facts(state, limit=None):
-    """The player's facts, most relevant first with milestone floor protection
-    (brief floor=3, full floor=10, strict prefix invariant preserved)."""
+def _ranked_facts(state, limit, marked=None):
     player = state["player_id"]
     present_ids = sorted(set(state["scene"]["present"]) - {player})
     present_names = [state["characters"][c]["name"] for c in present_ids]
-    facts = FA.ranked_for_context(state, player, present_ids, present_names, state["turn"] - FA.RECENT_TURNS, limit)
+    return FA.ranked_for_context(state, player, present_ids, present_names, state["turn"] - FA.RECENT_TURNS, limit, marked=marked)
+
+
+def player_facts(state, limit=None, *, ranked=None):
+    """Format the player-visible prefix of the same ranking used by fact_keys."""
+    player = state["player_id"]
+    if ranked is None:
+        ranked = _ranked_facts(state, limit)
+    source = FA.of(state)
     out = []
-    for fact in facts:
+    for fact in ranked[:limit]:
         item = {"id": fact["id"], "text": fact["text"], "visibility": fact["visibility"]}
-        if not fact["truth"]:
-            item["believed_not_true"] = True
+        marker = FA.belief_marker(fact, player, source=source)
+        if marker:
+            item[marker] = True
         if fact.get("milestone"):
             item["milestone"] = True
         out.append(item)
     return out
 
 
-def _active_fact_keys(state, limit=LIMITS["fact_keys"]):
+def _active_fact_keys(ranked, limit=LIMITS["fact_keys"]):
     """Active true fact keys so the model avoids colliding with existing keys."""
-    player = state["player_id"]
-    present_ids = sorted(set(state["scene"]["present"]) - {player})
-    present_names = [state["characters"][c]["name"] for c in present_ids]
-    ranked = FA.ranked_for_context(state, player, present_ids, present_names, state["turn"] - FA.RECENT_TURNS, limit * 2)
     keys = []
     seen = set()
-    for f in ranked:
+    for f in ranked[: limit * 2]:
         if f.get("truth") and f["key"] not in seen and not f["key"].startswith(("player.", "tension.", "combo.")):
             seen.add(f["key"])
             keys.append(f["key"])
@@ -223,12 +261,12 @@ def _cross_currents(state, world):
     return lines[:4]
 
 
-def _events(state, world, limit=None):
+def pending_events(state, world, limit=None, *, offset=0):
     pending = [e for e in state["events"].values() if e["state"] == "pending"]
-    pending.sort(key=lambda e: (CL.to_abs(e["due"]), e["id"]))
+    pending.sort(key=SS.event_order)
     now = CL.to_abs(state["clock"])
     out = []
-    for event in pending[:limit] if limit else pending:
+    for event in pending[offset:offset + limit] if limit is not None else pending:
         item = {
             "id": event["id"],
             "kind": event["kind"],
@@ -252,7 +290,7 @@ def _leverage(state, only_present=False):
         item = {"id": lv["id"], "holder": lv["holder"], "subject": lv["subject"], "basis_fact_id": lv["basis_fact_id"]}
         fact = facts.get(lv["basis_fact_id"])
         if fact and fact.get("text"):
-            item["basis"] = fact["text"]
+            item["basis"] = player_fact_text(fact, state["player_id"], source=facts)
         if lv.get("origin"):
             item["origin"] = lv["origin"]
         if {lv["holder"], lv["subject"]} & present:
@@ -332,7 +370,7 @@ def _header(state, content, save=None, depth="brief"):
             "npc_gender_preference": state["preferences"]["npc_gender_preference"],
         },
         "save": save or {"current_slot": None, "turns_since_save": 0},
-        "requests": dict(state["requests"]),
+        "requests": dict(state["requests"], twist_offer=simulation.current_twist_offer(state, world)),
     }
     cross = _cross_currents(state, world)
     if cross:
@@ -340,11 +378,14 @@ def _header(state, content, save=None, depth="brief"):
     dir_cues = director.build_cues(state, world)
     if dir_cues:
         context["director_cue"] = dir_cues
-    context["plot_hooks"] = director.build_plot_hooks(state, world)
-    fb_cue = FA.flashback_cue(state, world)
+    marked = FA.of(state).milestones(player) if state["turn"] > FA.FLASHBACK_MIN_GAP else None
+    fb_cue = FA.flashback_cue(state, world, marked=marked)
     if fb_cue:
         context["flashback_cue"] = fb_cue
-    f_keys = _active_fact_keys(state)
+    ranked = _ranked_facts(state, max(LIMITS["fact_keys"] * 2, 30), marked)
+    standby = opening.standby_previews(state, world)
+    context["plot_hooks"] = director.build_plot_hooks(state, world, ranked=ranked, standby=standby)
+    f_keys = _active_fact_keys(ranked)
     if f_keys:
         context["fact_keys"] = f_keys
     if state.get("epilogue_plaque"):
@@ -355,14 +396,32 @@ def _header(state, content, save=None, depth="brief"):
             context["preferences"][key] = state["preferences"][key]
     if state["preferences"].get("smart_pacing"):
         context["preferences"]["smart_pacing"] = True
-    return context
+    return context, ranked, standby
+
+
+def _brief_fact_floor(visible, ranked, turn):
+    """Keep the active pinned prefix and at least one fact when available."""
+    if not visible:
+        return 0
+    pinned = sum(1 for f in visible[:FA.BRIEF_MILESTONE_FLOOR] if f.get("milestone") and not f.get("known_false"))
+    # If the pins are all old, keep the next fact too when it brings news
+    # from this turn. Both depths still use exactly the same order.
+    if (0 < pinned < len(visible) and ranked[pinned]["truth"] and ranked[pinned]["turn"] == turn
+            and all(f["turn"] < turn - FA.RECENT_TURNS for f in ranked[:pinned])):
+        return pinned + 1
+    return max(1, pinned)
 
 
 def brief(state, content, save=None):
+    if _exceeds_minimum(state):
+        return blocked(state)
     world = content["world"]
-    context = _header(state, content, save, "brief")
-    context["due_soon"] = _events(state, world, LIMITS["due_soon"])
-    context["known_facts"] = player_facts(state, LIMITS["known_facts"])
+    header, ranked, standby = _header(state, content, save, "brief")
+    # Keep the shared header intact for a possible upgrade. Copy only the
+    # sections changed by brief, and let _fit shorten lists by replacement.
+    context = dict(header, safety=dict(header["safety"]))
+    context["due_soon"] = pending_events(state, world, LIMITS["due_soon"])
+    context["known_facts"] = player_facts(state, LIMITS["known_facts"], ranked=ranked)
     context["safety"]["leverage"] = _leverage(state, only_present=True)
     chapters = state["memory"]["chapters"]
     if chapters and len(context["recent"]) < LIMITS["recent"]:
@@ -373,6 +432,7 @@ def brief(state, content, save=None):
         context,
         BRIEF_LIMIT,
         ("fact_keys", "plot_hooks", "known_facts", "due_soon", "nearby", "cross_currents", "director_cue", "scene_responses", "recent", "last_quotes"),
+        fact_floor=_brief_fact_floor(context["known_facts"], ranked, state["turn"]),
     )
     limit = BRIEF_LIMIT - SIZE_FIELD_RESERVE
     if context["size_bytes"] > limit:
@@ -381,24 +441,28 @@ def brief(state, content, save=None):
             if size_of(context) > limit:
                 context.pop(opt_key, None)
         if size_of(context) > limit:
+            context["scene"] = dict(header["scene"])
             context["scene"].pop("exposure_cue", None)
             context["scene"].pop("visibility", None)
             context["scene"]["witnesses"] = []
+        context["present_npcs"] = [dict(npc) for npc in header["present_npcs"]]
         for npc in reversed(context["present_npcs"]):
             if size_of(context) <= limit:
                 break
             for key in ("stance", "goal", "line"):
                 if size_of(context) > limit:
                     npc.pop(key, None)
-        lvs = context["safety"]["leverage"]
-        for lv in reversed(lvs):
-            if size_of(context) <= limit:
-                break
-            lv.pop("origin", None)
-            lv.pop("basis", None)
-        while lvs and size_of(context) > limit:
-            lvs.pop()
         context["size_bytes"] = size_of(context)
+        if context["size_bytes"] > limit:
+            return _full_from_header(state, content, header, ranked, standby)
+    # A short list can hide an unrepresentable full schedule. Check both
+    # depths from the same header, isolating the sections full may modify.
+    check = dict(header, player=dict(header["player"]), scene=dict(header["scene"]))
+    if "fact_keys" in check:
+        check["fact_keys"] = list(check["fact_keys"])
+    full_view = _full_from_header(state, content, check, ranked, standby)
+    if full_view["depth"] == "blocked":
+        return full_view
     return context
 
 
@@ -444,8 +508,86 @@ def _card(state, world, char):
 
 
 def full(state, content, save=None):
+    if _exceeds_minimum(state):
+        return blocked(state)
+    context, ranked, standby = _header(state, content, save, "full")
+    return _full_from_header(state, content, context, ranked, standby)
+
+
+def _scene_ideas(state, world, hooks, events):
+    """Local material first. A suggested change of scene never moves anyone."""
+    if state["safety"]["paused"] or director.free_text_boundary(state) or director.just_refused(state):
+        return []
+    if any(e.get("involves_player") and ST.DUE_OUTCOME.get(e["kind"]) == "expired"
+           and 0 < e["in_minutes"] <= ST.DEFAULT_ADVANCE_MINUTES for e in events):
+        # A pending choice may vanish on the very next ordinary action.
+        return []
+    blocked = opening.blocked_tags(state)
+    locations = director.available_locations(state, world, blocked)
+    here = locations.get(state["scene"]["location_id"])
+    if not here:
+        return []
+    # Only people already present can appear in a first beat. In particular a
+    # standby preview is not an entrance and must not bind an absent character.
+    scopes = {cid: binding(state["characters"][cid]) for cid in state["scene"]["present"]
+              if cid == state["player_id"] or not director.passive(state["characters"][cid])}
+    scopes["player"] = scopes[state["player_id"]]
+    now = state["clock"]["minute"]
+    candidates = []
+    local_count = 0
+    current_local = False
+    for a in world["daily_activities"]:
+        if (a["id"] == state["opening"].get("activity_id") or not a.get("beats")
+                or not blocked.isdisjoint(a.get("tags") or ())):
+            continue
+        local = here["id"] in a["location_ids"]
+        if local:
+            place = here
+        else:
+            exits = (locations[k] for k in here["exits"] if k in locations and k in a["location_ids"])
+            place = max(exits, key=lambda loc: loc["privacy"] == "private", default=None)
+            if not place:
+                continue
+        beat = a["beats"][0]
+        if any(scope not in scopes for scope, _ in placeholders(beat)):
+            continue
+        # An opening time is a reference for staging, not a new scheduled event.
+        start = a.get("start_minute")
+        if start is None:
+            start = world["clock_start"]["minute"]
+        later = (now - start) % ST.MINUTES_PER_DAY >= a["duration_minutes"]
+        label = "本地" if local else "转去%s后" % place["name"]
+        if later:
+            label += "·另择时段 %s" % CL.hm(start)
+        if local:
+            local_count += 1
+            current_local |= not later
+        key = (not local, later, place["privacy"] != "private", (start - now) % ST.MINUTES_PER_DAY, a["id"])
+        candidates.append((key, "%s·%s：%s" % (label, a["title"], render(beat, scopes))))
+
+    candidates.sort()
+    ideas = [line for _, line in candidates]
+    if not current_local and local_count < 6 and not state["memory"]["open_action"]:
+        # No local beat fits this moment. Offer an actual alternative on site.
+        actions = here["affordances"]
+        first = hooks[0] if hooks else ""
+        quoted = first.partition("「")[2].partition("」")[0] if first.startswith(("① 从「", "① 顺着「", "① 看看「")) else ""
+        # Prefer an exact match. A shorter action can itself be a substring
+        # of another action. A shared fragment is conclusive only if unique.
+        used = quoted
+        if quoted and quoted not in actions:
+            sources = [a for a in actions if quoted in a]
+            if len(sources) == 1:
+                used = sources[0]
+        other = next((a for a in actions if a != used), None)
+        if other:
+            ideas.insert(0, "本地可选·" + other)
+    return ideas[:6]
+
+
+def _full_from_header(state, content, context, ranked, standby):
+    context["depth"] = "full"
     world = content["world"]
-    context = _header(state, content, save, "full")
     player = state["player_id"]
     pchar = state["characters"][player]
     context["player"].update(
@@ -471,23 +613,6 @@ def full(state, content, save=None):
     }
     if world.get("stage_labels"):
         context["world"]["stage_labels"] = world["stage_labels"]
-    standby = opening.standby_previews(state, world)
-    if world.get("daily_activities"):
-        here_id = state["scene"]["location_id"]
-        private_ids = {loc["id"] for loc in world.get("locations", []) if loc.get("privacy") == "private"}
-        scopes = {cid: binding(c) for cid, c in state["characters"].items()}
-        for sid, p in standby.items():
-            scopes.setdefault(sid, binding(p))
-        scopes["player"] = dict(binding(pchar), title=pchar.get("title") or pchar.get("call") or pchar["name"])
-        acts = sorted(
-            world["daily_activities"],
-            key=lambda a: (here_id not in a.get("location_ids", []), not (set(a.get("location_ids", [])) & private_ids), a["id"]),
-        )
-        context["world"]["scene_ideas"] = [
-            "%s：%s" % (a["title"], render(a["beats"][0], scopes))
-            for a in acts[:6]
-            if a.get("beats")
-        ]
     context["locations"] = [
         {"id": loc["id"], "name": loc["name"], "privacy": loc["privacy"], "detail": loc["detail"], "affordances": loc["affordances"], "exits": loc["exits"]}
         for loc in world["locations"]
@@ -520,8 +645,10 @@ def full(state, content, save=None):
     ]
     # The brief lists (known_facts, due_soon, safety.leverage, last_chapter)
     # are never added to _header, so full builds only the full lists once.
-    context["player_facts"] = player_facts(state, 30)
-    context["events"] = _events(state, world)
+    context["player_facts"] = player_facts(state, 30, ranked=ranked)
+    context["events"] = pending_events(state, world)
+    if world.get("daily_activities"):
+        context["world"]["scene_ideas"] = _scene_ideas(state, world, context.get("plot_hooks"), context["events"])
     context["leverage_all"] = _leverage(state)
     if state.get("pressure"):
         context["pressure"] = state["pressure"]
@@ -547,6 +674,24 @@ def full(state, content, save=None):
     return context
 
 
+def fit_opening_names(view, excess):
+    """Reclaim only spare name suggestions for a large new-game envelope.
+
+    Keep the first choice in every nonempty list. Never change the normal
+    full view, the world's pool or a name already used by a character.
+    """
+    pool = dict(view["name_pool"])
+    saved = 0
+    while saved < excess:
+        key = max(NAME_POOL_FLOOR, key=lambda k: len(pool[k]))
+        names = pool[key]
+        if len(names) < 2:
+            return view  # Removing all spare names would still not help.
+        saved += size_of(names[-1]) + 1  # entry and its preceding comma
+        pool[key] = names[:-1]
+    return dict(view, name_pool=pool, size_bytes=view["size_bytes"] - saved)
+
+
 # -- commit template -----------------------------------------------------------
 
 
@@ -568,10 +713,10 @@ def commit_template(state):
             "player_authorized": False,
             "acts_on": [npc],
             "operations": [
-                {"op": "npc_response", "npc_id": npc, "response": "refuse|negotiate|partial|surface|genuine", "note": "<怎么回应，≤80 字；surface 另写 true_intent>"},
-                {"op": "npc_action", "npc_id": npc, "action": "<这个 NPC 自己做了什么>"},
-                {"op": "add_fact", "key": "<小写点分键，如 %s.secret.letter>" % (npc if present else "npc"), "text": "<新关键细节>", "visibility": "public", "origin": "observed"},
-                {"op": "relationship", "from": npc, "to": player, "trust_delta": "<-2..2 的整数；关系没变就删掉这条>", "reason": "<为什么>"},
+                {"op": "npc_response", "npc_id": npc, "response": "refuse|negotiate|partial|surface|genuine", "note": "<回应≤80字，surface另填true_intent>"},
+                {"op": "npc_action", "npc_id": npc, "action": "<NPC自主行动>"},
+                {"op": "add_fact", "key": "<小写点分键，如 clue.letter>", "text": "<新线索>", "visibility": "public", "origin": "observed"},
+                {"op": "relationship", "from": npc, "to": player, "trust_delta": "<-2..2整数，不变删本条>", "reason": "<缘由>"},
             ],
         },
     )
@@ -720,25 +865,31 @@ def _card_order(context, state, present):
     return [c["id"] for c in sorted(context["characters"], key=key) if bool(c.get("present")) == present]
 
 
-def _replace_card(context, cid, shrink):
-    context["characters"] = [shrink(c) if c["id"] == cid else c for c in context["characters"]]
-
-
 def _full_steps(context, state):
-    """Degradation steps in order; each makes the context smaller."""
+    """Apply one step per iteration, yielding bytes saved by the affected fields.
+
+    The large constant sections (all safety text, deadlines and the merge
+    source) need not be serialized for every card or list item removed.
+    """
     here = state["scene"]["location_id"]
     nearby = set()
     for loc in context["locations"]:
         if loc["id"] == here:
             nearby = set(loc.get("exits", []))
 
+    def change(step, *keys):
+        def measure():
+            # Each top-level member has an ASCII name, quotes, colon and comma.
+            return sum(len(k) + 4 + size_of(context[k]) for k in keys if k in context)
+        before = measure()
+        step()
+        return before - measure()
+
     def pop_to(key, floor, holder=None):
-        def step():
-            target = context if holder is None else context.get(holder, {})
-            items = target.get(key)
-            while isinstance(items, list) and len(items) > floor and size_of(context) > FULL_LIMIT - SIZE_FIELD_RESERVE:
-                items.pop()
-        return step
+        target = context if holder is None else context[holder]
+        items = target.get(key)
+        while isinstance(items, list) and len(items) > floor:
+            yield size_of(items.pop()) + bool(items)
 
     def background_lines():
         for item in context["background"]:
@@ -798,17 +949,21 @@ def _full_steps(context, state):
         onstage = set(state["scene"]["present"])
         items = context["leverage_all"]
         cut = 0
-        while items and not ({items[-1]["holder"], items[-1]["subject"]} & onstage) and size_of(context) > FULL_LIMIT - SIZE_FIELD_RESERVE:
-            items.pop()
+        note_size = 0
+        while items and not ({items[-1]["holder"], items[-1]["subject"]} & onstage):
+            saved = size_of(items.pop()) + bool(items)
             cut += 1
             context["leverage_omitted"] = {"count": cut, "hint": "另有 %d 条不涉及在场者的生效把柄没列出；需要时用 status（level: debug）看 state.leverage" % cut}
+            previous = note_size
+            note_size = len(',"leverage_omitted":') + size_of(context["leverage_omitted"])
+            yield saved + previous - note_size
 
     def leverage_onstage_compact():
         for lv in reversed(context["leverage_all"]):
-            if size_of(context) <= FULL_LIMIT - SIZE_FIELD_RESERVE:
-                break
             if isinstance(lv.get("basis"), str) and len(lv["basis"]) > ROSTER_CLIP:
+                before = size_of(lv["basis"])
                 lv["basis"] = lv["basis"][:ROSTER_CLIP] + "…"
+                yield before - size_of(lv["basis"])
 
     def npc_edges():
         player = state["player_id"]
@@ -826,8 +981,15 @@ def _full_steps(context, state):
         for key, floor in NAME_POOL_FLOOR.items():
             pool[key] = pool[key][:floor]
 
-    def shrink_cards(present, shrink):
-        return [lambda cid=cid: _replace_card(context, cid, shrink) for cid in _card_order(context, state, present)]
+    indexes = {card["id"]: i for i, card in enumerate(context["characters"])}
+
+    def shrink_cards(ids, shrink):
+        for cid in ids:
+            i = indexes[cid]
+            old = context["characters"][i]
+            new = shrink(old)
+            context["characters"][i] = new
+            yield size_of(old) - size_of(new)
 
     def drop_standby_and_ideas():
         context.get("world", {}).pop("scene_ideas", None)
@@ -847,78 +1009,188 @@ def _full_steps(context, state):
         context.get("scene", {}).pop("exposure_cue", None)
 
     # Far from the scene.
-    yield pop_to("scene_ideas", 2, holder="world")
-    yield pop_to("recent_micro_beats", 4)
-    yield pop_to("fact_keys", 6)
-    yield background_lines
-    yield far_locations({here} | nearby)
-    yield drop_standby_and_ideas
-    yield trim_director_extras
-    yield from shrink_cards(False, _card_summary)
-    yield background_elsewhere
-    yield one_reason
-    yield pop_to("player_facts", PLAYER_FACTS_FLOORS[0])
-    yield older_chapters
-    yield drop_micro_beats_and_cues
-    yield small_name_pool
-    yield pop_to("customs", CUSTOMS_FLOOR, holder="world")
-    yield pop_to("player_facts", PLAYER_FACTS_FLOORS[1])
-    yield far_locations({here})
+    yield from pop_to("scene_ideas", 2, holder="world")
+    yield from pop_to("recent_micro_beats", 4)
+    yield from pop_to("fact_keys", 6)
+    yield change(background_lines, "background")
+    yield change(far_locations({here} | nearby), "locations")
+    yield change(drop_standby_and_ideas, "world", "standby_cast")
+    yield change(trim_director_extras, "fact_keys", "plot_hooks", "flashback_cue", "epilogue_plaque")
+    away = _card_order(context, state, False)
+    yield from shrink_cards(away, _card_summary)
+    yield change(background_elsewhere, "background")
+    yield change(one_reason, "relationships")
+    yield from pop_to("player_facts", PLAYER_FACTS_FLOORS[0])
+    yield change(older_chapters, "chapters")
+    yield change(drop_micro_beats_and_cues, "recent_micro_beats", "cross_currents", "director_cue", "scene")
+    yield change(small_name_pool, "name_pool")
+    yield from pop_to("customs", CUSTOMS_FLOOR, holder="world")
+    yield from pop_to("player_facts", PLAYER_FACTS_FLOORS[1])
+    yield change(far_locations({here}), "locations")
     # Absent people shrink to a roster line, then what the cards on stage
     # can do without goes: edges between absent people, nearby places,
     # sample lines, edges between NPCs, reasons off stage. Only then do the
     # people on stage lose flavour.
-    yield from shrink_cards(False, _roster_line)
-    yield edges_elsewhere
-    yield drop_nearby
-    yield background_sample_lines
-    yield npc_edges
-    yield reasons_offstage
-    yield leverage_offstage
-    yield present_npcs_carded
-    yield from shrink_cards(True, _card_compact)
+    yield from shrink_cards(away, _roster_line)
+    yield change(edges_elsewhere, "relationships")
+    yield change(drop_nearby, "nearby")
+    yield change(background_sample_lines, "background")
+    yield change(npc_edges, "relationships")
+    yield change(reasons_offstage, "relationships")
+    yield change(leverage_offstage, "leverage_all")
+    yield change(present_npcs_carded, "present_npcs")
+    present = _card_order(context, state, True)
+    yield from shrink_cards(present, _card_compact)
     # A crowded scene: everyone on stage but the most relevant person keeps
     # a summary, then a roster line.
-    crowd = _card_order(context, state, True)[:-1]
+    crowd = present[:-1]
     for shrink in (_card_summary, _roster_line):
-        for cid in crowd:
-            yield lambda cid=cid, shrink=shrink: _replace_card(context, cid, shrink)
+        yield from shrink_cards(crowd, shrink)
     # Still too big (long world texts and many important people): the remaining
     # person on stage drops to a core card — decision with pressure responses,
     # boundaries, and their stance and mood.
-    for cid in _card_order(context, state, True):
-        yield lambda cid=cid: _replace_card(context, cid, _card_core)
+    yield from shrink_cards(present, _card_core)
     # A crowd of long cards in a world of long texts: roster lines keep only
     # the opening words of role and adult context, absent people first; the
     # most relevant person on stage keeps a core card.
-    yield from shrink_cards(False, _roster_clipped)
-    for cid in crowd:
-        yield lambda cid=cid: _replace_card(context, cid, _roster_clipped)
+    yield from shrink_cards(away, _roster_clipped)
+    yield from shrink_cards(crowd, _roster_clipped)
     # A game that piled up leverage: what touches no one on stage is cut from
     # the end, and the cut is counted (status lists it all). Whatever touches
     # someone on stage always stays.
-    yield leverage_cut
-    yield leverage_onstage_compact
+    yield from leverage_cut()
+    yield from leverage_onstage_compact()
+
+
+def _trim_list(items, floor, size, limit):
+    """Remove a suffix, accounting for each UTF-8 value and its comma."""
+    while len(items) > floor and size > limit:
+        size -= size_of(items.pop()) + bool(items)
+    return size
+
+
+def _fit_event_titles(context, keep, limit):
+    """Keep the longest prefix that fits, counting the lookup hint as well."""
+    original = size_of(context)
+    if original <= limit:
+        return True
+    events = context["events"]
+    note = {"count": 0, "hint": "较远待办的完整标题用 status（level: events）按到期顺序分页查阅"}
+    overhead = len(',"event_titles_omitted":') + size_of(note) - 1  # count's digits vary
+    size = original + overhead
+    count = 0
+    for item in reversed(events[keep:]):
+        count += 1
+        size -= len(',"title":') + size_of(item["title"])
+        if size + len(str(count)) <= limit:
+            break
+    fits = size + len(str(count)) <= limit
+    if fits:
+        for item in events[-count:]:
+            del item["title"]
+        context["event_titles_omitted"] = dict(note, count=count)
+    return fits
+
+
+def _compact_full(context, state):
+    """Last resorts for many concurrent deadlines and long custom boundaries.
+
+    Work only on projected objects. The state, including the merge source,
+    must survive this projection unchanged.
+    """
+    limit = FULL_LIMIT - len(',"size_bytes":') - len(str(FULL_LIMIT))
+    if "prologue_merge" in context:
+        context.pop("prologue", None)  # already present as prologue_merge.previous
+    for card in context["characters"]:
+        card.pop("to_player", None)  # repeated in relationships
+    context.pop("director_cue", None)
+    events = context["events"]
+    for item in events[LIMITS["due_soon"]:]:
+        item.pop("due_label", None)  # still exact via clock and in_minutes
+    if size_of(context) <= limit:
+        return
+
+    for item in context["leverage_all"]:
+        item.pop("origin", None)
+    for key in ("channels", "stage_labels", "customs", "style_hint", "tone"):
+        context["world"].pop(key, None)
+    for loc in context["locations"]:
+        loc.pop("detail", None)
+        loc.pop("affordances", None)
+        if loc["id"] != state["scene"]["location_id"]:
+            loc.pop("exits", None)
+    # Preserve the nearest titles. Every entry keeps its id, exact deadline,
+    # kind and player involvement. Only the projected list loses detail.
+    if _fit_event_titles(context, LIMITS["due_soon"], limit):
+        return
+
+    for item in context["leverage_all"]:
+        item.pop("basis", None)  # holder, subject and basis_fact_id stay
+    for key in ("baseline", "background", "reputation", "resources", "risks", "social_position"):
+        context["player"].pop(key, None)
+    context["world"].pop("premise", None)
+    context["scene"]["witnesses"] = [{"id": w["id"]} for w in context["scene"]["witnesses"]]
+    if _fit_event_titles(context, LIMITS["due_soon"], limit):
+        return
+
+    # Keep the protected milestone prefix plus the first fresh fact.
+    facts = context["player_facts"]
+    _trim_list(facts, FA.BRIEF_MILESTONE_FLOOR + 1, size_of(context), limit)
+    if size_of(context) <= limit:
+        return
+    if "pressure" in context:
+        context["pressure"] = {k: v for k, v in context["pressure"].items() if k in ("id", "title", "objective", "choice")}
+    for edge in context["relationships"]:
+        if not edge.get("recent"):
+            edge.pop("recent", None)
+    for item in context["locations"]:
+        if item["id"] != state["scene"]["location_id"]:
+            item.pop("privacy", None)
+    if _fit_event_titles(context, 1, limit):
+        return
+
+    # Even the nearest event remains readable. In a very large crowd
+    # shorten roster descriptions, with explicit ages for absent adults.
+    for event in events[1:]:
+        event.pop("due_label", None)
+    for card in context["characters"]:
+        if card.get("detail") != "roster":
+            continue
+        card["age"] = state["characters"][card["id"]]["age"]
+        for key in ("role", "adult_context"):
+            if len(card[key]) > 12:
+                card[key] = card[key][:12] + "…"
+    _fit_event_titles(context, 1, limit)
 
 
 def _fit_full(context, state):
-    for step in _full_steps(context, state):
-        if size_of(context) <= FULL_LIMIT - SIZE_FIELD_RESERVE:
-            break
-        step()
-    context["size_bytes"] = size_of(context)
+    size = size_of(context)
+    if size > FULL_LIMIT - SIZE_FIELD_RESERVE:
+        for saved in _full_steps(context, state):
+            size -= saved
+            if size <= FULL_LIMIT - SIZE_FIELD_RESERVE:
+                break
+        # Independently check the final result at the serialization boundary.
+        size = size_of(context)
+    if size > FULL_LIMIT - SIZE_FIELD_RESERVE:
+        _compact_full(context, state)
+        size = size_of(context)
+    context["size_bytes"] = size
+    if total_bytes(context) > FULL_LIMIT:
+        context.clear()
+        context.update(blocked(state))
 
 
-def _fit(context, limit, order):
+def _fit(context, limit, order, *, fact_floor=0):
     """Trim lists in the given order until the context fits."""
     limit -= SIZE_FIELD_RESERVE
-    if size_of(context) <= limit:
-        context["size_bytes"] = size_of(context)
-        return
+    size = size_of(context)
     for key in order:
-        items = context.get(key)
-        while isinstance(items, list) and items and size_of(context) > limit:
-            items.pop()
-        if size_of(context) <= limit:
+        if size <= limit:
             break
-    context["size_bytes"] = size_of(context)
+        items = context.get(key)
+        if isinstance(items, list) and items:
+            floor = fact_floor if key == "known_facts" else int(key == "due_soon")
+            context[key] = list(items)
+            size = _trim_list(context[key], floor, size, limit)
+    context["size_bytes"] = size

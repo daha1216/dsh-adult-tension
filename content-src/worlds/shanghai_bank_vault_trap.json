@@ -416,7 +416,7 @@
         "随留声机慢曲赤足相拥，借旧照逼问真正心意"
       ],
       "pressure_modifiers": {
-        "p_engagement_eve_ultimatum": "八点接亲礼车便到楼下，套房门后只剩最后摊牌。",
+        "p_engagement_eve_ultimatum": "接亲礼车就快到楼下了，套房门后只剩最后摊牌。",
         "p_curfew_sandbag_lockdown": "湿透旗袍贴在妆台前，探长索贿铜牌正压桌角。"
       },
       "tags": [
@@ -533,8 +533,8 @@
         }
       ],
       "situation": {
-        "trigger": "落闸断电漫水，买办翻旧账而明日婚约迫在眉睫。",
-        "pressure": "冷水四分钟淹没通道，巡捕沙袋正在封门。",
+        "trigger": "银行一旦断电落闸，买办就有机会翻旧账，明日的婚约也成了催债的筹码。",
+        "pressure": "通道若进冷水，巡捕又用沙袋封住门，就很难赶在婚约前脱身。",
         "exits": [
           {
             "option": "甩高跟鞋卸硬钢弹匣底板，合力猛别碰锁杀出去",
@@ -659,8 +659,8 @@
         }
       ],
       "situation": {
-        "trigger": "生铁门断电卡死兼漫水，禁运机床旧案遭探长拿捏。",
-        "pressure": "四分钟溺毙危机与下狱追查同步压来。",
+        "trigger": "生铁门在断电后容易卡死，探长手里又攥着禁运机床的旧案。",
+        "pressure": "被漫水困住怕溺毙，求探长放行又怕被追查下狱。",
         "exits": [
           {
             "option": "拼着虎口血裂借弹匣破锁，硬扛捕房盘查担责",
@@ -786,7 +786,7 @@
       ],
       "situation": {
         "trigger": "乱军安炸药攻库，采买截款字据恰在账房现身。",
-        "pressure": "穹顶塌方兼军法追责双重死线。",
+        "pressure": "乱军攻库，怕穹顶塌方，采买截款的事又经不起军法追查。",
         "exits": [
           {
             "option": "二十响扫射打断雷管引线掩护撬锁",
@@ -1037,8 +1037,8 @@
         }
       ],
       "situation": {
-        "trigger": "带队封门之际，得知受贿底单落入金库混乱中。",
-        "pressure": "五分钟封门死线将至，既要交差又须收回底单。",
+        "trigger": "奉命带队封门，却怕金库混乱中落下的受贿底单被人拾到。",
+        "pressure": "封门得按时交差，封得太快又会断了自己收回底单的路。",
         "exits": [
           {
             "option": "暗搬底层沙袋放行并烧毁受贿底单",
@@ -1223,7 +1223,7 @@
       "location_ids": [
         "loc_security_grille_gate"
       ],
-      "line": "{npc.name}隔栅高喊：“工部局宵禁令下，五分钟内沙袋就要将门封死！”",
+      "line": "{npc.name}守着铁栅传话：“工部局宵禁令一下，五分钟内沙袋就会把门封死！”",
       "gender": "any",
       "age_range": [
         32,
@@ -1302,7 +1302,8 @@
     },
     {
       "id": "te_engagement_vs_old_photo",
-      "text": "政治联姻倒数压顶，碰撞旗袍暗袋偷藏的毕业旧照与私情"
+      "text": "政治联姻倒数压顶，碰撞旗袍暗袋偷藏的毕业旧照与私情",
+      "pressure_only": true
     },
     {
       "id": "te_embezzle_mutual_blackmail",
@@ -1336,7 +1337,7 @@
       "stakes": {
         "resource_gap": "你掌蓝图枪械与旧案，{heiress_bai_chuchu.name}握私印与硬钢弹匣。",
         "limit_gap": "冷水没腰兼逼婚将至，退一步满盘皆输。",
-        "meeting_reason": "核验军饷遇炮震落闸，二人同困漫水回廊。",
+        "meeting_reason": "核验军饷时那声炮响震落了闸门，两人曾一起困在漫水的回廊。",
         "irreplaceable_goal": "破锁脱困，撕破假面令{heiress_bai_chuchu.name}留下。"
       },
       "relations": [
@@ -1358,7 +1359,8 @@
       "tags": [
         "intimate",
         "disaster"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_2_player_high_comprador_heiress",
@@ -1380,7 +1382,7 @@
       "stakes": {
         "resource_gap": "你攥利息铁证与钥匙链，{heiress_bai_chuchu.name}受困缺现钱填窟窿。",
         "limit_gap": "你怕叛军假账走漏，{heiress_bai_chuchu.ta}不让军法查实私挪。",
-        "meeting_reason": "清点抵押箱把{heiress_bai_chuchu.name}堵入夹层亮亏损单。",
+        "meeting_reason": "清点抵押箱时，你拦下{heiress_bai_chuchu.name}，亮出从夹层里取出的亏损单。",
         "irreplaceable_goal": "压服{heiress_bai_chuchu.name}交军饷私印并低头共谋。"
       },
       "relations": [
@@ -1447,7 +1449,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_4_player_high_comprador_trap",
@@ -1472,7 +1475,7 @@
       "stakes": {
         "resource_gap": "你握叛军分赃铁证，{comprador_edward_tang.name}握暗锁钥匙与汇票。",
         "limit_gap": "水势暴涨，耽搁便一起淹死地下。",
-        "meeting_reason": "夹层搜箱当场抓获{comprador_edward_tang.name}分赃密约。",
+        "meeting_reason": "你亮出在夹层搜箱时截下的密约，上面写着{comprador_edward_tang.name}怎么分赃。",
         "irreplaceable_goal": "榨干{comprador_edward_tang.name}汇票、鲸油与钥匙收作走狗。"
       },
       "relations": [
@@ -1520,7 +1523,7 @@
       "stakes": {
         "resource_gap": "{engineer_shen_zhendong.name}掌撬锁与蓝图，你握权势与案卷。",
         "limit_gap": "门缝水压迫睫，翻脸谁也出不去。",
-        "meeting_reason": "钻蒸汽夹层对图撬闸，掏出紧藏底牌。",
+        "meeting_reason": "两人核对蒸汽夹层的撬闸图，终于掏出各自藏着的底牌。",
         "irreplaceable_goal": "撕开{engineer_shen_zhendong.name}克制外壳令其交心破门。"
       },
       "relations": [
@@ -1567,8 +1570,8 @@
       "chemistry": "{guard_huo_shaoting_officer.name}攥督军帅令逼门，你拍出{guard_huo_shaoting_officer.ta}私吞采买款军法凭据；武装带卸落时忠犬终于认主。",
       "stakes": {
         "resource_gap": "{guard_huo_shaoting_officer.name}握快慢机与帅令，你握截款字据。",
-        "limit_gap": "乱军外攻与婚车死线迫近，须择主。",
-        "meeting_reason": "套房门后或夹层暗角对峙亮出截款字据。",
+        "limit_gap": "乱军若在婚车到来前攻进来，就得在两边选个主子。",
+        "meeting_reason": "你截住对方，亮出截款字据，双方当面对质。",
         "irreplaceable_goal": "收服{guard_huo_shaoting_officer.name}抗婚令拿枪挡路。"
       },
       "relations": [
@@ -1615,7 +1618,7 @@
       "chemistry": "{concession_inspector_chen.name}借沙袋封口卡门拿卷宗索验；可你巧翻出{concession_inspector_chen.ta}收叛军两根小黄鱼的底单。",
       "stakes": {
         "resource_gap": "{concession_inspector_chen.name}掌沙袋与案卷，你握受贿底单。",
-        "limit_gap": "沙袋五分钟夯死门，门缝只容立刻交易。",
+        "limit_gap": "沙袋一旦封死门缝，连隔门谈交易的机会都没了。",
         "meeting_reason": "隔栅支开巡捕塞进受贿底单压住对方。",
         "irreplaceable_goal": "迫{concession_inspector_chen.name}搬沙袋交出铜牌与案卷。"
       },
@@ -1710,7 +1713,7 @@
       "chemistry": "套房窗畔，{engineer_shen_zhendong.name}紧扣{heiress_bai_chuchu.name}细腰呼吸纠缠，私情只差窗户纸；手握刮刀或密令的你卡住二人咽喉。",
       "stakes": {
         "resource_gap": "二人握私印与蓝图破局，你握决生死或拆散的硬牌。",
-        "limit_gap": "水没胸且联姻死线逼近，三方寸步不让。",
+        "limit_gap": "谁也不肯在联姻上让步，若水涨到胸口，三方就都没了退路。",
         "meeting_reason": "送刮刀或急报撞破二人湿衣相拥。",
         "irreplaceable_goal": "借两人私情坐收渔利，索要豁免或重酬封口。"
       },
@@ -1787,7 +1790,7 @@
       "stakes": {
         "resource_gap": "买办探长借租界围堵，你握送二人吃枪子的密档。",
         "limit_gap": "捕房哨音迫近，双方都怕闹上工部局公堂。",
-        "meeting_reason": "假意迎入夹层议价，门扣便甩出双份死账。",
+        "meeting_reason": "你假借商议夹层里的价码把人留下，随即甩出两份死账。",
         "irreplaceable_goal": "逼两只狐狸互咬求饶，掏空钥匙汇票与铜牌。"
       },
       "relations": [
@@ -2066,7 +2069,7 @@
         "minutes": 3
       },
       "near": {
-        "text": "六分钟不压服探长，三千斤沙袋焊死地下。",
+        "text": "七分钟不压服探长，三千斤沙袋焊死地下。",
         "deadline_minutes": 7
       },
       "far": {
@@ -2160,11 +2163,11 @@
         "loc_bund_hotel_suite",
         "loc_dance_hall_lounge"
       ],
-      "trigger": "你捏住{heiress_bai_chuchu.name}私挪军饷利息与暗袋旧照，反锁套房赶在八点礼车前摊牌。",
-      "objective": "警卫叩门接亲前逼骄傲千金定夺去留。",
+      "trigger": "你捏住{heiress_bai_chuchu.name}私挪军饷利息与暗袋旧照，避开宾客，赶在接亲礼车抵达前摊牌。",
+      "objective": "警卫前来接亲前逼骄傲千金定夺去留。",
       "choice": "收走印鉴放{heiress_bai_chuchu.ta}上礼车，还是解开湿袍盘扣按怀里逼其抗婚留下？",
       "immediate": {
-        "text": "楼下舞曲漫上来，千金耳根烧红咬唇。",
+        "text": "饭店的舞曲换了调，千金耳根烧红咬唇。",
         "minutes": 5
       },
       "near": {

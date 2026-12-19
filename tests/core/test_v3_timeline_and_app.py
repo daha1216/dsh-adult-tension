@@ -431,6 +431,26 @@ class HydratedCustomWorldServiceTest(unittest.TestCase):
 
 
 class AudienceSampleRemixAndSmartPacingTest(unittest.TestCase):
+    def test_seen_ids_grow_with_the_catalog_and_keep_input_bounds(self):
+        with app() as ctx:
+            index = ctx.content().index()
+            example = next(w for w in index["worlds"] if w["status"] == "released")
+            index["worlds"] = [dict(example, id="world_%03d" % i) for i in range(261)]
+            seen = [w["id"] for w in index["worlds"][:-1]]
+            req = {"sample": 5, "seed": 11, "exclude_world_ids": seen}
+            last = service.list_worlds(ctx, req)
+            self.assertEqual([w["id"] for w in last["worlds"]], ["world_260"])
+            self.assertFalse(last["worlds_wrapped"])
+            seen.append("world_260")
+            wrapped = service.list_worlds(ctx, req)
+            self.assertTrue(wrapped["worlds_wrapped"])
+            self.assertEqual(len(wrapped["worlds"]), 5)
+            for bad in (seen + ["one_too_many"], seen[:-1] + [seen[0]], seen[:-1] + ["INVALID"]):
+                with self.assertRaises(AppError) as caught:
+                    service.list_worlds(ctx, dict(req, exclude_world_ids=bad))
+                self.assertEqual(caught.exception.code, "INVALID_INPUT")
+                self.assertTrue(caught.exception.details[0]["path"].startswith("$.exclude_world_ids"))
+
     def test_list_worlds_audience_sampling_and_reroll_exclusion(self):
         with app() as ctx:
             s1 = service.list_worlds(ctx, {"audience": "male", "sample": 5, "seed": 42})

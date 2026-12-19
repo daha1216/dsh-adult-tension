@@ -36,6 +36,7 @@ from ..errors import (
 )
 from ..jsonio import canonical, copy
 from ..persistence import db, repo
+from ..projections import label_claims, player_fact_text
 from . import specs
 
 
@@ -102,6 +103,31 @@ def _replay(conn, scope, request_id, digest):
         )
     response = cached["response"]
     response["replayed"] = True
+    # A receipt can predate the hard cap or have been issued before the
+    # player added boundaries. Never use it to bypass the current stop.
+    sid = response.get("session_id") if scope == CREATE_SCOPE else scope
+    if sid is not None:
+        # Save receipts do not carry a context. Their replay must still
+        # signal a stop if the session has since exceeded the limit.
+        session = repo.load_session(conn, sid)
+        current = _current_full(session)
+        if current["depth"] == "blocked":
+            return _restricted(response, current)
+        parent_id = response.get("parent_session_id")
+        if parent_id:
+            parent_view = _current_full(repo.load_session(conn, parent_id))
+            if parent_view["depth"] == "blocked":
+                return _restricted(response, parent_view)
+        previous = response.get("context")
+        if previous is None:
+            return response
+        limit = CX.BRIEF_LIMIT if previous.get("depth") == "brief" else CX.FULL_LIMIT
+        # Measure independently. In-budget receipts must replay unchanged,
+        # including those from releases that did not send context_bytes.
+        if CX.size_of(previous) > limit or "budget_overflow" in previous:
+            notice = CX.blocked(session["state"])
+            notice.update(reason="legacy_receipt", hint="旧回执中的上下文超限，原操作已生效。请用 get-context 取当前状态，不要重复提交。")
+            return _restricted(response, notice)
     return response
 
 
@@ -109,9 +135,72 @@ def save_info(session):
     return {"current_slot": session["current_slot"], "turns_since_save": session["turns_since_save"]}
 
 
-def session_write(ctx, command, payload, handler, with_content=True):
+def _current_full(session):
+    return CX.full(session["state"], session["content"], save_info(session))
+
+
+def _restricted(response, notice):
+    # Whitelist receipt fields. In particular no opening, resume, template,
+    # preview, twist, turn result or partial boundary list may escape.
+    keep = ("session_id", "revision", "turn", "slot", "auto_named", "receipt", "backup", "upgraded_from", "level",
+            "changed", "boundary", "paused", "undone_turn", "next_request_id", "replayed")
+    result = {k: response[k] for k in keep if k in response}
+    result["context_blocked"] = {k: v for k, v in notice.items() if k not in ("depth", "size_bytes")}
+    result["context_bytes"] = 0
+    if "paused" in result:
+        result["receipt"] = "已暂停" if result["paused"] else "当前没有暂停"
+    # Old saves and cached receipts can include a single enormous boundary,
+    # title or confirmation message. Keep identifiers for inspection, never
+    # truncate the underlying records or make the stop itself unreadable.
+    if CX.size_of(result) > CX.FULL_LIMIT - 2048:
+        if result.get("boundary"):
+            result["boundary"] = {"id": result["boundary"]["id"]}
+        if result.get("slot"):
+            result["slot"] = {k: v for k, v in result["slot"].items() if k in ("name", "version", "turn")}
+        if "receipt" in result:
+            result["receipt"] = "请查验当前状态，勿重复提交。"
+    return result
+
+
+def _measure_context(response):
+    view = response.get("context")
+    if view is not None:
+        if view["depth"] == "blocked":
+            return _restricted(response, view)
+        response["context_bytes"] = CX.total_bytes(view)
+    return response
+
+
+def _require_playable(view, *, turn_index=None):
+    if view["depth"] != "blocked":
+        return
+    message = "完整上下文超过 32 KB，叙事已停止"
+    if turn_index is not None:
+        message = "这次记录会使完整上下文超过 32 KB，未推进回合"
+        view = dict(view, reason="proposed_record", hint="整批记录未写入。请核对当前状态，调整本次记录后再提交，不要擅改玩家边界。")
+    error = AppError(SAFETY_BLOCK, message, [detail("$", message, view["hint"], SAFETY_BLOCK)],
+                     **_restricted({}, view))
+    if turn_index is not None:
+        _at_turn(error, turn_index)
+    raise error
+
+
+def _durable_write(conn, write):
+    """Acknowledge a recorded change only after SQLite has synced it."""
+    with db.durable_save(conn):
+        result = write()
+        if result["replayed"]:
+            db.sync_replayed_save(conn)
+        return result
+
+
+def session_write(ctx, command, payload, handler):
     """Run a session-scoped write. handler(conn, session, now) -> response dict."""
     conn = ctx.db()
+    return _durable_write(conn, lambda: _write_session(conn, command, payload, handler))
+
+
+def _write_session(conn, command, payload, handler):
     digest = digest_of(command, payload)
     db.begin_write(conn)
     try:
@@ -119,19 +208,21 @@ def session_write(ctx, command, payload, handler, with_content=True):
         if replay is not None:
             conn.execute("COMMIT")
             return replay
-        session = repo.load_session(conn, payload["session_id"], with_content=with_content)
+        session = repo.load_session(conn, payload["session_id"])
         if session["revision"] != payload["expected_revision"]:
-            if not with_content:
-                session = repo.load_session(conn, payload["session_id"], with_content=True)
+            current = CX.brief(session["state"], session["content"], save_info(session))
+            hint = current["hint"] if current["depth"] == "blocked" else "基于附带的新上下文重新判断后再提交；不要只换 revision 重放旧操作"
             raise AppError(
                 STALE_REVISION,
                 "局面已经变了：当前 revision 是 %d，不是 %d" % (session["revision"], payload["expected_revision"]),
-                [detail("$.expected_revision", "revision 已过期", "基于附带的新上下文重新判断后再提交；不要只换 revision 重放旧操作", STALE_REVISION)],
+                [detail("$.expected_revision", "revision 已过期", hint, STALE_REVISION)],
                 current_revision=session["revision"],
-                context=CX.brief(session["state"], session["content"], save_info(session)),
+                **_measure_context({"context": current}),
             )
+        if command in ("commit-turn", "delete-slot") or (command == "set-safety" and (not payload["paused"] or payload["change_scene"])):
+            _require_playable(_current_full(session))
         now = now_iso()
-        response = handler(conn, session, now)
+        response = _measure_context(handler(conn, session, now))
         response.setdefault("next_request_id", new_request_id())
         response["replayed"] = False
         repo.idem_put(conn, payload["session_id"], payload["request_id"], digest, response, now)
@@ -154,7 +245,7 @@ def create_write(ctx, command, payload, handler):
             conn.execute("COMMIT")
             return replay
         now = now_iso()
-        response = handler(conn, now)
+        response = _measure_context(handler(conn, now))
         response.setdefault("next_request_id", new_request_id())
         response["replayed"] = False
         repo.idem_put(conn, CREATE_SCOPE, payload["request_id"], digest, response, now)
@@ -231,13 +322,7 @@ def _plan_across(ctx, world_ids, seed, conditions, validate_chosen=True):
     order = rng.shuffled(seed, "opening.world", list(world_ids))
     if len(order) == 1 and validate_chosen:
         pack = ctx.content().world(order[0])
-        try:
-            return pack, opening.plan(pack, seed, conditions)
-        except AppError as err:
-            if err.code != NO_MATCH:
-                raise
-            reasons = ["%s：%s" % (pack["title"], d["reason"]) for d in err.details]
-            raise opening.no_match(reasons or ["没有可用的世界"], conditions["locks"].get("world_id"), conditions)
+        return pack, opening.plan(pack, seed, conditions)
     want_mixed = conditions["npc_gender_preference"] == "mixed" and not conditions["locks"].get("combo_id")
     fallback = None
     reasons = []
@@ -246,7 +331,7 @@ def _plan_across(ctx, world_ids, seed, conditions, validate_chosen=True):
         try:
             planned = opening.plan(raw, seed, conditions)
         except AppError as err:
-            if err.code != NO_MATCH:
+            if err.code != NO_MATCH or len(order) == 1:
                 raise
             title = raw.get("title", world_id) if isinstance(raw, dict) else world_id
             reasons.extend("%s：%s" % (title, d["reason"]) for d in err.details)
@@ -406,6 +491,25 @@ def _unknown_excluded_tags(ctx, tags, path="$.excludes.content_tags"):
     ]
 
 
+def _replay_changed(restored, planned, content):
+    if restored is None:
+        return False
+    result, combo = planned[:2]
+    if restored["signature"] != result["signature"]:
+        return True
+    # Built-in catalogs before the daily split published every engine and
+    # meeting. These are intentionally not part of the five-part signature.
+    previous = restored["content_version"]
+    if result["mode"] != "daily" or previous == content["content_version"]:
+        return False
+    if not re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+", previous) or previous[:10] >= "2026.12.19":
+        return False
+    from ..domain import worldpack
+
+    meeting, sources = worldpack.public_opening_sources(content["world"], combo, "daily")
+    return meeting is None or [s["id"] for s in sources] != combo["tension_engine_ids"]
+
+
 def new_game(ctx, payload):
     from ..domain import opening, remix
 
@@ -491,9 +595,8 @@ def new_game(ctx, payload):
         conditions["npc_gender_preference"] = "mostly_male"
     elif audience == "male" and payload["npc_gender_preference"] == "any" and not has_custom_world and not has_my_world:
         conditions["npc_gender_preference"] = "mostly_female"
-    custom_raw = _my_world_pack(ctx, payload["my_world"]) if has_my_world else payload["custom_world"]
-    if custom_raw is not None:
-        custom = _custom_world(ctx, custom_raw, conditions, from_library=has_my_world)
+    if has_custom_world:
+        custom = _custom_world(ctx, payload["custom_world"], conditions)
 
     def handler(conn, now):
         seed = payload["seed"]
@@ -511,7 +614,10 @@ def new_game(ctx, payload):
                 )
         eff_audience = conditions.get("audience") or audience
         local_custom = custom
-        if has_remix:
+        if has_my_world:
+            # A retry is independent of later changes to the world library.
+            local_custom = _custom_world(ctx, _my_world_pack(ctx, payload["my_world"]), conditions, from_library=True)
+        elif has_remix:
             if seed is None:
                 seed = next(seed_stream())
             rmx = payload["remix"]
@@ -574,7 +680,7 @@ def new_game(ctx, payload):
         state, opening_payload = opening.instantiate(pack, seed, conditions, planned, content["content_version"])
         # Updated content can open the same seed differently; the footer, which
         # the model copies as it is, tells the player (DESIGN_DECISIONS D10).
-        changed = restored is not None and restored["signature"] != planned[0]["signature"]
+        changed = _replay_changed(restored, planned, content)
         if changed:
             opening_payload["footer"] += "（内容已更新，和之前的 %d 号开局不同）" % seed
         if not repo.has_sessions(conn):
@@ -596,9 +702,7 @@ def new_game(ctx, payload):
             "seed": seed,
             "conditions_restored": restored is not None,
             "replay_changed": changed,
-            "opening": opening_payload,
-            "context": CX.full(state, content, {"current_slot": None, "turns_since_save": 0}),
-            "commit_template": CX.commit_template(state),
+            **_session_start(state, content, {"current_slot": None, "turns_since_save": 0}, opening_payload),
         }
 
     return create_write(ctx, "new-game", payload, handler)
@@ -609,7 +713,7 @@ def new_game(ctx, payload):
 
 
 def get_context(ctx, payload):
-    from ..domain import settlement, simulation
+    from ..domain import settlement
 
     payload = validate(specs.GET_CONTEXT, payload)
     preview_time = payload["preview_time"]
@@ -621,7 +725,14 @@ def get_context(ctx, payload):
                 "preview_time 里 minutes、until、days 必须且只能给一个",
                 [detail("$.preview_time", "minutes、until、days 必须且只能给一个", None, INVALID_INPUT)],
             )
-    session = repo.load_session(ctx.db(), payload["session_id"])
+    with db.read_snapshot(ctx.db()) as conn:
+        return _project_context(repo.load_session(conn, payload["session_id"]), payload)
+
+
+def _project_context(session, payload):
+    from ..domain import simulation
+
+    preview_time = payload["preview_time"]
     state, content = session["state"], session["content"]
     project = CX.full if payload["depth"] == "full" else CX.brief
     out = {
@@ -630,7 +741,9 @@ def get_context(ctx, payload):
         "turn": session["turn"],
         "context": project(state, content, save_info(session)),
     }
-    if payload["depth"] == "full":
+    if out["context"]["depth"] == "blocked":
+        return _measure_context(out)
+    if out["context"]["depth"] == "full":
         # "继续上次" starts a conversation with a full context: it gets the template too.
         out["commit_template"] = CX.commit_template(state)
     if preview_time is not None:
@@ -642,7 +755,7 @@ def get_context(ctx, payload):
         out["twist_candidates"] = candidates
         if note:
             out["twist_note"] = note
-    return out
+    return _measure_context(out)
 
 
 # ---------------------------------------------------------------------------
@@ -705,7 +818,7 @@ def commit_turn(ctx, payload):
         return _commit_turn(ctx, payload)
     except AppError as err:
         sid = payload.get("session_id") if isinstance(payload, dict) else None
-        if err.code in FAILURE_CODES and isinstance(sid, str) and SESSION_ID_RE.fullmatch(sid):
+        if err.code in FAILURE_CODES and "context_blocked" not in err.extra and isinstance(sid, str) and SESSION_ID_RE.fullmatch(sid):
             _mark_failure(ctx, sid)
         raise
 
@@ -731,6 +844,11 @@ def _commit_turn(ctx, payload):
             # Undoing a later turn of a record goes back to where a record of
             # the turns before it would have left the game, requests included.
             undo_base = _record_end(state, session["content"]["world"], results) if results else None
+            if undo_base is not None:
+                # A batch must not cross a blocked state and then hide it on
+                # a later turn. Check the same snapshot that undo would see.
+                save = {"current_slot": session["current_slot"], "turns_since_save": unsaved - 1}
+                _require_playable(CX.full(undo_base, session["content"], save), turn_index=index - 1)
             try:
                 state, result = _apply_turn(conn, session, state, commit, unsaved, now, undo_base, results)
             except AppError as err:
@@ -745,12 +863,14 @@ def _commit_turn(ctx, payload):
             os._exit(137)  # test hook: the process dies inside the write transaction
         depth = choose_depth(state, results, failed_before)
         project = CX.full if depth == "full" else CX.brief
+        view = project(state, session["content"], {"current_slot": session["current_slot"], "turns_since_save": unsaved})
+        _require_playable(view, turn_index=len(commits) - 1)
         return {
             "revision": state["revision"],
             "turn": state["turn"],
             "turns": [_turn_result(result) for result in results],
             "clock": results[-1]["clock"],
-            "context": project(state, session["content"], {"current_slot": session["current_slot"], "turns_since_save": unsaved}),
+            "context": view,
         }
 
     return session_write(ctx, "commit-turn", payload, handler)
@@ -902,11 +1022,7 @@ def _apply_turn(conn, session, state, commit, unsaved, now, undo_base=None, prio
         for tag in (before_state["counters"].get("intimate_seen") or ())
         if isinstance(tag, str)
     }
-    for m in repo.list_milestones(conn, sid):
-        if m["turn"] < new_state["turn"]:
-            for tag in (m.get("kinds") or ()):
-                if isinstance(tag, str) and tag.startswith("intimate:"):
-                    seen_intimate.add(tag)
+    seen_intimate.update(repo.prior_intimate_tags(conn, sid, new_state["turn"]))
     detected = _detect_milestone(before_state, new_state, session["content"]["world"], commit, result, seen_intimate)
     if seen_intimate:
         new_state["counters"]["intimate_seen"] = sorted(seen_intimate)
@@ -1103,19 +1219,34 @@ def save_slot(ctx, payload):
         version = (existing["version"] + 1) if existing else 1
         from ..domain import clock as CL
 
-        label = CL.label(state["clock"], repo.session_clock_style(conn, state["session_id"]))
+        label = CL.label(state["clock"], session["content"]["world"].get("clock_style", "hm"))
         repo.put_slot(conn, name, state["session_id"], label, state["memory"]["open_action"], version, now)
         repo.set_save_info(conn, state["session_id"], name, version, now)
         verb = "已另存为" if payload["save_as"] else "已保存到"
-        return {
+        result = {
             "revision": state["revision"],
             "turn": state["turn"],
             "slot": {"name": name, "version": version, "turn": state["turn"], "world_title": state["world_title"], "clock_label": label, "saved_at": now},
             "auto_named": auto,
             "receipt": "%s「%s」·第 %d 回合" % (verb, name, state["turn"]),
         }
+        # The new slot name itself changes the size of the next projection.
+        current = CX.full(state, session["content"], {"current_slot": name, "turns_since_save": 0})
+        return _restricted(result, current) if current["depth"] == "blocked" else result
 
-    return session_write(ctx, "save-slot", payload, handler, with_content=False)
+    return session_write(ctx, "save-slot", payload, handler)
+
+
+def _session_start(state, content, save, opening=None):
+    view = CX.full(state, content, save)
+    out = {"context": view}
+    if view["depth"] != "blocked":
+        out["commit_template"] = CX.commit_template(state)
+        if opening is not None:
+            out["opening"] = opening
+        else:
+            out["resume"] = _resume(state)
+    return out
 
 
 def _resume(state):
@@ -1176,29 +1307,25 @@ def load_slot(ctx, payload):
             "turn": state["turn"],
             "slot": {"name": name, "version": slot["version"], "saved_at": slot["saved_at"]},
             "receipt": "已读取「%s」·第 %d 回合" % (name, state["turn"]),
-            "resume": _resume(state),
-            "context": CX.full(state, slot["content"], {"current_slot": name, "turns_since_save": 0}),
-            "commit_template": CX.commit_template(state),
+            **_session_start(state, slot["content"], {"current_slot": name, "turns_since_save": 0}),
         }
 
     return create_write(ctx, "load-slot", payload, handler)
 
 
 def list_slots(ctx, payload):
-    slots = repo.list_slots(ctx.db())
-    return {
-        "slots": [
-            {
-                "name": s["name"],
-                "world_title": s["world_title"],
-                "turn": s["turn"],
-                "clock_label": s["clock_label"],
-                "saved_at": s["saved_at"],
-                "open_action": s["open_action"],
-            }
-            for s in slots
-        ]
-    }
+    slots = []
+    with db.read_snapshot(ctx.db()) as conn:
+        for row in repo.list_slots(conn):
+            item = {k: row[k] for k in ("name", "world_title", "turn", "clock_label", "saved_at", "open_action")}
+            saved = repo.get_slot(conn, row["name"], with_blobs=True)
+            state = saved["state"]
+            state["facts"] = repo.SlotFactSource(conn, row["name"])
+            view = CX.full(state, saved["content"], {"current_slot": row["name"], "turns_since_save": 0})
+            if view["depth"] == "blocked":
+                item.update(open_action=None, context_blocked=True)
+            slots.append(item)
+    return {"slots": slots}
 
 
 def delete_slot(ctx, payload):
@@ -1223,54 +1350,51 @@ def delete_slot(ctx, payload):
         repo.delete_slot(conn, name)
         return {"revision": session["revision"], "turn": session["turn"], "deleted": name, "receipt": "已删除「%s」" % name}
 
-    return session_write(ctx, "delete-slot", payload, handler, with_content=False)
+    return session_write(ctx, "delete-slot", payload, handler)
 
 
 # ---------------------------------------------------------------------------
 # sessions, export, import
 
 
+def _listing_cues(conn, row):
+    """Lists may identify a stopped game but cannot supply a continuation."""
+    state = dict(row["state"], facts=repo.FactSource(conn, row["session_id"]))
+    view = CX.full(state, repo.unpack(row["raw_content"]), save_info(row))
+    if view["depth"] == "blocked":
+        return {"last_summary": None, "open_action": None, "context_blocked": True}
+    memory = state["memory"]
+    last = memory["turns"][-1]["summary"] if memory["turns"] else (memory["chapters"][-1]["summary"] if memory["chapters"] else None)
+    return {"last_summary": last, "open_action": memory["open_action"]}
+
+
 def list_sessions(ctx, payload):
     from ..domain import clock as CL
 
     payload = validate(specs.LIST_SESSIONS, payload)
+    fields = ("session_id", "world_title", "mode", "turn", "current_slot", "turns_since_save", "origin", "updated_at")
     out = []
-    for row in repo.list_sessions(ctx.db(), payload["limit"]):
-        state = row["state"]
-        memory = state["memory"]
-        last = memory["turns"][-1]["summary"] if memory["turns"] else (memory["chapters"][-1]["summary"] if memory["chapters"] else None)
-        out.append(
-            {
-                "session_id": row["session_id"],
-                "world_title": row["world_title"],
-                "mode": row["mode"],
-                "turn": row["turn"],
-                "clock_label": CL.label(state["clock"], row["clock_style"]),
-                "last_summary": last,
-                "open_action": memory["open_action"],
-                "paused": state["safety"]["paused"],
-                "current_slot": row["current_slot"],
-                "turns_since_save": row["turns_since_save"],
-                "origin": row["origin"],
-                "updated_at": row["updated_at"],
-            }
-        )
+    with db.read_snapshot(ctx.db()) as conn:
+        for row in repo.list_sessions(conn, payload["limit"]):
+            state = row["state"]
+            item = {k: row[k] for k in fields}
+            item["clock_label"] = CL.label(state["clock"], row["clock_style"])
+            item["paused"] = state["safety"]["paused"]
+            item.update(_listing_cues(conn, row))
+            out.append(item)
     return {"sessions": out}
 
 
-def export_save(ctx, payload):
+def _export_snapshot(conn, payload, *, with_archive):
+    """Materialize the game while all tables still refer to the same turn."""
     from ..domain import facts as FA
-    from . import transfer
 
-    payload = validate(specs.EXPORT_SAVE, payload)
-    if (payload["session_id"] is None) == (payload["slot"] is None):
-        raise AppError(INVALID_INPUT, "session_id 与 slot 必须且只能给一个", [detail("$", "说明要导出哪个会话或哪个存档", None, INVALID_INPUT)])
-    conn = ctx.db()
     if payload["session_id"] is not None:
         session = repo.load_session(conn, payload["session_id"])
         state = FA.full_state(session["state"])
         content = session["content"]
-        archive = repo.archive_items(conn, session["session_id"])
+        save = save_info(session)
+        archive = repo.archive_items(conn, session["session_id"]) if with_archive else None
         source = {
             "kind": "session",
             "session_id": session["session_id"],
@@ -1286,7 +1410,8 @@ def export_save(ctx, payload):
         state = slot["state"]
         state["facts"] = repo.slot_facts(conn, name)
         content = slot["content"]
-        archive = repo.slot_archive(conn, name)
+        save = {"current_slot": name, "turns_since_save": 0}
+        archive = repo.slot_archive(conn, name) if with_archive else None
         source = {
             "kind": "slot",
             "name": name,
@@ -1294,10 +1419,25 @@ def export_save(ctx, payload):
             "session_id": slot["session_id"],
             "origin": repo.session_origin(conn, slot["session_id"]),
         }
+    return state, content, save, archive, source
+
+
+def export_save(ctx, payload):
+    from . import transfer
+
+    payload = validate(specs.EXPORT_SAVE, payload)
+    if (payload["session_id"] is None) == (payload["slot"] is None):
+        raise AppError(INVALID_INPUT, "session_id 与 slot 必须且只能给一个", [detail("$", "说明要导出哪个会话或哪个存档", None, INVALID_INPUT)])
+    with db.read_snapshot(ctx.db()) as conn:
+        state, content, _, archive, source = _export_snapshot(conn, payload, with_archive=True)
     doc = transfer.build(state, content, archive, source, now_iso())
     target = transfer.export_target(ctx, payload["path"], "%s-第%d回合" % (state["world_title"], state["turn"]), payload["overwrite"])
-    size = transfer.write_file(target, doc)
-    return {
+    if payload["path"] is not None and payload["overwrite"]:
+        # A fresh checksum alone cannot make a malformed old snapshot
+        # restorable. Check it before replacing the previous backup.
+        transfer.check(doc)
+    target, size = transfer.write_file(target, doc, overwrite=payload["overwrite"], numbered=payload["path"] is None)
+    result = {
         "path": target,
         "bytes": size,
         "checksum": doc["checksum"],
@@ -1306,30 +1446,22 @@ def export_save(ctx, payload):
         "turn": state["turn"],
         "receipt": "已导出到 %s" % target,
     }
+    if size > transfer.MAX_IMPORT_BYTES:
+        result["importable"] = False
+        result["receipt"] = "已写入 %s，仅供查验。文件超过当前版本的导入上限，无法用它恢复。请用 save-slot 保存进度。" % target
+    return result
 
 
 def export_report(ctx, payload):
-    from ..domain import facts as FA
     from ..projections.report_html import render_report_html
     from . import transfer
 
     payload = validate(specs.EXPORT_REPORT, payload)
     if (payload["session_id"] is None) == (payload["slot"] is None):
         raise AppError(INVALID_INPUT, "session_id 与 slot 必须且只能给一个", [detail("$", "说明要导出哪个进度或哪个存档的战报", None, INVALID_INPUT)])
-    conn = ctx.db()
-    if payload["session_id"] is not None:
-        loaded = repo.load_session(conn, payload["session_id"])
-        state = FA.full_state(loaded["state"])
-        content = loaded["content"]
-    else:
-        name = normalize_slot_name(payload["slot"], "$.slot")
-        slot = repo.get_slot(conn, name, with_blobs=True)
-        if slot is None:
-            names = [s["name"] for s in repo.list_slots(conn)]
-            raise AppError(NOT_FOUND, "没有名为「%s」的存档" % name, [detail("$.slot", "存档不存在", "现有存档：%s" % ("、".join(names[:20]) or "（无）"), NOT_FOUND)], available=names[:20])
-        state = slot["state"]
-        state["facts"] = repo.slot_facts(conn, name)
-        content = slot["content"]
+    with db.read_snapshot(ctx.db()) as conn:
+        state, content, save, _, _ = _export_snapshot(conn, payload, with_archive=False)
+    _require_playable(CX.full(state, content, save))
     kind = payload["kind"]
     suffix = {"graph": "关系图", "poster": "战报", "all": "全览战报"}[kind]
     html_text = render_report_html(state, kind=kind, title=payload["title"], content=content)
@@ -1340,7 +1472,7 @@ def export_report(ctx, payload):
         payload["overwrite"],
         ext=".html",
     )
-    size = transfer.write_bytes(target, html_text.encode("utf-8"))
+    target, size = transfer.write_bytes(target, html_text.encode("utf-8"), overwrite=payload["overwrite"], numbered=payload["path"] is None)
     kind_label = {"graph": "暗流关系图谱", "poster": "剧情长图战报", "all": "暗流关系图谱与剧情战报"}[kind]
     return {
         "path": target,
@@ -1360,6 +1492,17 @@ def import_save(ctx, payload):
     if (payload["path"] is None) == (payload["data"] is None):
         raise AppError(INVALID_INPUT, "path 与 data 必须且只能给一个", [detail("$", "给出导出文件的路径，或粘贴的导出内容", None, INVALID_INPUT)])
     slot_name = normalize_slot_name(payload["slot"], "$.slot") if payload["slot"] is not None else None
+    # A lost import receipt must be recoverable even after the source file
+    # moves. Keep file I/O outside the writer lock. On a miss create_write
+    # checks the key again inside the transaction before inserting anything.
+    if (payload["path"] is not None and not paths.is_inside(ctx.data_dir, ctx.skill_root)
+            and db.has_receipt(paths.db_path(ctx.data_dir), CREATE_SCOPE, payload["request_id"])):
+        with db.read_snapshot(ctx.db()) as conn:
+            replay = _replay(conn, CREATE_SCOPE, payload["request_id"], digest_of("import-save", payload))
+        if replay is not None:
+            if slot_name is not None:
+                return _durable_write(conn, lambda: replay)
+            return replay
     doc, raw = transfer.read_source(payload)
     state, content, archive, upgraded = transfer.check(doc)
 
@@ -1409,20 +1552,20 @@ def import_save(ctx, payload):
             "backup": backup,
             "slot": slot,
             "receipt": "已导入「%s」·第 %d 回合" % (state["world_title"], state["turn"]),
-            "resume": _resume(state),
-            "context": CX.full(state, content, save),
-            "commit_template": CX.commit_template(state),
+            **_session_start(state, content, save),
         }
 
+    if slot_name is not None:
+        return _durable_write(ctx.db(), lambda: create_write(ctx, "import-save", payload, handler))
     return create_write(ctx, "import-save", payload, handler)
 
 
 def list_worlds(ctx, payload):
     from ..domain import remix
 
-    payload = validate(specs.LIST_WORLDS, payload)
     store = ctx.content()
     index = store.index()
+    payload = validate(specs.list_worlds_for_catalog(len(index["worlds"])), payload)
     drafts = include_drafts(ctx, payload)
     problems = _unknown_excluded_tags(ctx, payload["tags"], "$.tags") + _unknown_excluded_tags(ctx, payload["exclude_tags"], "$.exclude_tags")
     theme = payload["theme"]
@@ -1668,12 +1811,27 @@ def set_preferences(ctx, payload):
 
 
 def status(ctx, payload):
+    payload = validate(specs.STATUS, payload)
+    with db.read_snapshot(ctx.db()) as conn:
+        return _project_status(ctx, payload, repo.load_session(conn, payload["session_id"]))
+
+
+def _project_status(ctx, payload, session):
     from ..projections import status as ST
 
-    payload = validate(specs.STATUS, payload)
-    session = repo.load_session(ctx.db(), payload["session_id"])
     state, content = session["state"], session["content"]
     out = {"session_id": session["session_id"], "revision": session["revision"], "turn": session["turn"], "level": payload["level"]}
+    review = payload["level"] in ("boundaries", "events")
+    if payload["offset"] and not review:
+        raise AppError(INVALID_INPUT, "只有查验边界和待办时可以翻页", [detail("$.offset", "请指定 boundaries 或 events", None, INVALID_INPUT)])
+    full = _current_full(session)
+    if full["depth"] == "blocked":
+        out = _restricted(out, full)
+        if not review:
+            return out
+    if review:
+        out.update(ST.review_page(state, content, payload["level"], payload["offset"]))
+        return out
     if payload["level"] == "brief":
         out["lines"] = ST.lines(state, content)
         out["text"] = "\n".join("%s %s" % ("①②③④⑤⑥"[i], line) for i, line in enumerate(out["lines"]))
@@ -1749,9 +1907,11 @@ def _attitude_phrase(state, cid):
 
 
 def _known_leverages_summary(state):
+    from ..domain import facts as FA
     from ..domain import state as SS
 
     player = state["player_id"]
+    facts = FA.of(state)
     items = []
     for lv in SS.active_leverage(state):
         if not SS.knows(state, player, lv["basis_fact_id"]):
@@ -1759,7 +1919,7 @@ def _known_leverages_summary(state):
         fact = state["facts"].get(lv["basis_fact_id"])
         basis_hint = ""
         if fact and fact.get("text"):
-            clean_fact = re.sub(r"[0-9]+", "", fact["text"]).strip(" ，。；：")
+            clean_fact = re.sub(r"[0-9]+", "", player_fact_text(fact, player, source=facts)).strip(" ，。；：")
             if clean_fact:
                 basis_hint = "（因「%s」）" % clean_fact[:22]
         if lv["holder"] == player:
@@ -1797,8 +1957,7 @@ def _timeline_list(conn, sid):
     branch_lines = []
     for idx, b in enumerate(branches_raw, 1):
         st = b["state"]
-        mem = st["memory"]
-        last_sum = mem["turns"][-1]["summary"] if mem["turns"] else (mem["chapters"][-1]["summary"] if mem["chapters"] else None)
+        cues = _listing_cues(conn, b)
         c_label = CL.label(st["clock"], b["clock_style"])
         is_cur = b["session_id"] == sid
         tag = b["branch_label"] or ("主干故事线" if b["session_id"] == root_sid else "平行分支")
@@ -1812,14 +1971,15 @@ def _timeline_list(conn, sid):
                 "label": tag,
                 "turn": b["turn"],
                 "clock_label": c_label,
-                "open_action": mem["open_action"],
-                "last_summary": last_sum,
+                **cues,
                 "updated_at": b["updated_at"],
             }
         )
         prefix = "【当前所在】" if is_cur else "【平行故事线】"
         origin_note = ("（自第 %d 幕分叉）" % b["fork_turn"]) if b["fork_turn"] else ""
-        stop_note = ("｜停在：%s" % mem["open_action"]) if mem["open_action"] else ""
+        stop_note = ("｜停在：%s" % cues["open_action"]) if cues["open_action"] else ""
+        if cues.get("context_blocked"):
+            stop_note = "｜上下文超限，已停止叙事"
         branch_lines.append("%s%s%s：%s%s" % (prefix, tag, origin_note, c_label, stop_note))
 
     milestone_items = [{"id": m["id"], "turn": m["turn"], "clock_label": m["clock_label"], "title": m["title"]} for m in milestones]
@@ -1853,6 +2013,7 @@ def _timeline_compare(conn, sid, other_sid):
     from ..domain import state as SS
 
     cur_session = repo.load_session(conn, sid)
+    _require_playable(_current_full(cur_session))
     if other_sid is not None:
         if other_sid == sid:
             raise AppError(INVALID_INPUT, "不能拿同一条故事线和自己对比", [detail("$.other_session_id", "与当前故事线相同", "请指定另一条平行分支，或省略该字段自动匹配最近分支", INVALID_INPUT)])
@@ -1875,6 +2036,7 @@ def _timeline_compare(conn, sid, other_sid):
         candidates.sort(key=lambda b: b["activity"], reverse=True)
         other_session = repo.load_session(conn, candidates[0]["session_id"])
 
+    _require_playable(_current_full(other_session))
     cur_state = cur_session["state"]
     oth_state = other_session["state"]
     world = cur_session["content"]["world"]
@@ -1948,12 +2110,12 @@ def _timeline_compare(conn, sid, other_sid):
 
     cur_facts = [
         _strip_digits_for_prose(f["text"])
-        for f in FA.of(cur_state).known_to(player)
+        for f in label_claims(FA.of(cur_state).known_to(player), player)
         if f["origin"] != "setup" and f["visibility"] != "inner"
     ]
     oth_facts = [
         _strip_digits_for_prose(f["text"])
-        for f in FA.of(oth_state).known_to(player)
+        for f in label_claims(FA.of(oth_state).known_to(player), player)
         if f["origin"] != "setup" and f["visibility"] != "inner"
     ]
     cur_set = set(cur_facts)
@@ -1995,10 +2157,12 @@ def timeline(ctx, payload):
     action = payload["action"]
     sid = payload["session_id"]
 
-    if action == "list":
-        return _timeline_list(ctx.db(), sid)
-    if action == "compare":
-        return _timeline_compare(ctx.db(), sid, payload["other_session_id"])
+    if action in ("list", "compare"):
+        with db.read_snapshot(ctx.db()) as conn:
+            if action == "list":
+                _require_playable(_current_full(repo.load_session(conn, sid)))
+                return _timeline_list(conn, sid)
+            return _timeline_compare(conn, sid, payload["other_session_id"])
 
     # action == "fork"
     if payload["request_id"] is None:
@@ -2006,10 +2170,11 @@ def timeline(ctx, payload):
     mid = payload["milestone_id"]
     target_turn = payload["turn"]
     if mid is None and target_turn is None:
-        conn = ctx.db()
-        milestones = repo.list_milestones(conn, sid)
-        info = repo.session_summary(conn, sid)
-        bounds = repo.undo_turn_bounds(conn, sid, info["turn"])
+        with db.read_snapshot(ctx.db()) as conn:
+            session = repo.load_session(conn, sid)
+            _require_playable(_current_full(session))
+            milestones = repo.list_milestones(conn, sid)
+            bounds = repo.undo_turn_bounds(conn, sid, session["turn"])
         hint_bits = []
         if milestones:
             hint_bits.append("可用命运锚点：" + "、".join("%s（第%d回合·%s）" % (m["id"], m["turn"], m["title"]) for m in milestones[-8:]))
@@ -2028,6 +2193,7 @@ def timeline(ctx, payload):
 
     def handler(conn, now):
         parent = repo.load_session(conn, sid, with_content=True)
+        _require_playable(_current_full(parent))
         raw_content = repo.session_raw_content(conn, sid)
         anchor_title = None
         chosen_mid = None
@@ -2062,13 +2228,10 @@ def timeline(ctx, payload):
         fork_state["undo_floor"] = fork_state["turn"]
         fork_state["safety"] = copy(parent["state"]["safety"])
         parent_next_b = parent["state"]["counters"]["next"]["boundary"]
-        used_b = [
-            int(b["id"][1:])
-            for b in fork_state["safety"]["boundaries"]
-            if isinstance(b.get("id"), str) and b["id"].startswith("b") and b["id"][1:].isdigit()
-        ]
+        from ..domain.state import next_boundary_number
+
         fork_state["counters"]["next"]["boundary"] = max(
-            [fork_state["counters"]["next"]["boundary"], parent_next_b] + [n + 1 for n in used_b]
+            fork_state["counters"]["next"]["boundary"], parent_next_b, next_boundary_number(fork_state["safety"])
         )
         origin_str = repo.encode_fork_origin(sid, fork_state["turn"], chosen_mid, payload["label"])
         repo.insert_session(conn, fork_state, parent["content"], origin_str, now, raw_content=raw_content)
@@ -2098,9 +2261,7 @@ def timeline(ctx, payload):
             "revision": fork_state["revision"],
             "turn": fork_state["turn"],
             "receipt": "已从第 %d 回合%s分叉出平行故事线%s，原故事线完整保留" % (fork_state["turn"], title_note, label_note),
-            "resume": _resume(fork_state),
-            "context": CX.full(fork_state, parent["content"], {"current_slot": None, "turns_since_save": 0}),
-            "commit_template": CX.commit_template(fork_state),
+            **_session_start(fork_state, parent["content"], {"current_slot": None, "turns_since_save": 0}),
         }
 
     return create_write(ctx, "timeline", payload, handler)

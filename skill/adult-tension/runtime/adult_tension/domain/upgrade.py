@@ -8,13 +8,15 @@ exactly like a new one. Pure: storage is not touched here.
 
 from .. import STATE_SCHEMA_VERSION
 from ..errors import INVALID_INPUT, UNSUPPORTED_VERSION, AppError, detail
+from .state import counter_number
 
 
 def _number(item_id):
-    if not isinstance(item_id, str):
+    # Shape validation follows migration. Leave invalid IDs in place so it
+    # can report all offending paths without converting arbitrary digits.
+    if not isinstance(item_id, str) or not item_id.startswith(("f", "e")):
         return 0
-    digits = "".join(ch for ch in item_id if ch.isdigit())
-    return int(digits) if digits else 0
+    return counter_number(item_id[1:]) or 0
 
 
 def _to_2(state):
@@ -50,8 +52,9 @@ def _to_2(state):
                 continue
             key = event["dedupe_key"]
             head, sep, suffix = key.rpartition("#")
-            if sep and head and suffix.isascii() and suffix.isdigit() and int(suffix) >= 1:
-                base, used = head, int(suffix)
+            number = counter_number(suffix) if sep and head else None
+            if number is not None:
+                base, used = head, number
             else:
                 base, used = key, 1
             keys[base] = max(keys.get(base, 0), used)

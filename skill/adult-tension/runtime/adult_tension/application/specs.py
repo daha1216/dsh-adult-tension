@@ -11,7 +11,7 @@ def session_write_fields():
     return {
         "session_id": F(SESSION_ID),
         "request_id": F(S.RequestId()),
-        "expected_revision": F(S.Int(1, 10**9), desc="上一次返回的 revision"),
+        "expected_revision": F(S.Int(1, ST.MAX_REVISION), desc="上一次返回的 revision"),
     }
 
 
@@ -52,7 +52,7 @@ EXCLUDES = S.Obj(
     {
         "content_tags": F(
             S.List(S.Id(), max_items=20, unique=True), required=False, default=[],
-            desc="开局排除的内容标签。混搭同时检查来源世界与角色卡（含候补），只在冲突时按原受众和模式重新补位。明确点名冲突或来源不足时返回 NO_MATCH",
+            desc="开局排除标签，后续待命卡及绑定转折也受限。普通开局保留未命中标签的组合。混搭检查来源世界与全部角色卡，冲突时按原受众和模式补位，点名冲突或来源不足返回 NO_MATCH",
         ),
         "world_ids": F(S.List(S.Id(), max_items=20, unique=True), required=False, default=[]),
         "location_ids": F(S.List(S.Id(), max_items=20, unique=True), required=False, default=[]),
@@ -151,7 +151,7 @@ PREVIEW_TIME = S.Obj(
 GET_CONTEXT = _obj(
     {
         "session_id": F(SESSION_ID),
-        "depth": F(S.Enum("brief", "full"), required=False, default="brief", desc="brief 简要上下文（≤6 KB）/ full 完整上下文（≤32 KB，含人物完整卡、地点、standby_cast、world.scene_ideas 等）"),
+        "depth": F(S.Enum("brief", "full"), required=False, default="brief", desc="brief 简要上下文（≤6 KB，必要时升级）/ full 完整上下文（≤32 KB）。必要内容放不下时两种深度均只返回 context_blocked 和恢复入口"),
         "preview_time": F(
             S.Nullable(PREVIEW_TIME),
             required=False,
@@ -232,6 +232,16 @@ IMPORT_SAVE = _obj(
     },
     "import-save",
 )
+
+
+def _seen_worlds(limit=None):
+    return F(
+        S.List(S.Id(), max_items=limit, unique=True),
+        default=[],
+        desc="换一批时排除已展示的世界 ID，不能重复。上限为 256 与世界索引总数中的较大值",
+    )
+
+
 LIST_WORLDS = _obj(
     {
         "include_drafts": F(S.Bool(), required=False, default=False),
@@ -255,7 +265,7 @@ LIST_WORLDS = _obj(
             desc="换一批重随题材时排除已展示过的题材 ID（全部排空时自动回绕）",
         ),
         "sample": F(S.Nullable(S.Int(1, 10)), required=False, default=None, desc="跨时代与地域打散抽取 N 个候选世界（如开局抽 5 个供选）"),
-        "exclude_world_ids": F(S.List(S.Id(), max_items=256, unique=True), required=False, default=[], desc="换一批重随时排除已展示过的世界 ID"),
+        "exclude_world_ids": _seen_worlds(),
         "seed": F(S.Nullable(S.Int(1, 999999)), required=False, default=None, desc="sample 抽样随机种子（省略时每次随机抽新的一批）"),
         "query": F(
             S.Nullable(S.Str(1, 40)),
@@ -268,6 +278,14 @@ LIST_WORLDS = _obj(
     },
     "list-worlds",
 )
+
+
+def list_worlds_for_catalog(count):
+    """Bind the request limit to this index without changing the shared reference spec."""
+    fields = dict(LIST_WORLDS.fields, exclude_world_ids=_seen_worlds(max(256, count)))
+    return _obj(fields, LIST_WORLDS.name)
+
+
 GUIDE = _obj(
     {
         "session_id": F(S.Nullable(SESSION_ID), required=False, default=None, desc="正在玩的会话；不给时是还没开局的版本"),
@@ -326,7 +344,8 @@ SET_PREFERENCES = _obj(
 STATUS = _obj(
     {
         "session_id": F(SESSION_ID),
-        "level": F(S.Enum("brief", "detail", "debug"), required=False, default="brief", desc="brief 六行 / detail 状态+ / debug 调试"),
+        "level": F(S.Enum("brief", "detail", "debug", "boundaries", "events"), required=False, default="brief", desc="brief 六行 / detail 状态+ / debug 调试 / boundaries 边界原文 / events 待办查验"),
+        "offset": F(S.Int(0, 2**31 - 1), required=False, default=0, desc="仅供 boundaries、events 分页，首条为 0，后续使用返回的 next_offset"),
     },
     "status",
 )

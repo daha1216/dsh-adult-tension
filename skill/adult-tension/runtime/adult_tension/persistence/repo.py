@@ -18,6 +18,7 @@ import json
 import re
 import zlib
 
+from . import INTIMATE_MILESTONE_SQL, MARKED_FACT_SQL
 from ..domain import facts as FA
 from ..domain.upgrade import upgrade
 from ..errors import NOT_FOUND, AppError, detail
@@ -38,6 +39,18 @@ def pack(obj):
 def hot(state):
     """The per-turn blob: the state without its facts."""
     return {k: v for k, v in state.items() if k != "facts"}
+
+
+def _session_blob(state):
+    """Keep small changes to state from moving the large content blob after it.
+
+    With a stable record length SQLite can leave identical overflow pages
+    untouched. Only internal session blobs (and their direct SQL copies)
+    have padding after the zlib stream. Existing readers use zlib.decompress,
+    which stops at the checksum. Exported milestone streams must stay exact.
+    """
+    blob = pack(hot(state))
+    return blob + bytes(-len(blob) % 512)
 
 
 # -- facts --------------------------------------------------------------------
@@ -85,6 +98,8 @@ def insert_slot_facts(conn, slot, facts):
 class FactSource(FA.FactsAPI):
     """One session's facts, read from the facts table on demand."""
 
+    query = "SELECT id, data FROM facts WHERE session_id=?"
+
     def __init__(self, conn, session_id):
         self.conn = conn
         self.session_id = session_id
@@ -92,7 +107,7 @@ class FactSource(FA.FactsAPI):
 
     def _rows(self, where, args, tail=" ORDER BY n"):
         out = []
-        sql = "SELECT id, data FROM facts WHERE session_id=?" + where + tail
+        sql = self.query + where + tail
         for fid, data in self.conn.execute(sql, (self.session_id,) + tuple(args)):
             fact = self.cache.get(fid)
             if fact is None:
@@ -115,11 +130,20 @@ class FactSource(FA.FactsAPI):
     def known_to(self, cid):
         return self._rows(" AND instr(knowers, ?) > 0", ("," + cid + ",",))
 
+    def milestones(self, cid):
+        # fact_row writes JSON with plain field names. This prefilter is
+        # deliberately loose. Check the decoded flag, even on a text match.
+        rows = self._rows(
+            " AND instr(knowers, ?) > 0 AND " + MARKED_FACT_SQL,
+            ("," + cid + ",",),
+        )
+        return [f for f in rows if f.get("milestone")]
+
     def spreading(self):
         return self._rows(" AND spreading=1", ())
 
     def player_ranked(self, player, present_ids, present_names, recent_turn, limit=None, exclude=()):
-        # The same order as facts.rank_key, computed by SQLite so that only
+        # The same unboosted order as facts.rank_key, computed by SQLite so that only
         # the returned rows are decoded.
         mention, args = [], []
         if present_ids:
@@ -139,10 +163,29 @@ class FactSource(FA.FactsAPI):
             " - (CASE WHEN origin='setup' AND head='player' THEN 1 ELSE 0 END) DESC, turn DESC, n"
         ) % (" OR ".join(mention) or "0")
         tail_args = args + [recent_turn]
-        if limit:
+        if limit is not None:
             tail += " LIMIT ?"
             tail_args.append(limit)
         return self._rows(where, where_args + tail_args, tail)
+
+
+class SlotFactSource(FactSource):
+    """The same read interface on the saved copy, independent of its live session."""
+
+    query = "SELECT id, data FROM slot_facts WHERE slot=?"
+
+
+def _update_fact(conn, session_id, fact):
+    """Update knowledge in place when all indexed attributes still match."""
+    row = fact_row(session_id, fact)
+    sid, n, fid, key, head, truth, visibility, origin, turn, spreading, knowers, text, data = row
+    updated = conn.execute(
+        "UPDATE facts SET knowers=?, data=? WHERE session_id=? AND id=? "
+        "AND n=? AND key=? AND head=? AND truth=? AND visibility=? AND origin=? AND turn=? AND spreading=? AND text=?",
+        (knowers, data, sid, fid, n, key, head, truth, visibility, origin, turn, spreading, text),
+    )
+    if not updated.rowcount:
+        conn.execute(FACT_INSERT, row)
 
 
 def write_fact_changes(conn, session_id, turn, view):
@@ -150,7 +193,11 @@ def write_fact_changes(conn, session_id, turn, view):
     changed = view.changed_facts()
     if not changed:
         return
-    conn.executemany(FACT_INSERT, [fact_row(session_id, f) for f in changed])
+    for fact in changed:
+        if view.before[fact["id"]] is None:
+            conn.execute(FACT_INSERT, fact_row(session_id, fact))
+        else:
+            _update_fact(conn, session_id, fact)
     conn.executemany(
         "INSERT OR IGNORE INTO fact_journal(session_id, turn, id, before) VALUES(?,?,?,?)",
         [(session_id, turn, f["id"], None if view.before[f["id"]] is None else _dump(view.before[f["id"]])) for f in changed],
@@ -164,7 +211,7 @@ def revert_turn_facts(conn, session_id, turn):
         if before is None:
             conn.execute("DELETE FROM facts WHERE session_id=? AND id=?", (session_id, fid))
         else:
-            conn.execute(FACT_INSERT, fact_row(session_id, json.loads(before)))
+            _update_fact(conn, session_id, json.loads(before))
     conn.execute("DELETE FROM fact_journal WHERE session_id=? AND turn=?", (session_id, turn))
 
 
@@ -267,7 +314,7 @@ def insert_session(conn, state, content, origin, now, current_slot=None, slot_ve
             state["world_title"],
             state["mode"],
             origin,
-            pack(hot(state)),
+            _session_blob(state),
             raw_content if raw_content is not None else pack(content),
             current_slot,
             slot_version,
@@ -284,12 +331,12 @@ def update_session(conn, state, now, turns_since_save=None):
     if turns_since_save is None:
         conn.execute(
             "UPDATE sessions SET revision=?, turn=?, mode=?, state=?, updated_at=?, %s WHERE session_id=?" % touch,
-            (state["revision"], state["turn"], state["mode"], pack(hot(state)), now, state["session_id"]),
+            (state["revision"], state["turn"], state["mode"], _session_blob(state), now, state["session_id"]),
         )
     else:
         conn.execute(
             "UPDATE sessions SET revision=?, turn=?, mode=?, state=?, updated_at=?, turns_since_save=?, %s WHERE session_id=?" % touch,
-            (state["revision"], state["turn"], state["mode"], pack(hot(state)), now, turns_since_save, state["session_id"]),
+            (state["revision"], state["turn"], state["mode"], _session_blob(state), now, turns_since_save, state["session_id"]),
         )
 
 
@@ -329,6 +376,7 @@ def list_sessions(conn, limit=10):
         item = dict(zip(keys, row[: len(keys)]))
         item["state"] = upgrade(unpack(row[len(keys)]))
         content_blob = row[len(keys) + 1]
+        item["raw_content"] = content_blob
         style = styles.get(content_blob)
         if style is None:
             style = styles[content_blob] = _clock_style_from_blob(content_blob)
@@ -496,22 +544,47 @@ def get_slot(conn, name, with_blobs=False):
     return info
 
 
+_SLOT_FACT_MATCH = " AND ".join("s.%s=f.%s" % (col, col) for col in FACT_COLUMNS.split(", "))
+
+
 def put_slot(conn, name, session_id, clock_label, open_action, version, now):
     """Copy the session as it is stored now into the slot `name`."""
     if not session_exists(conn, session_id):
         raise _missing_session(session_id)
-    _drop_slot_rows(conn, name)
-    conn.execute(
-        "INSERT INTO slots(name, session_id, revision, turn, world_id, world_title, clock_label, open_action, version, state, content, archive, saved_at) "
-        "SELECT ?, session_id, revision, turn, world_id, world_title, ?, ?, ?, state, content, ?, ? FROM sessions WHERE session_id=?",
-        (name, clock_label, open_action, version, pack([]), now, session_id),
+    updated = conn.execute(
+        "UPDATE slots SET (session_id, revision, turn, world_id, world_title, state, content)="
+        "(SELECT session_id, revision, turn, world_id, world_title, state, content FROM sessions WHERE session_id=?), "
+        "clock_label=?, open_action=?, version=?, archive=?, saved_at=? WHERE name=?",
+        (session_id, clock_label, open_action, version, pack([]), now, name),
     )
+    if not updated.rowcount:
+        conn.execute(
+            "INSERT INTO slots(name, session_id, revision, turn, world_id, world_title, clock_label, open_action, version, state, content, archive, saved_at) "
+            "SELECT ?, session_id, revision, turn, world_id, world_title, ?, ?, ?, state, content, ?, ? FROM sessions WHERE session_id=?",
+            (name, clock_label, open_action, version, pack([]), now, session_id),
+        )
+    # Undo, rewrite and saves from another session can remove rows or reuse
+    # identifiers. Match the complete row, including denormalized columns.
     conn.execute(
-        "INSERT INTO slot_facts(slot, {0}) SELECT ?, {0} FROM facts WHERE session_id=?".format(FACT_COLUMNS),
+        "DELETE FROM slot_facts WHERE slot=? AND NOT EXISTS "
+        "(SELECT 1 FROM facts WHERE session_id=? AND id=slot_facts.id)",
         (name, session_id),
     )
     conn.execute(
-        "INSERT INTO slot_archive(slot, seq, kind, turn, payload) SELECT ?, id, kind, turn, payload FROM archive WHERE session_id=?",
+        "INSERT OR REPLACE INTO slot_facts(slot, {0}) SELECT ?1, {0} FROM facts f WHERE session_id=?2 "
+        "AND NOT EXISTS (SELECT 1 FROM slot_facts s WHERE s.slot=?1 AND {1})".format(FACT_COLUMNS, _SLOT_FACT_MATCH),
+        (name, session_id),
+    )
+    conn.execute(
+        "DELETE FROM slot_archive WHERE slot=? AND NOT EXISTS "
+        "(SELECT 1 FROM archive WHERE id=slot_archive.seq AND session_id=?)",
+        (name, session_id),
+    )
+    conn.execute(
+        "INSERT OR REPLACE INTO slot_archive(slot, seq, kind, turn, payload) "
+        "SELECT ?1, id, kind, turn, payload FROM archive a WHERE session_id=?2 "
+        "AND NOT EXISTS (SELECT 1 FROM slot_archive s WHERE s.slot=?1 AND s.seq=a.id "
+        "AND s.kind=a.kind AND s.turn IS a.turn AND s.payload=a.payload)",
         (name, session_id),
     )
 
@@ -639,6 +712,20 @@ def add_milestone(conn, session_id, turn, clock_label, title, full_state_dict, k
         (session_id, session_id, MILESTONE_KEEP),
     )
     return {"id": mid, "turn": turn, "clock_label": clock_label, "title": title}
+
+
+def prior_intimate_tags(conn, session_id, turn):
+    """Recover first-occurrence tags even when a legacy counter is incomplete."""
+    rows = conn.execute(
+        "SELECT turn, payload FROM archive WHERE session_id=? AND " + INTIMATE_MILESTONE_SQL,
+        (session_id,),
+    )
+    tags = set()
+    for archived_turn, raw in rows:
+        item = json.loads(raw)
+        if item.get("turn", archived_turn) < turn:
+            tags.update(k for k in item.get("kinds") or () if isinstance(k, str) and k.startswith("intimate:"))
+    return tags
 
 
 def list_milestones(conn, session_id):
@@ -778,9 +865,12 @@ def timeline_tree(conn, session_id):
     styles = {}
     branches = []
     for sid in member_ids:
-        state_blob, content_blob = conn.execute("SELECT state, content FROM sessions WHERE session_id=?", (sid,)).fetchone()
+        state_blob, content_blob, slot, unsaved = conn.execute(
+            "SELECT state, content, current_slot, turns_since_save FROM sessions WHERE session_id=?", (sid,)
+        ).fetchone()
         item = dict(by_id[sid])
         item["state"] = upgrade(unpack(state_blob))
+        item.update(raw_content=content_blob, current_slot=slot, turns_since_save=unsaved)
         style = styles.get(content_blob)
         if style is None:
             style = styles[content_blob] = _clock_style_from_blob(content_blob)
@@ -833,9 +923,11 @@ def opening_history(conn, limit=HISTORY_KEEP):
 
 
 def opening_for_seed(conn, seed):
-    """The latest opening this machine made from `seed`: its conditions and signature."""
-    row = conn.execute("SELECT conditions, signature FROM opening_history WHERE seed=? ORDER BY id DESC LIMIT 1", (seed,)).fetchone()
-    return {"conditions": json.loads(row[0]), "signature": row[1]} if row else None
+    """The latest recorded opening conditions, signature and catalog version."""
+    row = conn.execute(
+        "SELECT conditions, signature, content_version FROM opening_history WHERE seed=? ORDER BY id DESC LIMIT 1", (seed,)
+    ).fetchone()
+    return {"conditions": json.loads(row[0]), "signature": row[1], "content_version": row[2]} if row else None
 
 
 # -- my worlds ------------------------------------------------------------------

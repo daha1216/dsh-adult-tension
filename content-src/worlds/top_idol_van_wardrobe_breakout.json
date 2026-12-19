@@ -525,8 +525,8 @@
         }
       ],
       "situation": {
-        "trigger": "急刹卡死鱼尾裙暗扣，窗外长焦逼近且钢轨越咬越紧。",
-        "pressure": "压轴读秒迫近，礼服随时撕裂且裙底秘密岌岌可危。",
+        "trigger": "车一急刹，鱼尾裙的暗扣就容易卡进钢轨，越使劲越难松开。",
+        "pressure": "压轴出场得面对窗外的长焦，礼服一撕裂，裙底的秘密就会曝光。",
         "exits": [
           {
             "option": "强忍破皮硬用不锈钢调色棒三十度别退棘齿",
@@ -651,8 +651,8 @@
         }
       ],
       "situation": {
-        "trigger": "高定礼服卡死濒裂，同时总社查样衣回扣急讯弹出。",
-        "pressure": "压轴失约或查账曝光都让自己瞬间清零。",
+        "trigger": "压轴礼服若卡住撕裂，总社追查样衣时就可能顺藤摸到回扣。",
+        "pressure": "失约要赔上前程，按时登台也得应付总社查账。",
         "exits": [
           {
             "option": "撕毁延时批文撤出赞助撇清连带责罚",
@@ -777,8 +777,8 @@
         }
       ],
       "situation": {
-        "trigger": "车内报暗扣咬死，同时有人发来抄袭遗稿高清拍片。",
-        "pressure": "不摆平拍片并救礼服，天亮便遭时尚圈除名。",
+        "trigger": "接到礼服暗扣卡住的求助，最怕有人趁机亮出抄袭遗稿的高清拍片。",
+        "pressure": "既要救下礼服，又得让照片不外传，否则天亮便会遭时尚圈除名。",
         "exits": [
           {
             "option": "硬扛除名威胁死不吐露撬点角度拖到结束",
@@ -1288,7 +1288,7 @@
             "cost": "红外相机摔碎，旧案录音送检面临牢狱"
           },
           {
-            "option": "躲入暗角监控室交出全部扫描件换私了放行",
+            "option": "借暗角监控室避开视线，交出全部扫描件换私了放行",
             "cost": "沦为顶流与公关资本手里的贴身情报狗"
           }
         ]
@@ -1421,7 +1421,8 @@
   "tension_engines": [
     {
       "id": "eng_seat_rail_couture_jam",
-      "text": "旋转钢轨咬死高定鱼尾裙暗扣，扯半寸皆涉三十万孤品撕裂社死"
+      "text": "旋转钢轨咬死高定鱼尾裙暗扣，扯半寸皆涉三十万孤品撕裂社死",
+      "pressure_only": true
     },
     {
       "id": "eng_cloak_blindzone_intimacy",
@@ -1433,7 +1434,8 @@
     },
     {
       "id": "eng_red_carpet_countdown",
-      "text": "红毯压轴关门死线倒数逼近，嘴硬巨星在时间绞索下寸寸退让"
+      "text": "红毯压轴关门死线倒数逼近，嘴硬巨星在时间绞索下寸寸退让",
+      "pressure_only": true
     }
   ],
   "cast_combos": [
@@ -1482,7 +1484,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_2_player_high_idol_cloak",
@@ -1529,7 +1532,8 @@
         "intimate",
         "coercion_theme",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_3_npc_high_idol_guard",
@@ -1553,7 +1557,7 @@
       "stakes": {
         "resource_gap": "{char_ruri_idol.name}掌千万身价，你握五秒断电闸刀或解扣术。",
         "limit_gap": "你身份微怕被迁怒，{char_ruri_idol.ta}离了你必当场社死。",
-        "meeting_reason": "红毯入口急召入舱或暗角掩护脱困。",
+        "meeting_reason": "红毯入口急着找人掩护脱困，你被叫来商量进舱还是借暗角遮挡。",
         "irreplaceable_goal": "趁解扣与断电盲区破尊卑，让女皇耳边低声求助。"
       },
       "relations": [
@@ -1575,7 +1579,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "daily_tension_rule_id": "r_red_carpet_modesty_iron_law"
     },
     {
       "id": "combo_4_player_high_pr_leverage",
@@ -1645,7 +1650,7 @@
       "stakes": {
         "resource_gap": "{char_kiryu_stylist.name}知解扣窍门，你握抄袭底片或否决权。",
         "limit_gap": "红毯快落闸，孤品和名声都不容现场鱼死网破。",
-        "meeting_reason": "暗扣卡滞调入VIP试衣间或车旁处置。",
+        "meeting_reason": "暗扣卡住了，两人低声商量去VIP试衣间还是借车身掩护处置。",
         "irreplaceable_goal": "撕碎{char_kiryu_stylist.name}假面逼交解扣密钥并讨戏弄利息。"
       },
       "relations": [
@@ -1668,7 +1673,8 @@
         "intimate",
         "workplace_power",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_6_equal_photographer_cards",
@@ -1692,7 +1698,7 @@
       "stakes": {
         "resource_gap": "{char_tour_photographer.name}握后台原片卡，你握收贿转账铁证。",
         "limit_gap": "外头代拍急催，必须在车厢买断锁死底卡。",
-        "meeting_reason": "隔断后座狭路摊牌遮光清理未审底片。",
+        "meeting_reason": "两人就后座隔断旁拍到的未审底片摊牌，先遮光清理。",
         "irreplaceable_goal": "夺加密卡格式化并收服{char_tour_photographer.name}作贴身影子。"
       },
       "relations": [
@@ -1788,7 +1794,7 @@
       "stakes": {
         "resource_gap": "{char_kuro_security.name}掌人墙与五秒断电权，你握三十万铁证。",
         "limit_gap": "督查随时巡过立柱，暴露皆当场身败名裂。",
-        "meeting_reason": "为五秒熄灯脱困窗口潜入暗角电闸室交涉。",
+        "meeting_reason": "两人为争取五秒熄灯脱困的空当，避开旁人商量电闸室的安排。",
         "irreplaceable_goal": "迫{char_kuro_security.name}断电五秒护车并交内鬼通行证回执。"
       },
       "relations": [
@@ -1811,7 +1817,8 @@
         "intimate",
         "coercion_theme",
         "crime"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_9_player_high_idol_stylist",
@@ -1835,8 +1842,8 @@
       "chemistry": "遮光大氅内，夹裙的{char_ruri_idol.name}与握银扣的{char_kiryu_stylist.name}互戳痛脚；握续约笔或钩针的你成了决定双姝谁先低头的裁判。",
       "stakes": {
         "resource_gap": "你握批文或钩针，{char_ruri_idol.name}握调色棒，{char_kiryu_stylist.name}知扣秘。",
-        "limit_gap": "双姝互不相让，压轴关门读秒逼全员无退路。",
-        "meeting_reason": "急刹夹裙后同挤后舱或试衣间抢修积怨炸开。",
+        "limit_gap": "两人都不肯让步，压轴入口一关，谁也没有退路。",
+        "meeting_reason": "急刹夹住裙摆，两人还在争去后舱还是试衣间抢修，旧怨先炸开了。",
         "irreplaceable_goal": "借内讧反客为主，护裙脱困并捏住双姝私密把柄。"
       },
       "relations": [
@@ -1887,7 +1894,8 @@
         "intimate",
         "workplace_power",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_10_switchable_broker_alcove",
@@ -1912,7 +1920,7 @@
       "stakes": {
         "resource_gap": "{char_tabloid_broker.name}握红外卡与阴阳合同，你握勒索原音或断电权限。",
         "limit_gap": "督察巡过立柱前不买断毁卡，双双进局子或登热搜。",
-        "meeting_reason": "截获偷溜进贵宾匝道的内鬼并拖入暗角监控室搜身。",
+        "meeting_reason": "截住偷溜进贵宾匝道的内鬼，打算借暗角监控室避开旁人搜身。",
         "irreplaceable_goal": "逼{char_tabloid_broker.name}交出红外卡与阴阳合同做贴身眼线。"
       },
       "relations": [

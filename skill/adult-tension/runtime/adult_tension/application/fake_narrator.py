@@ -45,7 +45,7 @@ class FakeNarrator:
         player = state["player_id"]
         present = [c for c in state["scene"]["present"] if c != player]
         kind = force_kind or rng.weighted(self.seed, "fake.kind", list(KINDS), list(WEIGHTS), state["turn"])
-        if force_kind is None and state["requests"].get("twist_offer") and self._u(state, "twist.take") < 0.5:
+        if force_kind is None and simulation.current_twist_offer(state, world) and self._u(state, "twist.take") < 0.5:
             kind = "twist"
         ops = []
         commit = {
@@ -61,7 +61,7 @@ class FakeNarrator:
         turn = state["turn"] + 1
         majors = [c for c in present if state["characters"][c]["tier"] == "major" and state["characters"][c].get("intimacy")]
         if kind == "twist":
-            offer = state["requests"].get("twist_offer") or simulation.requested_twists(state, world)[0]
+            offer = simulation.current_twist_offer(state, world) or simulation.requested_twists(state, world)[0]
             if offer and state["clock"]["day"] not in state["counters"]["twists"]["accepted_days"]:
                 chosen = self._pick(state, "twist.pick", [t["id"] for t in offer])
                 ops.append({"op": "twist_accept", "twist_id": chosen})

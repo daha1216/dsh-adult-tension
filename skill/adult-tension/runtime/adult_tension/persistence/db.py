@@ -1,17 +1,20 @@
 """SQLite storage: connection, schema migrations, backups.
 
 One database file per data directory. All state lives here (D3). Migrations
-are forward-only; before migrating an existing database it is copied to
-backups/, and a failed migration restores that copy.
+are forward-only. A complete backup precedes any migration of an existing
+database. SQLite rolls failed changes back under the original writer lock.
 """
 
 import json
 import os
 import sqlite3
 import time
+from contextlib import closing, contextmanager
 
-from .. import DB_SCHEMA_VERSION, MIN_SQLITE
+from . import INTIMATE_MILESTONE_SQL, MARKED_FACT_SQL
+from .. import DB_SCHEMA_VERSION, MIN_SQLITE, paths
 from ..errors import (
+    DATA_DIR_UNAVAILABLE,
     MIGRATION_FAILED,
     RUNTIME_UNSUPPORTED,
     STORAGE_BUSY,
@@ -35,20 +38,32 @@ def connect(path):
             [detail("$.sqlite", "SQLite %s" % sqlite3.sqlite_version, "换用自带较新 SQLite 的 Python 3.10+")],
         )
     conn = sqlite3.connect(path, timeout=BUSY_TIMEOUT_MS / 1000.0, isolation_level=None)
-    conn.execute("PRAGMA busy_timeout=%d" % BUSY_TIMEOUT_MS)
-    conn.execute("PRAGMA temp_store=MEMORY")
     try:
+        conn.execute("PRAGMA busy_timeout=%d" % BUSY_TIMEOUT_MS)
+        conn.execute("PRAGMA temp_store=MEMORY")
         mode_row = conn.execute("PRAGMA journal_mode").fetchone()
-    except sqlite3.OperationalError as exc:
+        if mode_row and str(mode_row[0]).lower() == "wal":
+            conn.execute("PRAGMA synchronous=NORMAL")
+        else:
+            conn.execute("PRAGMA synchronous=FULL")
+    except sqlite3.DatabaseError as exc:
         conn.close()
         if _is_busy(exc):
             raise _busy_error(exc)
         raise
-    if mode_row and str(mode_row[0]).lower() == "wal":
-        conn.execute("PRAGMA synchronous=NORMAL")
-    else:
-        conn.execute("PRAGMA synchronous=FULL")
     return conn
+
+
+def storage_unavailable(exc):
+    """Only access and I/O failures, not malformed SQL or schema errors."""
+    name = getattr(exc, "sqlite_errorname", None)
+    if name:
+        return name.startswith(("SQLITE_IOERR", "SQLITE_FULL", "SQLITE_CANTOPEN", "SQLITE_READONLY", "SQLITE_AUTH", "SQLITE_PERM"))
+    # Python 3.10 does not expose sqlite_errorname.
+    return str(exc).lower() in (
+        "unable to open database file", "attempt to write a readonly database",
+        "disk i/o error", "database or disk is full", "permission denied", "not authorized",
+    )
 
 
 def _is_busy(exc):
@@ -56,7 +71,7 @@ def _is_busy(exc):
     return "locked" in msg or "busy" in msg
 
 
-def _busy_error(exc):
+def _busy_error(exc=None):
     return AppError(
         STORAGE_BUSY,
         "数据库正被其他进程占用",
@@ -74,12 +89,110 @@ def begin_write(conn):
         raise
 
 
+@contextmanager
+def read_snapshot(conn):
+    """Pin one WAL snapshot across the header, lazy facts and archive reads."""
+    if conn.in_transaction:
+        yield conn
+        return
+    # Deferred BEGIN takes no writer lock. Release the snapshot before any
+    # file export or other slow I/O so checkpoints can make progress.
+    conn.execute("BEGIN")
+    try:
+        yield conn
+    finally:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+
+
+def _sync_level(conn):
+    row = conn.execute("PRAGMA main.synchronous").fetchone()
+    if not row or row[0] not in (0, 1, 2, 3):
+        raise sqlite3.OperationalError("cannot determine SQLite synchronous level")
+    return row[0]
+
+
+@contextmanager
+def durable_save(conn):
+    """Use at least FULL until the session change and its receipt have committed.
+
+    SQLite only permits changing synchronous outside a transaction. This
+    setting is local to the connection and is restored even on failure.
+    """
+    try:
+        previous = _sync_level(conn)
+        try:
+            if previous < 2:
+                conn.execute("PRAGMA main.synchronous=FULL")
+                if _sync_level(conn) < 2:
+                    raise sqlite3.OperationalError("SQLite did not enable FULL synchronization")
+            yield
+        finally:
+            if previous < 2:
+                conn.execute("PRAGMA main.synchronous=%d" % previous)
+    except sqlite3.DatabaseError as exc:
+        if _is_busy(exc):
+            raise _busy_error(exc) from exc
+        # Keep unrelated SQL and constraint errors visible to the caller.
+        name = getattr(exc, "sqlite_errorname", None)
+        if name and not storage_unavailable(exc):
+            raise
+        if not name and not isinstance(exc, sqlite3.OperationalError):
+            raise
+        # An I/O failure during COMMIT can leave a recoverable WAL record.
+        # Never claim either success or definite rollback in that case.
+        raise AppError(
+            DATA_DIR_UNAVAILABLE,
+            "无法确认存档已安全写入，请检查磁盘后用同一个 request_id 重试",
+            [detail("$.data_dir", "存档库写入或同步失败", "检查可用空间、写入权限和设备状态，保留原请求重试", DATA_DIR_UNAVAILABLE)],
+        ) from exc
+
+
+def sync_replayed_save(conn):
+    """An empty replay transaction does not sync even under FULL.
+
+    A process may have died after writing the WAL commit marker but before
+    syncing it. Complete a checkpoint before acknowledging that receipt.
+    """
+    row = conn.execute("PRAGMA main.wal_checkpoint(FULL)").fetchone()
+    if not row:
+        raise sqlite3.OperationalError("cannot verify SQLite checkpoint")
+    busy, frames, copied = row
+    if busy or copied != frames:
+        raise _busy_error()
+
+
 def read_schema_version(conn):
     row = conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='meta'").fetchone()
     if row is None:
         return 0
     row = conn.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
     return int(row[0]) if row else 0
+
+
+def has_receipt(path, scope, request_id):
+    """Probe for a retry without creating or upgrading a database on bad input."""
+    from pathlib import Path
+
+    if not os.path.isfile(path):
+        return False
+    # Use the live WAL, never immutable=1. Open an existing database only.
+    # SQLite can then clean up its own transient -wal/-shm on last close.
+    uri = Path(path).as_uri() + "?mode=rw"
+    try:
+        with closing(sqlite3.connect(uri, uri=True, timeout=BUSY_TIMEOUT_MS / 1000.0)) as reader:
+            reader.execute("PRAGMA query_only=ON")
+            if not reader.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='idempotency'").fetchone():
+                return False
+            return reader.execute("SELECT 1 FROM idempotency WHERE scope=? AND request_id=?", (scope, request_id)).fetchone() is not None
+    except sqlite3.DatabaseError as exc:
+        if _is_busy(exc):
+            raise _busy_error(exc) from exc
+        if not storage_unavailable(exc):
+            raise
+        raise AppError(DATA_DIR_UNAVAILABLE, "无法查验导入回执", [
+            detail("$.data_dir", "无法读取存档库或日志", "检查磁盘和读取权限，保留原请求重试", DATA_DIR_UNAVAILABLE)
+        ]) from exc
 
 
 # ---------------------------------------------------------------------------
@@ -320,6 +433,8 @@ def _migrate_to_4(conn):
 MIGRATIONS = {1: _migrate_to_1, 2: _migrate_to_2, 3: _migrate_to_3, 4: _migrate_to_4}
 
 EXTRA_INDEXES = (
+    ("facts_marked", "facts", "CREATE INDEX IF NOT EXISTS facts_marked ON facts(session_id, n) WHERE " + MARKED_FACT_SQL),
+    ("archive_intimate", "archive", "CREATE INDEX IF NOT EXISTS archive_intimate ON archive(session_id) WHERE " + INTIMATE_MILESTONE_SQL),
     ("facts_session_n", "facts", "CREATE INDEX IF NOT EXISTS facts_session_n ON facts(session_id, n)"),
     ("facts_turn_order", "facts", "CREATE INDEX IF NOT EXISTS facts_turn_order ON facts(session_id, turn DESC, n)"),
     ("archive_turn", "archive", "CREATE INDEX IF NOT EXISTS archive_turn ON archive(session_id, turn)"),
@@ -369,39 +484,30 @@ def _db_path(conn):
 
 
 def backup(conn, backups_dir, label):
-    """Copy the live database to backups/ using SQLite's online backup API."""
+    """Publish a closed SQLite backup. A crash can only strand a private copy."""
+    import tempfile
+
     os.makedirs(backups_dir, exist_ok=True)
     target = os.path.join(backups_dir, "adult_tension-%s-%s.db" % (label, _now_stamp()))
-    suffix = 1
-    base = target
-    while os.path.exists(target):
-        suffix += 1
-        target = base[:-3] + "-%d.db" % suffix
-    dest = sqlite3.connect(target)
-    src = None
-    try:
-        if conn.in_transaction:
-            db_path = _db_path(conn)
-            if db_path:
-                src = sqlite3.connect(db_path, timeout=BUSY_TIMEOUT_MS / 1000.0)
-                src.backup(dest)
+    # SQLite may also create a journal beside the destination. Neither an
+    # empty file nor a partially copied database should look like a backup.
+    with tempfile.TemporaryDirectory(dir=backups_dir, prefix=".tmp-") as temp:
+        fd, pending = tempfile.mkstemp(dir=temp)
+        os.close(fd)
+        with closing(sqlite3.connect(pending)) as dest:
+            dest.execute("PRAGMA synchronous=FULL")
+            if conn.in_transaction:
+                # The original connection holds BEGIN IMMEDIATE throughout.
+                source_path = _db_path(conn)
+                if not source_path:
+                    raise sqlite3.OperationalError("in-memory backup requires an idle source")
+                with closing(sqlite3.connect(source_path, timeout=BUSY_TIMEOUT_MS / 1000.0)) as src:
+                    src.backup(dest)
             else:
                 conn.backup(dest)
-        else:
-            conn.backup(dest)
-    finally:
-        if src is not None:
-            src.close()
-        dest.close()
-    return target
-
-
-def restore(conn, backup_file):
-    src = sqlite3.connect(backup_file)
-    try:
-        src.backup(conn)
-    finally:
-        src.close()
+            if read_schema_version(dest) != read_schema_version(conn):
+                raise sqlite3.DatabaseError("inconsistent backup schema")
+        return paths.claim_file(pending, target, numbered=True)
 
 
 def _fault(name):
@@ -478,15 +584,19 @@ def ensure_schema(conn, backups_dir):
             conn.execute("ROLLBACK")
         raise
     except Exception as exc:
-        if conn.in_transaction:
+        # All migration steps, including DDL, share this transaction. Its
+        # rollback restores the pre-migration snapshot. Copying the backup
+        # onto the live file after unlocking can erase another writer's save.
+        rolled_back = conn.in_transaction
+        if rolled_back:
             conn.execute("ROLLBACK")
-        restored = False
-        if backup_file is not None:
-            restore(conn, backup_file)
-            restored = True
+        restored = backup_file is not None and rolled_back
         if restored:
-            msg = "存档库从第 %d 版升级到第 %d 版失败，已恢复升级前的备份" % (report["from"], DB_SCHEMA_VERSION)
-            hint = "之前的游玩进度未受改动，已自动恢复备份；请换回兼容版本的 Skill 或向维护者反馈异常详情"
+            msg = "存档库从第 %d 版升级到第 %d 版失败，本次升级已回滚" % (report["from"], DB_SCHEMA_VERSION)
+            hint = "已保留升级前的备份。请用兼容版本重新查验存档，避免用旧备份覆盖其他窗口保存的进度"
+        elif backup_file is not None or not rolled_back:
+            msg = "存档库升级失败，无法确认本次升级是否已回滚"
+            hint = "保留数据库、日志及已有备份，检查磁盘和权限后重新查验存档。不要直接覆盖数据库"
         elif report["from"] == 0:
             msg = "存档库初始化（第 %d 版）失败，未写入任何改动" % DB_SCHEMA_VERSION
             hint = "本次初始化未生效，没有改动任何已有进度；请检查目录权限与磁盘空间后重试，或向维护者反馈异常详情"

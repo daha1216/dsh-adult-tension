@@ -790,7 +790,7 @@
         }
       ],
       "situation": {
-        "trigger": "催收在走廊砸碎二楼防火门玻璃，玻璃渣溅满木板。",
+        "trigger": "催收盯上了二楼防火门，真砸碎玻璃，碎片就会溅满走廊。",
         "pressure": "不挡住外廊设施会砸烂，硬出面又怕被暴徒迁怒波及。",
         "exits": [
           {
@@ -1355,7 +1355,8 @@
     },
     {
       "id": "te_loan_shark_siege_vs_dawn_deadline",
-      "text": "门外钢管砸门步步紧逼，破晓首班电车的还款死线一分一秒迫近。"
+      "text": "门外钢管砸门步步紧逼，破晓首班电车的还款死线一分一秒迫近。",
+      "pressure_only": true
     },
     {
       "id": "te_storm_containment_vs_poverty_trap",
@@ -1748,8 +1749,8 @@
       "stakes": {
         "resource_gap": "你握邮局签收记录与法条；{troubled_neighbor_wife_yui.name}有租约原件；{parsimonious_landlady_matsuko.name}攥私扣汇款单与钥匙。",
         "limit_gap": "房东狗急跳墙把备用钥匙交给门外的催收人，202 当场失守。",
-        "meeting_reason": "{troubled_neighbor_wife_yui.name}先从阳台求援，你设局请{parsimonious_landlady_matsuko.name}进202当面核对房租与汇款单。",
-        "irreplaceable_goal": "逼房东交出汇款单，并反锁走廊铁门。"
+        "meeting_reason": "{troubled_neighbor_wife_yui.name}先从阳台求援，你设局请{parsimonious_landlady_matsuko.name}当面核对202室的房租与汇款单。",
+        "irreplaceable_goal": "逼房东把扣下的汇款单还回来，再从里面锁死走廊那道铁门。"
       },
       "tags": [
         "intimate",
@@ -1822,7 +1823,7 @@
       "stakes": {
         "resource_gap": "{ruthless_debt_collector_goda.name}人多势众握假公证；你与{runaway_husband_cousin_tetsuo.name}有真印底单和离婚协议。",
         "limit_gap": "催收团伙一闯过走廊中段，202 和 203 都会被洗劫。",
-        "meeting_reason": "{runaway_husband_cousin_tetsuo.name}先从阳台托付离婚协议，随后并肩站在二楼迎住带队上楼的{ruthless_debt_collector_goda.name}。",
+        "meeting_reason": "{runaway_husband_cousin_tetsuo.name}先从阳台托付离婚协议，这时又与你并肩迎住带队赶来的{ruthless_debt_collector_goda.name}。",
         "irreplaceable_goal": "当众拆穿假印鉴，撑到巡警介入。"
       },
       "tags": [
@@ -1878,15 +1879,15 @@
   "daily_activities": [
     {
       "id": "a_balcony_bento_share",
-      "title": "窄阳台分食筑前煮",
+      "title": "窗边分食筑前煮",
       "location_ids": [
         "narrow_kitchen_balcony",
         "apartment_room_203"
       ],
       "duration_minutes": 40,
       "beats": [
-        "隔壁推开木窗，隔着铁皮隔板递来一盒热腾腾的筑前煮",
-        "两人一左一右靠着栏杆分食，顺手把晾干的衬衫收进屋",
+        "木窗一开，隔壁递来一盒热腾腾的筑前煮",
+        "两人挨着窗台分食筑前煮，顺手把晾干的衬衫收进屋",
         "聊起月底又要涨水电公摊，对方把多煮的味噌汤也端上窗台"
       ],
       "hook_ids": [],
@@ -1916,7 +1917,7 @@
     },
     {
       "id": "a_hallway_mailbox_sorting",
-      "title": "外廊分拣淋湿的信件",
+      "title": "雨夜分拣淋湿的信件",
       "location_ids": [
         "creaky_communal_hallway",
         "apartment_room_203"
@@ -1935,14 +1936,14 @@
     },
     {
       "id": "a_room202_window_paper_patch",
-      "title": "202 室修补障子纸",
+      "title": "修补 202 室的障子纸",
       "location_ids": [
         "neighbor_wife_room_202",
         "narrow_kitchen_balcony"
       ],
       "duration_minutes": 40,
       "beats": [
-        "冷雨打透202靠窗一格障子纸，你提着浆糊和裁纸刀敲门过去",
+        "冷雨打透202靠窗一格障子纸，你提着浆糊和裁纸刀凑到破口边",
         "对方跪坐草席按住纸边，矮屋漫着淡淡米浆香",
         "糊好窗格，对方端来热焙茶，执意替你擦净袖口浆糊"
       ],
@@ -1991,7 +1992,7 @@
     },
     {
       "id": "a_umbrella_return",
-      "title": "外廊归还长柄伞",
+      "title": "归还长柄伞",
       "location_ids": [
         "creaky_communal_hallway",
         "neighbor_wife_room_202"
@@ -2091,11 +2092,11 @@
         "creaky_communal_hallway",
         "narrow_kitchen_balcony"
       ],
-      "trigger": "催收组长在走廊堵住堂弟，晃着担保字据逼其指认202共同负债。",
+      "trigger": "催收组长截住堂弟，晃着担保字据逼其指认202共同负债。",
       "objective": "稳住堂弟证词，护住牛皮纸袋里的协议与存折。",
       "choice": "当场点破伪造印泥硬顶到底，还是接下组长抛出的抵债丝绒匣换其暂撤？",
       "immediate": {
-        "text": "随从堵住楼梯口伸手拽堂弟怀里的背包。",
+        "text": "随从封住退路，伸手拽堂弟怀里的背包。",
         "minutes": 5
       },
       "near": {
@@ -2229,11 +2230,11 @@
         "creaky_communal_hallway",
         "neighbor_wife_room_202"
       ],
-      "trigger": "巡查长赶到外廊，催收组长却甩出盖章公证书硬称合法讨债。",
+      "trigger": "巡查长赶来核实，催收组长却甩出盖章公证书硬称合法讨债。",
       "objective": "巡查长撤离前凑齐假章或高利实据，把民事推诿转为诈骗立案。",
       "choice": "呈交假印泥与高利底单请扣押，还是请巡查长以治安巡查留守？",
       "immediate": {
-        "text": "交番电台催巡查长回所，催收组长抱着双臂在走廊冷笑送客。",
+        "text": "交番电台催巡查长回所，催收组长抱着双臂冷笑着送客。",
         "minutes": 5
       },
       "near": {
@@ -2276,7 +2277,7 @@
       ],
       "trigger": "暴雨冲裂排水槽，雨水灌入配电箱致二楼跳闸。",
       "objective": "封住阳台漏雨窗缝点亮蜡烛，在暗夜寒气里稳住两屋。",
-      "choice": "冒雨去阳台清通排水槽拉油布，还是先接人进203避寒？",
+      "choice": "冒雨疏通阳台排水槽、拉好油布，还是先接人进203避寒？",
       "immediate": {
         "text": "冷雨顺阳台窗缝灌入，打湿了半边榻榻米。",
         "minutes": 5

@@ -2,12 +2,11 @@
 but never advance the turn, and they write no narrative.
 """
 
-import unicodedata
-
 from ..errors import INVALID_INPUT, INVARIANT_VIOLATION, NOT_FOUND, AppError, detail
 from . import facts as FA
 from . import settlement
 from . import state as SS
+from . import structure as ST
 
 PERSON_LABELS = {"second": "第二人称（你）", "first": "第一人称（我）", "third": "第三人称"}
 PREFERENCE_LABELS = {
@@ -117,7 +116,7 @@ BARE_BOUNDARY_MODALS = (
 
 
 def _bump(state):
-    state["revision"] += 1
+    state["revision"] = SS.increment(state["revision"], "revision", ST.MAX_REVISION)
     state["facts"] = state["facts"].settle()  # meta commands never change facts
     return state
 
@@ -172,35 +171,52 @@ def set_boundary(state, content, action, text=None, tags=None, boundary_id=None)
             for i, tag in enumerate(tags or [])
             if tag not in valid
         ]
-        if not text or not any(unicodedata.category(ch)[0] not in ("C", "Z") for ch in text):
+        if not SS.visible_boundary(text):
             problems.append(detail("$.text", "边界要保留玩家的原话", None, INVALID_INPUT))
         if problems:
             raise AppError(INVALID_INPUT, problems[0]["reason"], problems)
         if any(b["text"] == text for b in boundaries):
             existing = next(b for b in boundaries if b["text"] == text)
             return None, {"boundary": existing, "receipt": "已记下：不会出现%s" % _boundary_subject(text), "changed": False}
+        nxt = work["counters"]["next"]
+        nxt["boundary"] = max(nxt["boundary"], SS.next_boundary_number(work["safety"]))
         bid = SS.next_id(work, "boundary", "b")
         boundary = {"id": bid, "text": text, "tags": list(tags) if tags else ["custom"], "created_turn": work["turn"]}
         boundaries.append(boundary)
         return _bump(work), {"boundary": boundary, "receipt": "已记下：不会出现%s" % _boundary_subject(text), "changed": True}
     if not boundary_id and not text:
         raise AppError(INVALID_INPUT, "撤销边界要给 boundary_id 或原话", [detail("$.text", "缺少要撤销的边界", None, INVALID_INPUT)])
-    by_id = next((b for b in boundaries if b["id"] == boundary_id), None) if boundary_id else None
-    by_text = next((b for b in boundaries if b["text"] == text), None) if text else None
-    if boundary_id and text and by_id is not None and by_text is not None and by_id["id"] != by_text["id"]:
+    by_id = [b for b in boundaries if b["id"] == boundary_id] if boundary_id else []
+    by_text = [b for b in boundaries if b["text"] == text] if text else []
+    matches = by_id if boundary_id else by_text
+    if by_id and by_text:
+        matches = [b for b in by_id if b["text"] == text]
+        if not matches:
+            raise AppError(
+                INVALID_INPUT,
+                "boundary_id 与 text 指向了不同的边界",
+                [detail("$.boundary_id", "编号与原话指向了不同边界", "只传 boundary_id，或确保两者对应同一条边界", INVALID_INPUT)],
+            )
+    if len(matches) > 1:
         raise AppError(
             INVALID_INPUT,
-            "boundary_id 与 text 指向了不同的边界",
-            [detail("$.boundary_id", "boundary_id（%s）与 text（%s）指向了不同边界" % (by_id["id"], by_text["id"]), "只传 boundary_id，或确保两者对应同一条边界", INVALID_INPUT)],
+            "有多条边界符合，未撤销任何一条",
+            [detail("$.boundary_id" if boundary_id else "$.text", "无法唯一定位边界",
+                    "用 status 的 level: boundaries 核对编号与原话，再指定唯一的一条", INVALID_INPUT)],
         )
-    target = by_id if boundary_id else by_text
-    if target is None:
+    if not matches:
         raise AppError(
             NOT_FOUND,
             "没有找到这条边界",
-            [detail("$.boundary_id" if boundary_id else "$.text", "边界不存在", "现有边界：%s" % ("、".join("%s（%s）" % (b["text"], b["id"]) for b in boundaries) or "（无）"), NOT_FOUND)],
+            [detail("$.boundary_id" if boundary_id else "$.text", "边界不存在",
+                    "用 status 的 level: boundaries 分页核对原话和 ID" if boundaries else "当前没有已登记的边界", NOT_FOUND)],
         )
-    work["safety"]["boundaries"] = [b for b in boundaries if b["id"] != target["id"]]
+    target = matches[0]
+    boundaries.remove(target)
+    # Older imports can contain records much longer than the input contract.
+    # An acknowledgement must not echo an arbitrarily large removed record.
+    if len(target["text"]) > 80 or len(target["tags"]) > 6 or any(len(tag) > 40 for tag in target["tags"]):
+        return _bump(work), {"boundary": {"id": target["id"]}, "receipt": "已撤销指定边界", "changed": True}
     return _bump(work), {"boundary": target, "receipt": "已撤销边界：%s" % target["text"], "changed": True}
 
 

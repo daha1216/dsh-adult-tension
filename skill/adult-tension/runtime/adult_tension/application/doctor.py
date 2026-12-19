@@ -15,6 +15,7 @@ from ..errors import (
     CONTENT_ERROR,
     DATA_DIR_UNAVAILABLE,
     INTERNAL_ERROR,
+    MIGRATION_FAILED,
     RUNTIME_UNSUPPORTED,
     STORAGE_BUSY,
     AppError,
@@ -109,13 +110,22 @@ def _read_marker(data_dir):
 
 
 def _write_marker(data_dir, marker):
+    import tempfile
+
     target = paths.marker_path(data_dir)
-    temp = target + ".tmp-%d" % os.getpid()
-    with open(temp, "wb") as handle:
-        handle.write(json.dumps(marker, ensure_ascii=False, sort_keys=True).encode("utf-8"))
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(temp, target)
+    fd, temp = tempfile.mkstemp(prefix="version.json.tmp-", dir=data_dir)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(json.dumps(marker, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp, target)
+    except OSError:
+        try:
+            os.remove(temp)
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def _expected_marker(ctx):
@@ -134,16 +144,6 @@ def _expected_marker(ctx):
 def run(ctx, payload):
     checks = [_python_check()]
     data_dir_error = None
-    try:
-        ctx.prepare_data_dir()
-        source_label = _SOURCE_LABELS.get(ctx.data_dir_source, ctx.data_dir_source)
-        checks.append(_check("data_dir", "ok", "数据目录可写：%s（来源：%s）" % (ctx.data_dir, source_label)))
-    except AppError as err:
-        data_dir_error = err
-        checks.append(
-            _check("data_dir", "fail", err.message, err.extra.get("suggestions", [None])[0], DATA_DIR_UNAVAILABLE, err.details)
-        )
-
     fast_path = False
     content_version = None
     try:
@@ -151,23 +151,34 @@ def run(ctx, payload):
     except AppError:
         pass
 
-    if data_dir_error is None:
+    try:
+        ctx.prepare_data_dir()
+        source_label = _SOURCE_LABELS.get(ctx.data_dir_source, ctx.data_dir_source)
+        checks.append(_check("data_dir", "ok", "数据目录可写：%s（来源：%s）" % (ctx.data_dir, source_label)))
         expected = _expected_marker(ctx)
         marker = _read_marker(ctx.data_dir)
-        if isinstance(marker, dict) and {k: marker.get(k) for k in expected} == expected:
-            fast_path = _fast_checks(ctx, checks, marker)
-        if not fast_path:
-            _full_checks(ctx, checks)
-    else:
-        checks.append(_sqlite_check())
-        checks.append(_skill_files_check(ctx.skill_root))
+        if not isinstance(marker, dict) or any(marker.get(k) != v for k, v in expected.items()):
+            marker = None
+        fast_path = _installation_checks(ctx, checks, marker)
+    except AppError as err:
+        if err.code != DATA_DIR_UNAVAILABLE:
+            raise
+        data_dir_error = err
 
-    failed = [c for c in checks if c["status"] == "fail"]
-    if not failed and data_dir_error is None and not fast_path:
+    if not data_dir_error and not fast_path and not any(c["status"] == "fail" for c in checks):
         marker = _expected_marker(ctx)
         content = next(c for c in checks if c["id"] == "content")
         marker["content_check"] = {"status": content["status"], "message": content["message"], "hint": content["hint"]}
-        _write_marker(ctx.data_dir, marker)
+        try:
+            _write_marker(ctx.data_dir, marker)
+        except OSError:
+            data_dir_error = ctx.data_dir_error("无法写入诊断标记", "检查数据目录和 version.json 的权限及磁盘空间")
+
+    if data_dir_error is not None:
+        err = data_dir_error
+        issue = _check("data_dir", "fail", err.message, err.extra["suggestions"][0], DATA_DIR_UNAVAILABLE, err.details)
+        checks = [checks[0], issue, _sqlite_check(), _skill_files_check(ctx.skill_root)]
+    failed = [c for c in checks if c["status"] == "fail"]
 
     result = {
         "status": "fail" if failed else ("warn" if any(c["status"] == "warn" for c in checks) else "ok"),
@@ -187,37 +198,37 @@ def run(ctx, payload):
         details = []
         for check in failed:
             details.extend(check.get("details") or [detail("$.checks.%s" % check["id"], check["message"], check["hint"])])
-        raise AppError(first.get("code", INTERNAL_ERROR), first["message"], details, doctor=result)
+        extra = data_dir_error.extra if data_dir_error else {}
+        if first.get("code") == MIGRATION_FAILED:
+            extra = {key: first[key] for key in ("backup", "restored") if key in first}
+        raise AppError(first.get("code", INTERNAL_ERROR), first["message"], details, doctor=result, **extra)
     return result
 
 
-def _fast_checks(ctx, checks, marker):
-    """Lightweight checks; return False to fall back to the full path."""
+def _cached_checks(ctx, checks, marker):
+    """Reuse content checks only after the database has opened successfully."""
     raw_content = marker.get("content_check")
     if raw_content is not None and not isinstance(raw_content, dict):
         return False
     content = raw_content or {}
-    try:
-        conn = ctx.db()
-        conn.execute("SELECT 1").fetchone()
-    except AppError:
-        return False
-    if ctx.schema_report and ctx.schema_report.get("migrated"):
-        return False
-    checks.append(_check("sqlite", "ok", "SQLite 可用（快速检查）"))
     checks.append(_check("migrations", "ok", "存档格式第 %d 版（快速检查）" % DB_SCHEMA_VERSION))
     checks.append(_check("skill_files", "ok", "Skill 根目录：%s（快速检查）" % ctx.skill_root))
     checks.append(_check("content", content.get("status", "ok"), "%s（快速检查：世界文件可正常读取，未变化）" % content.get("message", "世界文件可正常读取"), content.get("hint")))
     return True
 
 
-def _full_checks(ctx, checks):
+def _installation_checks(ctx, checks, marker):
+    """Open once. A migration failure must not trigger a second attempt."""
     sqlite_check = _sqlite_check()
     checks.append(sqlite_check)
     if sqlite_check["status"] == "ok":
         try:
-            ctx.db()
+            conn = ctx.db()
             report = ctx.schema_report or {}
+            if marker is not None and not report.get("migrated"):
+                conn.execute("SELECT 1").fetchone()
+                if _cached_checks(ctx, checks, marker):
+                    return True
             if report.get("migrated"):
                 message = "存档格式已从第 %d 版升级到第 %d 版" % (report["from"], report["to"])
                 if report.get("backup"):
@@ -226,14 +237,20 @@ def _full_checks(ctx, checks):
                 message = "存档格式第 %d 版，无需升级" % DB_SCHEMA_VERSION
             checks.append(_check("migrations", "ok", message))
         except AppError as err:
+            if err.code == DATA_DIR_UNAVAILABLE:
+                raise
             if err.code == STORAGE_BUSY:
                 busy_hint = "另一个窗口或进程正在读写存档库，请稍后再试"
                 details = [dict(d, hint=busy_hint) for d in err.details]
                 checks.append(_check("migrations", "fail", err.message, busy_hint, err.code, details))
             else:
-                checks.append(_check("migrations", "fail", err.message, err.details[0]["hint"] if err.details else None, err.code, err.details))
+                failure = _check("migrations", "fail", err.message, err.details[0]["hint"] if err.details else None, err.code, err.details)
+                if err.code == MIGRATION_FAILED:
+                    failure.update(err.extra)
+                checks.append(failure)
     checks.append(_skill_files_check(ctx.skill_root))
     try:
         checks.append(_content_check(ctx))
     except AppError as err:
         checks.append(_check("content", "fail", err.message, "重新安装 Skill 目录", CONTENT_ERROR, err.details))
+    return False

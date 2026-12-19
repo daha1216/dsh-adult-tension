@@ -12,6 +12,7 @@ from ..domain import meta
 from ..domain import state as SS
 from ..domain import structure as ST
 from . import context as CX
+from . import label_claims
 
 PREFERENCE_WORDS = {"inner_view": "内心可见", "assistant": "叙事助手", "offscreen_simulation": "离屏推演"}
 # Foreshadows, rumors and chance rolls are the engine's business, not the player's to-do list.
@@ -21,7 +22,7 @@ PLAYER_VISIBLE_KINDS = ("promise", "deadline", "opportunity")
 def _player_events(state):
     return sorted(
         (e for e in state["events"].values() if e["state"] == "pending" and e["kind"] in PLAYER_VISIBLE_KINDS and SS.player_involved(state, e)),
-        key=lambda e: (CL.to_abs(e["due"]), e["id"]),
+        key=SS.event_order,
     )
 
 
@@ -167,7 +168,7 @@ def _undercurrent_items(state):
     return items or ["眼下身边人之间尚未挑明额外的横生枝节"]
 
 
-def _ears_and_wind_items(state, world):
+def _ears_and_wind_items(state, world, known):
     player = state["player_id"]
     scene = state["scene"]
     location = SS.location(world, scene["location_id"])
@@ -196,11 +197,7 @@ def _ears_and_wind_items(state, world):
     for ch in world.get("channels") or ():
         way = "原话直传" if ch["fidelity"] == "exact" else "口耳相传易走样"
         items.append("风声路径：%s（%s，%s）" % (ch["text"], way, ch["reach"]))
-    rumors = [
-        f["text"]
-        for f in FA.of(state).known_to(player)
-        if f.get("origin") == "rumor"
-    ]
+    rumors = [f["text"] for f in known if f.get("origin") == "rumor"]
     for r_text in rumors[-3:]:
         items.append("已入耳的风声：%s" % r_text)
     return items or ["四周暂时清静，没有格外的耳目与风声"]
@@ -219,12 +216,13 @@ def detail_sections(state, content):
             changes.append("%s（%s）：%s" % (_name(state, edge["from"]), ST.STAGE_LABELS[edge["stage"]], "；".join(reasons)))
     sections.append({"title": "关系变化的原因", "items": changes or ["还没有值得一提的变化"]})
     sections.append({"title": "暗流与身边人关系", "items": _undercurrent_items(state)})
-    sections.append({"title": "隔墙耳目与风声", "items": _ears_and_wind_items(state, world)})
+    known = label_claims(FA.of(state).known_to(player), player)
+    sections.append({"title": "隔墙耳目与风声", "items": _ears_and_wind_items(state, world, known)})
     deadlines = []
     for event in _player_events(state):
         deadlines.append("%s：%s前" % (event["title"], CL.label(event["due"], world.get("clock_style", "hm"))))
     sections.append({"title": "承诺与期限", "items": deadlines or ["没有未了的约定或期限"]})
-    secrets = [f["text"] for f in FA.of(state).known_to(player) if f["visibility"] == "private"]
+    secrets = [f["text"] for f in known if f["visibility"] == "private"]
     sections.append({"title": "你知道的秘密", "items": secrets[-12:] or ["还没有"]})
     people = []
     for char in sorted(state["characters"].values(), key=lambda c: (c["id"] not in state["scene"]["present"], c["id"])):
@@ -273,6 +271,30 @@ def detail_sections(state, content):
 DEBUG_RECENT_FACTS = 20
 
 
+def review_page(state, content, level, offset):
+    """Paginate boundary records and the pending schedule, never story text."""
+    if level == "boundaries":
+        total = len(state["safety"]["boundaries"])
+        records = state["safety"]["boundaries"][offset:offset + 32]
+    else:
+        total = sum(e["state"] == "pending" for e in state["events"].values())
+        records = CX.pending_events(state, content["world"], 32, offset=offset)
+    items = []
+    used = 0
+    for row in records:
+        used += CX.size_of(row) + 1
+        # Leave space for the recovery notice, page fields and CLI envelope.
+        if used > CX.FULL_LIMIT - 2048:
+            if not items:
+                return {"total": total, "offset": offset, "items": [], "next_offset": offset + 1 if offset + 1 < total else None,
+                        "oversized_index": offset, "oversized_id": row["id"] if len(row["id"]) <= 40 else None,
+                        "hint": "这一条记录过长，请用 export-save 核对原文"}
+            break
+        items.append(row)
+    after = offset + len(items)
+    return {"total": total, "offset": offset, "items": items, "next_offset": after if after < total else None}
+
+
 def debug_view(state, content, save, recent, storage=None):
     """调试：结构化状态、最近提交、上下文体积、校验信息 (PRODUCT_SPEC 4.4).
 
@@ -283,7 +305,8 @@ def debug_view(state, content, save, recent, storage=None):
 
     complete = FA.full_state(state)
     brief = CX.brief(complete, content, save)
-    full = CX.full(complete, content, save)
+    brief_bytes = CX.size_of(brief)
+    full_bytes = brief_bytes if brief["depth"] == "full" else CX.size_of(CX.full(complete, content, save))
     facts = list(complete["facts"].values())
     facts.sort(key=FA.order)
     return {
@@ -298,6 +321,7 @@ def debug_view(state, content, save, recent, storage=None):
         },
         "storage": storage or {},
         "recent_commits": recent,
-        "context_bytes": {"brief": brief["size_bytes"], "full": full["size_bytes"]},
-        "state_problems": state_check.check_state(complete, content["world"]),
+        "brief_depth": brief["depth"],
+        "context_bytes": {"brief": brief_bytes, "full": full_bytes},
+        "state_problems": state_check.check_state(complete, content["world"], {tag["id"] for tag in content["tags"]}),
     }

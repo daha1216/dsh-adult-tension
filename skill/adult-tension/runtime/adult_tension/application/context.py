@@ -20,13 +20,14 @@ def _suggestions(source):
 
 
 def _write_probe(directory):
-    probe = os.path.join(directory, ".write-probe-%d" % os.getpid())
-    fd = os.open(probe, os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600)
+    import tempfile
+
+    fd, probe = tempfile.mkstemp(prefix=".write-probe-", dir=directory)
     try:
-        os.write(fd, b"ok")
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(b"ok")
     finally:
-        os.close(fd)
-    os.remove(probe)
+        os.remove(probe)
 
 
 class Context:
@@ -54,11 +55,13 @@ class Context:
             return "数据目录位于 Skill 目录内部，升级时会被覆盖", "把数据目录放在 Skill 目录之外"
         try:
             db_file = paths.db_path(self.data_dir)
+            has_db = os.path.isfile(db_file)
+            if has_db and not os.access(db_file, os.W_OK):
+                return "存档库文件不可写", "检查存档库文件的只读属性和写入权限"
             if (
                 os.path.isdir(self.data_dir)
-                and os.path.isfile(db_file)
+                and has_db
                 and os.access(self.data_dir, os.W_OK)
-                and os.access(db_file, os.W_OK)
                 and all(os.path.isdir(os.path.join(self.data_dir, sub)) for sub in paths.SUBDIRS)
             ):
                 return None
@@ -75,32 +78,44 @@ class Context:
             return
         problem = self.data_dir_problem()
         if problem is not None:
-            reason, hint = problem
-            tips = _suggestions(self.data_dir_source)
-            if hint:
-                tips.insert(0, hint)
-            raise AppError(
-                DATA_DIR_UNAVAILABLE,
-                "数据目录不可用：%s" % self.data_dir,
-                [detail("$.data_dir", reason, tips[0])],
-                tried=[{"path": self.data_dir, "source": self.data_dir_source, "reason": reason}],
-                suggestions=tips,
-            )
+            raise self.data_dir_error(*problem)
         self._prepared = True
+
+    def data_dir_error(self, reason, hint=None):
+        tips = _suggestions(self.data_dir_source)
+        if hint:
+            tips.insert(0, hint)
+        return AppError(
+            DATA_DIR_UNAVAILABLE,
+            "数据目录不可用：%s" % self.data_dir,
+            [detail("$.data_dir", reason, tips[0])],
+            tried=[{"path": self.data_dir, "source": self.data_dir_source, "reason": reason}],
+            suggestions=tips,
+        )
 
     # -- database ------------------------------------------------------------
 
     def db(self):
         if self._conn is None:
+            import sqlite3
+
             from ..persistence import db
 
             self.prepare_data_dir()
-            conn = db.connect(paths.db_path(self.data_dir))
             try:
-                self.schema_report = db.ensure_schema(conn, os.path.join(self.data_dir, "backups"))
-            except Exception:
-                conn.close()
-                raise
+                conn = db.connect(paths.db_path(self.data_dir))
+                try:
+                    self.schema_report = db.ensure_schema(conn, os.path.join(self.data_dir, "backups"))
+                except Exception:
+                    conn.close()
+                    raise
+            except sqlite3.DatabaseError as exc:
+                # Windows os.access can succeed even when an ACL prevents
+                # opening the database or creating its WAL and shared memory.
+                if not db.storage_unavailable(exc):
+                    raise
+                self._prepared = False
+                raise self.data_dir_error("无法打开存档库或其日志文件", "检查数据目录及存档库的读写权限和磁盘空间，保留原请求重试") from exc
             self._conn = conn
         return self._conn
 

@@ -523,8 +523,8 @@
         }
       ],
       "situation": {
-        "trigger": "雷暴咬死吊笼棘爪，撤职与漏检压来。",
-        "pressure": "吊笼濒翻，光路断且暗屉危在旦夕。",
+        "trigger": "雷暴容易让吊笼棘爪卡死，若追究漏检，自己就可能被撤职。",
+        "pressure": "吊笼倾覆会扯断光路，检修又可能让人摸到暗屉。",
         "exits": [
           {
             "option": "探针撬销滑降，回舱依暗屉物件平账",
@@ -901,8 +901,8 @@
         }
       ],
       "situation": {
-        "trigger": "地闪压境剩二十秒空窗，旧卡被人盯上。",
-        "pressure": "错失二十秒遭雷劈，交卡又自毁前程。",
+        "trigger": "地闪压境时，只有二十秒的低风空当，手里的旧卡又有人惦记。",
+        "pressure": "错过低风窗口可能遭雷击，交卡换安全却会断送前程。",
         "exits": [
           {
             "option": "开接地旁路导引滑降，顺索保密庇护",
@@ -1027,8 +1027,8 @@
         }
       ],
       "situation": {
-        "trigger": "母线欠压断电锁卷扬，催发与隐患并压来。",
-        "pressure": "不救出人命，抗命停表又遭特派发难。",
+        "trigger": "母线欠压会让卷扬断电上锁，催发的命令却不会因此撤回。",
+        "pressure": "不停表怕出人命，抗命停表又得面对特派的责难。",
         "exits": [
           {
             "option": "强投柴油停表救人，联合封死隐患档",
@@ -1339,7 +1339,7 @@
       "location_ids": [
         "loc_bunker_command_hall"
       ],
-      "line": "{npc.name}指着雷达屏急呼：“台风眼壁过境前只有这二十秒低风缝隙！”",
+      "line": "{npc.name}指着雷达屏提醒：“台风眼壁要是压过来，过境前就只有二十秒的低风缝隙！”",
       "gender": "any",
       "age_range": [
         24,
@@ -1421,7 +1421,8 @@
   "tension_engines": [
     {
       "id": "te_gantry_probe_pry_storm",
-      "text": "五十米吊笼棘爪咬死横摆，万用表不锈钢探针迫使两人贴身撬销"
+      "text": "五十米吊笼棘爪咬死横摆，万用表不锈钢探针迫使两人贴身撬销",
+      "pressure_only": true
     },
     {
       "id": "te_cabin_velvet_drawer_leak",
@@ -1502,11 +1503,11 @@
         "te_hq_takeover_vs_cabin_price",
         "te_cabin_velvet_drawer_leak"
       ],
-      "chemistry": "你把撤职令与漏检底稿拍上窄床，冷眼审视工装半湿强撑骨气的{chief_engineer_shen_xuan.name}；女总师指节发白无处退避。",
+      "chemistry": "撤职令上盖着鲜红的章，漏检底稿却还折在你手里。{chief_engineer_shen_xuan.name}工装半湿，指节攥得发白，开口仍要你按程序说话。",
       "stakes": {
         "resource_gap": "你握总部撤职红章与漏检实锤，{chief_engineer_shen_xuan.name}只剩九年名位。",
         "limit_gap": "早班艇前逼{chief_engineer_shen_xuan.ta}打开暗屉交心，比换人更解气。",
-        "meeting_reason": "扣开总师单人舱门，单向核查{chief_engineer_shen_xuan.name}检查报告。",
+        "meeting_reason": "检查报告最后一页少了复核签字，{chief_engineer_shen_xuan.name}赶在总部的人到场前单独来见你。",
         "irreplaceable_goal": "压服傲娇的{chief_engineer_shen_xuan.name}交出暗屉秘密，留你在舱过夜。"
       },
       "relations": [
@@ -1551,7 +1552,7 @@
       "stakes": {
         "resource_gap": "{chief_engineer_shen_xuan.name}一言可开除你，你捏暗屉密码与逃生绳。",
         "limit_gap": "你没后台，{chief_engineer_shen_xuan.ta}最怕私房暗匣真从你嘴里传上甲板。",
-        "meeting_reason": "送备用锁扣进单人舱撞见暗屉半掩，铁门顺手反锁。",
+        "meeting_reason": "你认出送去单人舱的那枚备用锁扣，想起当时暗屉半掩、铁门反锁的情形。",
         "irreplaceable_goal": "把主从上下颠个彻底，借密码把傲娇总师按回窄床边。"
       },
       "relations": [
@@ -1594,7 +1595,7 @@
       "chemistry": "七级台白雾里，{rigging_director_zhao_cheng.name}砸冰接吊笼，你举强风机防爆；彼此恰各握私改吊笼与漏报垫圈黑账。",
       "stakes": {
         "resource_gap": "{rigging_director_zhao_cheng.name}握索具，你握除雾风机与改装单。",
-        "limit_gap": "富氧随时殉爆，内讧耽误半分钟就得一并葬身海火。",
+        "limit_gap": "富氧环境容不下火星，出了险情还内讧，谁也逃不出海上火场。",
         "meeting_reason": "平台抢险拉阻尼网碰头，互相亮出违章私单。",
         "irreplaceable_goal": "压住{rigging_director_zhao_cheng.name}蛮劲，共进机要室销账掌权。"
       },
@@ -1638,11 +1639,11 @@
         "te_skipped_check_vs_rig_mod",
         "te_hq_takeover_vs_cabin_price"
       ],
-      "chemistry": "{command_controller_song_wei.name}握停表钥匙冷面审违章；你贴近机要柜亮出其早年压下的母线隐患单，逼长官让步。",
+      "chemistry": "{command_controller_song_wei.name}握着钥匙问起违章，视线却落在那张旧报告上。压了几年的签字，比停表口令更让人难开口。",
       "stakes": {
         "resource_gap": "{command_controller_song_wei.name}掌停表大权，你捏母线隐患隐瞒证据。",
         "limit_gap": "防暴门外总部盯梢，谁喊破谁一起丢官。",
-        "meeting_reason": "抢电门入机要室对峙，顺手抽出了夹层供电隐患报告。",
+        "meeting_reason": "夹层里翻出的母线隐患报告上有调度长的旧签名。停表钥匙还在对方手里。",
         "irreplaceable_goal": "压服{command_controller_song_wei.name}强投柴油救场并掩盖违章。"
       },
       "relations": [
@@ -1691,7 +1692,7 @@
       "stakes": {
         "resource_gap": "{meteorology_chief_lin_sheng.name}握二十秒生门，你握篡改铁证。",
         "limit_gap": "地闪将至，没风窗活不成，翻出假卡{meteorology_chief_lin_sheng.ta}亦完蛋。",
-        "meeting_reason": "进机要室调气象数据时碰撞，扣下原始风场卡。",
+        "meeting_reason": "调取机要室的气象数据时，两人撞在一处，原始风场卡被扣下。",
         "irreplaceable_goal": "驯服{meteorology_chief_lin_sheng.name}精准报秒，夜里来舱室算账。"
       },
       "relations": [
@@ -1734,11 +1735,11 @@
         "te_hq_takeover_vs_cabin_price",
         "te_cabin_velvet_drawer_leak"
       ],
-      "chemistry": "{hq_takeover_deputy.name}拎撤职令想摘桃子，不知私泄参数U盾早落你手；一堵进底舱机要室，机关大员立刻膝软碎令。",
+      "chemistry": "{hq_takeover_deputy.name}只说总部催得紧，见到你手里那枚泄过参数的U盾，忽然把撤职令对折了起来。",
       "stakes": {
         "resource_gap": "你握叛卖参数U盾，{hq_takeover_deputy.name}剩空头撤职令。",
         "limit_gap": "早班船前按死这只摘桃蛀虫，保住平台前途。",
-        "meeting_reason": "反锁机要室门，把泄密U盾拍到{hq_takeover_deputy.name}脸上。",
+        "meeting_reason": "接管副总指挥带着撤职令来找你，开口便要收走全部备份。",
         "irreplaceable_goal": "迫{hq_takeover_deputy.name}撕毁撤职令，滚回交通艇。"
       },
       "relations": [
@@ -1785,7 +1786,7 @@
       "stakes": {
         "resource_gap": "{cryo_fuel_specialist_han_yue.name}握强风机，你握垫圈微裂底档。",
         "limit_gap": "富氧破表随时起火，逼得双方互换秘密进舱结盟。",
-        "meeting_reason": "七级台除雾时碰开工具袋，互相抓住违章死穴。",
+        "meeting_reason": "七级台除雾时碰开的工具袋，恰好让两人抓住彼此违章的把柄。",
         "irreplaceable_goal": "撕破{cryo_fuel_specialist_han_yue.name}冷面防爆官架子，共搜暗匣平账。"
       },
       "relations": [
@@ -1834,7 +1835,7 @@
       "stakes": {
         "resource_gap": "你握除名报案权，{rigging_lead_gao_jian.name}揣门卡与暗匣密码。",
         "limit_gap": "风浪须其架网救人，干脆反锁铁舱把人收成贴身眼线。",
-        "meeting_reason": "在单人舱廊口撞见{rigging_lead_gao_jian.name}刷卡，扯进门搜兜。",
+        "meeting_reason": "你撞见{rigging_lead_gao_jian.name}刷卡，当即拦住搜兜。",
         "irreplaceable_goal": "收缴门卡与全套暗匣密码，让{rigging_lead_gao_jian.name}彻夜听命。"
       },
       "relations": [
@@ -2163,7 +2164,7 @@
         "minutes": 2
       },
       "near": {
-        "text": "两分钟未通备用光纤，火箭将被迫泄回推迟数月。",
+        "text": "备用光纤五分钟内接不通，就要错过这一轮发射窗口，推迟数月。",
         "deadline_minutes": 5
       },
       "far": {
@@ -2425,7 +2426,7 @@
         "loc_bunker_command_hall",
         "loc_bunker_cipher_vault"
       ],
-      "text": "{meteorology_chief_lin_sheng.name}压低雷达话筒贴近你耳畔，轻推黑框镜微笑：“只有二十秒低风窗口……下塔来舱室怎么谢我？”"
+      "text": "{meteorology_chief_lin_sheng.name}压低雷达话筒贴近你耳畔，轻推黑框镜微笑：“低风窗口短得很……替你抓准了，你怎么谢我？”"
     },
     {
       "id": "hk_lin_altered_card_request",
@@ -2445,7 +2446,7 @@
         "loc_bunker_command_hall",
         "loc_bunker_cipher_vault"
       ],
-      "text": "{command_controller_song_wei.name}把停表保护钥匙拍上控制台，靠过半步压嗓低问：“两分钟我顶住压力给你们了——进机要室签投名状？”"
+      "text": "{npc.name}把停表保护钥匙按在报告上，挨近半步压低嗓音：“两分钟我给你们顶住了。投名状，签不签？”"
     },
     {
       "id": "hk_hq_takeover_door_approach",
@@ -2495,6 +2496,16 @@
         "loc_level7_swing_arm"
       ],
       "text": "液氧冷雾滚涌脚下，{chief_engineer_shen_xuan.name}把防静电检测笔抵在你掌心逼视：“富氧区不许碰出火星——贴紧我按规程一步步来！”"
+    },
+    {
+      "id": "h_dispatch_replay",
+      "kind": "approach",
+      "slot": "command_controller_song_wei",
+      "location_ids": [
+        "loc_bunker_command_hall",
+        "loc_bunker_cipher_vault"
+      ],
+      "text": "{npc.name}拨回通话录音，把耳机扣在你耳边。两次停表口令之间，有个本该离岗的声音叫了你的名字。"
     }
   ],
   "twists": [

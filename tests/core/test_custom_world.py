@@ -59,6 +59,36 @@ class ExampleTest(unittest.TestCase):
 
 
 class OpenTest(unittest.TestCase):
+    def test_custom_pressure_only_and_daily_rule_use_the_modes_actually_offered(self):
+        world = example()
+        engine = world["tension_engines"][0]
+        engine.update(text="库房起火，所有人必须在十秒内撤出。", pressure_only=True)
+        combo = world["cast_combos"][0]
+        combo["meeting_pressure_only"] = True
+        combo["stakes"]["meeting_reason"] = "二人在逃生梯口遇到消防队。"
+        with app() as ctx:
+            ids = Ids()
+            err = refused(self, ctx, ids, world)
+            self.assertIn("$.custom_world.cast_combos[0].tension_engine_ids", paths(err))
+            combo["daily_tension_rule_id"] = "other_world_rule"
+            err = refused(self, ctx, ids, world)
+            self.assertIn("$.custom_world.cast_combos[0].daily_tension_rule_id", paths(err))
+            rule = world["rules"][0]
+            combo["daily_tension_rule_id"] = rule["id"]
+            daily = new_custom(ctx, ids, world)
+            self.assertEqual(daily["opening"]["tension"]["engines"], [rule["text"]])
+            self.assertIn(daily["opening"]["scene"]["location"], daily["opening"]["tension"]["meeting_reason"])
+            self.assertNotIn(engine["text"], str(daily["context"]["player_facts"]))
+            self.assertFalse(daily["context"]["events"])
+            del combo["daily_tension_rule_id"]
+            world["daily_activities"] = []
+            pressure = new_custom(ctx, ids, world, mode="random")
+            self.assertEqual(pressure["opening"]["mode"], "pressure")
+            self.assertEqual(pressure["opening"]["tension"]["engines"], [engine["text"]])
+            self.assertEqual(pressure["opening"]["tension"]["meeting_reason"], combo["stakes"]["meeting_reason"])
+            self.assertEqual(len(pressure["context"]["events"]), 3)
+            self.assertEqual(repo.opening_history(ctx.db()), [])
+
     def test_a_custom_world_opens_from_its_own_snapshot_only(self):
         with app() as ctx:
             ids = Ids()
@@ -483,7 +513,8 @@ class MyWorldsTest(unittest.TestCase):
             listed = service.my_worlds(ctx, {})["worlds"]
             self.assertEqual([(w["name"], w["world_id"]) for w in listed], [("淡季-民宿", example()["id"])])
             self.assertTrue(listed[0]["summary"])
-            again = service.new_game(ctx, {"request_id": ids(), "mode": "daily", "seed": 5, "my_world": "淡季-民宿"})
+            request = {"request_id": ids(), "mode": "daily", "seed": 5, "my_world": "淡季-民宿"}
+            again = service.new_game(ctx, request)
             self.assertEqual(session(ctx, again["session_id"])["content"]["world"], session(ctx, first["session_id"])["content"]["world"])
             self.assertEqual(again["opening"]["footer"].split("｜")[:2], first["opening"]["footer"].split("｜")[:2])
             self.assertEqual(repo.opening_history(ctx.db()), [])
@@ -494,6 +525,10 @@ class MyWorldsTest(unittest.TestCase):
             self.assertEqual(service.my_worlds(ctx, {})["worlds"], [])
             # games played in it keep their world
             self.assertTrue(session(ctx, again["session_id"])["content"]["world"]["custom"])
+            self.assertEqual(service.new_game(ctx, request), dict(again, replayed=True))
+            with self.assertRaises(AppError) as missing:
+                service.new_game(ctx, dict(request, request_id=ids()))
+            self.assertEqual(missing.exception.code, "NOT_FOUND")
 
     def test_a_taken_name_needs_overwrite_and_a_ready_made_world_cannot_be_saved(self):
         with app() as ctx:

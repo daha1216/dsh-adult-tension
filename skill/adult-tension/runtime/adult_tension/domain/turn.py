@@ -106,7 +106,7 @@ def undo(current, snapshot):
     if problem is not None:
         raise AppError(INVARIANT_VIOLATION, problem["reason"], [problem])
     state = restore(snapshot, current)
-    state["revision"] = current["revision"] + 1
+    state["revision"] = SS.increment(current["revision"], "revision", ST.MAX_REVISION)
     return state, {"undone_turn": turn, "turn": state["turn"]}
 
 
@@ -270,7 +270,7 @@ def _close_chapter(state, turn, summary):
         "day": days[-1] if days else state["clock"]["day"],
         "summary": summary,
     }
-    counters["chapter_count"] += 1
+    counters["chapter_count"] = SS.increment(counters["chapter_count"], "counters.chapter_count")
     counters["last_chapter_turn"] = turn - 1
     memory["chapters"].append(chapter)
     return chapter, archive
@@ -430,7 +430,7 @@ def commit_turn(state, content, commit, undo_snapshot=None):
 
     # -- bookkeeping ------------------------------------------------------------
     work["turn"] = ctx.turn
-    work["revision"] = state["revision"] + 1
+    work["revision"] = SS.increment(state["revision"], "revision", ST.MAX_REVISION)
     memory = work["memory"]
     entry = {
         "turn": ctx.turn,

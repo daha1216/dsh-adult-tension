@@ -531,4 +531,10 @@ def main(out=HERE):
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--stage":
+        STORE = ContentStore(os.path.join(sys.argv[2], "content"))
+        main(os.path.join(sys.argv[2], "calibration"))
+    elif len(sys.argv) == 1:
+        main()
+    else:
+        sys.exit("usage: build.py [--stage DIR]")

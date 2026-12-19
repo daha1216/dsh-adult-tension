@@ -62,7 +62,7 @@ class TurnContext:
         self.commit = commit
         self.mode = commit["action_mode"]
         self.authorized = commit["player_authorized"]
-        self.turn = state["turn"] + 1
+        self.turn = SS.increment(state["turn"], "turn")
         self.errors = []
         self.applied = []
         self.resolved_events = []
@@ -114,6 +114,17 @@ def _is_standby(ctx, cid):
     return cid not in ctx.state["characters"] and any(t["id"] == cid for t in ctx.world.get("character_templates", []))
 
 
+def _standby_block(ctx, cid, path):
+    tags = opening.standby_conflicts(ctx.state, ctx.world).get(cid)
+    if not tags:
+        return None
+    safety = check_safety_tags(ctx.state, tags)
+    if safety:
+        return dict(safety[0], path=path)
+    return detail(path, "待命角色 %s 命中开局排除标签：%s" % (cid, "、".join(sorted(tags))),
+                  "改用当前上下文中允许的人物或转折", INVARIANT_VIOLATION)
+
+
 def _activate_standby(ctx, cid):
     if cid not in ctx.state["characters"]:
         if opening.instantiate_standby(ctx.state, ctx.world, cid, turn=ctx.turn, fact_coord=ctx.fact_coord) is not None:
@@ -124,9 +135,12 @@ def _activate_standby(ctx, cid):
 
 def _need_character(ctx, cid, path, errs, npc=False, allow_standby=False):
     if cid not in ctx.state["characters"]:
-        if allow_standby and _is_standby(ctx, cid):
-            pass
-        elif _is_standby(ctx, cid):
+        if block := _standby_block(ctx, cid, path):
+            errs.append(block)
+            return False
+        if _is_standby(ctx, cid):
+            if allow_standby:
+                return True
             errs.append(detail(path, "角色尚未登场激活：%s" % cid, "该角色在待命阵容 standby_cast 中，请先用 enter_scene 让其登场激活", NOT_FOUND))
             return False
         else:
@@ -304,9 +318,20 @@ def op_enter_scene(ctx, op, path):
         errs.append(detail(path + ".character_id", "%s 已经在场" % ctx.name(cid), None, INVARIANT_VIOLATION))
     if not _flush(ctx, errs):
         return
-    _activate_standby(ctx, cid)
+    if cid not in ctx.state["characters"] and not _activate_standby(ctx, cid):
+        ctx.error(path + ".character_id", "待命角色当前不可用", "从完整上下文的 standby_cast 中选择")
+        return
     ctx.state["scene"]["present"].append(cid)
     ctx.state["characters"][cid]["status"]["location_id"] = ctx.state["scene"]["location_id"]
+    # A template without a matching backstory can still speak to the player.
+    # Only an actual meeting creates this link, never an offstage activation.
+    player = ctx.state["player_id"]
+    if ctx.state["characters"][cid].get("template_id") and not SS.has_edge_either(ctx.state, cid, player):
+        for a, b in ((player, cid), (cid, player)):
+            ctx.state["relationships"][SS.edge_key(a, b)] = {
+                "from": a, "to": b, "trust": 0, "tension": 0, "stage": "stranger",
+                "history": [{"turn": ctx.turn, "change": "init", "reason": "两人在这里碰面。"}],
+            }
     ctx.moved.pop(cid, None)
     ctx.observable = True
     ctx.applied.append({"op": "enter_scene", "character_id": cid})
@@ -515,6 +540,18 @@ def _suggest_fact_key(state, raw_key):
     return "%s_new" % stem[:72]
 
 
+def _check_believers(ctx, op, path, errs):
+    informed = FA.truth_knowers(FA.of(ctx.state).by_key(op["key"]))
+    for index, cid in enumerate(op["believed_by"]):
+        if cid in informed:
+            errs.append(detail(
+                "%s.believed_by[%d]" % (path, index),
+                "%s 已知道同键真相，不能再记为误信者" % ctx.name(cid),
+                "只列真正相信这条消息的人。若是另一件事，请另用事实键",
+                INVARIANT_VIOLATION,
+            ))
+
+
 @register(
     "add_fact",
     {
@@ -526,9 +563,9 @@ def _suggest_fact_key(state, raw_key):
         "visibility": F(S.Enum(*ST.FACT_VISIBILITY)),
         "origin": F(S.Enum(*ST.MODEL_FACT_ORIGINS)),
         "spread": F(S.Bool(), required=False, default=False),
-        "milestone": F(S.Bool(), required=False, default=False, desc="是否为关键转折/刻骨烙印事实（保底置顶永不挤掉）"),
+        "milestone": F(S.Bool(), required=False, default=False, desc="关键转折。简要上下文优先保留玩家已知的真相和仍然误信的消息中最相关的 3 条标记记录。已识破的消息保留历史标记，按普通事实排序"),
     },
-    "记录一条事实。public 在场者自动知道；private 只有 known_by；inner 是内心，只属于一个 NPC 且永不传播。误信用 truth: false + believed_by。正文里新写出、之后要继承的细节都要用它记下",
+    "记录一条事实。public 在场者自动知道，private 仅指定角色知情，inner 是内心，只属于一个 NPC 且永不传播。假消息用 truth: false，believed_by 写误信者，known_by 写知道消息不实的人。已知同键真相者不能再列入误信者。记录真相时，只为得知真相的人纠正同键误信，变化列在 corrected。正文里新写出、之后要继承的细节都要用它记下",
 )
 def op_add_fact(ctx, op, path):
     errs = []
@@ -567,6 +604,8 @@ def op_add_fact(ctx, op, path):
         errs.append(detail(path + ".believed_by", "真事实用 known_by；believed_by 只用于 truth: false 的误信", None, INVARIANT_VIOLATION))
     if not op["truth"] and not op["believed_by"]:
         errs.append(detail(path + ".believed_by", "假事实（误信）必须写明谁相信它", None, INVARIANT_VIOLATION))
+    elif not op["truth"]:
+        _check_believers(ctx, op, path, errs)
     if not op["truth"] and op["visibility"] == "public":
         errs.append(
             detail(
@@ -618,8 +657,10 @@ def op_add_fact(ctx, op, path):
             )
     elif ctx.mode == "rewrite" and ctx.in_beat is None:
         errs.append(detail(path + ".origin", "“其实……”回合里的新事实都是追溯：origin 用 retcon", None, INVARIANT_VIOLATION))
+    same_key = []
     if op["truth"] and not retcon:
-        existing = SS.true_fact_by_key(state, op["key"])
+        same_key = FA.of(state).by_key(op["key"])
+        existing = next((f for f in same_key if f["truth"]), None)
         if existing is not None:
             suggested_key = _suggest_fact_key(state, op["key"])
             errs.append(
@@ -657,7 +698,12 @@ def op_add_fact(ctx, op, path):
         fact_entry["milestone"] = True
     state["facts"][fid] = fact_entry
     ctx.observable = True
-    ctx.applied.append({"op": "add_fact", "fact_id": fid, "key": op["key"], "origin": state["facts"][fid]["origin"], "known_by": known})
+    applied = {"op": "add_fact", "fact_id": fid, "key": op["key"], "origin": fact_entry["origin"], "known_by": known}
+    if same_key:
+        corrected = FA.correct_beliefs(state, same_key, known)
+        if corrected:
+            applied["corrected"] = corrected
+    ctx.applied.append(applied)
 
 
 # ---------------------------------------------------------------------------
@@ -855,9 +901,10 @@ def op_event_create(ctx, op, path):
         errs.append(detail(path + ".dedupe_key", "已有同一去重键的未结束事件：%s" % key, "推进或结束那个事件，而不是再建一个", INVARIANT_VIOLATION))
     if not _flush(ctx, errs):
         return
-    state["counters"]["event_keys"][key] = used + 1
+    count = SS.increment(used, "counters.event_keys." + key)
+    state["counters"]["event_keys"][key] = count
     if used:
-        key = "%s#%d" % (key, used + 1)
+        key = "%s#%d" % (key, count)
     tier = op["tier"]
     if tier is None:
         minutes = CL.minutes_between(state["clock"], due)

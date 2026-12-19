@@ -265,7 +265,58 @@ python -B -m unittest discover -s tests/core
 python -B tools/validate_skill.py skill/adult-tension
 ```
 
-Adding a world: following `spec/CONTENT_BIBLE.md`, draft it with `tools/new_world.py`, read each opening with `tools/preview_openings.py`, pass validation and the opening-diversity gate, then real playtests, and only then move it from `review` to `released`.
+**World authoring with an AI agent**　Give an agent working in this repository a premise or an existing world title. A short creative brief is enough to get started.
+
+> Draft a story about the last letter before the ferry stops running. The ferryman wants the courier to stay. The shopkeeper knows who sent the letter. Leave it to the player to decide whether to open it. Draft, review and verify the pack. Show me just the theme, what the main characters want and where their choices could lead. Keep the technical evidence separate.
+
+For a quick overview, the agent can run `python -B tools/review_world.py ID --story` on a valid source file or world ID. The compact JSON preserves alternate goals and the prerequisites for possible twists. Some characters start offstage. Give the author two or three sentences covering the theme, who wants what and how the player's choices could change the story. Group minor timing fixes together. Ask for a creative decision only when the direction is genuinely open.
+
+**How to write reusable world material**
+
+For an opening-by-opening review, run `python -B tools/review_world.py ID --scenes --json` on a structurally valid source. You can pass its path in place of the ID. The command is read-only. Review findings are advisory. Invalid sources return a nonzero status.
+
+Start with `shared_meetings`. For each public meeting used at multiple locations, `locations` gives the case count and one replay example per site. Look up site names in `location_names`. Even if a line names no place, check whether its actions and props fit every site. These entries are separate from `findings`.
+
+Read `background_lines` separately. Full context can include a character's cue while that character is elsewhere. Give time-sensitive calls an explicit trigger. A launch controller should call out a valve check only when the launch reaches its countdown. Each daily example favors the character's starting `location_id`. If that site has no daily opening, compare it with `example.locks.location_id` to see the alternate site. A cue alone does not establish that anyone spoke.
+
+1. Check `place` and `return` first. Keep common action valid across all eligible locations, including an exit that starts at its destination. Keep location-specific details in the local modifier or hook. Check for a remote view or a visitor before changing the text.
+2. Read `timer` and `incident` against a daily opening, a wait, a move and a late entrance. Put lasting concerns on the card. Tie an active countdown to the actual event.
+3. Compare `path` with `second` for `repeat` and `fragment`. Let the meeting raise an old case and the hook produce the evidence once. Keep names, prerequisites, distinct options and their costs.
+
+Each case groups mode, cast, activity or pressure, location and hook. Replay one `example` with `tools/preview_openings.py --file PATH --seeds 1`. Use the example's seed as `--start`, pass `--mode` and any non-null `--gender`, and map its locks to `--combo`, `--identity`, `--location`, `--hook` and `--item`. Repeat the same case after editing. The check covers selected opening fields. It compares normalized passages with at least 12 non-placeholder characters, flagging a bigram Jaccard score of at least 0.60 or a shared run of 12 characters. Check the actual scene before editing. An optional goal may remain unselected, and the clues can miss implied conflicts.
+
+Give each fact one source. Keep a character's motives, limits, obligations and personal options plausible at any location, including a late entrance. Everyone present learns the meeting reason and shared tensions. Keep private information and unchosen outcomes out of those passages. Define an incident, its timing and the cost of each exit in the pressure entry. Put local variations in the location. Write the short dilemma after the exits. Give each location several distinct ways to investigate or act. Leave the final decision to the player.
+
+Prefer one relationship that works in both modes. For an existing tension that applies only under pressure, set `pressure_only: true` on its `tension_engines[]` entry. Check every combination and pressure that uses it. If a combination would lose its last daily tension, reuse a shared engine or set `daily_tension_rule_id` on that combination to cite a public, lasting rule in this world's `rules`. For a crisis-specific meeting, set `meeting_pressure_only: true` on the combination. Daily openings then establish only the meeting place. Use the activity and hook to develop the scene without committing the player to a choice. Pressure openings keep the original meeting and tensions. All three fields are optional.
+
+Have the agent read every source in `daily_public` from `--continuity --json`, including entries without warnings. Each shows its path, a reproducible example and the number of scenes grouped by combination, activity and location. Expand a source with `--impact ID --json`. Check `scenes[].engines`, `meeting_source` and `shared[combo_id].by_mode` against a preview in each mode. For a rule ID, the counts cover its use as opening tension. Background display is separate.
+
+For example, check the snagged gown in the greenhouse with `--impact p_train_pinned --json`. The pruning shears take two people to use. The crisis determines whether the gown gets caught. Check the rack in the distillery as well as the trellis. Read the relevant `tensions`, `cards` and `pressures` together. Reproduce any `example` in the editorial clues. Check both locations and an ordinary day. A remembered location or a similar object can be intentional.
+
+For a recurring prop, use `python -B tools/review_world.py open_pit_coal_excavator_fire --find 摇把 --json`. Search for a short distinctive term, then its aliases. The search returns each matching string field in the source file once, with its path, original text and literal match count. It works with unfinished drafts. Search inherited material in its base file separately. The same prop may appear in several places by design.
+
+Reproduce an example with `python -B tools/preview_openings.py --file PATH --seeds 1` and the options from a single example. Map `place` to `--location`. Pass the other non-null values as `--mode`, `--combo`, `--item`, `--identity` and `--gender`. Check whether a countdown appears on ordinary days and whether personal exits still make sense at their destination. For `standby_clues`, also test the character entering after the opening. Keep offstage names, untriggered incidents and unseen results of local actions out of player suggestions.
+
+At the start of a daily scene, check the hook’s `slot` and `kind` against the character who initiates the exchange and what happens. That character may appear later in the cast list. Follow an object, decline a proposal, wait, move and reload. Suggestions reflect recorded actions, shared observations and active deadlines. During a batch, follow the latest unresolved action in the conversation. Treat suggestions for another time or location as alternatives. Existing saves use their own world snapshots.
+
+For repairs, name what must stay the same. Have the agent reproduce the issue, check both opening modes and replay the original case. Run `python -B tools/review_world.py ID --continuity --json` on the source. Check `clues` for unfinished sentences, clock conflicts, misplaced scenes and references to people already present. For every group in `shared`, compare the meeting, resources and history with each playable identity in `roles`. Read each shared meeting at every reachable location and time. Keep room-specific details in the existing local `pressure_modifiers` or a hook restricted to that location. Treat hints as leads. A patrol interval or a later hearing may have its own clock. Keep these reports and `--story` out of play.
+
+Before compiling, `--compare --json` shows changes against the compiled world. Use `--impact ITEM_ID --json` with a location, character, tension engine, combination, player identity, activity, pressure or hook. Character results list scenes where that character is present. Use `--refs` to look up other references. Check each title and beat in `activities` against every matching location in `scenes`. For example, medicine can be warmed over a lamp both on a veranda and inside a shrine. Save details about the rain for a hook on the veranda. In `pressures`, compare each dilemma with the exits and their costs. Use `pressure_times` to check the order of events. When adding a world, check the audience inferred from the first character or specify it in `content-src/menu.json`. Record automatic checks and live playtests separately.
+
+<details>
+<summary>Optional offline workbench and manual editing</summary>
+
+Run `python -B tools/world_studio.py --open` for an offline catalog or append a source path for a single world. On Windows, double-click [world_studio.cmd](tools/world_studio.cmd) or drop one JSON file on it. In single-world mode you can edit existing prose and download a separate JSON copy. Rebuild the report from the copy to check it. Unsaved browser edits disappear when you close the page.
+
+Catalog checks use up to four local processes. Pass `--jobs 1` to reduce CPU use. Single-world checks always run in one process. Writing estimates count Chinese characters, including inherited text and notes, excluding blank markers. Runtime context limits are measured in UTF-8 bytes.
+
+In the impact panel, pick a cast combination, activity or pressure to see which identities, places and start times share its text. Expand a scene to check the hooks and which characters are present or on standby. The CLI also lists these conditions with `python -B tools/review_world.py cruise_spy_honeymoon_suite --impact p_casino_counter_detainment`.
+
+The single-world editor can repair empty or overlong prose. It blocks downloads until those fields are fixed. For inherited lists, follow a validation link to the local source rows, including duplicates that merge into one entry. Use `展开 $.rules[4].text` for the expanded path or `源稿 $.rules[0].text` for the source path. New IDs must avoid Windows device names and conflicts between `worlds/` and `drafts/`, even with `--force`. The tone and name lists accept `,`, `，` and `、`.
+
+</details>
+
+Use `tools/new_world.py --guided` to create a linked draft under `content-src/drafts/`. Check writing stages with `tools/review_world.py ID --draft`. Before compiling, use `--compare` for field and candidate changes or `--impact ITEM_ID --json` for references and shared scenes. Preview with `tools/preview_openings.py --file PATH --matrix`. Follow [the content guide](spec/CONTENT_BIBLE.md) for validation, opening diversity and live playtests before changing a world from `review` to `released`.
 
 </details>
 

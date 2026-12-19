@@ -4,9 +4,10 @@ import copy
 import unittest
 
 import _bootstrap  # noqa: F401
-from adult_tension.domain import opening
+from adult_tension.domain import opening, worldpack
 from adult_tension.domain.opening_checks import check_opening
 from adult_tension.errors import AppError
+from adult_tension.projections import context
 from helpers.domain import STORE, WORLD, new_state, state_digest
 
 PACK = STORE.world(WORLD)
@@ -40,6 +41,80 @@ class DeterminismTest(unittest.TestCase):
                 self.assertTrue(payload["footer"].endswith("种子：%d" % seed))
 
 
+class PublicOpeningTest(unittest.TestCase):
+    def test_daily_routes_before_writing_facts_and_keeps_the_same_pressure_game(self):
+        pack = copy.deepcopy(PACK)
+        combo = pack["cast_combos"][0]
+        combo["stakes"]["meeting_reason"] = "倒计时十秒，值班室坍塌。"
+        engine, other = [next(e for e in pack["tension_engines"] if e["id"] == key)
+                         for key in combo["tension_engine_ids"]]
+        engine["text"] = "原料罐刚刚爆炸，抢险队已经到场。"
+        original = copy.deepcopy(pack)
+        engine["pressure_only"] = True
+        combo["meeting_pressure_only"] = True
+        for mode in ("daily", "pressure", "random"):
+            for seed in (1, 9):
+                conditions = opening.normalize_conditions({"mode": mode, "locks": {"combo_id": combo["id"]}})
+                old_state, old = opening.build(original, seed, conditions, "test")
+                state, payload = opening.build(pack, seed, conditions, "test")
+                self.assertEqual(state["opening"], old_state["opening"])
+                if state["mode"] == "pressure":
+                    self.assertEqual((state, payload), (old_state, old))
+                    self.assertEqual(len(state["events"]), 3)
+                    continue
+                self.assertFalse(state["events"])
+                state["session_id"] = "s_test"
+                data = {"world": pack, "tags": STORE.tags()["tags"], "content_version": "test"}
+                meeting = payload["tension"]["meeting_reason"]
+                self.assertIn(payload["scene"]["location"], meeting)
+                self.assertEqual(payload["tension"]["engines"], [other["text"]])
+                facts = {f["key"]: f for f in state["facts"].values() if f["visibility"] == "public"}
+                self.assertNotIn("tension." + engine["id"], facts)
+                self.assertEqual(facts["combo.meeting"]["text"], meeting)
+                self.assertEqual(facts["tension." + other["id"]]["text"], other["text"])
+                for fact in facts.values():
+                    self.assertTrue(fact["truth"])
+                    self.assertCountEqual(fact["known_by"], state["scene"]["present"])
+                for view, field in ((context.full(state, data), "player_facts"), (context.brief(state, data), "known_facts")):
+                    texts = [f["text"] for f in view[field]]
+                    self.assertIn(meeting, texts)
+                    self.assertIn(other["text"], texts)
+                    self.assertNotIn(engine["text"], texts)
+                    self.assertNotIn(combo["stakes"]["meeting_reason"], texts)
+
+    def test_daily_needs_a_shared_source_and_only_accepts_an_explicit_local_rule_as_fallback(self):
+        pack = copy.deepcopy(PACK)
+        combo = pack["cast_combos"][0]
+        combo["tension_engine_ids"] = combo["tension_engine_ids"][:1]
+        key = combo["tension_engine_ids"][0]
+        engine = next(e for e in pack["tension_engines"] if e["id"] == key)
+        engine["pressure_only"] = True
+        rule = pack["rules"][0]
+
+        def errors():
+            return {e["path"] for e in worldpack.validate_world(pack)[1]}
+
+        path = "$.cast_combos[0]."
+        self.assertIn(path + "tension_engine_ids", errors())
+        for invalid in ("missing", key, pack["character_templates"][0]["id"]):
+            combo["daily_tension_rule_id"] = invalid
+            self.assertIn(path + "daily_tension_rule_id", errors())
+        combo["daily_tension_rule_id"] = rule["id"]
+        self.assertEqual(errors(), set())
+        for mode, source in (("daily", rule), ("pressure", engine)):
+            conditions = opening.normalize_conditions({"mode": mode, "locks": {"combo_id": combo["id"]}})
+            state, payload = opening.build(pack, 8, conditions, "test")
+            self.assertEqual(payload["tension"]["engines"], [source["text"]])
+            self.assertEqual([(f["key"], f["text"]) for f in state["facts"].values() if f["key"].startswith("tension.")],
+                             [("tension." + source["id"], source["text"])])
+        engine["pressure_only"] = False
+        self.assertIn(path + "daily_tension_rule_id", errors())
+        del combo["daily_tension_rule_id"]
+        engine["pressure_only"] = "true"
+        combo["meeting_pressure_only"] = 1
+        self.assertTrue({path + "meeting_pressure_only", "$.tension_engines[0].pressure_only"} <= errors())
+
+
 class ConstraintTest(unittest.TestCase):
     def test_locks_are_honoured(self):
         state, payload = build("pressure", 5, locks={"pressure_id": "p_typhoon", "combo_id": "combo_agent_number"})
@@ -53,6 +128,83 @@ class ConstraintTest(unittest.TestCase):
             pressure = next(p for p in PACK["pressures"] if p["id"] == state["opening"]["pressure_id"])
             combo = next(c for c in PACK["cast_combos"] if c["id"] == state["opening"]["combo_id"])
             self.assertFalse({"workplace_power", "crime"} & set(pressure["tags"] + combo["tags"]))
+
+    def test_an_excluded_card_removes_only_combinations_that_use_it(self):
+        pack = copy.deepcopy(PACK)
+        for mode in ("daily", "pressure"):
+            conditions = opening.normalize_conditions({"mode": mode})
+            candidates, _ = opening.plan_candidates(pack, mode, conditions)
+            group = next(c for c, *_ in candidates if len(c["slots"]) > 1)
+            member = group["slots"][-1]
+            card = next(t for t in pack["character_templates"] if t["id"] == member)
+            card["tags"] = ["gambling"]
+            expected = [row for row in candidates if member not in row[0]["slots"]]
+            self.assertTrue(expected)
+            conditions["excludes"]["content_tags"] = ["gambling"]
+            self.assertEqual(opening.plan_candidates(pack, mode, conditions)[0], expected)
+            conditions["locks"]["combo_id"] = group["id"]
+            with self.assertRaises(AppError) as caught:
+                opening.plan(pack, 7, conditions)
+            self.assertEqual(caught.exception.code, "NO_MATCH")
+            self.assertIn("gambling", str(caught.exception.details))
+            self.assertTrue(caught.exception.extra["relax"])
+
+    def test_an_unrelated_card_cannot_hide_an_impossible_hook_and_location(self):
+        pack = copy.deepcopy(PACK)
+        card = next(t for t in pack["character_templates"] if t["id"] == "ship_agent_rep")
+        card["tags"] = ["gambling"]
+        locks = {"hook_id": "h_torch", "location_id": next(
+            loc["id"] for loc in pack["locations"] if loc["id"] not in ("berth_7", "container_yard")
+        )}
+        cond = opening.normalize_conditions({"mode": "daily", "locks": locks, "excludes": {"content_tags": ["gambling"]}})
+        with self.assertRaises(AppError) as caught:
+            opening.plan(pack, 1, cond)
+        self.assertEqual(caught.exception.code, "NO_MATCH")
+        self.assertIn("互相配不上", str(caught.exception.details))
+        self.assertNotIn("gambling", str(caught.exception.details))
+        self.assertNotIn("减少排除条件", caught.exception.extra["relax"])
+        self.assertIn("钩子", str(caught.exception.extra["relax"]))
+        cond["locks"] = {"hook_id": "h_lift"}
+        with self.assertRaises(AppError) as caught:
+            opening.plan(pack, 1, cond)
+        self.assertIn("gambling", str(caught.exception.details))
+        self.assertIn("减少排除条件", caught.exception.extra["relax"])
+
+    def test_absent_or_null_card_tags_do_not_break_filtering(self):
+        pack = copy.deepcopy(PACK)
+        cond = opening.normalize_conditions({"mode": "daily", "excludes": {"content_tags": ["gambling"]}})
+        expected = opening.plan_candidates(pack, "daily", cond)
+        self.assertTrue(expected[0])
+        for i, card in enumerate(pack["character_templates"]):
+            if i % 2:
+                card.pop("tags")
+            else:
+                card["tags"] = None
+        self.assertEqual(opening.plan_candidates(pack, "daily", cond), expected)
+
+    def test_combination_motives_reach_the_narrator_without_becoming_player_facts(self):
+        pack = copy.deepcopy(PACK)
+        for mode in ("daily", "pressure"):
+            conditions = opening.normalize_conditions({"mode": mode})
+            before, original = opening.build(pack, 7, conditions, "test")
+            combo = next(c for c in pack["cast_combos"] if c["id"] == before["opening"]["combo_id"])
+            slot = combo["slots"][0]
+            marker = "旧信封里的%s凭据" % mode
+            combo["stakes"].update(
+                resource_gap="{%s.name}留着%s" % (slot, marker),
+                limit_gap="只肯给{player.name}看封口",
+                irreplaceable_goal="找出是谁封的信",
+            )
+            state, payload = opening.build(pack, 7, conditions, "test")
+            self.assertEqual(before, state)
+            self.assertEqual(payload["signature"], original["signature"])
+            notes = payload["tension"]["narrator_only"]
+            self.assertEqual(notes["resource_gap"], state["characters"][slot]["name"] + "留着" + marker)
+            self.assertEqual(notes["limit_gap"], "只肯给" + state["characters"]["player"]["name"] + "看封口")
+            self.assertEqual(notes["irreplaceable_goal"], "找出是谁封的信")
+            self.assertNotIn(marker, str(state))
+            self.assertNotIn("meeting_reason", notes)
+            self.assertEqual(payload["tension"]["meeting_reason"], original["tension"]["meeting_reason"])
 
     def test_impossible_constraints_give_no_match_with_relaxations(self):
         with self.assertRaises(AppError) as caught:

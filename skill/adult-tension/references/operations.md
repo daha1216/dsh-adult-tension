@@ -49,7 +49,7 @@
 | `roll` | 即时概率：引擎确定性掷骰后执行 on_success 或 on_failure（分支内不能出现 roll、advance_time、introduce_character、promote_character、offscreen_beat、twist_accept） |
 | `player_update` | 玩家角色的姓名、称谓、背景、资源与风险 |
 | `reveal_fact` | 把一条事实从知情人告诉别人 |
-| `spread_rumor` | 传出一条走样的传闻：生成新的假事实（来源为传闻），原事实不变 |
+| `spread_rumor` | 传出一条走样的传闻，生成新的假事实，原事实不变 |
 | `set_voice` | 切换 NPC 的表层/里层语态 |
 | `intimacy_evidence` | 为私密倾向卡的某一项记一条证据 |
 | `identity_update` | 逐项修改身份卡（资源、限制、义务用 add/remove，单条 ≤80 字、最多 8 项；权限、暴露风险、隐藏落差用 set） |
@@ -153,7 +153,7 @@ NPC 自主行动。significant: true 的重大行动（主动接近、揭发、�
 
 ## `add_fact`
 
-记录一条事实。public 在场者自动知道；private 只有 known_by；inner 是内心，只属于一个 NPC 且永不传播。误信用 truth: false + believed_by。正文里新写出、之后要继承的细节都要用它记下
+记录一条事实。public 在场者自动知道，private 仅指定角色知情，inner 是内心，只属于一个 NPC 且永不传播。假消息用 truth: false，believed_by 写误信者，known_by 写知道消息不实的人。已知同键真相者不能再列入误信者。记录真相时，只为得知真相的人纠正同键误信，变化列在 corrected。正文里新写出、之后要继承的细节都要用它记下
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -166,7 +166,7 @@ NPC 自主行动。significant: true 的重大行动（主动接近、揭发、�
 | `visibility` | 枚举：`public` / `private` / `inner` | 是 |  |
 | `origin` | 枚举：`observed` / `told` / `retcon` | 是 |  |
 | `spread` | 布尔 | 否，默认 `false` |  |
-| `milestone` | 布尔 | 否，默认 `false` | 是否为关键转折/刻骨烙印事实（保底置顶永不挤掉） |
+| `milestone` | 布尔 | 否，默认 `false` | 关键转折。简要上下文优先保留玩家已知的真相和仍然误信的消息中最相关的 3 条标记记录。已识破的消息保留历史标记，按普通事实排序 |
 
 ## `relationship`
 
@@ -258,7 +258,7 @@ NPC 自主行动。significant: true 的重大行动（主动接近、揭发、�
 
 ## `reveal_fact`
 
-把一条事实从知情人告诉别人。只能沿已有的关系边进行，当面告知时双方都要在场；内心事实永远不能传播。告诉某人真相时，若对方正误信同键的假事实，引擎会同步修正其信息集
+把一条事实从知情人告诉别人。只能沿已有的关系边进行，当面告知时双方都要在场，内心事实永远不能传播。得知真相的人会纠正同键误信，之后再听到同键假消息也能识破
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -270,7 +270,7 @@ NPC 自主行动。significant: true 的重大行动（主动接近、揭发、�
 
 ## `spread_rumor`
 
-传出一条走样的传闻：生成新的假事实（来源为传闻），原事实不变。不经渠道时沿关系边、双方在场；经世界里的走样渠道时可以传到没有关系边的人
+传出一条走样的传闻，生成新的假事实，原事实不变。believed_by 不能包含已知同键真相的人。不经渠道时沿关系边、双方在场，经世界里的走样渠道时可以传到没有关系边的人
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|

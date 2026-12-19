@@ -1544,7 +1544,7 @@
       "stakes": {
         "resource_gap": "{detective_writer.name}有两家雇主按了手印的委托状，你有小报版面和跑街攒下的暗线。",
         "limit_gap": "两份报告后天上午同时交差，写真写假今晚就得落笔。",
-        "meeting_reason": "老茶室雅间里，{detective_writer.name}掩上木门，把两只没署名的信封压在茶盏下。",
+        "meeting_reason": "{detective_writer.name}把从老茶室带来的两只信封翻给你看，封口都没署名。",
         "irreplaceable_goal": "和{detective_writer.name}在两个雇主之间全身而退，也问清江边那一晚算什么。"
       },
       "tags": [
@@ -1677,7 +1677,7 @@
       "stakes": {
         "resource_gap": "{studio_chief.name}掌着公章和胶片库总钥匙，你有审查处清点用的真目录和股东的口风。",
         "limit_gap": "审查处明天上午就来，交不出底片全厂停业。",
-        "meeting_reason": "暗房红灯下，{studio_chief.name}把两只编号相同的片盒推到你面前。",
+        "meeting_reason": "{studio_chief.name}把刚从暗房拿出的两只片盒推到你面前，盒上的编号一模一样。",
         "irreplaceable_goal": "天亮前和{studio_chief.name}一起把片厂保下来。"
       },
       "tags": [
@@ -1724,7 +1724,7 @@
       "stakes": {
         "resource_gap": "{taxi_dancer.name}知道大明星在乡下和舞厅的全部底细，你是舞厅里唯一能护送{taxi_dancer.ta}回家的自己人。",
         "limit_gap": "片厂的人已经找上门，想花钱买{taxi_dancer.name}闭嘴。",
-        "meeting_reason": "打烊后的化妆走廊里，{taxi_dancer.name}拿着那张印着自己名字的月份牌等你收好乐器。",
+        "meeting_reason": "{taxi_dancer.name}拿着一张印了自己名字的月份牌，循着最后一支华尔兹的调子来找你。",
         "irreplaceable_goal": "陪{taxi_dancer.name}决定拿钱走人还是认下这张脸，攒够两个人离开的本钱。"
       },
       "tags": [
@@ -1768,7 +1768,7 @@
       "stakes": {
         "resource_gap": "{rising_actress.name}有片厂撑腰，{taxi_dancer.name}有同乡的旧底细，你有让小报闭嘴或改口的渠道。",
         "limit_gap": "小报今晚截稿，月份牌上那张脸算谁的，今晚得有个说法。",
-        "meeting_reason": "舞厅后台的走廊里，两个人隔着一面穿衣镜同时看向你。",
+        "meeting_reason": "舞厅后台传来报幕声，两个人一左一右，同时回过头来看你。",
         "irreplaceable_goal": "在两败俱伤之前压下这场风波，让两边都记你一份人情。"
       },
       "tags": [
@@ -2012,11 +2012,11 @@
         "studio_floor",
         "darkroom"
       ],
-      "trigger": "洗印间里多了一卷未剪版，比送审的多出四十秒，那四十秒里只有一个人的脸",
+      "trigger": "从洗印间找出的未剪版比送审的多出四十秒，那四十秒里只有一个人的脸",
       "objective": "在股东看样片之前，决定这卷底片的去留",
       "choice": "把它交出去，还是把它毁掉",
       "immediate": {
-        "text": "底片柜的门开着，那一卷就在你手边",
+        "text": "那卷底片已经从柜里取出，就搁在你手边",
         "minutes": 20
       },
       "near": {
@@ -2330,6 +2330,15 @@
         "tea_room"
       ],
       "text": "{npc.name}手一抖，墨水洒在了报告上，正好盖住一个名字"
+    },
+    {
+      "id": "h_dance_stub",
+      "kind": "approach",
+      "slot": "dance_manager",
+      "location_ids": [
+        "dance_hall"
+      ],
+      "text": "{npc.name}取下胸前的舞票夹，在你衬衣口袋边停了一停。最底下那张票，背面密密记着两本账。"
     }
   ],
   "twists": [

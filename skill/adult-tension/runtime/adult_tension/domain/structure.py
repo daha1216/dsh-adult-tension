@@ -5,6 +5,9 @@ twist categories, enums. No text tied to an era, place, trade or title; every
 display string here must pass every world's forbidden-term scan.
 """
 
+# A returned revision must be usable as the next expected_revision.
+MAX_REVISION = 10**9
+
 # Relationship stages (NARRATIVE_RULES.md section 6). Worlds may relabel them.
 STAGES = ("stranger", "acquainted", "familiar", "flirting", "testing", "intimate", "committed")
 STAGE_LABELS = {

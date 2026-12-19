@@ -1577,9 +1577,9 @@
       ],
       "chemistry": "{turner_lu_ze_yuan.name}在钢琴前等你的呼吸；五年前在音乐学院的琴房里，两人也这样等过彼此。",
       "stakes": {
-        "resource_gap": "伴奏管着加练的速度和琴房的钥匙，你管着首演的曲目单。",
-        "limit_gap": "伴奏不能在团里露出旧情，你不能让人知道闭馆后琴房里还有谁。",
-        "meeting_reason": "闭馆后的加练，只剩伴奏和你。",
+        "resource_gap": "伴奏管着加练的速度和琴房的钥匙，你记得旧谱上哪些停顿是当年两人商量着改的。",
+        "limit_gap": "伴奏怕团里听出旧情，你也不想让人认出谱上的笔迹。",
+        "meeting_reason": "伴奏翻开加练用的旧谱，夹页里还留着你五年前写下的指法。",
         "irreplaceable_goal": "伴奏想知道，当年那场不告而别，你后不后悔。"
       },
       "tags": [],
@@ -1700,7 +1700,7 @@
       "stakes": {
         "resource_gap": "摄像师握着录像，你握着钥匙，独奏家只能靠自己的体面。",
         "limit_gap": "摄像师不能明着要挟，独奏家不能露出慌乱，你不能被看出钥匙在哪。",
-        "meeting_reason": "彩排结束后，摄像师在侧台拦住了独奏家，你正好在旁边。",
+        "meeting_reason": "摄像师带着彩排录像拦住了独奏家，你正好在旁边。",
         "irreplaceable_goal": "独奏家要拿回那段录像，又不让赌约的秘密多一个人知道。"
       },
       "relations": [
@@ -1964,9 +1964,9 @@
         "loc_musikverein_cafe",
         "loc_side_stage_tuning_alcove"
       ],
-      "trigger": "摄像师在咖啡馆扣下手机：彩排母带有一帧拍清了裙摆轮廓。",
+      "trigger": "摄像师压低声音告诉你，彩排母带有一帧拍清了裙摆轮廓。",
       "objective": "在摄像师把素材交出去之前，弄清楚对方要什么，再把素材拿回来。",
-      "choice": "答应摄像师私下“专访”，就是把柄换把柄；拒绝，那一帧随时会落到导播或八卦网站手里。",
+      "choice": "找舞台监督调母带，留下查阅记录，还是向转播公司投诉，让更多人知道那一帧拍到了什么？",
       "immediate": {
         "text": "摄像师把手机收回口袋，笑着说：不急，独奏家想好了再来找我。",
         "minutes": 15
@@ -2017,7 +2017,7 @@
       "objective": "在闲话传到指挥和乐评人耳朵里之前，把它压下去。",
       "choice": "出面解释，就得编一个说法；不管，闲话会越传越像真的。",
       "immediate": {
-        "text": "副首席在咖啡馆里小声提了一句，眼睛往隔壁卡座瞟。",
+        "text": "副首席小声提了一句，话音未落，先瞟了眼四周。",
         "minutes": 15
       },
       "near": {
@@ -2294,6 +2294,42 @@
         "loc_backstage_instrument_depot"
       ],
       "text": "{npc.name}把放大镜递给你，指着那把旧琴琴头内侧刻着的两个字母：这是你当年刻的吧。"
+    },
+    {
+      "id": "h_breath_entry",
+      "kind": "approach",
+      "slot": "conductor_carl_von_hohenberg",
+      "location_ids": [
+        "loc_golden_hall_solo_stage"
+      ],
+      "text": "指挥棒放下了。{npc.name}走到谱架这一侧，俯身与你平视：“这回我跟你。预备好了，给我一口气。”"
+    },
+    {
+      "id": "h_saucer_list",
+      "kind": "approach",
+      "slot": "cellist_lin_wei_an",
+      "location_ids": [
+        "loc_musikverein_cafe"
+      ],
+      "text": "{npc.name}拿小银匙轻轻磕了两下你的杯沿，俯过身来：“咖啡要凉了。你约我来，除了那份名单，就没别的事？”"
+    },
+    {
+      "id": "h_string_initials",
+      "kind": "approach",
+      "slot": "technician_song_ting_feng",
+      "location_ids": [
+        "loc_backstage_instrument_depot"
+      ],
+      "text": "{npc.name}把旧琴托到你肩头，拿起一枚音叉却不敲响：“合约要是到今天为止，你还肯让我听第一遍吗？”"
+    },
+    {
+      "id": "h_rest_mark",
+      "kind": "approach",
+      "slot": "turner_lu_ze_yuan",
+      "location_ids": [
+        "loc_soloist_green_room"
+      ],
+      "text": "{npc.name}把琴凳让出半个人的位置，轻点谱上一处空白：“这回换我先停。看你肯等几拍。”"
     }
   ],
   "twists": [

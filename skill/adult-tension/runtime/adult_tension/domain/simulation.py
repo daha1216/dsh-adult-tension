@@ -94,7 +94,11 @@ def offscreen(state, report, turn):
 
 
 def _npc_knowers(state, fact):
-    people = fact["known_by"] if fact["truth"] else fact["believed_by"]
+    if fact["truth"]:
+        people = fact["known_by"]
+    else:
+        informed = FA.truth_knowers(FA.of(state).by_key(fact["key"]))
+        people = [cid for cid in fact["believed_by"] if cid not in informed]
     return [cid for cid in people if cid != state["player_id"]]
 
 
@@ -142,20 +146,12 @@ def propagation(state, report, turn):
                 for neighbor in candidates
                 if rng.unit(state["seed"], "spread", coord[0], coord[1], neighbor, turn, hop) < SPREAD_CHANCE
             ]
-            target = fact["known_by"] if fact["truth"] else fact["believed_by"]
-            target.extend(reached)
             if reached:
-                if fact["truth"]:
-                    for other in FA.of(state).by_key(fact["key"]):
-                        if not other["truth"]:
-                            misbelievers = [cid for cid in reached if cid in other["believed_by"]]
-                            if misbelievers:
-                                other = FA.edit(state, other["id"])
-                                for cid in misbelievers:
-                                    other["believed_by"].remove(cid)
-                                    if cid not in other["known_by"]:
-                                        other["known_by"].append(cid)
-                spread.append({"fact_id": fact["id"], "to": reached, "hop": hop + 1})
+                corrected = FA.receive(state, fact, reached)
+                entry = {"fact_id": fact["id"], "to": reached, "hop": hop + 1}
+                if corrected:
+                    entry["corrected"] = corrected
+                spread.append(entry)
             fact["spread_hops"] = fact.get("spread_hops", 0) + 1
             if fact["spread_hops"] >= MAX_SPREAD_HOPS:
                 fact["spreading"] = False
@@ -166,22 +162,19 @@ def propagation(state, report, turn):
 # twists
 
 
-def _eligible(state, twist, world=None):
+def eligible_twists(state, world):
+    """All allowed twists, before random selection and the one-per-category limit."""
     accepted = {t.get("twist_id") for t in state["counters"]["twists"]["accepted"]}
-    if twist["id"] in accepted:
-        return False
-    standby = {t["id"] for t in (world or {}).get("character_templates", [])}
-    for token in twist["requires"]:
-        if token in ("pressure", "daily"):
-            if state["mode"] != token:
-                return False
-        elif token in state["characters"] or token in standby:
-            continue
-        elif state.get("pressure") and state["pressure"]["id"] == token:
-            continue
-        else:
-            return False
-    return True
+    available = set(state["characters"])
+    available.update(t["id"] for t in world.get("character_templates", ()))
+    available.difference_update(opening.standby_conflicts(state, world))
+    if state.get("pressure"):
+        available.add(state["pressure"]["id"])
+    # Mode tokens take precedence over custom IDs.
+    available.difference_update(("daily", "pressure"))
+    available.add(state["mode"])
+    return [t for t in sorted(world.get("twists", ()), key=lambda t: t["id"])
+            if t["id"] not in accepted and available.issuperset(t["requires"])]
 
 
 def _twist_scopes(state, world=None):
@@ -201,7 +194,7 @@ def render_twist(state, twist, world=None, scopes=None):
 
 def twist_candidates(state, world, purpose, *coords):
     """2-3 eligible twists from different categories, chosen deterministically."""
-    pool = [t for t in sorted(world.get("twists", []), key=lambda t: t["id"]) if _eligible(state, t, world)]
+    pool = eligible_twists(state, world)
     shuffled = rng.shuffled(state["seed"], purpose, pool, *coords)
     chosen = []
     categories = set()
@@ -219,10 +212,20 @@ def twist_candidates(state, world, purpose, *coords):
 
 
 def eligible_twist(state, world, twist_id):
-    for twist in world.get("twists", []):
-        if twist["id"] == twist_id:
-            return twist if _eligible(state, twist, world) else None
-    return None
+    return next((t for t in eligible_twists(state, world) if t["id"] == twist_id), None)
+
+
+def current_twist_offer(state, world):
+    """A boundary may have changed since the offer was stored. Do not reroll."""
+    offer = state["requests"].get("twist_offer")
+    if not offer:
+        return offer
+    allowed = {t["id"]: t for t in eligible_twists(state, world)}
+    # Keep the saved IDs and order. A card's preview name can have changed
+    # since the offer was made, including when resuming an earlier save.
+    scopes = _twist_scopes(state, world)
+    return [render_twist(state, allowed[row["id"]], world, scopes=scopes)
+            for row in offer if isinstance(row, dict) and row.get("id") in allowed] or None
 
 
 # ---------------------------------------------------------------------------
@@ -282,7 +285,7 @@ def finalize_requests(state, world, crossed_day, accepted_twist):
             )
         )
         if relayed_now or act2_ready or smart_ready:
-            offer = director.standby_first_twists(state, world, _eligible, render_twist, "twist.relay", state["turn"], state["clock"]["day"])
+            offer = director.standby_first_twists(state, world, eligible_twists(state, world), render_twist, "twist.relay", state["turn"], state["clock"]["day"])
             if offer:
                 requests["twist_offer"] = offer
                 arc_mut = counters.setdefault(
@@ -306,15 +309,23 @@ def prologue_source(state):
 
 def preview_npc(state, cid):
     char = state["characters"][cid]
-    known = FA.of(state).known_to(cid)
+    source = FA.of(state)
+    known = source.known_to(cid)
     known.sort(key=lambda f: (f["turn"], FA.order(f)))
+    items = []
+    for fact in known[-5:]:
+        item = {"id": fact["id"], "text": fact["text"]}
+        marker = FA.belief_marker(fact, cid, source=source)
+        if marker:
+            item[marker] = True
+        items.append(item)
     return {
         "npc_id": cid,
         "name": char["name"],
         "goal": (char.get("decision") or {}).get("current_goal"),
         "location_id": char["status"]["location_id"],
         "mood": char["status"]["mood"],
-        "knows": [{"id": f["id"], "text": f["text"]} for f in known[-5:]],
+        "knows": items,
     }
 
 

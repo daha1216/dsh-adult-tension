@@ -523,8 +523,8 @@
         }
       ],
       "situation": {
-        "trigger": "工字钢导轨咬死高帮靴浸冰水，水密门下坠且督察逼近。",
-        "pressure": "管钳脱身躲入泵房或窄舱复温，守住胸牌与走私铁证。",
+        "trigger": "水密门一落，工字钢导轨容易夹住高帮靴，冰水和督察都躲不过。",
+        "pressure": "被夹时得用管钳脱身，在泵房或窄舱复温，还要护住胸牌和走私铁证。",
         "exits": [
           {
             "option": "配合管钳松销抽脚逃入窄舱剥衣裹大氅暖身",
@@ -1218,7 +1218,7 @@
       "location_ids": [
         "loc_shaft_tunnel_corridor"
       ],
-      "line": "{npc.name}踩响钢梯齐步汇报：“长官！长杆红外探头还有十步伸进底舱水密门缝！”",
+      "line": "{npc.name}踩着钢梯带队往下搜，长杆红外探头再有十步就能伸进底舱水密门缝时，才向长官汇报。",
       "gender": "any",
       "age_range": [
         24,
@@ -1250,7 +1250,7 @@
       "location_ids": [
         "loc_engine_room_catwalk"
       ],
-      "line": "{npc.name}在无线电里严声传话：“边防巡逻艇二十分钟后靠帮登船！全船骨干甲板立正点名！”",
+      "line": "{npc.name}负责用无线电传话，边防巡逻艇靠帮登船前二十分钟就要召集全船骨干上甲板点名。",
       "gender": "any",
       "age_range": [
         28,
@@ -1315,7 +1315,8 @@
   "tension_engines": [
     {
       "id": "te_bilge_wrench_ice_crush",
-      "text": "双层底冰水咬死高帮靴筒，水密门二十秒坠落，唯十六毫米铬钒钢棘轮管钳可救"
+      "text": "双层底冰水咬死高帮靴筒，水密门二十秒坠落，唯十六毫米铬钒钢棘轮管钳可救",
+      "pressure_only": true
     },
     {
       "id": "te_black_cloak_body_warmth",
@@ -1323,7 +1324,8 @@
     },
     {
       "id": "te_raid_footstep_outside_door",
-      "text": "门外走私大副、特警长杆红外探头与巡逻艇点名倒数逼近，一门之隔喘息紧咬不敢出声"
+      "text": "门外走私大副、特警长杆红外探头与巡逻艇点名倒数逼近，一门之隔喘息紧咬不敢出声",
+      "pressure_only": true
     },
     {
       "id": "te_smuggling_blackmail_flip",
@@ -1355,7 +1357,7 @@
       "stakes": {
         "resource_gap": "你握门栓黑大氅，{bilge_undercover_officer.name}佩短枪握你私底。",
         "limit_gap": "巡逻艇靠帮，{bilge_undercover_officer.ta}湿衣发颤上甲板即暴露。",
-        "meeting_reason": "撞冰冲下双层底，齐困暴涨冰水与坠门死角。",
+        "meeting_reason": "撞冰后，两人为双层底暴涨的冰水赶来，得一起提防坠门。",
         "irreplaceable_goal": "助脱困烘干衣衫并握死胸牌定反杀联盟。"
       },
       "relations": [
@@ -1378,7 +1380,8 @@
         "intimate",
         "workplace_power",
         "disaster"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "cc_2_player_high_officer_cabin_frisk",
@@ -1449,7 +1452,7 @@
       "stakes": {
         "resource_gap": "{bilge_undercover_officer.name}握短枪身份，你握热茶酒烘管。",
         "limit_gap": "{bilge_undercover_officer.ta}僵冻难自脱，你被腰侧喘息拽入大氅。",
-        "meeting_reason": "扛扳手与姜茶冲入底舱抢救受困长官。",
+        "meeting_reason": "为抢救困在底舱的长官，你扛着扳手赶来，手边还拎着姜茶。",
         "irreplaceable_goal": "借擦拭复温把下属身份烧成冰夜依恋。"
       },
       "relations": [
@@ -1471,7 +1474,8 @@
       "tags": [
         "intimate",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "cc_4_player_high_inspector_fax",
@@ -1496,7 +1500,7 @@
       "stakes": {
         "resource_gap": "你握坐牢传真，对方只剩搜查权换命。",
         "limit_gap": "巡逻艇将至，{customs_raid_inspector.ta}怕传真进总队纪检。",
-        "meeting_reason": "呈递文书踏单人舱直接撕开黑阎罗伪装。",
+        "meeting_reason": "你来呈递文书，当面撕开黑阎罗的伪装。",
         "irreplaceable_goal": "剥净官威逼签免检并俯首听调。"
       },
       "relations": [
@@ -1544,8 +1548,8 @@
       "chemistry": "{veteran_chief_engineer.name}借拔慢降插销索酬，你拉门亮出油箱冰核冷链走私提单，老滑头立刻奉出密门超驰钥匙。",
       "stakes": {
         "resource_gap": "你握吊销判刑提单，对方握超驰钥全图。",
-        "limit_gap": "水密倒计时急需拖，{veteran_chief_engineer.ta}更怕入狱。",
-        "meeting_reason": "泵房烘衣顺藤摸进轮机油箱夹层。",
+        "limit_gap": "水密门的复位记录会留下轮机长的签号。{veteran_chief_engineer.ta}怕入狱，更怕有人拿这行签号顶罪。",
+        "meeting_reason": "从泵房烘衣留下的痕迹，一路查到轮机油箱夹层。",
         "irreplaceable_goal": "缴获复位钥匙迫老轮机长全力遮风。"
       },
       "relations": [
@@ -1665,7 +1669,8 @@
       "tags": [
         "intimate",
         "crime"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "cc_8_equal_liaison_cloak_liquor",
@@ -1739,7 +1744,7 @@
       "stakes": {
         "resource_gap": "{customs_raid_inspector.name}握签印，你握传真原图与逃生线。",
         "limit_gap": "艇角逼近，翻桌双方都要随大案沉底。",
-        "meeting_reason": "借报温度曲线把黑阎罗留反锁船员舱。",
+        "meeting_reason": "借报温度曲线的机会，单独留下黑阎罗核对船员舱的记录。",
         "irreplaceable_goal": "逼傲慢督察交免检章并贴门演完点名戏。"
       },
       "relations": [
@@ -1787,7 +1792,7 @@
       "stakes": {
         "resource_gap": "{bilge_undercover_officer.name}握胸牌短枪，{customs_raid_inspector.name}握特警，你握双边黑料。",
         "limit_gap": "大副随手推门，三人在蒸汽泵房互相死扣咽喉。",
-        "meeting_reason": "躲水密门撞入泵房，督察恰巧独自推门而入。",
+        "meeting_reason": "你正躲着水密门那边的动静，撞上独自来查泵房的督察。",
         "irreplaceable_goal": "踩准两强忌惮缝隙，逼双双咽条件结三方死盟。"
       },
       "relations": [
@@ -2382,7 +2387,7 @@
         "loc_shaft_tunnel_corridor",
         "loc_bilge_pump_station"
       ],
-      "text": "跳闸暗区瞬间{forensic_data_specialist.name}贴耳把假账塞你胸口：“十秒暗灯——账调了，红利怎么算？”"
+      "text": "灯光暗下时，{forensic_data_specialist.name}贴耳把假账塞给你：“账调过了，红利怎么算？”"
     },
     {
       "id": "hk_specialist_kneepad_accident",

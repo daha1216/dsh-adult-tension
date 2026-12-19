@@ -224,11 +224,19 @@ class TwistTest(unittest.TestCase):
         state, result = apply(state, commit("result", [pick], player_authorized=True, chapter_summary="第一夜。"))
         self.assertEqual(result["twist"]["twist_id"], chosen["id"])
         self.assertIsNone(state["requests"]["twist_offer"])
+        self.assertEqual(result["new_characters"], ["teahouse_heir"])
+        self.assertIn(state["characters"]["teahouse_heir"]["name"], chosen["text"])
         err = rejected(state, commit("result", [{"op": "twist_accept", "category": "意外", "text": "码头停电了"}], player_authorized=True))
         self.assertIn("今天已经接受过", reasons(err))
         err = rejected(state, commit("result", [{"op": "twist_accept", "twist_id": chosen["id"]}], player_authorized=True))
         self.assertIn("今天已经接受过", reasons(err))
-        state, _ = apply(state, commit("continue", [{"op": "advance_time", "days": 1}, act(a)]))
+        # The selected twist introduced an offstage major. Preview and
+        # commit must agree that a full-day skip now needs their beat.
+        advance = {"op": "advance_time", "days": 1}
+        preview = simulation.preview(state, content()["world"], {"days": 1})
+        self.assertEqual([row["npc_id"] for row in preview["required_beats"]], ["teahouse_heir"])
+        self.assertIn("离屏片段", reasons(rejected(state, commit("continue", [advance, act(a)]))))
+        state, _ = apply(state, commit("continue", [advance, beat("teahouse_heir"), act(a)]))
         err = rejected(state, commit("result", [{"op": "twist_accept", "text": "码头停电了"}], player_authorized=True, chapter_summary="又一天。"))
         self.assertIn("category", reasons(err) + " | ".join(d["hint"] or "" for d in err.details))
         state, result = apply(state, commit("result", [{"op": "twist_accept", "category": "意外", "text": "码头停电了"}], player_authorized=True, chapter_summary="又一天。"))
@@ -529,6 +537,245 @@ class ServiceTimeTest(unittest.TestCase):
         self.assertTrue(2 <= len(out["twist_candidates"]) <= 3)
         self.assertEqual(self.state()["revision"], revision)
 
+    def test_marked_belief_survives_later_facts_and_reload(self):
+        belief = {"op": "add_fact", "key": "train.day", "text": "车次改到周六", "visibility": "private",
+                  "truth": False, "believed_by": ["player"], "origin": "told", "milestone": True}
+        hidden = dict(belief, key="train.platform", text="改在九号站台", believed_by=[self.a])
+        written = self.commit([belief, hidden])
+        fid, secret = [a["fact_id"] for a in written["turns"][0]["applied"] if a["op"] == "add_fact"]
+        for batch in range(2):
+            self.commit([{"op": "add_fact", "key": "train.note.b%d.n%d" % (batch, n), "text": "行程记录%d" % (batch * 24 + n),
+                          "visibility": "private", "known_by": ["player"], "origin": "observed"} for n in range(24)])
+        state = self.state()
+        self.assertIn(fid, [f["id"] for f in CX.player_facts(state, 8)])
+        service.save_slot(self.ctx, {"name": "车次", "session_id": self.sid, "request_id": self.ids(), "expected_revision": state["revision"]})
+        loaded = service.load_slot(self.ctx, {"name": "车次", "request_id": self.ids()})
+        self.assertEqual(loaded["context"]["player_facts"], CX.player_facts(state, 30))
+        for sid in (self.sid, loaded["session_id"]):
+            for depth, key in (("brief", "known_facts"), ("full", "player_facts")):
+                ctx = service.get_context(self.ctx, {"session_id": sid, "depth": depth})["context"]
+                facts = {f["id"]: f for f in ctx[key]}
+                self.assertNotIn(secret, facts)
+                self.assertTrue(facts[fid]["milestone"] and facts[fid]["believed_not_true"])
+
+    def test_tight_brief_preserves_marked_prefix_before_and_after_reload(self):
+        claims = [{"op": "add_fact", "key": "train.claim%d" % i, "text": "有人说列车改在周六出发。" * 10,
+                   "truth": False, "believed_by": ["player"], "visibility": "private", "origin": "told",
+                   "milestone": True} for i in range(3)]
+        self.commit(claims)
+        # Recent mentions can tie the score of old milestones. All eight
+        # full-length records no longer fit in the brief, even after dropping hints.
+        for i in range(6):
+            notes = [{"op": "add_fact", "key": "%s.note%d.part%d" % (self.a, i, j),
+                      "text": "工作人员接着核对候车名单。" * 9, "known_by": ["player"],
+                      "visibility": "private", "origin": "observed"} for j in range(2)]
+            self.commit(notes, summary="车站里的人又核对了一遍。" * 10, quotes=["还有几张票要核实。" * 6],
+                        open_action="工作人员等候答复。" * 6)
+        service.save_slot(self.ctx, {"name": "候车", "session_id": self.sid, "request_id": self.ids(),
+                                     "expected_revision": self.state()["revision"]})
+        loaded = service.load_slot(self.ctx, {"name": "候车", "request_id": self.ids()})
+        for sid in (self.sid, loaded["session_id"]):
+            brief = service.get_context(self.ctx, {"session_id": sid, "depth": "brief"})["context"]
+            full = service.get_context(self.ctx, {"session_id": sid, "depth": "full"})["context"]
+            facts = brief["known_facts"]
+            self.assertGreaterEqual(sum(bool(f.get("milestone")) for f in facts), 3)
+            self.assertEqual(facts, full["player_facts"][:len(facts)])
+            self.assertLessEqual(CX.size_of(brief), CX.BRIEF_LIMIT)
+            self.assertLessEqual(CX.size_of(full), CX.FULL_LIMIT)
+
+    def test_busy_brief_keeps_marked_claims_and_imminent_deadline(self):
+        for batch in range(3):
+            ops = [{"op": "event_create", "kind": "deadline", "participants": ["player"], "in_minutes": 45 + 10 * batch + i,
+                    "dedupe_key": "train.t%d.a%d" % (batch, i), "title": "车站换乘通知。" * 5} for i in range(3)]
+            if batch == 0:
+                ops.extend({"op": "add_fact", "key": "train.claim%d" % i, "text": "有人说列车改在周六出发。" * 10,
+                            "truth": False, "believed_by": ["player"], "visibility": "private",
+                            "origin": "told", "milestone": True} for i in range(3))
+            self.commit(ops, summary="车站里的人又核对了一遍。" * 10, quotes=["还有几张票要核实。" * 6],
+                        open_action="工作人员等候答复。" * 6)
+        brief = service.get_context(self.ctx, {"session_id": self.sid, "depth": "brief"})["context"]
+        full = service.get_context(self.ctx, {"session_id": self.sid, "depth": "full"})["context"]
+        self.assertEqual(sum(bool(f.get("believed_not_true")) for f in brief["known_facts"]), 3)
+        self.assertEqual(brief["known_facts"], full["player_facts"][:len(brief["known_facts"])])
+        self.assertEqual(brief["due_soon"][0], full["events"][0])
+        self.assertLessEqual(CX.size_of(brief), CX.BRIEF_LIMIT)
+
+    def test_debunked_milestones_leave_room_for_truth_and_current_evidence(self):
+        name = self.state()["characters"][self.a]["name"]
+        claims = [{"op": "add_fact", "key": "train.d%d" % i, "text": (name + "口述的旧消息。" + "旧" * 110)[:112],
+                   "truth": False, "believed_by": ["player"], "visibility": "private", "origin": "told",
+                   "milestone": True} for i in range(3)]
+        self.commit(claims)
+        self.commit([{"op": "add_fact", "key": claim["key"], "text": "已核对的新证据。" + "新" * 105,
+                      "known_by": ["player"], "visibility": "private", "origin": "observed", "milestone": True}
+                     for claim in claims])
+        for j in range(6):
+            ops = [act(self.a)]
+            if j >= 3:
+                ops.extend({"op": "event_create", "kind": "deadline", "participants": ["player"],
+                            "in_minutes": 60 + j * 10 + i, "dedupe_key": "train.t%d.a%d" % (j, i),
+                            "title": "车站换乘通知。" * 5} for i in range(3))
+            if j == 5:
+                ops.extend({"op": "add_fact", "key": "%s.latest%d" % (self.a, i), "text": "当前线索。" + "急" * 105,
+                            "known_by": ["player"], "visibility": "private", "origin": "observed"} for i in range(5))
+            self.commit(ops, summary="车站里的人又核对了一遍。" * 10, quotes=["还有几张票要核实。" * 6],
+                        open_action="工作人员等候答复。" * 6)
+        brief = service.get_context(self.ctx, {"session_id": self.sid, "depth": "brief"})["context"]
+        full = service.get_context(self.ctx, {"session_id": self.sid, "depth": "full"})["context"]
+        visible = brief["known_facts"]
+        self.assertEqual(visible, full["player_facts"][:len(visible)])
+        self.assertEqual(sum(f["text"].startswith("已核对") for f in visible), 3)
+        self.assertTrue(any(f["text"].startswith("当前线索") for f in visible))
+        self.assertEqual(sum(bool(f.get("known_false") and f.get("milestone")) for f in full["player_facts"]), 3)
+        self.assertEqual(brief["due_soon"][0], full["events"][0])
+        self.assertLessEqual(CX.size_of(brief), CX.BRIEF_LIMIT)
+
+    def test_debug_reports_actual_depth_and_serialized_context_sizes(self):
+        for count in (0, 24):
+            for i in range(count):
+                service.set_boundary(self.ctx, {"request_id": self.ids(), "session_id": self.sid,
+                                     "expected_revision": self.state()["revision"], "action": "add",
+                                     "text": ("不要写第%d组误会。" % i + "保留自己的选择。" * 10)[:80]})
+            brief = service.get_context(self.ctx, {"session_id": self.sid, "depth": "brief"})["context"]
+            full = service.get_context(self.ctx, {"session_id": self.sid, "depth": "full"})["context"]
+            debug = service.status(self.ctx, {"session_id": self.sid, "level": "debug"})["debug"]
+            with self.subTest(boundaries=count):
+                self.assertEqual(debug["context_bytes"], {"brief": CX.size_of(brief), "full": CX.size_of(full)})
+                self.assertEqual(debug["brief_depth"], brief["depth"])
+                self.assertEqual(brief["depth"], "full" if count else "brief")
+
+    def test_irreducible_brief_upgrades_without_cutting_player_boundaries(self):
+        texts = [("不要写第%d组误会。" % i + "保留自己的选择。" * 10)[:80] for i in range(1, 25)]
+        revision = self.state()["revision"]
+        for i, text in enumerate(texts, 1):
+            result = service.set_boundary(self.ctx, {"request_id": self.ids(), "session_id": self.sid,
+                                          "expected_revision": revision, "action": "add", "text": text})
+            revision = result["revision"]
+            ctx = result["context"]
+            self.assertEqual(ctx["safety"]["boundaries"], texts[:i])
+            if ctx["depth"] == "brief":
+                self.assertTrue(ctx["known_facts"], i)
+            else:
+                self.assertEqual(ctx, service.get_context(self.ctx, {"session_id": self.sid, "depth": "full"})["context"])
+            self.assertLessEqual(CX.size_of(ctx), CX.FULL_LIMIT if ctx["depth"] == "full" else CX.BRIEF_LIMIT)
+        result = service.get_context(self.ctx, {"session_id": self.sid, "depth": "brief"})
+        self.assertEqual(result["context"]["depth"], "full")
+        self.assertIn("commit_template", result)
+        self.assertEqual(result["context"]["safety"]["boundaries"], texts)
+        self.assertLessEqual(CX.size_of(result["context"]), CX.FULL_LIMIT)
+
+    def test_player_belief_status_after_truth_and_undo(self):
+        rumor = {"op": "add_fact", "key": "train.day", "text": "车次改到周六", "visibility": "private",
+                 "truth": False, "believed_by": ["player"], "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "车次仍在周五", "visibility": "private",
+                 "known_by": [self.a], "origin": "observed"}
+        written = self.commit([rumor, truth])
+        fid, tid = [a["fact_id"] for a in written["turns"][0]["applied"] if a["op"] == "add_fact"]
+        reveal = {"op": "reveal_fact", "from": self.a, "to": ["player"], "fact_id": tid}
+
+        def check(believes):
+            for depth, key in (("brief", "known_facts"), ("full", "player_facts")):
+                ctx = service.get_context(self.ctx, {"session_id": self.sid, "depth": depth})["context"]
+                facts = {f["id"]: f for f in ctx[key]}
+                self.assertEqual(tid in facts, not believes)
+                self.assertEqual(facts[fid].get("believed_not_true", False), believes)
+                self.assertEqual(facts[fid].get("known_false", False), not believes)
+
+        check(True)
+        self.commit([reveal])
+        check(False)
+        self.undo()
+        check(True)
+        self.commit([reveal])
+        check(False)
+
+    def test_observing_truth_corrects_only_informed_people_and_undo_restores_beliefs(self):
+        claim = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False,
+                 "believed_by": ["player", self.a, self.b], "visibility": "private", "origin": "told"}
+        written = self.commit([claim, dict(claim, text="周日发车"), dict(claim, key="train.other", text="改了站台")])
+        first, second, other = [a["fact_id"] for a in written["turns"][0]["applied"] if a["op"] == "add_fact"]
+        before = self.state()["facts"]
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "origin": "observed"}
+        for vis, informed in (("private", ["player"]), ("public", ["player", self.a, self.b])):
+            with self.subTest(visibility=vis):
+                result = self.commit([dict(truth, visibility=vis, known_by=["player"])])
+                facts = self.state()["facts"]
+                self.undo()
+                self.assertEqual(self.state()["facts"], before)
+                for fid in (first, second):
+                    self.assertCountEqual(facts[fid]["known_by"], informed)
+                    self.assertCountEqual(facts[fid]["believed_by"], set(claim["believed_by"]) - set(informed))
+                self.assertEqual(facts[other], before[other])
+                changes = result["turns"][0]["applied"][0]["corrected"]
+                self.assertCountEqual([(c["character_id"], c["false_fact_id"]) for c in changes],
+                                      [(cid, fid) for cid in informed for fid in (first, second)])
+
+    def test_timeline_and_leverage_describe_the_claim_on_each_branch(self):
+        rumor = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False,
+                 "known_by": [self.a], "believed_by": ["player"], "visibility": "private", "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": [self.a],
+                 "visibility": "private", "origin": "observed"}
+        written = self.commit([rumor, truth])
+        fid, tid = [a["fact_id"] for a in written["turns"][0]["applied"] if a["op"] == "add_fact"]
+        self.commit([{"op": "leverage_set", "holder": self.a, "subject": "player", "basis_fact_id": fid, "origin": "车次"}])
+        service.save_slot(self.ctx, {"name": "车票", "session_id": self.sid, "request_id": self.ids(), "expected_revision": self.state()["revision"]})
+        other = service.load_slot(self.ctx, {"name": "车票", "request_id": self.ids()})["session_id"]
+        self.commit([{"op": "reveal_fact", "from": self.a, "to": ["player"], "fact_id": tid}])
+        for sid, expected in ((self.sid, "【已知不实】周六发车"), (other, "周六发车")):
+            ctx = service.get_context(self.ctx, {"session_id": sid, "depth": "full"})["context"]
+            self.assertEqual(next(lv["basis"] for lv in ctx["leverage_all"] if lv["basis_fact_id"] == fid), expected)
+        text = service.timeline(self.ctx, {"action": "compare", "session_id": self.sid, "other_session_id": other})["text"]
+        self.assertIn("【已知不实】周六发车", text)
+        self.assertIn("周五发车", text)
+
+    def test_legacy_true_and_believed_same_key_read_without_changing_saved_facts(self):
+        import json
+        from pathlib import Path
+
+        from adult_tension.application import transfer
+
+        rumor = {"op": "spread_rumor", "from": self.a, "key": "train.day", "text": "周六发车", "believed_by": ["player"]}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "known_by": [self.a],
+                 "visibility": "private", "origin": "observed"}
+        result = self.commit([rumor, truth])
+        fid, tid = (a["fact_id"] for a in result["turns"][0]["applied"] if "fact_id" in a)
+        path = service.export_save(self.ctx, {"session_id": self.sid})["path"]
+        doc = json.loads(Path(path).read_bytes())
+        saved = doc["session"]["state"]["facts"]
+        saved[tid]["known_by"].append("player")
+        doc["checksum"] = transfer.checksum(doc)
+        loaded = service.import_save(self.ctx, {"request_id": self.ids(), "data": doc})
+        sid = loaded["session_id"]
+        for depth, key in (("brief", "known_facts"), ("full", "player_facts")):
+            ctx = service.get_context(self.ctx, {"session_id": sid, "depth": depth})["context"]
+            item = next(f for f in ctx[key] if f["id"] == fid)
+            self.assertTrue(item.get("known_false"))
+            self.assertNotIn("believed_not_true", item)
+        detail = service.status(self.ctx, {"session_id": sid, "level": "detail"})
+        self.assertIn("【已知不实】周六发车", [s for section in detail["sections"] for s in section["items"]])
+        self.assertEqual(self.state(sid)["facts"], saved)
+
+    def test_import_uses_fact_markers_even_without_optional_memory_index(self):
+        import json
+        from pathlib import Path
+
+        from adult_tension.application import transfer
+
+        truth = {"op": "add_fact", "key": "ticket.date", "text": "车票日期已核实", "origin": "observed",
+                 "known_by": ["player"], "visibility": "private", "milestone": True}
+        result = self.commit([truth])
+        fid = result["turns"][0]["applied"][0]["fact_id"]
+        for batch in range(2):
+            self.commit([dict(truth, key="note.b%d.n%d" % (batch, i), text="记录%d" % i, milestone=False) for i in range(24)])
+        path = service.export_save(self.ctx, {"session_id": self.sid})["path"]
+        doc = json.loads(Path(path).read_bytes())
+        self.assertIn(fid, doc["session"]["state"]["memory"].pop("milestone_fact_ids"))
+        doc["checksum"] = transfer.checksum(doc)
+        loaded = service.import_save(self.ctx, {"request_id": self.ids(), "data": doc})
+        again = service.get_context(self.ctx, {"session_id": loaded["session_id"], "depth": "full"})["context"]
+        self.assertIn(fid, [f["id"] for f in loaded["context"]["player_facts"]])
+        self.assertEqual(again["player_facts"], loaded["context"]["player_facts"])
+
     def test_storage_answers_fact_queries_like_the_domain(self):
         from adult_tension.application.fake_narrator import FakeNarrator
 
@@ -545,7 +792,7 @@ class ServiceTimeTest(unittest.TestCase):
         for present in ([], people[:1], people[:3]):
             present_names = [state["characters"][c]["name"] for c in present]
             for recent in (1, state["turn"] - 5):
-                for limit in (None, 8, 30):
+                for limit in (None, 0, 8, 30):
                     args = ("player", present, present_names, recent, limit)
                     self.assertEqual([f["id"] for f in source.player_ranked(*args)], [f["id"] for f in facts.player_ranked(*args)], args)
         for cid in people:

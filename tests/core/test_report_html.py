@@ -106,6 +106,50 @@ class ReportHtmlTest(unittest.TestCase):
         self.assertRegex(html_poster, r'<section id="view-graph" class="view-pane is-hidden"')
         self.assertRegex(html_poster, r'<section id="view-poster" class="view-pane"')
 
+    def test_debunked_milestone_is_labelled_in_graph_and_poster_only_after_reveal(self):
+        state, _ = new_state("daily", seed=41)
+        npc = npcs(state)[0]
+        rumor = {"op": "add_fact", "key": "train.day", "text": "周六发车", "truth": False, "milestone": True,
+                 "known_by": [npc], "believed_by": ["player"], "visibility": "private", "origin": "told"}
+        truth = {"op": "add_fact", "key": "train.day", "text": "周五发车", "visibility": "private",
+                 "known_by": [npc], "origin": "observed"}
+        state, result = apply(state, commit("continue", [rumor, truth]))
+        tid = result["applied"][1]["fact_id"]
+        new, _ = apply(state, commit("continue", [{"op": "reveal_fact", "from": npc, "to": ["player"], "fact_id": tid}]))
+        for kind in ("graph", "poster"):
+            with self.subTest(kind=kind):
+                before = RH.render_report_html(state, kind=kind)
+                after = RH.render_report_html(new, kind=kind)
+                self.assertIn("周六发车", before)
+                self.assertNotIn("【已知不实】周六发车", before)
+                self.assertIn("【已知不实】周六发车", after)
+
+    def test_earliest_player_hooks_use_the_same_deadline_order_as_settlement(self):
+        state, _ = new_state("pressure", seed=31)
+        sample = dict(state["events"]["e2"], participants=["player"], kind="deadline", text=None)
+        state["events"] = {eid: dict(sample, id=eid, title=title) for eid, title in (("e10", "稍后取件"), ("e2", "先去车站"))}
+        hooks = " ".join(RH._collect_open_hooks(state, {}, "player"))
+        self.assertLess(hooks.index("先去车站"), hooks.index("稍后取件"))
+
+    def test_false_claims_never_hide_the_direct_card_or_publish_its_secrets(self):
+        state, _ = new_state("daily", seed=41)
+        cid = npcs(state)[0]
+        raw = state["characters"][cid]
+        raw["identity"].update(hidden_mismatch="秘密的车站名", exposure_risk="未寄出的回执")
+        for debunked in (False, True):
+            state["facts"] = {
+                "f%d" % i: dict(id="f%d" % i, key=cid + key, truth=False, text="周六发车" + str(i), visibility="private",
+                                known_by=["player"] if debunked else [], believed_by=[] if debunked else ["player"])
+                for i, key in enumerate((".hidden", ".exposure"), 1)
+            }
+            html = RH.render_report_html(state, kind="all")
+            self.assertIn("隐藏底牌：秘密的车站名", html)
+            self.assertIn("暗藏软肋：未寄出的回执", html)
+            self.assertEqual("【已知不实】周六发车1" in html, debunked)
+            for text in ("秘密的车站名", "未寄出的回执"):
+                self.assertNotIn(text, _poster_slice(html))
+                self.assertFalse(any(text in clue for clue in re.findall(r'<div class="known-clues">(.*?)</div>', html)))
+
     def test_zero_internal_field_names_and_zero_numeric_scores(self):
         state, _ = new_state("pressure", seed=31)
         npc = npcs(state)[0]

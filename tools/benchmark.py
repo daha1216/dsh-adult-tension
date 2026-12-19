@@ -37,6 +37,10 @@ INPROC_THRESHOLDS = {
     "opening_random": 300,
     "commit_turn": 80,
     "get_context": 30,
+    "get_context_full": 30,
+    "status": 30,
+    "status_detail": 30,
+    "status_debug": 30,
     "save_slot": 100,
     "load_slot": 100,
 }
@@ -54,6 +58,7 @@ def summarize(samples_ms, threshold):
     p95 = percentile(samples_ms, 95)
     return {
         "samples": len(samples_ms),
+        "raw_ms": samples_ms,
         "p50_ms": round(percentile(samples_ms, 50), 2),
         "p95_ms": round(p95, 2),
         "max_ms": round(max(samples_ms), 2),
@@ -152,9 +157,8 @@ def bench_inprocess(samples, workdir):
         session_ids.append(opened["session_id"])
     results["opening"] = summarize(opening_times, INPROC_THRESHOLDS["opening"])
 
-    random_samples = min(samples, 50)
     random_times = []
-    for index in range(random_samples):
+    for index in range(samples):
         mode = "daily" if index % 2 else "pressure"
         ctx._content = None
         elapsed, _ = _timed(service.new_game, ctx, {"request_id": "bench_rnd_%06d" % index, "mode": mode, "include_drafts": True})
@@ -174,6 +178,12 @@ def bench_inprocess(samples, workdir):
 
     context_times = [_timed(service.get_context, ctx, {"session_id": sid})[0] for _ in range(samples)]
     results["get_context"] = summarize(context_times, INPROC_THRESHOLDS["get_context"])
+    full_times = [_timed(service.get_context, ctx, {"session_id": sid, "depth": "full"})[0] for _ in range(samples)]
+    results["get_context_full"] = summarize(full_times, INPROC_THRESHOLDS["get_context_full"])
+    for level in ("brief", "detail", "debug"):
+        name = "status" if level == "brief" else "status_" + level
+        times = [_timed(service.status, ctx, {"session_id": sid, "level": level})[0] for _ in range(samples)]
+        results[name] = summarize(times, INPROC_THRESHOLDS[name])
 
     save_times = []
     load_times = []

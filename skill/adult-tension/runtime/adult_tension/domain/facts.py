@@ -11,6 +11,7 @@ Every source answers the same questions (FactsAPI):
     get(fid)                 one fact or None
     by_key(key)              facts with that key
     known_to(cid)            facts cid knows or (mis)believes
+    milestones(cid)          marked facts visible to cid, including beliefs
     spreading()              facts still spreading (never inner ones)
     player_ranked(...)       the player's facts, most relevant first
     all()                    every fact
@@ -34,6 +35,61 @@ def knows(fact, cid):
     return cid in fact["known_by"] or cid in fact["believed_by"]
 
 
+def truth_knowers(same_key):
+    # Activating a standby character can add a second truth under an existing key.
+    return {cid for fact in same_key if fact["truth"] for cid in fact["known_by"]}
+
+
+def belief_marker(fact, cid, *, source=None, known_keys=()):
+    """Resolve old contradictory records without rewriting the save.
+
+    A short view can omit the truth, so look it up by key. A complete
+    view can supply the character's known true keys in one pass instead.
+    """
+    if fact.get("truth") is not False:
+        return None
+    if cid in (fact.get("known_by") or ()):
+        return "known_false"
+    if cid not in (fact.get("believed_by") or ()):
+        return None
+    if source is not None:
+        informed = cid in truth_knowers(source.by_key(fact["key"]))
+    else:
+        informed = fact.get("key") in known_keys
+    return "known_false" if informed else "believed_not_true"
+
+
+def correct_beliefs(state, same_key, informed):
+    """Record who learned a claim was false, without informing other believers."""
+    corrected = []
+    for cid in dict.fromkeys(informed):
+        for claim in same_key:
+            if not claim["truth"] and cid in claim["believed_by"]:
+                fact = edit(state, claim["id"])
+                # A legacy list can repeat a recipient, and same_key can
+                # still point at the pre-edit copy in a FactView.
+                if cid not in fact["believed_by"]:
+                    continue
+                fact["believed_by"] = [other for other in fact["believed_by"] if other != cid]
+                if cid not in fact["known_by"]:
+                    fact["known_by"].append(cid)
+                corrected.append({"character_id": cid, "false_fact_id": fact["id"]})
+    return corrected
+
+
+def receive(state, fact, targets):
+    """Apply a face-to-face or simulated transmission to an editable fact."""
+    same_key = of(state).by_key(fact["key"])
+    if fact["truth"]:
+        fact["known_by"].extend(targets)
+        return correct_beliefs(state, same_key, targets)
+    # Hearing a mistaken account after the truth does not undo the truth.
+    informed = truth_knowers(same_key)
+    for cid in targets:
+        fact["known_by" if cid in informed else "believed_by"].append(cid)
+    return []
+
+
 def _base_player_score(fact, present_ids, present_names, recent_turn):
     """Base relevance shared with SQLite FactSource.player_ranked."""
     head = fact["key"].split(".", 1)[0]
@@ -47,102 +103,73 @@ def _base_player_score(fact, present_ids, present_names, recent_turn):
     return score
 
 
-def player_score(fact, present_ids, present_names, recent_turn):
-    """Relevance of a fact the player knows, with milestone boost for context lists."""
-    score = _base_player_score(fact, present_ids, present_names, recent_turn)
-    if fact.get("milestone"):
-        score += 5
-    return score
+def rank_key(present_ids, present_names, recent_turn, *, boosted=()):
+    def key(fact):
+        score = _base_player_score(fact, present_ids, present_names, recent_turn)
+        if fact["id"] in boosted:
+            score += 5
+        return -score, -fact["turn"], order(fact)
+
+    return key
 
 
-def _base_rank_key(present_ids, present_names, recent_turn):
-    return lambda f: (-_base_player_score(f, present_ids, present_names, recent_turn), -f["turn"], order(f))
-
-
-def rank_key(present_ids, present_names, recent_turn):
-    return lambda f: (-player_score(f, present_ids, present_names, recent_turn), -f["turn"], order(f))
-
-
-def _known_with_milestones(state, player, present_ids, present_names, recent_turn, base_limit=32):
-    """Fetch candidate facts for context ranking without full-table decoding on SQLite."""
-    source = of(state)
-    if isinstance(source, (DictSource, FactView)):
-        return source.known_to(player)
-    fetched = {}
-    for f in source.player_ranked(player, present_ids, present_names, recent_turn, base_limit):
-        fetched[f["id"]] = f
-    for fid in (state.get("memory") or {}).get("milestone_fact_ids") or ():
-        if fid not in fetched:
-            f = source.get(fid)
-            if f is not None and knows(f, player):
-                fetched[fid] = f
-    return list(fetched.values())
-
-
-def ranked_for_context(state, player, present_ids, present_names, recent_turn, limit=None):
+def ranked_for_context(state, player, present_ids, present_names, recent_turn, limit=None, *, marked=None):
     """Rank player-known facts while pinning core milestones so 60-300 turn runs
     never crowd out key turning points:
     - brief (limit=8): guarantees at least 3 milestones when available
     - full (limit=30, floor=16): guarantees at least 10 milestones within top 16
     - strict prefix invariant: ranked_for_context(..., 8) == ranked_for_context(..., 30)[:8]
     """
-    base_cap = None if limit is None else max(limit + 12, 42)
-    known = _known_with_milestones(state, player, present_ids, present_names, recent_turn, base_cap) if base_cap else of(state).known_to(player)
-    ranked = sorted(known, key=rank_key(present_ids, present_names, recent_turn))
-    milestones = [f for f in ranked if f.get("milestone")]
+    source = of(state)
+    complete = limit is None or isinstance(source, (DictSource, FactView))
+    if complete:
+        known = source.known_to(player)
+    else:
+        # Only milestones can move ahead of the base prefix. The optional
+        # memory index omits beliefs and can be absent from imported saves.
+        cap = max(16, limit)
+        known = source.player_ranked(player, present_ids, present_names, recent_turn, cap)
+        if len(known) == cap:
+            if marked is None:
+                marked = source.milestones(player)
+            seen = {f["id"] for f in known}
+            known.extend(f for f in marked if f["id"] not in seen)
+    # Keep debunked claims in the history but give them neither the boost
+    # nor a reserved slot. The truth can be outside the selected SQL prefix.
+    true_keys = {f["key"] for f in known if f["truth"]} if complete else ()
+    active = {
+        f["id"] for f in known if f.get("milestone")
+        and belief_marker(f, player, source=None if complete else source, known_keys=true_keys) != "known_false"
+    }
+    ranked = sorted(known, key=rank_key(present_ids, present_names, recent_turn, boosted=active))
+    milestones = [f for f in ranked if f["id"] in active]
     if not milestones:
         return ranked[:limit] if limit is not None else ranked
 
-    top3 = milestones[:BRIEF_MILESTONE_FLOOR]
-    top3_ids = {m["id"] for m in top3}
-    top10 = milestones[:FULL_MILESTONE_FLOOR]
-    top10_ids = {m["id"] for m in top10}
-
-    master = []
-    used = set()
-
-    # Phase 1: positions 0..7 (brief window = 8, milestone floor = 3)
+    # The byte budget may shorten the brief to fewer than eight records.
+    # Pin its milestones at the front of BOTH views. Reserve space in the
+    # first 16 for the rest, retaining natural order within each group.
+    master = milestones[:BRIEF_MILESTONE_FLOOR]
+    pinned = {f["id"] for f in master}
+    required = {f["id"] for f in milestones[:FULL_MILESTONE_FLOOR]}
+    spare = 16 - len(required)
+    tail = []
     for f in ranked:
-        if len(master) >= 8:
-            break
         fid = f["id"]
-        remaining_slots = 8 - len(master)
-        missing_m3 = sum(1 for m in top3 if m["id"] not in used and m["id"] != fid)
-        if remaining_slots > missing_m3 or fid in top3_ids:
-            master.append(f)
-            used.add(fid)
-    for m in top3:
-        if len(master) < 8 and m["id"] not in used:
-            master.append(m)
-            used.add(m["id"])
-
-    # Phase 2: positions 8..15 (full degradation floor = 16, milestone floor = 10)
-    for f in ranked:
-        if len(master) >= 16:
-            break
-        fid = f["id"]
-        if fid in used:
+        if fid in pinned:
             continue
-        remaining_slots = 16 - len(master)
-        missing_m10 = sum(1 for m in top10 if m["id"] not in used and m["id"] != fid)
-        if remaining_slots > missing_m10 or fid in top10_ids:
+        if fid in required:
             master.append(f)
-            used.add(fid)
-    for m in top10:
-        if len(master) < 16 and m["id"] not in used:
-            master.append(m)
-            used.add(m["id"])
-
-    # Phase 3: remaining facts in natural ranked order
-    for f in ranked:
-        if f["id"] not in used:
+        elif spare:
             master.append(f)
-            used.add(f["id"])
-
+            spare -= 1
+        else:
+            tail.append(f)
+    master.extend(tail)
     return master[:limit] if limit is not None else master
 
 
-def flashback_cue(state, world=None):
+def flashback_cue(state, world=None, *, marked=None):
     """Generate 1 Proustian sensory flashback cue when revisiting the location of,
     or re-encountering / re-mentioning a character or token tied to, a milestone
     fact from >= 10 turns ago."""
@@ -160,20 +187,12 @@ def flashback_cue(state, world=None):
         recent_blob_parts.append(state["memory"]["turns"][-1].get("summary") or "")
     recent_blob = " ".join(p for p in recent_blob_parts if p)
 
-    source = of(state)
-    if isinstance(source, (DictSource, FactView)) or not (state.get("memory") or {}).get("milestone_fact_ids"):
-        cand_pool = source.known_to(player)
-    else:
-        cand_pool = [
-            f
-            for fid in (state.get("memory") or {}).get("milestone_fact_ids", ())
-            for f in (source.get(fid),)
-            if f is not None and knows(f, player)
-        ]
+    if marked is None:
+        marked = of(state).milestones(player)
     old_milestones = [
         f
-        for f in cand_pool
-        if f.get("milestone") and f.get("truth", True) and (turn_no - f["turn"]) >= FLASHBACK_MIN_GAP
+        for f in marked
+        if f["truth"] and (turn_no - f["turn"]) >= FLASHBACK_MIN_GAP
     ]
     if not old_milestones:
         return None
@@ -203,6 +222,9 @@ def flashback_cue(state, world=None):
 
 class FactsAPI:
     """Mapping sugar over get() and all(), shared by every source."""
+
+    def milestones(self, cid):
+        return [f for f in self.known_to(cid) if f.get("milestone")]
 
     def __getitem__(self, fid):
         fact = self.get(fid)
@@ -255,7 +277,7 @@ class DictSource(FactsAPI):
 
     def player_ranked(self, player, present_ids, present_names, recent_turn, limit=None, exclude=()):
         found = [f for f in self.facts.values() if knows(f, player) and f["id"] not in exclude]
-        found.sort(key=_base_rank_key(present_ids, present_names, recent_turn))
+        found.sort(key=rank_key(present_ids, present_names, recent_turn))
         return found[:limit] if limit is not None else found
 
 
@@ -324,7 +346,7 @@ class FactView(FactsAPI):
         wanted = None if limit is None else limit + len(self.changed)
         found = self.source.player_ranked(player, present_ids, present_names, recent_turn, wanted, tuple(sorted(skip)))
         found += [f for fid, f in self.changed.items() if knows(f, player) and fid not in exclude]
-        found.sort(key=_base_rank_key(present_ids, present_names, recent_turn))
+        found.sort(key=rank_key(present_ids, present_names, recent_turn))
         return found[:limit] if limit is not None else found
 
     def changed_facts(self):

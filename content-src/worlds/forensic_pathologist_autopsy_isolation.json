@@ -522,8 +522,8 @@
         }
       ],
       "situation": {
-        "trigger": "背伤低烧、暴徒破门夺卷，密码柜暗格锁在断电中弹开半寸。",
-        "pressure": "须一分钟内取卷并寻密室缝合，同时掩住暗格秘密。",
+        "trigger": "背伤低烧时最怕暴徒来夺卷，密码柜一断电还可能弹开暗格。",
+        "pressure": "若有人破门，得先护卷再找密室缝合，不能把暗格暴露给来人。",
         "exits": [
           {
             "option": "让搭档合握右手剖出胶卷，退入值班室贴身清创",
@@ -776,8 +776,8 @@
         }
       ],
       "situation": {
-        "trigger": "副主任强推封门，搜证又撞破暗格私物与越权记录。",
-        "pressure": "二十分钟内拿住配电实锤冻结副主任，否则地下窒息。",
+        "trigger": "追查副主任强推封门的责任时，最怕搜证牵出暗格私物和越权记录。",
+        "pressure": "只有拿到配电实证才能制止副主任，拖到地下缺氧就迟了。",
         "exits": [
           {
             "option": "在值班室压下暗格记录结盟，拿流水冻结副主任",
@@ -902,8 +902,8 @@
         }
       ],
       "situation": {
-        "trigger": "毒烟倒灌，备份质谱盘也暴露在副主任视线内。",
-        "pressure": "十分钟内爬通管道送药，落地后躲过杀手与内鬼截杀。",
+        "trigger": "备份质谱盘不能让副主任看到，毒烟倒灌又会堵住送药的路。",
+        "pressure": "抢送解药要穿过管道，出口还得防备杀手和内鬼截人。",
         "exits": [
           {
             "option": "带中和剂与备份盘突围托付给信赖之人结盟",
@@ -1028,8 +1028,8 @@
         }
       ],
       "situation": {
-        "trigger": "破门逼至台前却撞破金主下令炸毁管道活埋自己。",
-        "pressure": "特警已在通道破门，不立刻站队必死于乱枪或水淹。",
+        "trigger": "奉命破门夺物，却怀疑金主准备炸毁管道，连自己一起埋掉。",
+        "pressure": "等特警攻入通道再选边，就可能死于乱枪或水淹。",
         "exits": [
           {
             "option": "冷廊缴械投诚，进暗室交副市长委托换污点证人活命",
@@ -1155,8 +1155,8 @@
         }
       ],
       "situation": {
-        "trigger": "门栓卡死且副主任逼停救援，越级调兵风险已报督察。",
-        "pressure": "两分钟内配合破门，否则地下窒息且自身背抗命处分。",
+        "trigger": "救援受阻时，门栓卡死和副主任叫停都可能迫使自己越级调兵。",
+        "pressure": "不开门，地下的人可能窒息。执意破门，又怕督察追究抗命。",
         "exits": [
           {
             "option": "带队砸塌铅门救人缴卷，借奇功抵消越级处分",
@@ -1308,7 +1308,8 @@
     },
     {
       "id": "te_typhoon_flood_airlock_countdown",
-      "text": "山洪倒灌、灭火倒数与杀手追杀压顶，每步躲藏皆紧贴失控边缘"
+      "text": "山洪倒灌、灭火倒数与杀手追杀压顶，每步躲藏皆紧贴失控边缘",
+      "pressure_only": true
     }
   ],
   "cast_combos": [
@@ -1329,11 +1330,11 @@
         "te_autopsy_pride_vs_velvet_drawer",
         "te_joint_scalpel_wound_closeness"
       ],
-      "chemistry": "{chief_forensic_pathologist.name}后背渗血低烧，你举手电稳住{chief_forensic_pathologist.ta}执刀右手剖卷；退入值班室缝合时，柜底黑丝绒盒滑落脚边。",
+      "chemistry": "{chief_forensic_pathologist.name}后背渗血，烧得握不稳刀。你举起手电照着{chief_forensic_pathologist.ta}的右手，光里却露出了那只黑丝绒盒。",
       "stakes": {
         "resource_gap": "{chief_forensic_pathologist.name}掌司法裁定权与手术刀，你握近身格斗护卫与翻案微距底片。",
         "limit_gap": "{chief_forensic_pathologist.ta}伤重难撑死守仪态，你背停职处分须共保胶卷翻盘。",
-        "meeting_reason": "断电闭锁瞬间留置解剖厅，唯有背靠背撑到外援破门。",
+        "meeting_reason": "台风切断电源，两人得先护住胶卷，撑到外援破门。",
         "irreplaceable_goal": "护{chief_forensic_pathologist.name}取卷缝合，令冰山女法医交出暗格秘密与真心。"
       },
       "relations": [
@@ -1356,7 +1357,8 @@
         "intimate",
         "workplace_power",
         "crime"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "combo_2_player_high_prosecutor",
@@ -1374,11 +1376,11 @@
         "te_autopsy_pride_vs_velvet_drawer",
         "te_black_gold_film_mutual_blackmail"
       ],
-      "chemistry": "你持监督令封锁值班室核查程序，却从密码柜底搜出{chief_forensic_pathologist.name}未拆封的丝绒器具盒；女法医耳根红透仍咬唇仰颌。",
+      "chemistry": "你亮出监督令，问起从密码柜底搜出的丝绒器具盒。{chief_forensic_pathologist.name}耳根红透，仍咬着唇不肯低头。",
       "stakes": {
         "resource_gap": "你执掌鉴定资质封存与调警权，{chief_forensic_pathologist.name}死守离线胶卷却骤然露底。",
         "limit_gap": "你须完好收回原卷，{chief_forensic_pathologist.ta}绝不容暗格隐疾写入督察卷宗。",
-        "meeting_reason": "断电夜例行督导尸检，双双受困值班套间闭门对质。",
+        "meeting_reason": "断电夜例行督导尸检，你们避开其他人核对程序。",
         "irreplaceable_goal": "借丝绒盒筹码撬开{chief_forensic_pathologist.name}冷傲外壳，令其交出全部胶卷。"
       },
       "relations": [
@@ -1428,7 +1430,7 @@
       "stakes": {
         "resource_gap": "{deputy_risk_director.name}握灭火闸与门禁后台，你握其犯罪指纹与汇款单。",
         "limit_gap": "当众闹翻灭火失控双输，门后谁露怯谁写口供画押。",
-        "meeting_reason": "就断电与遗体归属在值班室或指挥厅暗角摊牌。",
+        "meeting_reason": "断电原因和遗体归属都没说清，两人终于当面摊牌。",
         "irreplaceable_goal": "压服{deputy_risk_director.name}吐出卫星手机密码，直指副市长铁证。"
       },
       "relations": [
@@ -1475,11 +1477,11 @@
         "te_black_gold_film_mutual_blackmail",
         "te_autopsy_pride_vs_velvet_drawer"
       ],
-      "chemistry": "{discipline_case_inspector.name}合栓值班室核查门禁流水，你却点破{discipline_case_inspector.ta}私自调阅未解密卷宗的越权签字。",
+      "chemistry": "{discipline_case_inspector.name}拿门禁流水追问你的行踪，你却指给{discipline_case_inspector.ta}看那条越权调阅未解密卷宗的签字。",
       "stakes": {
         "resource_gap": "{discipline_case_inspector.name}执留置大印，你手握核心胶卷与越权签字单。",
         "limit_gap": "{discipline_case_inspector.ta}急需铁证收网，你亦需借纪委洗雪冤屈。",
-        "meeting_reason": "在值班套间核对门禁流水时同时搜开柜底丝绒盒。",
+        "meeting_reason": "核对门禁流水时，柜底那只丝绒盒的来历成了疑点。",
         "irreplaceable_goal": "打破{discipline_case_inspector.name}铁面防线，将查案官变为贴身共谋。"
       },
       "relations": [
@@ -1523,11 +1525,11 @@
         "te_black_gold_film_mutual_blackmail",
         "te_typhoon_flood_airlock_countdown"
       ],
-      "chemistry": "冷廊白雾里你借强光制住杀手{contract_cleaner_operative.name}，搜出胞弟平反档案与灭口令拖入值班套间锁榻审讯。",
+      "chemistry": "{contract_cleaner_operative.name}的灭口令和胞弟平反档案装在同一个防水袋里。你念出案号，杀手终于肯听你说话。",
       "stakes": {
         "resource_gap": "你握警用约束带与污点豁免权，{contract_cleaner_operative.name}怀副市长委托截屏。",
         "limit_gap": "外援特警破门在即，{contract_cleaner_operative.ta}唯有吐出截屏换生路。",
-        "meeting_reason": "冷廊缴械后拽入值班套间行军榻边避开混乱撬口。",
+        "meeting_reason": "强光一闪，杀手失了手里的武器。你得抓紧这点工夫问清灭口令的来历。",
         "irreplaceable_goal": "驯服亡命清道夫，撬出副市长全部灭口密令。"
       },
       "relations": [
@@ -1575,7 +1577,7 @@
       "stakes": {
         "resource_gap": "{toxicology_lab_specialist.name}握中和剂与原版谱图，你握防身战力与掩护。",
         "limit_gap": "{toxicology_lab_specialist.ta}怕备份被追责，你亦靠中和剂保住视线。",
-        "meeting_reason": "百叶口接应跌落的技术员，共躲推尸车下避烟取暖。",
+        "meeting_reason": "你扶稳刚钻出通风道的技术员，两人靠在一起躲开浓烟。",
         "irreplaceable_goal": "护住胆小硬气的技术员，拿篡改谱图原件锁死内鬼。"
       },
       "relations": [
@@ -1619,11 +1621,11 @@
         "te_typhoon_flood_airlock_countdown",
         "te_joint_scalpel_wound_closeness"
       ],
-      "chemistry": "破门锤砸塌铅门瞬间，{swat_taskforce_captain.name}把干防弹大衣裹紧发抖的你，却被你点破越级调兵漏洞。",
+      "chemistry": "{swat_taskforce_captain.name}把干燥的防弹大衣裹在你身上。你认出了领口的部队编号，问起那道越级调兵的命令。",
       "stakes": {
         "resource_gap": "{swat_taskforce_captain.name}掌特警武力与平反报告，你握胶卷与越权证明。",
         "limit_gap": "队长右肩脱臼强忍不露，你亦湿冷需借大衣遮掩痕印。",
-        "meeting_reason": "铅门砸开清场后，退进值班室紧急复位右肩。",
+        "meeting_reason": "破门时撞伤的右肩还没复位，搜救队长停下来查看伤势。",
         "irreplaceable_goal": "替{swat_taskforce_captain.name}复位肩骨缔结死誓，带胶卷杀上指挥厅。"
       },
       "relations": [
@@ -1666,11 +1668,11 @@
         "te_typhoon_flood_airlock_countdown",
         "te_black_gold_film_mutual_blackmail"
       ],
-      "chemistry": "结霜冷柜间，{contract_cleaner_operative.name}消音枪口抵住你眉心；你报出胞弟平反卷宗号并反夺滑套，死局一念倒转。",
+      "chemistry": "{contract_cleaner_operative.name}的枪口抵住你眉心。你报出胞弟平反的卷宗号，趁枪口一偏扣住滑套。",
       "stakes": {
         "resource_gap": "{contract_cleaner_operative.name}占消音热兵器，你捏胞弟平反旧档与排水布防图。",
         "limit_gap": "金主打算引洪活埋灭口，{contract_cleaner_operative.ta}不倒戈便同葬水底。",
-        "meeting_reason": "冷廊遭遇强光爆闪后跌入推尸车后方贴身夺枪。",
+        "meeting_reason": "强光一闪，两人贴身争夺一把装了消音器的手枪。",
         "irreplaceable_goal": "零距离卸掉{contract_cleaner_operative.name}枪械，逼入内室吐出金主死穴。"
       },
       "relations": [
@@ -1714,11 +1716,11 @@
         "te_autopsy_pride_vs_velvet_drawer",
         "te_black_gold_film_mutual_blackmail"
       ],
-      "chemistry": "值班套间内{discipline_case_inspector.name}冷眸盯死敞开的密码柜黑丝绒盒；兼握胶卷与剪缆指纹的你成了打破死局的砝码。",
+      "chemistry": "{discipline_case_inspector.name}盯着从密码柜里取出的黑丝绒盒。胶卷和剪缆指纹都在你手里，谁先开口，谁就得先交代。",
       "stakes": {
         "resource_gap": "{chief_forensic_pathologist.name}护胶卷，{discipline_case_inspector.name}持留置令，你握指纹与钥匙。",
         "limit_gap": "两位政法重臣皆死撑体面不肯先低头，内鬼却在楼上催按灭火闸。",
-        "meeting_reason": "破门前三人同困于刚撞破暗格的法医值班套间。",
+        "meeting_reason": "法医值班柜里的暗格暴露，三人为一只丝绒盒僵持不下。",
         "irreplaceable_goal": "借暗格与胶卷双向拿捏，令两大高冷权威一并站到你身旁。"
       },
       "relations": [
@@ -1948,11 +1950,11 @@
         "loc_autopsy_duty_rest_suite",
         "loc_morgue_vault_corridor"
       ],
-      "trigger": "搜找缝线撞破值班柜暗格丝绒盒——神经共感同步塞、真皮锁扣项圈、医用全遮光眼罩与微电流脉冲贴全露在镜前。",
+      "trigger": "找缝线时发现了从值班柜暗格取出的丝绒盒。神经共感同步塞、真皮锁扣项圈、医用全遮光眼罩和微电流脉冲贴全露了出来。",
       "objective": "趁纪委查进套间前谈妥暗格保密与胶卷双签条件。",
       "choice": "合盒装作无事发生，还是借暗格私物压法医签双保契？",
       "immediate": {
-        "text": "榻边丝绒盒扣弹开，清冷面孔从耳根烧到颈侧。",
+        "text": "丝绒盒扣弹开，清冷的面孔从耳根烧到颈侧。",
         "minutes": 8
       },
       "near": {
@@ -2297,7 +2299,7 @@
         "loc_morgue_vault_corridor",
         "loc_autopsy_theatre_one"
       ],
-      "text": "{contract_cleaner_operative.name}扯偏防毒面罩拎消音枪逼到冰柜死角冷笑：“把胃里的东西吐出来——否则今晚谁也走不出二层。”"
+      "text": "{contract_cleaner_operative.name}扯偏防毒面罩，拎着消音枪逼近，冷笑道：“把胃里的东西吐出来，否则今晚谁也走不出二层。”"
     },
     {
       "id": "hk_cleaner_brother_plea_request",
@@ -2392,7 +2394,7 @@
       "requires": [
         "deputy_risk_director"
       ],
-      "text": "{deputy_risk_director.name}暗中刷卡在总控台启动三号尸检间的“危废高温消毒”预热——若十分钟内拿不到{deputy_risk_director.ta}的卫星手机密钥，升降台连同遗体将被强推入焚化道！"
+      "text": "{deputy_risk_director.name}私自在总控台刷过卡。三号尸检间的升降台被列进了高温消毒流程，操作记录里多了一次来自{deputy_risk_director.ta}卫星手机的人工授权。"
     }
   ],
   "forbidden_terms": [

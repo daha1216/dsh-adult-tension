@@ -9,39 +9,42 @@ import re
 
 from .. import STATE_SCHEMA_VERSION
 from ..errors import INVALID_INPUT, detail
+from ..schema import ID_PATTERN
 from . import cards as C
 from . import clock as CL
 from . import invariants
 from . import structure as ST
+from .state import counter_number, visible_boundary
 
-ID_PATTERNS = {
-    "fact": (re.compile(r"^f\d+$", re.ASCII), "f"),
-    "event": (re.compile(r"^e\d+$", re.ASCII), "e"),
-    "leverage": (re.compile(r"^lv\d+$", re.ASCII), "lv"),
-}
+ID_PREFIXES = {"fact": "f", "event": "e", "leverage": "lv", "boundary": "b"}
 
 
 def _valid_id(value, kind):
-    pattern, prefix = ID_PATTERNS[kind]
-    return isinstance(value, str) and bool(pattern.match(value)) and int(value[len(prefix) :]) >= 1
+    prefix = ID_PREFIXES[kind]
+    return isinstance(value, str) and value.startswith(prefix) and counter_number(value[len(prefix):]) is not None
+
+
+def _integer(value):
+    # Stored integers must fit SQLite's signed 64-bit INTEGER columns.
+    return type(value) is int and -(2**63) <= value < 2**63
 
 # field -> type check; required keys first, optional keys second
 INT, STR, BOOL, LIST, DICT = "int", "str", "bool", "list", "dict"
 TYPES = {
-    INT: lambda v: isinstance(v, int) and not isinstance(v, bool),
+    INT: _integer,
     STR: lambda v: isinstance(v, str),
     BOOL: lambda v: isinstance(v, bool),
     LIST: lambda v: isinstance(v, list),
     DICT: lambda v: isinstance(v, dict),
     "num": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
     "str?": lambda v: v is None or isinstance(v, str),
-    "int?": lambda v: v is None or (isinstance(v, int) and not isinstance(v, bool)),
+    "int?": lambda v: v is None or _integer(v),
     "dict?": lambda v: v is None or isinstance(v, dict),
     "list?": lambda v: v is None or isinstance(v, list),
     "num?": lambda v: v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)),
     "any": lambda v: True,
 }
-TYPE_NAMES = {INT: "整数", STR: "字符串", BOOL: "布尔", LIST: "数组", DICT: "对象", "num": "数字"}
+TYPE_NAMES = {INT: "64 位有符号整数", STR: "字符串", BOOL: "布尔", LIST: "数组", DICT: "对象", "num": "数字"}
 
 TOP = (
     {
@@ -101,6 +104,11 @@ INTIMACY_CARD = (
 VOICES_CARD = ({"surface": STR, "inner": STR}, {})
 SITUATION_CARD = ({"trigger": STR, "pressure": STR, "exits": LIST}, {"deadline": "dict?"})
 EXIT_CARD = ({"option": STR, "cost": STR}, {})
+PRESSURE = (
+    {"id": STR, "title": STR, "source": STR, "trigger": STR, "objective": STR, "choice": STR, "exits": LIST},
+    {"location_modifier": "str?"},
+)
+PRESSURE_ARC = ({"act": INT, "used_ids": LIST}, {"completed": BOOL, "last_twist_turn": INT, "relayed_turn": INT})
 TWIST_ENTRY = ({"category": STR, "text": STR, "day": INT, "turn": INT}, {"twist_id": "str?", "id": "str?"})
 SCHEDULE_SLOT = ({"from": INT, "to": INT, "location_id": STR}, {})
 STATUS = ({"location_id": "str?", "mood": "str?", "conditions": LIST}, {"grudge_level": INT, "shame_aftermath": INT})
@@ -151,7 +159,8 @@ COUNTERS = (
 NEXT = ({"fact": INT, "event": INT, "leverage": INT, "scene": INT, "boundary": INT}, {})
 TWISTS = ({"auto_offered": BOOL, "accepted_days": LIST, "accepted": LIST}, {})
 REQUESTS = ({"chapter_summary": BOOL, "prologue": BOOL, "twist_offer": "list?", "offscreen_beat_candidates": LIST}, {})
-ARCHIVE_KINDS = ("turn", "event", "chapter", "prologue")
+ARCHIVE_KINDS = ("turn", "event", "chapter", "prologue", "milestone")
+MILESTONE = ({"id": STR, "clock_label": STR, "title": STR, "state_zlib": STR}, {"turn": INT, "kinds": LIST})
 
 
 class _Checker:
@@ -229,29 +238,47 @@ class _Checker:
             self.bad(path, "时钟越界")
 
 
-def check_state(state, world=None):
+def check_state(state, world=None, tag_ids=None):
     """Every problem of a complete state (facts as a dict). `world` is the
     content snapshot's world pack, for location references."""
     c = _Checker()
     if c.shape(state, TOP, "$") is None:
-        if not isinstance(state, dict) or any(key not in state for key in TOP[0]):
+        if not isinstance(state, dict):
             return c.problems
     if not TYPES[INT](state.get("schema_version")) or state["schema_version"] != STATE_SCHEMA_VERSION:
         c.bad("$.schema_version", "状态格式应为 %d" % STATE_SCHEMA_VERSION)
     for key in ("revision", "turn", "undo_floor"):
         if TYPES[INT](state.get(key)) and state[key] < 1:
             c.bad("$." + key, "必须 ≥ 1")
+    if TYPES[INT](state.get("revision")) and state["revision"] > ST.MAX_REVISION:
+        c.bad("$.revision", "超过 expected_revision 可使用的范围")
     if TYPES[INT](state.get("undo_floor")) and TYPES[INT](state.get("turn")) and state["undo_floor"] > state["turn"]:
         c.bad("$.undo_floor", "不能晚于当前回合")
     if state.get("mode") not in ("daily", "pressure"):
         c.bad("$.mode", "模式只能是 daily 或 pressure")
     c.clock(state.get("clock"), "$.clock")
-    locations = {loc["id"] for loc in (world or {}).get("locations", [])} if world else None
+    locations = None
+    if world is not None:
+        raw = world.get("locations") if isinstance(world, dict) else None
+        if not isinstance(raw, list):
+            c.bad("$.world.locations", "应为地点数组")
+        elif all(isinstance(loc, dict) and isinstance(loc.get("id"), str) for loc in raw):
+            locations = {loc["id"] for loc in raw}
+        else:
+            for i, loc in enumerate(raw):
+                if not isinstance(loc, dict) or not isinstance(loc.get("id"), str):
+                    c.bad("$.world.locations[%d].id" % i, "应为地点 ID")
 
     characters = state.get("characters") if isinstance(state.get("characters"), dict) else {}
     known = set(characters)
+    player = state.get("player_id")
+    player_known = isinstance(player, str) and player in known
     for cid, char in characters.items():
         path = "$.characters.%s" % cid
+        if isinstance(char, dict):
+            safety = invariants.underage_problem(cid, char.get("age"), "$")
+            if safety:
+                c.problems.append(safety)
         char = c.shape(char, CHARACTER, path)
         if char is None:
             continue
@@ -285,7 +312,7 @@ def check_state(state, world=None):
         for lkey in ("resources", "risks", "background", "iconic_quotes"):
             if char.get(lkey) is not None:
                 c.str_list(char[lkey], "%s.%s" % (path, lkey))
-        if cid != state.get("player_id") and char["tier"] in ST.TIERS:
+        if player_known and cid != player and char["tier"] in ST.TIERS:
             for missing in C.missing_for_tier(char["tier"], char):
                 c.bad("%s.%s" % (path, missing), "%s 层级的角色缺少 %s" % (char["tier"], missing))
         if char.get("identity") is not None:
@@ -318,7 +345,7 @@ def check_state(state, world=None):
                 c.each(sit["exits"], EXIT_CARD, path + ".situation.exits")
                 if sit.get("deadline") is not None:
                     c.clock(sit["deadline"], path + ".situation.deadline")
-    if state.get("player_id") not in known:
+    if isinstance(state.get("player_id"), str) and state["player_id"] not in known:
         c.bad("$.player_id", "玩家角色不存在")
 
     scene = c.shape(state.get("scene"), SCENE, "$.scene")
@@ -361,6 +388,9 @@ def check_state(state, world=None):
             continue
         if event["id"] != eid:
             c.bad(path + ".id", "ID 与键不一致")
+        base, sep, suffix = event["dedupe_key"].partition("#")
+        if not base or (sep and counter_number(suffix) is None):
+            c.bad(path + ".dedupe_key", "事件去重键应为非空键，重复次数须为 # 加正整数")
         if event["kind"] not in ST.EVENT_KINDS:
             c.bad(path + ".kind", "事件类型非法")
         if event["tier"] not in ST.EVENT_TIERS:
@@ -406,6 +436,10 @@ def check_state(state, world=None):
         if lv["basis_fact_id"] not in facts:
             c.bad(path + ".basis_fact_id", "事实不存在：%s" % lv["basis_fact_id"])
 
+    if state.get("pressure") is not None:
+        pressure = c.shape(state["pressure"], PRESSURE, "$.pressure")
+        if pressure is not None:
+            c.each(pressure["exits"], EXIT_CARD, "$.pressure.exits")
     prefs = c.shape(state.get("preferences"), PREFERENCES, "$.preferences")
     if prefs is not None:
         if prefs["person"] not in ST.PERSONS:
@@ -429,9 +463,23 @@ def check_state(state, world=None):
                 if ventry["trigger"] is not None and ventry["trigger"] not in ("alone", "drunk", "breakdown", "exposed"):
                     c.bad(vpath + ".trigger", "语态触发因素非法")
     safety = c.shape(state.get("safety"), SAFETY, "$.safety")
+    boundary_ids = set()
     if safety is not None:
         for index, bnd in c.each(safety["boundaries"], BOUNDARY, "$.safety.boundaries"):
-            c.str_list(bnd["tags"], "$.safety.boundaries[%d].tags" % index)
+            path = "$.safety.boundaries[%d]" % index
+            bid = bnd["id"]
+            if not _valid_id(bid, "boundary") or bid in boundary_ids:
+                c.bad(path + ".id", "边界 ID 非法或重复，应为 b 加正整数")
+            boundary_ids.add(bid)
+            if not visible_boundary(bnd["text"]):
+                c.bad(path + ".text", "边界需要保留玩家原话")
+            c.str_list(bnd["tags"], path + ".tags")
+            if not bnd["tags"]:
+                c.bad(path + ".tags", "边界至少需要一个标签，无对应标签时用 custom")
+            if tag_ids is not None:
+                for j, tag in enumerate(bnd["tags"]):
+                    if isinstance(tag, str) and tag not in tag_ids:
+                        c.bad("%s.tags[%d]" % (path, j), "边界标签不在内容快照中")
     memory = c.shape(state.get("memory"), MEMORY, "$.memory")
     if memory is not None:
         c.str_list(memory["last_quotes"], "$.memory.last_quotes")
@@ -456,6 +504,10 @@ def check_state(state, world=None):
         c.int_map(counters["major_action_turn"], "$.counters.major_action_turn")
         c.int_map(counters["offscreen_beat_turn"], "$.counters.offscreen_beat_turn")
         c.int_map(counters["event_keys"], "$.counters.event_keys")
+        if "pressure_arc" in counters:
+            arc = c.shape(counters["pressure_arc"], PRESSURE_ARC, "$.counters.pressure_arc")
+            if arc is not None:
+                c.str_list(arc["used_ids"], "$.counters.pressure_arc.used_ids")
         if "intimate_seen" in counters:
             c.str_list(counters["intimate_seen"], "$.counters.intimate_seen")
         for npc_k, bucket in counters["intimacy_evidence"].items():
@@ -470,11 +522,12 @@ def check_state(state, world=None):
             for kind in NEXT[0]:
                 if nxt[kind] < 1:
                     c.bad("$.counters.next.%s" % kind, "ID 计数必须 ≥ 1")
-            for kind, prefix, table in (("fact", "f", facts), ("event", "e", events), ("leverage", "lv", leverage)):
+            for kind, table in (("fact", facts), ("event", events), ("leverage", leverage), ("boundary", boundary_ids)):
+                prefix = ID_PREFIXES[kind]
                 used = [
                     int(i[len(prefix) :])
                     for i in table
-                    if isinstance(i, str) and i.startswith(prefix) and i[len(prefix) :].isascii() and i[len(prefix) :].isdigit()
+                    if _valid_id(i, kind)
                 ]
                 if used and max(used) >= nxt[kind]:
                     c.bad("$.counters.next.%s" % kind, "ID 计数小于或等于已用的 ID")
@@ -491,13 +544,37 @@ def check_state(state, world=None):
     return c.problems
 
 
-def check_archive(items):
+def check_archive(items, current_turn=None):
     c = _Checker()
     if not isinstance(items, list):
         c.bad("$.archive", "应为数组")
         return c.problems
+    seen = set()
+    seen_turns = set()
     for index, item in enumerate(items):
-        item = c.shape(item, ({"kind": STR, "turn": "int?", "payload": DICT}, {}), "$.archive[%d]" % index)
-        if item is not None and item["kind"] not in ARCHIVE_KINDS:
-            c.bad("$.archive[%d].kind" % index, "归档类型非法")
+        path = "$.archive[%d]" % index
+        item = c.shape(item, ({"kind": STR, "turn": "int?", "payload": DICT}, {}), path)
+        if item is None:
+            continue
+        if item["kind"] not in ARCHIVE_KINDS:
+            c.bad(path + ".kind", "归档类型非法")
+        if item["kind"] != "milestone":
+            continue
+        turn = item["turn"]
+        if turn is None or turn < 1 or (TYPES[INT](current_turn) and turn > current_turn):
+            c.bad(path + ".turn", "命运锚点不在已游玩的回合内")
+        elif turn in seen_turns:
+            c.bad(path + ".turn", "同一回合只能有一个命运锚点")
+        seen_turns.add(turn)
+        payload = item["payload"]
+        c.shape(payload, MILESTONE, path + ".payload")
+        mid = payload.get("id")
+        if isinstance(mid, str):
+            if not re.fullmatch(ID_PATTERN, mid) or mid in seen:
+                c.bad(path + ".payload.id", "命运锚点 ID 非法或重复")
+            seen.add(mid)
+        if _integer(payload.get("turn")) and payload["turn"] != turn:
+            c.bad(path + ".payload.turn", "与归档回合不一致")
+        if isinstance(payload.get("kinds"), list):
+            c.str_list(payload["kinds"], path + ".payload.kinds")
     return c.problems

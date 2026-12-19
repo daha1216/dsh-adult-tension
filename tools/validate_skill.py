@@ -9,7 +9,7 @@ Checks (ACCEPTANCE.md section 1, SKILL_PACKAGING.md sections 1-3, 12):
   - generated reference files match the code;
   - when validating the in-repo Skill (spec/ present), SKILL.md, openai.yaml
     and narrative.md stay byte-synced with their spec/ counterparts, and all
-    git-tracked tests/ and tools/ Python files parse and stay Python 3.10 safe;
+    tracked and new non-ignored tests/ and tools/ Python files parse as Python 3.10;
   - the entry script stays parseable by old Pythons; the runtime parses as
     Python 3.10, imports only the standard library and avoids 3.11+ APIs.
 Exit code 0 when valid, 1 otherwise.
@@ -360,30 +360,36 @@ def check_repo_sync_and_py310(skill_dir, problems):
         if open(skill_nar, "rb").read() != open(spec_nar, "rb").read():
             problems.append("references/narrative.md 与 spec/NARRATIVE_RULES.md 不一致（请保持双写真源逐字节同步）")
 
-    # 4. Python 3.10 floor check on git-tracked tests/ and tools/ (excluding untracked & readme_art)
+    # 4. Cover new author tools before staging. Respect .gitignore and the artwork exclusion.
     if not os.path.exists(os.path.join(repo_root, ".git")):
         return
     try:
         proc = subprocess.run(
-            ["git", "-C", repo_root, "ls-files", "--", "tests", "tools"],
+            ["git", "-C", repo_root, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "tests", "tools"],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             timeout=15,
         )
-    except OSError:
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        problems.append("无法枚举 tests/ 和 tools/ 的 Python 文件：%s" % exc)
         return
     if proc.returncode != 0:
+        problems.append("git ls-files 失败，未能检查 tests/ 和 tools/ 的 Python 3.10 兼容性")
         return
-    for raw_line in proc.stdout.decode("utf-8", "replace").splitlines():
-        rel = raw_line.strip().replace("\\", "/")
+    for rel in proc.stdout.decode("utf-8", "surrogateescape").split("\0"):
         if not rel.endswith(".py"):
             continue
         if any(rel.startswith(p) for p in FORBIDDEN_REPO_SCAN_PREFIXES):
             continue
         full = os.path.join(repo_root, rel)
-        if not os.path.isfile(full):
+        if not os.path.isfile(full) or os.path.islink(full):
             continue
-        source = open(full, "rb").read().decode("utf-8")
+        try:
+            with open(full, "r", encoding="utf-8-sig") as handle:
+                source = handle.read()
+        except (OSError, UnicodeError) as exc:
+            problems.append("%s 无法按 UTF-8 读取：%s" % (rel, exc))
+            continue
         _check_ast_310(source, rel, problems, stdlib_only=False)
 
 

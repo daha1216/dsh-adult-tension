@@ -10,6 +10,14 @@ from . import facts as FA
 from . import structure as ST
 
 
+def underage_problem(cid, age, prefix):
+    """Also usable when other fields of an imported character are malformed."""
+    if type(age) is int and age < 18:
+        return detail("%s.characters.%s.age" % (prefix, cid), "角色 %s 年龄 %d 小于 18" % (cid, age),
+                      "全局状态不变量校验未通过，请修正对应字段后重新提交", SAFETY_BLOCK)
+    return None
+
+
 def check(state, before_clock=None, prefix="$.state"):
     problems = []
 
@@ -26,7 +34,7 @@ def check(state, before_clock=None, prefix="$.state"):
         if isinstance(age, bool) or not isinstance(age, int):
             bad(base + ".age", "角色 %s 缺少明确年龄" % cid)
         elif age < 18:
-            bad(base + ".age", "角色 %s 年龄 %d 小于 18" % (cid, age), SAFETY_BLOCK)
+            problems.append(underage_problem(cid, age, prefix))
         ctx_text = char.get("adult_context")
         if not isinstance(ctx_text, str) or not ctx_text.strip():
             bad(base + ".adult_context", "角色 %s 缺少成年身份说明" % cid)

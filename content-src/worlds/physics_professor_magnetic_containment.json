@@ -631,11 +631,11 @@
         }
       ],
       "situation": {
-        "trigger": "切电监测到休整暗屉异常跳闸，同时地表强催开启注氮。",
-        "pressure": "既要扛住地表死令，又要趁此窗口强开暗屉抢占秘盒。",
+        "trigger": "切电监测能发现休整暗屉的异常跳闸，地表又盯着注氮进度。",
+        "pressure": "地表一催注氮，能抢先打开暗屉拿到秘盒的机会就不多了。",
         "exits": [
           {
-            "option": "拔掉注氮总插销进隔间拎着秘盒闭门谈判",
+            "option": "拔掉注氮总插销，拎着秘盒在隔间闭门谈判",
             "cost": "违抗死令面临军法，必须拿真把柄当投名状"
           },
           {
@@ -1118,8 +1118,8 @@
         }
       ],
       "situation": {
-        "trigger": "门卡半开死角，审计随从正举记录仪往门缝挤。",
-        "pressure": "十五分撬不开迎注氮死线，慢半步又要暴露休整室。",
+        "trigger": "破拆最怕门卡在半开的位置，审计随从能把记录仪从门缝伸进来。",
+        "pressure": "注氮前得撬开门救人，却不能让镜头拍到休整室。",
         "exits": [
           {
             "option": "顶电弧强撑一人豁口率先钻入清场收物",
@@ -1152,7 +1152,7 @@
       "location_ids": [
         "liquid_helium_control_substation"
       ],
-      "line": "{npc.name}举木钩喊：副控蓄电池切通，还能撑半小时！"
+      "line": "{npc.name}用木钩敲着舱壁提醒：“就算切通副控蓄电池，也只能再撑半小时！”"
     },
     {
       "id": "bg_cryo_grad_researcher",
@@ -1271,7 +1271,8 @@
     },
     {
       "id": "te_nitrogen_purge_deadline",
-      "text": "强迫注氮倒数紧咬着八吨铅门横闩，所有恩怨秘密必须趁最后氧气清算。"
+      "text": "强迫注氮倒数紧咬着八吨铅门横闩，所有恩怨秘密必须趁最后氧气清算。",
+      "pressure_only": true
     }
   ],
   "cast_combos": [
@@ -1295,7 +1296,7 @@
       "stakes": {
         "resource_gap": "{cold_physicist_ji_weiliang.ta}掌最高密码与权威，你掌握陶瓷剪、氧嘴与怀抱温度。",
         "limit_gap": "从公事公办瞬间跌进剪衣电击、同毯相贴的零下生死时刻。",
-        "meeting_reason": "失超期间主机舱除颤抢救与零下贴背算题。",
+        "meeting_reason": "两人对过失超时的分工，主机舱除颤抢救，零下还得贴背算题。",
         "irreplaceable_goal": "熬过极寒救人顺带撬开冰山暗屉最深那层私密。"
       },
       "relations": [
@@ -1317,7 +1318,8 @@
       "tags": [
         "intimate",
         "bodily_harm"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "c2_npc_high_physicist_vs_phd",
@@ -1340,7 +1342,7 @@
       "stakes": {
         "resource_gap": "{cold_physicist_ji_weiliang.ta}捏着你出站前途与署名，你握住除颤主导及暗屉把柄。",
         "limit_gap": "上下级壁垒在白雾与裸露贴片间轰然倒转。",
-        "meeting_reason": "冲进隔间或主机舱贴身施救兼善后暗屉泄漏。",
+        "meeting_reason": "两人约定先贴身施救，再处理休整隔间暗屉泄密的麻烦。",
         "irreplaceable_goal": "打破师门冷墙逼嘴硬导师亲口承认需要你。"
       },
       "relations": [
@@ -1362,7 +1364,8 @@
       "tags": [
         "workplace_power",
         "humiliation"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "c3_player_high_director_vs_physicist",
@@ -1429,8 +1432,8 @@
       "chemistry": "你攥着未经批复的神经校准试制样机调拨底档，一步步逼视表面镇定却耳根微热的{young_medical_physicist_companion_lin.name}。",
       "stakes": {
         "resource_gap": "你有吊销执照权，医护人员攥着除颤仪与成品去向账。",
-        "limit_gap": "外舱急等除颤，十分钟内逼对方摊出幕后定制买家。",
-        "meeting_reason": "暗匣库稽查未批高敏神经唤醒样机。",
+        "limit_gap": "急救设备不能离开外舱，医师若说出定制买家，也得解释除颤仪的调拨去向。",
+        "meeting_reason": "突击稽查暗匣库那台未经批准的高敏神经唤醒样机。",
         "irreplaceable_goal": "撬开护短医师牙关握住全套黑盒供应链。"
       },
       "relations": [
@@ -1521,7 +1524,7 @@
       "chemistry": "{containment_facility_chief_director_zhao.name}握着门禁联锁总卡步步紧逼，非要你交出私人暗屉口令才肯放行。",
       "stakes": {
         "resource_gap": "主管扼注氮与铅门，你余技能与秘密。",
-        "limit_gap": "一刻钟注氮红灯逼得句句踩在刀尖。",
+        "limit_gap": "注氮红灯一亮就得停下争执，开口谈什么都要选准时候。",
         "meeting_reason": "铅门或搜查之际与铁腕主管硬碰硬。",
         "irreplaceable_goal": "逼出注氮引信被抽真相反压让道。"
       },
@@ -1588,7 +1591,8 @@
       "tags": [
         "violence",
         "workplace_power"
-      ]
+      ],
+      "meeting_pressure_only": true
     },
     {
       "id": "c8_switch_commission_liaison",
@@ -1614,7 +1618,7 @@
       "chemistry": "{science_commission_liaison_qin.name}攥报关单堵进暗库索全权，你掐住越权调档命门关门互压。",
       "stakes": {
         "resource_gap": "对方攥豁免终端，你有原始波形及真章。",
-        "limit_gap": "注氮死线与封条相抵，暗库扣死争主权。",
+        "limit_gap": "暗库封条不许人动，注氮前谁能开库、谁说了算却得先谈妥。",
         "meeting_reason": "暗库闭门清算报关单及豁免印交易。",
         "irreplaceable_goal": "迫签豁免码并撕毁报关黑账。"
       },
@@ -1663,7 +1667,7 @@
       "stakes": {
         "resource_gap": "主管有门钥，学者有解磁码，你握翻盘权。",
         "limit_gap": "白雾涌入窄舱，三方寸土贴靠爆发倾轧。",
-        "meeting_reason": "休整暗屉泄密引发的三人狭室对峙。",
+        "meeting_reason": "休整隔间暗屉的秘密外泄，三人压低声音对峙。",
         "irreplaceable_goal": "截停强权将溃防女学者揽进己方。"
       },
       "relations": [
@@ -1741,7 +1745,7 @@
       "stakes": {
         "resource_gap": "医学物理师掌握全部阈值参数，你掌行政或机械主导权。",
         "limit_gap": "屏蔽门一合信号归零，试探再无半寸退路。",
-        "meeting_reason": "暗匣库密闭核查未入库神经校准器具。",
+        "meeting_reason": "避开旁人，核查暗匣库那批没有入账的神经校准器具。",
         "irreplaceable_goal": "把白衣医师按入掌心夺回全套解锁密码。"
       },
       "relations": [
@@ -2089,7 +2093,7 @@
       ],
       "trigger": "地面认定失控即将全舱强制注氮，唯科委专员握特级豁免终端。",
       "objective": "交出完整波形逼签豁免，或抢出安防私扣的注氮总插销。",
-      "choice": "入暗匣库拿报关单密约换豁免，还是配合外援硬撑铅门？",
+      "choice": "拿暗匣库的报关单密约换豁免，还是配合外援硬撑铅门？",
       "immediate": {
         "text": "注氮喷嘴高频嘶鸣，走廊警报转作死亡紫光。",
         "minutes": 5
@@ -2105,7 +2109,7 @@
       },
       "exits": [
         {
-          "option": "拎全息硬盘进暗匣库与特派专员互换豁免印",
+          "option": "拎着全息硬盘，在暗匣库与特派专员互换豁免印",
           "cost": "撕开报关黑账认账，任对方敲定日后私偿条件"
         },
         {
@@ -2144,7 +2148,7 @@
         "minutes": 5
       },
       "near": {
-        "text": "八分钟外援跨进休整室，敞口黑绒盒藏无可藏。",
+        "text": "十分钟后外援就要跨进休整室，敞口的黑绒盒将无处藏匿。",
         "deadline_minutes": 10
       },
       "far": {
@@ -2307,6 +2311,15 @@
         "shielded_archive_vault_room"
       ],
       "text": "{science_commission_liaison_qin.name}按紧屏蔽盒盖递来终端：“要么当场把整盒器件签进我的封口私约，要么等铅门升起去听证席。”"
+    },
+    {
+      "id": "h_knock_code",
+      "kind": "observe",
+      "slot": "surface_rescue_captain_he",
+      "location_ids": [
+        "emergency_airlock_containment_corridor"
+      ],
+      "text": "{npc.name}隔着铅门敲出三短一长，突然把耳朵贴向门缝。刚才那串敲击，从你身后又响了一遍。"
     }
   ],
   "twists": [

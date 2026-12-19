@@ -12,7 +12,7 @@ from . import facts as FA
 from . import opening
 from . import state as SS
 from . import structure as ST
-from .ops import FACT_KEY, _absent_actor_ok, _flush, _is_standby, _need_character, register
+from .ops import FACT_KEY, _absent_actor_ok, _check_believers, _flush, _is_standby, _need_character, _standby_block, register
 from .text import split_name
 
 F = S.Field
@@ -54,7 +54,7 @@ def _card_budget(ctx, npc, path, errs):
         "to": F(S.List(S.Id(), 1, 12, unique=True)),
         "spread": F(S.Bool(), required=False, default=False),
     },
-    "把一条事实从知情人告诉别人。只能沿已有的关系边进行，当面告知时双方都要在场；内心事实永远不能传播。告诉某人真相时，若对方正误信同键的假事实，引擎会同步修正其信息集",
+    "把一条事实从知情人告诉别人。只能沿已有的关系边进行，当面告知时双方都要在场，内心事实永远不能传播。得知真相的人会纠正同键误信，之后再听到同键假消息也能识破",
 )
 def op_reveal_fact(ctx, op, path):
     errs = []
@@ -86,20 +86,8 @@ def op_reveal_fact(ctx, op, path):
         _present_or_beat(ctx, target, tpath, errs, "听到这件事")
     if not _flush(ctx, errs):
         return
-    corrected = []
     fact = FA.edit(state, fact["id"])
-    for target in op["to"]:
-        if fact["truth"]:
-            fact["known_by"].append(target)
-            for other in FA.of(state).by_key(fact["key"]):
-                if not other["truth"] and target in other["believed_by"]:
-                    other = FA.edit(state, other["id"])
-                    other["believed_by"].remove(target)
-                    if target not in other["known_by"]:
-                        other["known_by"].append(target)
-                    corrected.append({"character_id": target, "false_fact_id": other["id"]})
-        else:
-            fact["believed_by"].append(target)
+    corrected = FA.receive(state, fact, op["to"])
     if op["spread"]:
         fact["spreading"] = True
     ctx.observable = True
@@ -131,7 +119,7 @@ def _channels_hint(world):
         "believed_by": F(S.List(S.Id(), 1, 20, unique=True)),
         "channel_id": F(S.Nullable(S.Id()), required=False, default=None),
     },
-    "传出一条走样的传闻：生成新的假事实（来源为传闻），原事实不变。不经渠道时沿关系边、双方在场；经世界里的走样渠道时可以传到没有关系边的人",
+    "传出一条走样的传闻，生成新的假事实，原事实不变。believed_by 不能包含已知同键真相的人。不经渠道时沿关系边、双方在场，经世界里的走样渠道时可以传到没有关系边的人",
 )
 def op_spread_rumor(ctx, op, path):
     errs = []
@@ -159,6 +147,7 @@ def op_spread_rumor(ctx, op, path):
                 errs.append(detail(path + ".source_fact_id", "内心事实永远不能被传播，也不能变成传闻", None, INVARIANT_VIOLATION))
             elif not SS.knows(state, source, fact["id"]):
                 errs.append(detail(path + ".source_fact_id", "%s 不知道这件事，传不出走样的版本" % ctx.name(source), None, INVARIANT_VIOLATION))
+    _check_believers(ctx, op, path, errs)
     for index, target in enumerate(op["believed_by"]):
         tpath = "%s.believed_by[%d]" % (path, index)
         if not _need_character(ctx, target, tpath, errs):
@@ -502,7 +491,9 @@ def op_introduce_character(ctx, op, path):
     errs = []
     state = ctx.state
     cid = op["id"]
-    if _is_standby(ctx, cid):
+    if block := _standby_block(ctx, cid, path + ".id"):
+        errs.append(block)
+    elif _is_standby(ctx, cid):
         errs.append(
             detail(
                 path + ".id",
