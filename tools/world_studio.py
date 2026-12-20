@@ -81,11 +81,7 @@ def editorial(pack, modes):
             all_hooks[combo].update(hooks)
         for choices in m.get("twist_options", {}).values():
             all_twists.update(choices["eligible"])
-    roles = [dict(id=c["id"], role=c["public_role"], goals=c["decision"]["goal_options"],
-                  value=c["decision"]["core_value"], never=c["decision"]["never"],
-                  responses=c["decision"]["pressure_responses"], exits=c["situation"]["exits"],
-                  withdrawal=c["decision"]["withdrawal"], voices=c["voices"])
-             for c in pack["character_templates"]]
+    roles = list(author.decision_cards(pack))
     need = 1 + len(roles) + sum(not b["name"] for b in pack["background_cast"])
     return dict(time=clues, timed=timed, agency=agency, roles=roles,
                 surname=max(0, need - len(pack["name_pools"]["family"])),
@@ -134,7 +130,8 @@ def details(path, version, store, editable=False):
                 status=str(display.get("status", "draft")), path=str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path),
                 era=str(display.get("era", "")), region=str(display.get("region", "")),
                 premise=str(display.get("premise", "")), stages=plan["stages"], errors=plan["errors"], size=plan["size"],
-                refs=author.impact_index(raw, rw.reference_edges(raw)), counts={}, samples={}, notes=[], base=plan["inherited"])
+                refs=author.impact_index(raw, rw.reference_edges(raw)), counts={}, samples={}, notes=[], base=plan["inherited"],
+                questions=plan["questions"])
     if "editor" in plan:
         item["editor"] = plan["editor"]
     if plan["sources"]:
@@ -148,6 +145,10 @@ def details(path, version, store, editable=False):
     modes = {mode: rw.mode_report(pack, mode, data, item["errors"]) for mode in REGULAR}
     scenes = []
     reach = author.openings_by_id(pack, rw.PROFILES, rw.planned_rows, scenes=scenes)
+    continuity = rw.continuity(pack, scenes=scenes)
+    item["alerts"] = list(rw.editorial_alerts(pack, review=continuity))
+    item["objects"] = rw.object_trail(pack)
+    item["relays"] = continuity["relays"]
     item.update(menu=menu, modes=modes, notes=list(rw.writing_notes(pack)), quality=editorial(pack, modes),
                 places={p["id"]: p["name"] for p in pack["locations"]},
                 identities={i["id"]: i["role"] for i in pack["player_identities"]},
@@ -174,6 +175,7 @@ def summary(item):
                 errors=len(item["errors"]), surname=quality.get("surname", 0),
                 time=len(quality.get("time", [])), timed=len(quality.get("timed", [])),
                 agency=len(quality.get("agency", [])), single=len(quality.get("single", [])),
+                continuity=len(item.get("alerts", [])),
                 places=len({c["path"] for m in modes.values() for c in m["places"]}),
                 unreachable=len(quality.get("unreachable", [])), changes=len(fields),
                 menu=bool(item.get("changes", {}).get("menu")), notes=len(item["notes"]),

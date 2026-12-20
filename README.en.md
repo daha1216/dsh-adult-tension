@@ -275,6 +275,14 @@ For a quick overview, the agent can run `python -B tools/review_world.py ID --st
 
 For an opening-by-opening review, run `python -B tools/review_world.py ID --scenes --json` on a structurally valid source. You can pass its path in place of the ID. The command is read-only. Review findings are advisory. Invalid sources return a nonzero status.
 
+Use `--story` to compare goals, values, resources and the costs of each exit. The draft's `questions` highlight vague motives or choices. In `--continuity --json`, compare the opening schedule in `pressure_times` with the next-act examples in `relays`. Check fixed times against the actual start of each act. Event resolution uses minutes. Seconds in dialogue describe action within the scene.
+
+When the current pressure events end, an eligible local crisis can begin. If travel or a missing participant is required, the player gets a lead and decides whether to follow it. The new facts and timers start when the conditions are met. The ending plaque counts the acts actually completed, up to three. The `relay_preview` field in opening previews assumes resolution on the next turn without changing the location, cast or boundaries. Only a local continuation has an estimated deadline.
+
+Use the studio's review tab to replay an opening and trace props alongside `--find`, `--refs` and `--impact`. Before compiling, inspect `alert_changes` in `--compare --json`. Keep the original counterexample, an intentional use and the result of repeating both checks. Assess actual use in model-written prose separately.
+
+Use `--copies --json` to check exact matches and find up to three released worlds for comparison in `story_neighbors`. The rank uses shared wording about rules, motives, resources, choices, consequences and daily life. Read the suggested worlds side by side before judging whether a choice feels repetitive. In the continuity report, a `speed` clue means a stated rate could cross a marked distance early. Check for a brief peak or a different direction of travel.
+
 Start with `shared_meetings`. For each public meeting used at multiple locations, `locations` gives the case count and one replay example per site. Look up site names in `location_names`. Even if a line names no place, check whether its actions and props fit every site. These entries are separate from `findings`.
 
 Read `background_lines` separately. Full context can include a character's cue while that character is elsewhere. Give time-sensitive calls an explicit trigger. A launch controller should call out a valve check only when the launch reaches its countdown. Each daily example favors the character's starting `location_id`. If that site has no daily opening, compare it with `example.locks.location_id` to see the alternate site. A cue alone does not establish that anyone spoke.

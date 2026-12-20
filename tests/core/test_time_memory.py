@@ -797,6 +797,10 @@ class ServiceTimeTest(unittest.TestCase):
                     self.assertEqual([f["id"] for f in source.player_ranked(*args)], [f["id"] for f in facts.player_ranked(*args)], args)
         for cid in people:
             self.assertEqual(source.known_to(cid), facts.known_to(cid))
+            self.assertEqual(source.milestones(cid), facts.milestones(cid))
+        excluded = [f["id"] for f in facts.known_to("player")[-3:]]
+        args = ("player", [], [], state["turn"] - 5, 8, excluded)
+        self.assertEqual(source.player_ranked(*args), facts.player_ranked(*args))
         self.assertEqual(source.spreading(), facts.spreading())
         for fact in facts.all()[:20]:
             self.assertEqual(source.by_key(fact["key"]), facts.by_key(fact["key"]))

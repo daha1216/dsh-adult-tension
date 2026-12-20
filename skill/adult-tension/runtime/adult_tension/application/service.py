@@ -220,7 +220,9 @@ def _write_session(conn, command, payload, handler):
                 **_measure_context({"context": current}),
             )
         if command in ("commit-turn", "delete-slot") or (command == "set-safety" and (not payload["paused"] or payload["change_scene"])):
-            _require_playable(_current_full(session))
+            notice = CX.full_blocker(session["state"], session["content"], save_info(session))
+            if notice:
+                _require_playable(notice)
         now = now_iso()
         response = _measure_context(handler(conn, session, now))
         response.setdefault("next_request_id", new_request_id())
@@ -848,7 +850,9 @@ def _commit_turn(ctx, payload):
                 # A batch must not cross a blocked state and then hide it on
                 # a later turn. Check the same snapshot that undo would see.
                 save = {"current_slot": session["current_slot"], "turns_since_save": unsaved - 1}
-                _require_playable(CX.full(undo_base, session["content"], save), turn_index=index - 1)
+                notice = CX.full_blocker(undo_base, session["content"], save)
+                if notice:
+                    _require_playable(notice, turn_index=index - 1)
             try:
                 state, result = _apply_turn(conn, session, state, commit, unsaved, now, undo_base, results)
             except AppError as err:
@@ -890,6 +894,7 @@ def _char_label(state, cid):
 
 
 def _detect_milestone(before_state, new_state, world, commit, result, intimate_seen):
+    from ..domain import director
     from ..domain import state as SS
     from ..domain import structure as ST
 
@@ -950,7 +955,7 @@ def _detect_milestone(before_state, new_state, world, commit, result, intimate_s
 
     if new_state.get("epilogue_plaque") and not before_state.get("epilogue_plaque"):
         kinds.append("epilogue")
-        phrases.append("三幕危局收束·终局定格")
+        phrases.append("%s危局收束·终局定格" % director.act_count(new_state["epilogue_plaque"]["acts_cleared"]))
     elif new_state["mode"] == "pressure" and result["resolved_events"]:
         had_pending_deadlines = any(
             ev["state"] == "pending" and ev["kind"] == "deadline"

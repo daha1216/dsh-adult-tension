@@ -122,7 +122,7 @@ dialog::backdrop{background:#1027207d}
 const data=/*__WORLDS__*/;
 const $=id=>document.getElementById(id);
 const entries=data.entries;
-const filteredKeys={all:"全部世界",changes:"字段改动",errors:"校验问题",time:"日常时间措辞",timed:"开局时刻差异",agency:"玩家行动措辞",single:"跨模式单钩子",places:"异地相遇提示",surname:"姓氏储备",unreachable:"转折待查",draft:"草稿与审阅中"};
+const filteredKeys={all:"全部世界",changes:"字段改动",errors:"校验问题",continuity:"连续性与人物线索",time:"日常时间措辞",timed:"开局时刻差异",agency:"玩家行动措辞",single:"跨模式单钩子",places:"异地相遇提示",surname:"姓氏储备",unreachable:"转折待查",draft:"草稿与审阅中"};
 const tabNames={preview:"开局预览",impact:"改动影响",cast:"人物与转折",audit:"审读线索",plan:"分段校验"};
 const profiles={default:"默认条件",male:"男",female:"女",nonbinary:"非二元"};
 const modes={daily:"日常",pressure:"压力"};
@@ -203,6 +203,27 @@ function source(){
  const path=String(item.path).replaceAll("\\","/");
  return /^[\p{L}\p{N}_. /:-]+$/u.test(path)?'"'+path+'"':null;
 }
+function relayText(r){
+ if(!r)return "";
+ if(r.kind==="ending")return "可用危机已走完，按一幕收束。";
+ const places=r.sites.map(k=>item.places[k]||k).join("、");
+ if(r.kind==="lead")return "先留线索，地点可选"+places+"。"+r.starts+"，近期时限为"+r.near_minutes+"分钟。";
+ return "原地接幕。假设推进"+r.elapsed_minutes+"分钟，"+r.starts+"开始，近期节点在"+r.near_due+"。";
+}
+function replayExample(x){
+ if(!x)return "";
+ const l=x.locks||{},fields={mode:x.mode,gender:x.player?.gender||x.gender,identity:l.identity_id||x.identity,
+  combo:l.combo_id||x.combo,item:l.activity_id||l.pressure_id||x.item,location:l.location_id||x.place,hook:l.hook_id||x.hook};
+ const pairs=Object.entries(fields).filter(([,v])=>v);
+ if(!source()||!x.mode||!pairs.every(([,v])=>/^[a-z0-9_]+$/.test(v)))return code(JSON.stringify(x));
+ return cmd("python -B tools/preview_openings.py --file "+source()+" --seeds 1 --start 17 "+pairs.map(([k,v])=>"--"+k+" "+v).join(" "));
+}
+function alertBlock(r){
+ return '<div class="block">'+issuePath(r.path)+' '+(r.item&&item.refs[r.item]?refBtn(r.item):"")+
+  '<p><b>'+esc(r.reason)+'</b></p>'+ln("原文",r.text)+(r.second?issuePath(r.second)+ln("同场",r.second_text):"")+
+  (r.places?ln("地点",r.places.map(k=>item.places[k]||k).join("、")):"")+
+  (r.cases?ln("涉及开局",r.cases+" 组"):"")+replayExample(r.example)+'</div>';
+}
 function preview(){
  if(!item.samples[mode]){$("panel").innerHTML=msg("当前源稿尚未通过开局检查。先到分段校验处理问题。");return}
  const base=item.samples[mode][gender];
@@ -243,6 +264,7 @@ function preview(){
    ln("玩家",pretty(r.player))+ln("在场人物",r.npcs.map(pretty).join("、"))+ln("相遇缘由",r.meeting_reason)+ln("关系",r.chemistry)+ln(mode==="daily"?"日常活动":"压力",r.activity||r.pressure)+
    (mode==="daily"?ln("可用节拍",r.beats.join(" / ")):ln("起因",r.trigger)+ln("近期时限",r.due))+ln("现场规则",r.rule)+
    '<div class="quote"><b>留给玩家的下一步</b>'+esc(hook)+'</div></section>'+
+   (r.relay_preview?fold("下一幕试算",msg(r.relay_preview.assumption)+ln("本幕结束后",relayText(r.relay_preview))):"")+
    fold("仅供叙事者构思",'<p class="small">这些提示不能直接作为公开经历或玩家的决定。</p>'+ln("资源差异",notes.resource_gap)+ln("限制",notes.limit_gap)+ln("个人目标",notes.irreplaceable_goal))+
    fold("复现命令与关联条目",command+'<p class="small">使用相同版本的源稿。在仓库根目录运行，不会写档。</p><div class="chips">'+[r.identity_id,r.location_id,r.combo_id,r.item_id,r.hook_id].map(refBtn).join("")+'</div>'+code(r.signature));
  }
@@ -285,7 +307,7 @@ function impact(){
  const first=targetRef||diffs.find(d=>d.owner)?.owner||refs.find(k=>item.refs[k].definitions[0].includes("character_templates"))||all[0]||"";
  let diffHTML=msg(delta?"编译目录没有此世界，首次编译前可先核对引用。":"尚无可用对照。请检查源稿和编译目录。");
  if(delta?.exists){
-  const extra={menu:"菜单",identity_counts:"指定身份",preference_changes:"配对偏好",standby_changes:"待命卡",tag_changes:"标签",requirement_changes:"转折条件",twist_changes:"可用转折",lost_identity_combos:"失去身份组合",added_identity_combos:"新增身份组合",lost:"失去开局",added:"新增开局"};
+  const extra={menu:"菜单",identity_counts:"指定身份",alert_changes:"审读线索与复现条件",preference_changes:"配对偏好",standby_changes:"待命卡",tag_changes:"标签",requirement_changes:"转折条件",twist_changes:"可用转折",lost_identity_combos:"失去身份组合",added_identity_combos:"新增身份组合",lost:"失去开局",added:"新增开局"};
   diffHTML=section("对照编译版本 "+delta.version,stat([["字段或顺序改动",diffs.length],["减少的候选",delta.lost.length],["增加的候选",delta.added.length]])+
    '<p class="small">同 ID 匹配，按模式和玩家条件分别统计。字段路径以展开后的新稿为准，移除项指向原包。</p>'+
    (diffs.length?fold("逐项核对改稿",diffs.map(r=>'<div class="block">'+tag(({edit:"修改",order:"顺序",add:"新增",remove:"移除"})[r.kind])+' '+code(r.path)+' '+(r.owner?refBtn(r.owner):"")+'<div class="before">原　'+esc(format(r.old))+'</div><div class="after">新　'+esc(format(r.new))+'</div></div>').join(""),true):"")+
@@ -319,6 +341,7 @@ function cast(){
  const q=item.quality;
  if(!q){$("panel").innerHTML=msg("源稿通过结构校验后再查人物动机和转折。");return}
  const cards=q.roles.map(r=>fold(r.role+"  ·  "+r.id,ln("在意",r.value)+ln("可能目标",r.goals.join(" / "))+ln("绝不做",r.never.join(" / "))+ln("退让",r.withdrawal)+ln("表层语态",r.voices.surface)+ln("里层语态",r.voices.inner)+
+   ln("权限",r.authority)+ln("资源",r.resources.join(" / "))+ln("限制",r.limits.join(" / "))+ln("义务",r.obligations.join(" / "))+ln("处境",r.trigger)+ln("眼前压力",r.pressure)+
    [["low","压力轻"],["mid","压力上升"],["high","压力高"],["breaking","临界点"]].map(([k,label])=>ln(label,r.responses[k])).join("")+
    r.exits.map((e,i)=>ln("出路 "+(i+1),e.option+" · 代价 "+e.cost)).join("")+refBtn(r.id))).join("");
  const twists=q.twists.map(t=>'<div class="block">'+tag(t.category)+' '+refBtn(t.id)+'<p>'+esc(t.text)+'</p><div class="chips"><small>前提</small>'+
@@ -339,6 +362,11 @@ function audit(){
  const menu=item.menu;
  if(menu.audience!==menu.rotated_audience)notes.push("首张人物卡移到末尾时，菜单受众会由 "+menu.audience+" 变为 "+menu.rotated_audience+"。改顺序前请核对分类。");
  $("panel").innerHTML=msg("以下是审读线索。回忆、目的地和一般时间表述可能完全合理，请连同相遇、关系和活动一起读。")+
+   fold("连续性与人物线索 · "+item.alerts.length,item.alerts.map(alertBlock).join("")||"未命中当前规则",item.alerts.length>0)+
+   fold("接幕试算 · "+item.relays.length,msg("每条开场压力取一个真实可用的组合，假设下一回合原地结清。抵达前不计算异地危机的截止时刻。")+
+    item.relays.map(r=>'<div class="block">'+refBtn(r.first)+" → "+(r.next_id?refBtn(r.next_id):"日后谈")+ln("接幕",relayText(r))+replayExample(r.example)+'</div>').join(""))+
+   fold("物件与交接 · "+item.objects.length,msg("候选别称与持有关系需结合原文核对。")+
+    item.objects.map(r=>'<div class="block">'+tag(r.word)+(r.uncertain?tag("待核"):"")+" "+issuePath(r.path)+ln(r.actions.join("、")||"提及",r.text)+'</div>').join(""))+
    section("菜单与可玩范围",ln("受众",menu.audience)+ln("题材",menu.themes.join("、"))+
     Object.entries(item.modes).map(([k,m])=>ln(modes[k],"固定开局 "+(m.fixed||0)+" 次，最少 "+(m.twist_min??"未知")+" 条转折选项，单钩子组合 "+m.limited.length+" 个")).join("")+
     notes.map(t=>'<p>'+esc(t)+'</p>').join(""))+
@@ -373,6 +401,7 @@ function plan(){
    '<p class="small">含底包和备注，待写项不计。新稿建议 9500–11500 汉字，精炼重构可用 9000–12000。单包检查通过后仍需核对篇幅与实际试玩。</p>'+
    Object.entries({...item.size.character_templates,...item.size.pressures}).filter(([key,n])=>n>(key.startsWith("$.pressures")?450:1800)).map(([key,n])=>msg(key+" 约 "+n+" 汉字，建议精简。")).join("")):"";
  $("panel").innerHTML='<p class="small">数量已含底包。分母是新稿目标，按展开后的 JSON 路径定位。</p>'+
+  ((item.questions||[]).length?fold("动机、选择与代价",item.questions.map(alertBlock).join(""),true):"")+
   (item.errors.length?msg("源稿未完成。待写 "+pending.length+" 处，校验共返回 "+item.errors.length+" 项。"):"<p>"+tag("单包检查通过","ok")+"</p>")+
   (item.editor?'<button class="solid" data-tab="write">填写与改稿</button>':
    item.stages.length&&entries.length>1?'<p class="small">如需在网页里修改文案，把源稿拖到 tools/world_studio.cmd 或运行下方单包命令。</p>':"")+

@@ -248,6 +248,34 @@ class SceneIdeasTest(unittest.TestCase):
 
 
 class ExtremeContextTest(unittest.TestCase):
+    def test_commit_guard_agrees_with_full_across_the_last_fitting_boundary(self):
+        state, _ = new_state("pressure", seed=14)
+        data = content()
+        # Find the actual transition rather than assuming constant card sizes.
+        def projection(count):
+            state["safety"]["boundaries"] = [
+                {"text": ("第%d条" % i + "保持原有边界。" * 12)[:80]} for i in range(count)
+            ]
+            frozen = copy.deepcopy(state)
+            view = CX.full(state, data)
+            notice = CX.full_blocker(state, data)
+            self.assertEqual(notice, view if view["depth"] == "blocked" else None, count)
+            self.assertEqual(CX.brief(state, data)["depth"] == "blocked", bool(notice), count)
+            self.assertEqual(state, frozen)
+            return bool(notice)
+
+        lo, hi = 0, 150
+        self.assertFalse(projection(lo))
+        self.assertTrue(projection(hi))
+        while hi - lo > 1:
+            middle = (lo + hi) // 2
+            if projection(middle):
+                hi = middle
+            else:
+                lo = middle
+        self.assertFalse(projection(lo))
+        self.assertTrue(projection(hi))
+
     def assert_blocked(self, response):
         self.assertTrue({"context", "opening", "resume", "commit_template", "preview", "skip_template", "twist_candidates"}.isdisjoint(response))
         self.assertEqual(response["context_blocked"]["limit_bytes"], CX.FULL_LIMIT)

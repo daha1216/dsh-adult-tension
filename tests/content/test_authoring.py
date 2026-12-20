@@ -17,7 +17,7 @@ import preview_openings as preview
 import review_world as review
 import world_authoring as author
 import world_studio as studio
-from helpers.domain import STORE
+from helpers.domain import STORE, apply, commit, new_state, npcs
 from helpers.fs import temp_dir
 
 
@@ -163,7 +163,9 @@ class SourceImpactTest(unittest.TestCase):
         self.assertTrue({"$.stage_labels.acquainted", "$.rules[0].text", "$.style_hint"} <=
                         {m["path"] for m in matches})
         self.assertTrue(all(m["count"] == m["text"].count("摇把") > 0 for m in matches))
-        # Retain the original 31-path regression case as an editable draft.
+        # Recreate both source passages from the 31-path draft. The live
+        # choice now names the crank, while the old mechanic trigger did.
+        raw["pressures"][0]["choice"] = "叠掌压死暗孔，还是抡大扳手硬砸齿牙卡死？"
         raw["character_templates"][1]["situation"]["trigger"] = "压摇把救受料臂当口，翻新刹车皮回扣单遭搜出。"
         with temp_dir() as tmp:
             draft = Path(tmp, wid + ".json")
@@ -508,6 +510,90 @@ class SourceImpactTest(unittest.TestCase):
         p["near"]["text"] = "九点下播后五分钟交班。"
         p.update(start_minute=8 * 60 + 35, title="交班")
         self.assertFalse(fields())
+
+    def test_editor_distinguishes_clock_conflicts_from_two_steps_and_recordings(self):
+        p = {"immediate": {"minutes": 20}, "near": {"deadline_minutes": 610}}
+
+        def issues(text):
+            return {note[0] for note in review.continuity_checks._time_notes(p, 22 * 60 + 50, "near.text", text, {})}
+
+        for words, kind in [("明早八点交件，明早九点交件。", "clock"), ("后天上午交件。", "calendar"),
+                            ("还剩四十五秒就断电。", "seconds"), ("中午撤厂。", "daylight"),
+                            ("十一天后合同到期。", "duration"), ("十个钟头后交件。", "duration")]:
+            self.assertIn(kind, issues(words), words)
+        for words in ("明早八点开封，明早九点交件。", "明早九点交件。", "十小时十分钟内交件。",
+                      "还剩四十五秒的录像。", "每隔三十秒扫描一次。", "零点八毫米厚的纸上只有一点点墨。"):
+            self.assertFalse(issues(words), words)
+        p["near"]["deadline_minutes"] = 40
+        self.assertIn("calendar", issues("明早交件。"))
+        self.assertFalse(issues("四十分钟内封存，明早送达。"))
+
+    def test_relay_preview_matches_local_resolution_and_leaves_remote_clock_unset(self):
+        pack = STORE.world("harbor_night_shift")
+        for seed, kind in ((1, "local"), (14, "lead")):
+            s, _ = new_state(seed=seed)
+            original = copy.deepcopy(s)
+            trace = preview.relay_preview(s, pack)
+            self.assertEqual(original, s)
+            self.assertEqual(trace["kind"], kind)
+            ops = [dict(op="event_resolve", event_id=eid, note="已处理。",
+                        outcome="surfaced" if e["kind"] == "foreshadow" else "fulfilled")
+                   for eid, e in s["events"].items()]
+            ops.append(dict(op="npc_action", npc_id=npcs(s)[0], action="核对清单。"))
+            after, _ = apply(s, commit("result", ops, player_authorized=True))
+            if kind == "lead":
+                self.assertNotIn("near_due", trace)
+                self.assertNotIn(trace["from_location"], trace["sites"])
+                self.assertIsNone(after["pressure"])
+            else:
+                self.assertEqual(after["pressure"]["id"], trace["next_id"])
+                due = next(e["due"] for e in after["events"].values() if e["tier"] == "near" and e["state"] == "pending")
+                self.assertEqual(trace["near_due"], preview.clock.label(due, pack.get("clock_style", "hm")))
+
+    def test_authoring_questions_distinguish_generic_choices_from_costly_actions(self):
+        draft = {"character_templates": [{"id": "witness", "decision": {"goal_options": ["听从玩家安排", "保住执照"]}}],
+                 "pressures": [{"id": "audit", "choice": "你怎么办？",
+                                "exits": [{"cost": "承担后果"}, {"cost": "签字人停职三个月"}]}]}
+        questions = list(author.writing_questions(draft))
+        self.assertEqual({(q["kind"], q["text"]) for q in questions},
+                         {("motive", "听从玩家安排"), ("choice", "你怎么办？"), ("cost", "承担后果")})
+        draft["pressures"][0]["choice"] = "交出底单，还是自掏押金延后核验？"
+        self.assertNotIn("choice", {q["kind"] for q in author.writing_questions(draft)})
+        self.assertFalse(review.object_trail({"hooks": [], "hooks[3]": "钥匙"}, owners={"witness"}))
+
+    def test_travel_threshold_compares_the_same_interval_and_preserves_a_peak(self):
+        pack = copy.deepcopy(STORE.world("orbital_elevator_cable_failure"))
+        p = pack["pressures"][0]
+        p["near"].update(text="悬臂滑移接近两米红线。", deadline_minutes=10)
+        p["trigger"] = "悬臂正以每秒三米滑向外侧。"
+        loc = next(x for x in pack["locations"] if x["id"] in p["location_ids"])
+        loc["pressure_modifiers"][p["id"]] = "悬臂每分钟滑出三十厘米。"
+
+        def speed():
+            return [x for x in review.continuity(pack)["clues"] if x["kind"] == "speed"]
+
+        notes = speed()
+        self.assertEqual(len(notes), 2)
+        self.assertTrue(all(x.get("example") for x in notes))
+        self.assertTrue(any(".pressure_modifiers." in x["path"] for x in notes))
+        p["trigger"] = "滑速一度冲到每秒三米，随即制动。"
+        loc["pressure_modifiers"][p["id"]] = "悬臂每分钟二十厘米往外滑。"
+        self.assertFalse(speed())
+
+    def test_cross_world_review_ignores_labels_drafts_and_the_source_itself(self):
+        source = STORE.world("harbor_night_shift")
+        revised = copy.deepcopy(source)
+        revised.update(id="port_revised", title="旧码头")
+        draft = dict(revised, id="unfinished", status="draft")
+        other = STORE.world("art_season_studios")
+        rows = review.world_comparison.neighbors(source, [source, draft, other, revised])
+        self.assertEqual([r["world"] for r in rows], ["port_revised", other["id"]])
+        self.assertAlmostEqual(rows[0]["score"], 1)
+        self.assertGreater(rows[0]["sections"]["consequences"], rows[1]["sections"]["consequences"])
+        revised["pressures"][0]["exits"][0]["cost"] = "必须撤回评审申请，来年才能再报名。"
+        delta = review.world_comparison.neighbors(source, [revised])[0]["sections"]
+        self.assertLess(delta["consequences"], delta["choices"])
+        self.assertEqual(delta["motives"], 1)
 
     def test_continuity_traces_location_names_and_times_to_reachable_scenes(self):
         pack = copy.deepcopy(STORE.world("fallen_knight_dungeon_pact"))

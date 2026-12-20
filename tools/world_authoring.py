@@ -77,6 +77,67 @@ def find_text(raw, term):
             for path, text in _strings(raw) if term in text]
 
 
+def decision_cards(pack):
+    """Compare a person's options and means without choosing a goal for them."""
+    for i, card in enumerate(pack["character_templates"]):
+        d, who, scene = card["decision"], card["identity"], card["situation"]
+        yield dict(id=card["id"], path="$.character_templates[%d]" % i, role=card["public_role"],
+                   goals=d["goal_options"], value=d["core_value"], never=d["never"],
+                   responses=d["pressure_responses"], withdrawal=d["withdrawal"], voices=card["voices"],
+                   authority=who["authority"], resources=who["resources"], limits=who["limits"],
+                   obligations=who["obligations"], trigger=scene["trigger"], pressure=scene["pressure"],
+                   exits=scene["exits"])
+
+
+def writing_questions(raw):
+    """Non-blocking prompts, also usable while individual draft fields are missing."""
+    def rows(obj, key):
+        values = obj.get(key) if isinstance(obj, dict) else None
+        return values if isinstance(values, list) else []
+
+    def clean(text):
+        return re.sub(r"[\s。，、？！…！!?]", "", text) if isinstance(text, str) else ""
+
+    def note(kind, path, value, reason):
+        return dict(kind=kind, path=path, item=item.get("id"), text=value if isinstance(value, str) else "",
+                    reason=reason)
+
+    choices = {}
+    for group in ("character_templates", "pressures"):
+        for i, item in enumerate(rows(raw, group)):
+            if not isinstance(item, dict):
+                continue
+            base = "$.%s[%d]." % (group, i)
+            branch = item
+            if group == "character_templates":
+                decision = item.get("decision")
+                for j, goal in enumerate(rows(decision, "goal_options")):
+                    if re.fullmatch(r"(?:听从|服从|配合|帮助|等|等待)(?:你|玩家)(?:决定|选择|安排|下令|行动|指示)?|完成任务|达成目标|见机行事", clean(goal)):
+                        yield note("motive", base + "decision.goal_options[%d]" % j, goal,
+                                   "玩家拒绝或不回应时，这个人还想保住什么，能动用什么资源？")
+                branch = item.get("situation")
+                base += "situation."
+            else:
+                choice = item.get("choice")
+                key = clean(choice)
+                if key and (key in choices or key in ("你怎么办", "你怎么选", "怎么办", "你会怎么做")):
+                    reference = "与%s用同一句问法。" % choices[key] if key in choices else ""
+                    yield note("choice", base + "choice", choice,
+                               reference + "核对本场独有的手段、受影响的人和放弃的机会。")
+                choices.setdefault(key, base + "choice")
+            costs = {}
+            for j, exit_row in enumerate(rows(branch, "exits")):
+                if not isinstance(exit_row, dict):
+                    continue
+                cost = exit_row.get("cost")
+                key = clean(cost)
+                path = base + "exits[%d].cost" % j
+                if key and (key in costs or re.fullmatch(r"(?:有人|某人|需要|要|可能)?(?:承担后果|付出代价|承担风险|有风险|损失惨重|后果自负)", key)):
+                    reference = "与%s使用相同代价。" % costs[key] if key in costs else ""
+                    yield note("cost", path, cost, reference + "谁付出什么，下一次见面能查到什么变化？")
+                costs.setdefault(key, path)
+
+
 def writing_size(pack, pending=()):
     """CONTENT_BIBLE §3.1 estimates for authors, separate from UTF-8 context limits."""
     result = {"total": 0, "character_templates": {}, "pressures": {}}
@@ -224,6 +285,7 @@ def inspect_draft(raw, name, *, editor_source=None):
         if path not in pending or "占位式内容" not in issue.get("reason", ""):
             quotas[_phase(path)]["issues"].append(issue)
     plan = dict(stages=quotas, inherited=parent, pending=len(pending), errors=problems, sources=sources,
+                questions=list(writing_questions(effective)),
                 size=writing_size(effective, pending), ready_for_preview=not problems)
     if editor_source is not None and (compiled or _can_edit(effective, sources)):
         plan["editor"] = text_editor(raw, editor_source, sources)
@@ -258,6 +320,8 @@ def display_plan(plan):
             hint = writing_hint(row["pending"][0])
             if hint:
                 print("   " + hint)
+    for prompt in plan["questions"]:
+        print("  构思提示", location(prompt["path"]), prompt["reason"])
     print("分母为创作目标。源稿校验通过，可做开局预览。" if plan["ready_for_preview"] else
           "分母为创作目标。源稿未通过，修复后重查。--json 保留全部问题。")
 

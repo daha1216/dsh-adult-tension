@@ -11,6 +11,8 @@ from world_continuity import current_sentences, daily_risks, location_aliases
 LABELS = {
     "place": "现场是否写在别处",
     "return": "已在目的地还要进入",
+    "handoff": "同一物件是否重复交付或取出",
+    "action": "动作是否已完成，门或座位的状态是否衔接",
     "timer": "日常是否提前读秒",
     "incident": "日常是否宣告事故",
     "repeat": "同场近似表达",
@@ -33,6 +35,23 @@ _ENTER = re.compile(r"(?:退回|退进|退入|赶往|钻进|跑进|进入|冲进
 _PRIMARY = {"daily.first", "pressure.trigger", "pressure.immediate", "hook", "meeting", "tension", "rule"}
 _CARD = {"card.trigger", "card.pressure"}
 _ROUTES = {"pressure.choice", "pressure.exit.option", "card.exit.option"}
+_INVITE = re.compile(r"(?:进|进入|进到|去|到|回到|跟进|上|下)(?:那间|这间|那座|那边的|旁边的)?$")
+_LATER = re.compile(r"离开|出去|出门|回来|之后|过后|等到|等[他她您你]|明[天早晚日]|稍后|待会|散场|先去|再[进回去]|约好|别进|不准进|不许进|不要进|别去|别到|没去|未进")
+_ALIASES = {"铜匙": "钥匙", "铁匙": "钥匙", "总钥": "钥匙", "门禁卡": "门卡",
+            "账簿": "账本", "帐本": "账本", "帐簿": "账本", "手电筒": "手电"}
+_PROP = re.compile(r"钥匙|铜匙|铁匙|总钥(?!匙)|门禁卡|门卡|通行证|借据|收据|账本|账簿|帐本|帐簿|合同|密信|录音笔|底片|"
+                   r"对讲机|签字笔|扳手|印章|手电筒?|摇把|螺丝刀|封条|胶卷|信封|照片|账册|名册|票根")
+_GIVE = re.compile(r"(?:递|交|塞|推|放)(?:了)?(?:给了?你|到你|进你|入你|在你)")
+_TAKE = re.compile(r"(?:取出|摸出|抽出|掏出|拿出|翻出)")
+_BACK = re.compile(r"归还|交还|递还|还给|拿回|交回|收回|递回|退回|取回|要回|还到|交回来")
+_SPARE = re.compile(r"备用|另一|第二|副本|两[把张本份]|一对|备份|上一把|替换")
+_HYPOTHESIS = re.compile(r"打算|准备|想要|正要|等你|请你|能否|要不要|刚才|刚刚|还没|尚未|并不|别把|拒绝|差点|曾把")
+_SPEAKER = re.compile(r"\{([a-z0-9_]+)\.(?:name|ta|call)\}")
+_PROP_ACTIONS = (
+    ("交回", _BACK), ("递给玩家", _GIVE), ("取出", _TAKE),
+    ("持有", re.compile(r"握着|手中|手里|拿着|持有|攥着|口袋里|保管")),
+    ("放置", re.compile(r"留在|搁在|放在|放回|藏在|锁进|压在|挂在")),
+)
 _MIN = 12
 
 
@@ -134,6 +153,43 @@ def _places(locations):
     return terms, pattern, local
 
 
+def _invitation_places(locations, terms):
+    # A two-character suffix is useful in direct speech, too noisy for general place checks.
+    places = dict(terms)
+    for key, loc in locations.items():
+        name = loc["name"][-2:]
+        if len(name) == 2 and name.isalpha() and sum(name in x["name"] for x in locations.values()) == 1:
+            places[name] = key
+    return places, re.compile("|".join(map(re.escape, sorted(places, key=lambda s: (-len(s), s)))) or r"(?!)")
+
+
+def _hook_returns(field, rows, places, pattern):
+    """Keep a speaker's invitation separate from the surrounding narration."""
+    seen = set()
+    parts = re.split(r'[“‘「"：]', field.text)
+    speeches = parts[1:]
+    if re.search(r"(?:邀请|请|叫|让|带|要|催)你(?:一同|一起|一块|跟着)?(?:进|去|到)", parts[0]):
+        speeches.append(parts[0])
+    for speech in speeches:
+        speech = re.split(r'[”’」"]', speech, 1)[0]
+        for sentence in current_sentences(speech):
+            for hit in pattern.finditer(sentence):
+                name = hit[0]
+                target = places[name]
+                before, after = sentence[:hit.start()], sentence[hit.end():]
+                if target in seen or not _INVITE.search(before) or _LATER.search(before):
+                    continue
+                if re.search(r"(?:让|请|喊|叫|送|带|派|领|催|放|押|搬|塞|拖|等)[^，。！？]{0,10}(?:进入|进到|进|去|到)(?:那间|这间|那座)?$", before):
+                    if not re.search(r"(?:请你|请您|带你|带我|让我|叫你|让你|催你|跟我|陪我)(?:一同|一块|一起|跟着)?(?:进入|进到|进|去|到)(?:那间|这间|那座)?$", before):
+                        continue
+                if after.startswith(("外", "口", "门", "旁", "后面", "隔壁", "下的", "里的", "墙外", "侧厢")):
+                    continue
+                indices = [j for j in field.cases if rows[j][3] == target]
+                if indices:
+                    seen.add(target)
+                    yield "return", indices, dict(cue=name, target=target)
+
+
 def _location_checks(field, rows, terms, pattern, local):
     route = field.kind in _ROUTES
     title = field.kind == "daily.title"
@@ -174,6 +230,86 @@ def _location_checks(field, rows, terms, pattern, local):
             seen.add(target)
             if indices:
                 yield kind, indices, dict(cue=word, target=target)
+
+
+def prop_mentions(passages, term=None):
+    """Possible aliases never become exact search hits or runtime facts."""
+    sought = {_ALIASES.get(word, word) for word in _PROP.findall(term or "")}
+    for path, text in passages:
+        for sentence in re.split(r"[。！？；\n]", text):
+            for word in dict.fromkeys(_PROP.findall(sentence)):
+                prop = _ALIASES.get(word, word)
+                if term and prop not in sought and term not in word:
+                    continue
+                clauses = [p for p in re.split(r'[，,：“”「」"]', sentence) if word in p]
+                actions = [name for name, test in _PROP_ACTIONS if any(test.search(p) for p in clauses)]
+                alias = word != (term or prop)
+                yield dict(path=path, prop=prop, word=word, text=sentence, actions=actions, alias=alias,
+                           uncertain=alias or not actions or len(set(_PROP.findall(sentence))) > 1
+                           or bool(_SPARE.search(sentence)) or not any(current_sentences(sentence))
+                           or bool(_HYPOTHESIS.search(sentence)))
+
+
+def _actions(field, slot):
+    """Keep clause order so returning the first key before using it matters."""
+    for segment in re.split(r'[：“”「」‘’"]', field.text):
+        for clause in (part for sentence in current_sentences(segment) for part in re.split(r"[，,]", sentence)):
+            if slot and re.search(r"(?:请你|请您|你先|你快|你也|你可以)(?:坐下|坐好|入座|落座)", clause):
+                yield "action", "玩家入座", None
+                continue
+            if _HYPOTHESIS.search(clause) or _SPARE.search(clause):
+                continue
+            speaker = _SPEAKER.search(clause)
+            actor = speaker[1] if speaker else None
+            if actor == "npc":
+                actor = slot
+            if _BACK.search(clause):
+                yield "reset", {_ALIASES.get(p, p) for p in _PROP.findall(clause)}, actor
+                continue
+            if _GIVE.search(clause) or (slot and _TAKE.search(clause)
+                                        and not re.search(r"你(?:又|从.{0,10})?(?:取出|摸出|抽出|掏出|拿出|翻出)", clause)
+                                        and not re.search(r"从你.{0,7}(?:取出|摸出|抽出|掏出|拿出|翻出)", clause)):
+                for word in _PROP.findall(clause):
+                    yield "handoff", _ALIASES.get(word, word), actor
+            if re.search(r"你.{0,5}(?:起身|站起|离座)", clause):
+                yield "reset", {"玩家入座"}, None
+            elif re.search(r"你(?:已经|早已|已|刚|正)?(?:在.{0,6})?(?:坐下|坐定|坐着|坐在|落座|入座)", clause):
+                yield "action", "玩家入座", None
+            if re.search(r"开了?门|门.{0,3}开了|推开.{0,3}门|门又开", clause):
+                yield "reset", {"关门"}, None
+            elif re.search(r"(?:合上|关上|关好|掩上|带上|锁好)了?(?:房|这扇)?门|(?:房|这扇)?门.{0,4}(?:关上|关好|合上|锁好)", clause):
+                yield "action", "关门", None
+
+
+def _handoff_checks(fields, pack):
+    before = defaultdict(list)
+    slots = {"$.hooks[%d].text" % i: h["slot"] for i, h in enumerate(pack["hooks"])}
+    for field in fields:
+        if field.kind not in ("daily.first", "meeting", "pressure.trigger", "pressure.immediate", "hook"):
+            continue
+        offered, seen = {}, set()
+        for kind, cue, actor in _actions(field, slots.get(field.path)):
+            if kind == "reset":
+                for key in (before if field.kind == "hook" else list(offered)):
+                    if key[1] in cue or (not cue and key[0] == "handoff"):
+                        seen.add(key)
+                        offered.pop(key, None)
+            elif field.kind == "hook":
+                key = kind, cue
+                if key in seen:
+                    continue
+                seen.add(key)
+                for first, owner in before[key]:
+                    if owner and actor and owner != actor:
+                        continue
+                    common = first.cases & field.cases
+                    if common:
+                        yield kind, first, common, dict(cue=cue, second=field.path,
+                                                       second_kind=field.kind, second_text=field.text)
+            else:
+                offered[kind, cue] = actor
+        for key, actor in offered.items():
+            before[key].append((field, actor))
 
 
 def _repeat_checks(fields):
@@ -260,6 +396,7 @@ def review(pack, profiles, planned_rows):
     rows = sorted(plan)
     locations = {loc["id"]: loc for loc in pack["locations"]}
     places = _places(locations)
+    invitations = _invitation_places(locations, places[0])
     fields = list(_fields(pack, rows))
     findings = []
 
@@ -273,6 +410,9 @@ def review(pack, profiles, planned_rows):
     for field in fields:
         for group, indices, details in _location_checks(field, rows, *places):
             note(group, field, indices, details)
+        if field.kind == "hook":
+            for group, indices, details in _hook_returns(field, rows, *invitations):
+                note(group, field, indices, details)
         if field.kind in _CARD | {"hook", "meeting", "rule", "tension", "narrator.limit_gap"}:
             everyday = [j for j in field.cases if rows[j][0] == "daily"]
             if everyday:
@@ -281,6 +421,8 @@ def review(pack, profiles, planned_rows):
                             r"倒计时|倒数|读秒|死线|剩|只余|不到|还[有要]|[时秒分钟刻]后|限时|必须|只有", cue):
                         continue
                     note(group, field, everyday, dict(cue=cue))
+    for group, field, indices, details in _handoff_checks(fields, pack):
+        note(group, field, indices, details)
     for group, field, indices, details in _repeat_checks(fields):
         note(group, field, indices, details)
     counts = Counter(f["group"] for f in findings)

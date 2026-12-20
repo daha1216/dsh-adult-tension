@@ -389,7 +389,7 @@ def _header(state, content, save=None, depth="brief"):
     if f_keys:
         context["fact_keys"] = f_keys
     if state.get("epilogue_plaque"):
-        context["epilogue_plaque"] = state["epilogue_plaque"]
+        context["epilogue_plaque"] = director.visible_plaque(state["epilogue_plaque"])
     # Style preferences appear only when the player changed them: absent means standard.
     for key in ("pace", "explicitness"):
         if state["preferences"][key] != "standard":
@@ -420,6 +420,11 @@ def brief(state, content, save=None):
     # Keep the shared header intact for a possible upgrade. Copy only the
     # sections changed by brief, and let _fit shorten lists by replacement.
     context = dict(header, safety=dict(header["safety"]))
+    # Old plaques carry the same portraits under two names. Keep both in
+    # saves and full views, and keep distinct legacy fields even in brief.
+    plaque = context.get("epilogue_plaque")
+    if plaque and "bonds" in plaque and "characters" in plaque and plaque["characters"] == plaque["bonds"]:
+        context["epilogue_plaque"] = {k: v for k, v in plaque.items() if k != "characters"}
     context["due_soon"] = pending_events(state, world, LIMITS["due_soon"])
     context["known_facts"] = player_facts(state, LIMITS["known_facts"], ranked=ranked)
     context["safety"]["leverage"] = _leverage(state, only_present=True)
@@ -428,16 +433,20 @@ def brief(state, content, save=None):
         # Right after a chapter closes its turns are archived; the chapter
         # summary keeps the thread until new turn summaries accumulate.
         context["last_chapter"] = chapters[-1]["summary"]
+    keep_direction = director.between_acts(state)
     _fit(
         context,
         BRIEF_LIMIT,
         ("fact_keys", "plot_hooks", "known_facts", "due_soon", "nearby", "cross_currents", "director_cue", "scene_responses", "recent", "last_quotes"),
         fact_floor=_brief_fact_floor(context["known_facts"], ranked, state["turn"]),
+        cue_floor=int(keep_direction),
     )
     limit = BRIEF_LIMIT - SIZE_FIELD_RESERVE
     if context["size_bytes"] > limit:
         context.pop("size_bytes", None)
         for opt_key in ("fact_keys", "plot_hooks", "flashback_cue", "cross_currents", "director_cue", "epilogue_plaque"):
+            if keep_direction and opt_key == "director_cue":
+                continue
             if size_of(context) > limit:
                 context.pop(opt_key, None)
         if size_of(context) > limit:
@@ -460,10 +469,7 @@ def brief(state, content, save=None):
     check = dict(header, player=dict(header["player"]), scene=dict(header["scene"]))
     if "fact_keys" in check:
         check["fact_keys"] = list(check["fact_keys"])
-    full_view = _full_from_header(state, content, check, ranked, standby)
-    if full_view["depth"] == "blocked":
-        return full_view
-    return context
+    return _full_from_header(state, content, check, ranked, standby, guard=True) or context
 
 
 def _card(state, world, char):
@@ -512,6 +518,14 @@ def full(state, content, save=None):
         return blocked(state)
     context, ranked, standby = _header(state, content, save, "full")
     return _full_from_header(state, content, context, ranked, standby)
+
+
+def full_blocker(state, content, save=None):
+    """Return the recovery notice, or None. Never expose a partial view."""
+    if _exceeds_minimum(state):
+        return blocked(state)
+    context, ranked, standby = _header(state, content, save, "full")
+    return _full_from_header(state, content, context, ranked, standby, guard=True)
 
 
 def _scene_ideas(state, world, hooks, events):
@@ -585,7 +599,7 @@ def _scene_ideas(state, world, hooks, events):
     return ideas[:6]
 
 
-def _full_from_header(state, content, context, ranked, standby):
+def _full_from_header(state, content, context, ranked, standby, *, guard=False):
     context["depth"] = "full"
     world = content["world"]
     player = state["player_id"]
@@ -670,7 +684,11 @@ def _full_from_header(state, content, context, ranked, standby):
     }
     if pools.get("order") == "given_first":
         context["name_pool"]["order"] = "名在前、姓在后，中间用“·”"
+    if guard and _fits_with_roster(context):
+        return None
     _fit_full(context, state)
+    if guard and context["depth"] != "blocked":
+        return None
     return context
 
 
@@ -1103,7 +1121,10 @@ def _compact_full(context, state):
         context.pop("prologue", None)  # already present as prologue_merge.previous
     for card in context["characters"]:
         card.pop("to_player", None)  # repeated in relationships
-    context.pop("director_cue", None)
+    # The first cue may be the only remaining way to find a deferred act.
+    keep_direction = director.between_acts(state)
+    if not keep_direction:
+        context.pop("director_cue", None)
     events = context["events"]
     for item in events[LIMITS["due_soon"]:]:
         item.pop("due_label", None)  # still exact via clock and in_minutes
@@ -1160,7 +1181,28 @@ def _compact_full(context, state):
         for key in ("role", "adult_context"):
             if len(card[key]) > 12:
                 card[key] = card[key][:12] + "…"
-    _fit_event_titles(context, 1, limit)
+    if not _fit_event_titles(context, 1, limit) and keep_direction:
+        # A hint must never make otherwise playable mandatory data block.
+        context.pop("director_cue", None)
+        _fit_event_titles(context, 1, limit)
+
+
+def _fits_with_roster(context):
+    """Sufficient upper bound at the away-roster step of _full_steps.
+
+    By that step, absent cards are roster lines, the player fact list has
+    reached its second floor, and the extras below are gone. All other
+    intervening operations only remove data. Count their original bytes,
+    including all deadlines, rules, leverage, boundaries and merge sources.
+    If even this bound fits, a caller that needs only a yes/no can skip
+    measuring every intermediate cut. Otherwise use the real fitter.
+    """
+    bound = dict(context)
+    for key in ("standby_cast", "fact_keys", "plot_hooks", "flashback_cue", "epilogue_plaque"):
+        bound.pop(key, None)
+    bound["characters"] = [c if c["present"] else _roster_line(c) for c in context["characters"]]
+    bound["player_facts"] = context["player_facts"][:PLAYER_FACTS_FLOORS[1]]
+    return size_of(bound) <= FULL_LIMIT - SIZE_FIELD_RESERVE
 
 
 def _fit_full(context, state):
@@ -1181,7 +1223,7 @@ def _fit_full(context, state):
         context.update(blocked(state))
 
 
-def _fit(context, limit, order, *, fact_floor=0):
+def _fit(context, limit, order, *, fact_floor=0, cue_floor=0):
     """Trim lists in the given order until the context fits."""
     limit -= SIZE_FIELD_RESERVE
     size = size_of(context)
@@ -1191,6 +1233,8 @@ def _fit(context, limit, order, *, fact_floor=0):
         items = context.get(key)
         if isinstance(items, list) and items:
             floor = fact_floor if key == "known_facts" else int(key == "due_soon")
+            if key == "director_cue":
+                floor = cue_floor
             context[key] = list(items)
             size = _trim_list(context[key], floor, size, limit)
     context["size_bytes"] = size

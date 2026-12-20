@@ -237,7 +237,8 @@ def settlement_requests(state, report, turn):
     (finalize_requests) sets the actual requests, after every operation."""
     return {
         "chapter_summary": report["crossed_day"] or (turn - state["counters"]["last_chapter_turn"] >= CHAPTER_EVERY),
-        "twist_offer": bool(report["crossed_day"] and state["mode"] == "pressure" and not state["counters"]["twists"]["auto_offered"]),
+        "twist_offer": bool(report["crossed_day"] and state["mode"] == "pressure" and state.get("pressure")
+                            and not state["counters"]["twists"]["auto_offered"]),
         "offscreen_beat_candidates": list((report.get("offscreen") or {}).get("candidates", [])),
     }
 
@@ -255,6 +256,9 @@ def finalize_requests(state, world, crossed_day, accepted_twist):
     # The next record takes it or lets it go; a candidate's id can still be
     # accepted after that (twist_accept checks the world, not the offer).
     requests["twist_offer"] = None
+    if state["mode"] == "pressure" and not state.get("pressure"):
+        # No automatic twist while travelling. Do not consume the next opportunity.
+        return
     if crossed_day and not accepted_twist and state["mode"] == "pressure" and not counters["twists"]["auto_offered"]:
         offer = twist_candidates(state, world, "twist.auto", state["clock"]["day"])
         if offer:

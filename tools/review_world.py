@@ -12,7 +12,9 @@ import _runtime  # noqa: E402
 
 _runtime.use_runtime()
 import compile_content as compiler  # noqa: E402
+import preview_openings  # noqa: E402
 import world_authoring as author  # noqa: E402
+import world_comparison  # noqa: E402
 import world_continuity as continuity_checks  # noqa: E402
 import world_scenes  # noqa: E402
 from world_continuity import pressure_times  # noqa: E402
@@ -63,18 +65,66 @@ def references(value, target, path="$", field=None):
     yield from dict.fromkeys(p for key, p in reference_edges(value, path, field) if key == target)
 
 
+def object_trail(source, *, term=None, owners=None, paths=()):
+    """Surface possible aliases next to the original passages. Never resolve ownership from text."""
+    def passages():
+        for path, text in author._strings(source):
+            if owners is None or path in paths:
+                yield path, text
+                continue
+            match = author.OWNER.match(path)
+            if match and isinstance(source, dict):
+                group = source.get(match[1])
+                if isinstance(group, list) and int(match[2]) < len(group):
+                    item = group[int(match[2])]
+                    if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"] in owners:
+                        yield path, text
+
+    return list(world_scenes.prop_mentions(passages(), term))
+
+
+def show_objects(report):
+    if report.get("objects"):
+        print("物件线索，别称、位置与持有者需结合上下文核对。")
+    for entry in report.get("objects", ()):
+        print("  ", entry["path"], entry["word"], "、".join(entry["actions"]) or "提及",
+              "待核" if entry["uncertain"] else "", entry["text"])
+
+
 def story_outline(pack):
     """Keep original alternatives and prerequisites for the author. No particular run is implied."""
     return dict(
         id=pack["id"], title=pack["title"], status=pack["status"], premise=pack["premise"], tone=pack["tone"],
         player_roles=[p["role"] for p in pack["player_identities"]],
-        cast={c["id"]: dict(role=c["public_role"], goals=c["decision"]["goal_options"])
+        cast={c["id"]: dict(role=c["public_role"], goals=c["decision"]["goal_options"],
+                            value=c["decision"]["core_value"], resources=c["identity"]["resources"])
               for c in pack["character_templates"]},
         daily=[a["title"] for a in pack["daily_activities"]],
-        pressures=[dict(id=p["id"], title=p["title"], choice=p["choice"]) for p in pack["pressures"]],
+        pressures=[dict(id=p["id"], title=p["title"], choice=p["choice"], exits=p["exits"]) for p in pack["pressures"]],
         twists=[dict(text=t["text"], requires=t["requires"]) for t in pack["twists"]],
         errors=[],
     )
+
+
+def relay_examples(pack, scenes):
+    """One reproducible next-act hypothesis per reachable opening pressure."""
+    version = compiler.read_json(str(Path(compiler.SRC, "content.json")))["content_version"]
+    by_id = {p["id"]: p for p in pack["pressures"]}
+    visited = set()
+    for row in scenes:
+        if row["mode"] != "pressure" or row["item"] in visited:
+            continue
+        visited.add(row["item"])
+        example = dict(continuity_checks._example(row), hook=row["hooks"][0])
+        request = world_scenes._example(pack, ("pressure", row["combo"], row["item"], row["place"], example["hook"]),
+                                        (row["gender"], row["identity"]))
+        seed = request.pop("seed")
+        state, _ = opening.build(pack, seed, opening.normalize_conditions(request), version)
+        relay = preview_openings.relay_preview(state, pack)
+        if relay["kind"] != "ending":
+            p = by_id[relay["next_id"]]
+            relay["clock_fields"] = list(continuity_checks.fixed_clocks(pack, p, relay["sites"]))
+        yield dict(relay, seed=seed, example=example)
 
 
 def continuity(pack, *, scenes=None):
@@ -84,6 +134,8 @@ def continuity(pack, *, scenes=None):
     daily_public = []
     clues = list(continuity_checks.clues(pack, scenes, daily_public=daily_public))
     return dict(id=pack["id"], title=pack["title"], pressure_times=list(pressure_times(pack)),
+                relays=list(relay_examples(pack, scenes)), decisions=list(author.decision_cards(pack)),
+                questions=list(author.writing_questions(pack)),
                 clues=clues, daily_public=daily_public, standby_clues=continuity_checks.standby_clues(pack, scenes, clues),
                 **continuity_checks.shared_prose(pack, scenes), errors=[])
 
@@ -97,6 +149,7 @@ def display_clues(report):
         if "example" in clue:
             row = clue["example"]
             args = ["--" + ("location" if k == "place" else k) + " " + v for k, v in row.items() if v]
+            args.extend(("--start 17", "--seeds 1"))
             print("     示例", " ".join(args))
     if report.get("standby_clues"):
         print("另查待命人物入场后才可能遇到的问题")
@@ -172,6 +225,8 @@ def impact(raw, name, key):
             visible = hooks | {k for s in result["scenes"] for k in (s["combo"], s["item"])}
             visible.update(result["cards"])
             visible.update(result["tensions"])
+            visible.update(s["place"] for s in result["scenes"])
+            result["objects"] = object_trail(pack, owners=visible)
             result["clues"] = [c for c in continuity_checks.clues(pack, result["scenes"]) if c["item"] in visible]
             result["standby_clues"] = continuity_checks.standby_clues(pack, result["scenes"], result["clues"])
             result["labels"] = {row["id"]: row[field] for group, field in (
@@ -222,6 +277,7 @@ def display_impact(report):
                     print("  出路", exit_row["option"], "代价", exit_row["cost"])
             display_shared(report)
             display_clues(report)
+            show_objects(report)
     if report["errors"]:
         print(report["errors"][0]["reason"])
 
@@ -438,6 +494,47 @@ def _requirement_changes(previous, pack):
             yield dict(id=key, old=old[key], new=new)
 
 
+def editorial_alerts(pack, *, review=None):
+    """Separate author evidence from hard validation, with stable owners across row moves."""
+    if review is None:
+        review = continuity(pack)
+    scenes = scene_review(pack)
+    for clue in review["clues"] + review["standby_clues"] + review["questions"]:
+        yield dict(clue, source="continuity")
+    for relay in review["relays"]:
+        for field in relay.get("clock_fields", ()):
+            yield dict(field, source="relay", kind="fixed_clock", item=relay["next_id"],
+                       first=relay["first"], example=relay["example"], seed=relay["seed"],
+                       reason="从%s接幕，按实际开幕时间起算。核对固定时刻能否沿用。" % relay["first"])
+    for item in scenes["findings"]:
+        yield dict(item, source="scenes", reason=scenes["labels"][item["group"]])
+
+
+def _alert_map(pack):
+    def stable(path):
+        match = author.OWNER.match(path)
+        if not match:
+            return path
+        owner = pack[match[1]][int(match[2])].get("id")
+        return match[1] + "." + owner + path[match.end():] if owner else path
+
+    result = {}
+    for row in editorial_alerts(pack):
+        key = (row["source"], row.get("group", row["kind"]), stable(row["path"]),
+               stable(row.get("second", "")), row.get("target", ""), row.get("first", ""))
+        result.setdefault(key, []).append(row)
+    return result
+
+
+def _alert_changes(previous, pack):
+    before, after = _alert_map(previous), _alert_map(pack)
+    for key in sorted(before.keys() | after.keys()):
+        a, b = before.get(key, []), after.get(key, [])
+        if a != b:
+            yield dict(kind="added" if not a else "removed" if not b else "changed", owner_path=key[2],
+                       before=a, after=b)
+
+
 def compare_compiled(pack, menu, store=None):
     """Compare actual choices before compiling, keeping distinct player conditions separate."""
     if store is None:
@@ -497,6 +594,7 @@ def compare_compiled(pack, menu, store=None):
                   preference_changes=list(_preference_changes(previous, pack)), tag_changes=list(_tag_changes(previous, pack)),
                   standby_changes=list(_standby_changes(previous, pack)),
                   requirement_changes=list(_requirement_changes(previous, pack)))
+    result["alert_changes"] = list(_alert_changes(previous, pack)) if result["fields"] else []
     return result
 
 
@@ -635,6 +733,10 @@ def review(raw, name, copies=False, compact_to=None, compare=False):
                 report["notes"].append("%s 约 %d 汉字，创作上限 %d" % (path, count, limit))
     if copies:
         report["copies"] = list(exact_copies(pack))
+        store = ContentStore(compiler.OUT)
+        others = (store.world(w["id"]) for w in store.index()["worlds"]
+                  if w["status"] == "released" and w["id"] != pack["id"])
+        report["story_neighbors"] = world_comparison.neighbors(pack, others)
     if compare:
         report["comparison"] = compare_compiled(pack, report["menu"])
         scenes = []
@@ -668,6 +770,10 @@ def display_comparison(diff):
         print("  归一化后 %d 处字段或顺序变化，--json 可看全部新旧值。" % len(diff["fields"]))
         for row in diff["fields"][:8]:
             print("  ", row["kind"], row["path"], row["owner"] or "")
+    if diff.get("alert_changes"):
+        print("  审稿提示变化 %d 组，--json 的 alert_changes 可看复现条件。请逐条核实。" % len(diff["alert_changes"]))
+        for change in diff["alert_changes"][:8]:
+            print("  ", change["kind"], change["owner_path"], (change["after"] or change["before"])[0]["reason"])
     for key, ids in diff["removed_ids"].items():
         print("  已移除", key, ", ".join(ids))
     for key, change in diff["menu"].items():
@@ -711,6 +817,7 @@ def display(report):
         print("源文件引用匹配 %d 处" % len(report["references"]))
         for path in report["references"]:
             print(path)
+        show_objects(report)
         return
     if "menu" in report:
         print("《%s》 %s  %s  约 %d 汉字，可省默认项 %d" % (
@@ -752,6 +859,11 @@ def display(report):
             print("原文相同 %(path)s 与 %(world)s %(other)s，%(length)d 字符" % match)
         if "copies" in report:
             print("与其他已编译世界逐字相同的长文本匹配 %d 处" % len(report["copies"]))
+        if report.get("story_neighbors"):
+            print("可对读的正式世界。以下按六类素材的用词相似度排序，不能据此判定重复。")
+            for other in report["story_neighbors"]:
+                print("  《%s》%s  %.3f" % (other["title"], other["world"], other["score"]))
+                print("    python -B tools/review_world.py %s --story" % other["world"])
         if "compact_to" in report:
             print("已写入等价副本", report["compact_to"])
     for error in report["errors"]:
@@ -770,7 +882,7 @@ def main(argv):
     query.add_argument("--scenes", action="store_true", help="按可达开局复核异地动作、人物处境及同场近似表达，附复现条件")
     query.add_argument("--draft", action="store_true", help="按写作阶段整理问题与缺口，未通过时仍返回非零")
     query.add_argument("--story", action="store_true", help="从有效源稿提取供 AI 总结方向的精简 JSON，含备选目标和条件转折")
-    parser.add_argument("--copies", action="store_true", help="对照其他已编译世界，提示至少 16 字符的相同原文")
+    parser.add_argument("--copies", action="store_true", help="对照已编译世界，查至少 16 字符的相同原文，另按规则、人物和取舍等找对读样本")
     parser.add_argument("--compare", action="store_true", help="编译前对照同 ID 世界的字段、顺序、开局、身份、配对偏好、待命卡、标签、转折和菜单变化")
     parser.add_argument("--compact-to", metavar="PATH", help="省略默认值，核对等价后另写一个新文件")
     parser.add_argument("--json", action="store_true")
@@ -797,9 +909,11 @@ def main(argv):
         elif args.impact:
             report = impact(raw, path.name, args.impact)
         elif args.refs:
-            report = dict(references=list(references(raw, args.refs)), errors=[])
+            paths = list(references(raw, args.refs))
+            report = dict(references=paths, objects=object_trail(raw, owners={args.refs}, paths=set(paths)), errors=[])
         elif args.find is not None:
-            report = dict(term=args.find, matches=author.find_text(raw, args.find), errors=[])
+            report = dict(term=args.find, matches=author.find_text(raw, args.find),
+                          objects=object_trail(raw, term=args.find), errors=[])
         else:
             report = review(raw, path.name, args.copies, args.compact_to, args.compare)
     except AppError as err:
@@ -816,6 +930,7 @@ def main(argv):
         print("本文件有 %d 个字段含原文“%s”" % (len(report["matches"]), report["term"]))
         for m in report["matches"]:
             print("  ", m["path"], "×%d" % m["count"], m["text"])
+        show_objects(report)
     elif "stages" in report:
         author.display_plan(report)
     elif args.scenes and "findings" in report:
@@ -828,6 +943,14 @@ def main(argv):
         print("开局 → 眼前事件 → 近期时限 → 远期伏笔")
         for row in report["pressure_times"]:
             print(row["id"], row["start"], "→", row["immediate_due"], "→", row["near_due"], "→", row["far_due"])
+        print("接幕试算按下一回合在原地收束，异地等抵达后才开始计时。固定时刻请与实际起算点对照。")
+        for row in report["relays"]:
+            print("  ", row["first"], "→", row.get("next_id", "一幕终局"), row.get("starts", ""),
+                  row.get("near_due", ""), "、".join(row.get("sites", ())))
+            for field in row.get("clock_fields", ()):
+                print("    ", field["path"], field["text"])
+        for question in report["questions"]:
+            print("  构思提示", question["path"], question["reason"])
         display_clues(report)
         display_shared(report)
     else:

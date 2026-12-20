@@ -69,6 +69,31 @@ def _bond_portrait(state, char, player):
     return "%s（%s）" % (tone, stance) if stance else tone
 
 
+def act_count(number):
+    if type(number) is not int or number < 1:
+        return "本次"
+    return "%s幕" % ("两" if number == 2 else CL.cn_number(number))
+
+
+def _ending_summary(number):
+    return "%s危机已告一段落，悬顶的时限已解除。此后昼夜流转，皆归自由日后谈。" % act_count(number)
+
+
+def visible_plaque(plaque):
+    """Correct only the old built-in three-act wording, never rewrite the saved ending."""
+    if not isinstance(plaque, dict):
+        return plaque
+    number = plaque.get("acts_cleared")
+    if (type(number) is int and number in (1, 2)
+            and plaque.get("summary") == "连环三幕危机尽数渡过，悬顶的时限已然解除；此后昼夜流转，皆归自由日后谈。"):
+        result = dict(plaque, summary=_ending_summary(number))
+        title = result.get("title")
+        if isinstance(title, str) and title.endswith("》三幕终局铭牌"):
+            result["title"] = title.removesuffix("三幕终局铭牌") + act_count(number) + "终局铭牌"
+        return result
+    return plaque
+
+
 def _complete_pressure_epilogue(work, arc, turn_no):
     player = work["player_id"]
     arc["completed"] = True
@@ -80,7 +105,7 @@ def _complete_pressure_epilogue(work, arc, turn_no):
             event["state"] = "cancelled"
             event["outcome"] = "cancelled_by_story"
             event["resolved_turn"] = turn_no
-            event["note"] = "三幕风波落定，转入自由日后谈"
+            event["note"] = "%s风波落定，转入自由日后谈" % act_count(arc["act"])
     bonds = []
     for cid, char in sorted(work["characters"].items()):
         if cid == player or char["tier"] != "major":
@@ -100,10 +125,10 @@ def _complete_pressure_epilogue(work, arc, turn_no):
             }
         )
     work["epilogue_plaque"] = {
-        "title": "《%s》三幕终局铭牌" % work["world_title"],
+        "title": "《%s》%s终局铭牌" % (work["world_title"], act_count(arc["act"])),
         "cleared_turn": turn_no,
         "acts_cleared": arc["act"],
-        "summary": "连环三幕危机尽数渡过，悬顶的时限已然解除；此后昼夜流转，皆归自由日后谈。",
+        "summary": _ending_summary(arc["act"]),
         "bonds": bonds,
         "characters": bonds,
     }
@@ -223,6 +248,66 @@ def _activate_pressure_act(work, world, chosen_raw, turn_no, arc, fact_coord=Non
             }
 
 
+def _relay_choice(state, world, arc, turn):
+    """Recreate a deferred choice from its original turn, including the roster at that turn.
+
+    During the gap the game remains in pressure mode with no active pressure.
+    Neither the old pressure nor a future trigger is a current event. The seed,
+    used IDs and relay turn already survive undo, export and chapter archival.
+    """
+    waiting = state.get("pressure") is None
+    when = arc.get("relayed_turn", 0) if waiting else turn
+    blocked = opening.blocked_tags(state)
+    locations = available_locations(state, world, blocked)
+    here = state["scene"]["location_id"]
+    present = set(state["scene"]["present"])
+    known = {cid for cid, char in state["characters"].items()
+             if not waiting or (char.get("introduced_turn") or 0) <= when}
+    choices = []
+    for p in sorted(world.get("pressures", ()), key=lambda item: item["id"]):
+        if p["id"] in arc["used_ids"] or blocked.intersection(p.get("tags") or ()):
+            continue
+        lv = p.get("leverage")
+        required = {lv["holder"], lv["subject"]} if lv else set()
+        if not required <= known or any(_blocked_actor(state, world, c, blocked) for c in required):
+            continue
+        places = [lid for lid in (p.get("location_ids") or locations) if lid in locations]
+        if places:
+            choices.append((p, places, sorted(required - present)))
+    if not choices:
+        return None
+    # Prefer a playable local act once. Travelling via another possible scene
+    # or introducing a new character must not silently shuffle the announced lead.
+    ready = [] if waiting else [row for row in choices if here in row[1] and not row[2]]
+    return rng.pick(state["seed"], "director.pressure_relay", ready or choices, arc["act"] + 1, when)
+
+
+def between_acts(state):
+    if state["mode"] != "pressure" or state.get("pressure"):
+        return False
+    arc = state["counters"].get("pressure_arc") or {}
+    return bool(arc.get("used_ids")) and not arc.get("completed")
+
+
+def pressure_lead(state, world):
+    """A public direction only. The pressure title, problem and leverage may all be secrets."""
+    if not between_acts(state) or state["safety"]["paused"] or free_text_boundary(state):
+        return None
+    arc = state["counters"]["pressure_arc"]
+    choice = _relay_choice(state, world, arc, state["turn"])
+    if not choice:
+        return None
+    _, places, missing = choice
+    if state["scene"]["location_id"] not in places:
+        return "去「%s」查一条线索" % SS.location(world, places[0])["name"]
+    if missing:
+        player = state["player_id"]
+        if all(SS.has_edge_either(state, player, cid) for cid in missing):
+            return "等%s到场，再核对线索" % "、".join(state["characters"][cid]["name"] for cid in missing)
+        return "等相关的人到场，再核对线索"
+    return "留意现场的新线索"
+
+
 def advance_pressure_arc(work, world, turn_no=None, fact_coord=None, event_coord=None):
     """If in pressure mode and all current pressure.* events have cleared,
     relay the next unused pressure act (Acts 2 -> 3) or write epilogue_plaque."""
@@ -241,29 +326,17 @@ def advance_pressure_arc(work, world, turn_no=None, fact_coord=None, event_coord
         e["state"] == "pending" and e["dedupe_key"].startswith("pressure.")
         for e in work["events"].values()
     )
-    if has_pending_pressure or arc.get("completed"):
+    if has_pending_pressure or arc.get("completed") or work["safety"]["paused"]:
         return False
     if arc["act"] < MAX_PRESSURE_ACTS:
-        blocked_tags = opening.blocked_tags(work)
-        known_chars = set(work["characters"])
-        here_id = work["scene"]["location_id"]
-        present_set = set(work["scene"]["present"])
-        all_valid = [
-            p
-            for p in sorted(world.get("pressures", []), key=lambda item: item["id"])
-            if p["id"] not in arc["used_ids"]
-            and not (set(p.get("tags") or ()) & blocked_tags)
-            and (not p.get("leverage") or {p["leverage"]["holder"], p["leverage"]["subject"]} <= known_chars)
-        ]
-        loc_valid = [p for p in all_valid if not p.get("location_ids") or here_id in p["location_ids"]]
-        strict_valid = [
-            p
-            for p in loc_valid
-            if not p.get("leverage") or {p["leverage"]["holder"], p["leverage"]["subject"]} <= present_set
-        ]
-        candidates = strict_valid or loc_valid or all_valid
-        if candidates:
-            chosen = rng.pick(work["seed"], "director.pressure_relay", candidates, arc["act"] + 1, t_no)
+        choice = _relay_choice(work, world, arc, t_no)
+        if choice:
+            chosen, places, missing = choice
+            if work["scene"]["location_id"] not in places or missing:
+                if work.get("pressure"):
+                    work["pressure"] = None
+                    arc["relayed_turn"] = t_no
+                return False
             _activate_pressure_act(work, world, chosen, t_no, arc, fact_coord=fact_coord, event_coord=event_coord)
             counters["quiet_turns"] = 0
             return True
@@ -365,7 +438,9 @@ def build_cues(state, world):
     blocked = opening.blocked_tags(state)
     if (blocked.intersection(ST.INTIMACY_TAGS + ST.CONFLICT_TAGS)
             or state.get("pressure") and _blocked_pressure(world, state["pressure"]["id"], blocked)):
-        return ["遵守已登记的界线，从在场人物的目标和可见变化推进，不替玩家作决定。"]
+        lead = pressure_lead(state, world)
+        return ["遵守已登记的界线，从在场人物的目标和可见变化推进，不替玩家作决定。"
+                + ("下一幕尚未开始，可以%s。" % lead if lead else "")]
     player = state["player_id"]
     present_majors = [
         state["characters"][cid]
@@ -416,10 +491,15 @@ def build_cues(state, world):
     arc = state["counters"].get("pressure_arc") or {}
     batch_start = state["counters"].get("last_batch_start_turn", state["turn"])
     relayed_in_record = batch_start <= arc.get("relayed_turn", 0) <= state["turn"]
-    if state.get("epilogue_plaque") and relayed_in_record:
-        cues.append("终局落定：三幕危机已全部打穿并生成终局铭牌，正文转入无倒计时催逼的自由日后谈。")
+    lead = pressure_lead(state, world)
+    if lead:
+        cues.insert(0, "下一幕尚未开始。可以%s。由玩家决定是否转场，别提前写出危机或倒计时。" % lead)
+    elif state.get("epilogue_plaque") and relayed_in_record:
+        number = state["epilogue_plaque"].get("acts_cleared", arc.get("act"))
+        cues.append("终局落定：%s危机已收束，正文转入自由日后谈。" % act_count(number))
     elif relayed_in_record and state.get("pressure"):
-        cues.append("变局接力：第%d幕压力「%s」已悄然压上台面，把新危机揉进眼前人物动作与异响中。" % (arc["act"], state["pressure"]["title"]))
+        cues.append("变局接力：第%d幕「%s」从现场起算。按当前事件余时写，别重报开局时刻或重演已过的节点。" % (
+            arc["act"], state["pressure"]["title"]))
     elif state["counters"].get("smart_spark_turn") == state["turn"] or (
         state["preferences"].get("smart_pacing") and state["counters"].get("quiet_turns", 0) >= SMART_PACING_QUIET_TURNS - 1
     ):
@@ -844,6 +924,7 @@ def build_plot_hooks(state, world, *, ranked=(), standby=None):
         standby = opening.standby_previews(state, world)
     public = _public_clues(state, world, ranked, blocked, refused)
     setting = ((here or {}).get("name", ""), world["title"])
+    lead = pressure_lead(state, world)
     return [_local_hook(state, here, action, public, refused, opener, setting),
-            _shift_hook(raw_here, locations, standby, focus, public),
+            "② " + lead if lead else _shift_hook(raw_here, locations, standby, focus, public),
             _stakes_hook(state, world, blocked, refused, opener)]

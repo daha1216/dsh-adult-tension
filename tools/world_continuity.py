@@ -10,7 +10,7 @@ import re
 from adult_tension.domain import clock
 
 
-_DURATION = re.compile(r"([零一二三四五六七八九十百千万两半0-9]+)(分钟|个?小时|刻钟|个?时辰)")
+_DURATION = re.compile(r"([零一二三四五六七八九十百千万两半0-9]+)(分钟|个?小时|个?钟头|刻钟|个?时辰|天(?=后|以后|之内|内))")
 _NUMBERS = {clock.cn_number(n): n for n in range(100)}
 _NUMBERS.update({"两": 2, "半": 0.5})
 _NUMBERS.update({"零" + clock.cn_number(n): n for n in range(1, 10)})
@@ -20,7 +20,11 @@ _TIME = re.compile(r"(?P<period>凌晨|早上|上午|中午|下午|傍晚|晚上
                    r"|(?P<hh>\d{1,2})[:：](?P<mm>\d{2}))(?!点|滴|头|心|钱|名册|燃|着|亮|火|灯|钟头|[一二三四五六七八九十零0-9])")
 _ANCHOR = re.compile(r"(下播|收播|收摊|打烊|闭馆|清场|交班|封匣|通电|锁门|落锁|熄灯|换防)")
 _UNFINISHED = re.compile(r"(?:把[^。？！；]{1,20}(?:接|送|带|拉|推|交)|[力量气血水]注|将|把|被|并|与|或|(?<!掺)和|在|还没|为了|以及|需要|必须)[，、：]?$")
-_PERIOD = re.compile(r"破晓|拂晓|天亮|天明|清晨|晨光|黎明|日出|五更|天色.{0,6}泛白|正午|子夜|夜半|午夜|后半夜")
+_PERIOD = re.compile(r"破晓|拂晓|天一?亮|天明|清晨|晨光|黎明|日出|五更|天色.{0,6}泛白|正午|中午|傍晚|子夜|夜半|午夜|后半夜")
+_NEXT = re.compile(r"明早|明晨|明晚|明午|(?:明天|明日|次日|翌日|后天)(?:清晨|早上|上午|中午|下午|傍晚|晚上)?")
+_SECONDS = re.compile(r"(?<![点.\d])([零一二三四五六七八九十百两半\d]+)秒(?:钟)?")
+_RATE = re.compile(r"每(秒|分钟)(?:滑出|滑移|下滑|下降|下沉|移动|前进|后退|爬升)?([零一二三四五六七八九十两半\d]+)(厘米|公分|米)")
+_DISTANCE = re.compile(r"(?<![点.\d])([零一二三四五六七八九十两半\d]+)(厘米|公分|米)(?:的)?(?:极值|上限|红线|限位|界限)")
 # Use terms for physical settings rather than IDs or world-specific rules.
 _PLACE = re.compile(
     r"后甲板|停机坪|避难室|机房|甲板|舱室|主卧|卧室|套房|阳台|浴室|地窖|阁楼|暗阁|内殿|本殿|"
@@ -51,7 +55,7 @@ def stated_minutes(text):
     n = _number(value)
     if n is None:
         return None
-    minutes = n * {"分钟": 1, "小时": 60, "个小时": 60, "刻钟": 15, "时辰": 120, "个时辰": 120}[unit]
+    minutes = n * {"分钟": 1, "小时": 60, "钟头": 60, "刻钟": 15, "时辰": 120, "天": 1440}[unit.removeprefix("个")]
     return int(minutes) if minutes == int(minutes) else None
 
 
@@ -71,6 +75,8 @@ def pressure_times(pack):
                    immediate_due=clock.label(clock.add_minutes(start, item["immediate"]["minutes"]), style),
                    near_due=clock.label(clock.add_minutes(start, near["deadline_minutes"]), style),
                    far_due=clock.label(clock.add_minutes(start, item["far"]["due_days"] * 1440), style),
+                   relay=dict(location_ids=item["location_ids"], immediate_minutes=item["immediate"]["minutes"],
+                              near_minutes=near["deadline_minutes"], far_days=item["far"]["due_days"]),
                    deadline_minutes=near["deadline_minutes"], text=near["text"],
                    stated_minutes=stated_minutes(near["text"]))
 
@@ -112,11 +118,85 @@ def _clock_heads(pack):
     return {name: next(iter(times)) for name, times in heads.items() if len(times) == 1}
 
 
+def fixed_clocks(pack, pressure, sites):
+    """A later act inherits the live clock. Flag possible anchors, never invent an arrival time."""
+    def anchored(text):
+        return any(_hours(text)) or _NEXT.search(text) or _PERIOD.search(text)
+
+    i = pack["pressures"].index(pressure)
+    for field, text in _fields(pressure):
+        if anchored(text):
+            yield dict(path="$.pressures[%d].%s" % (i, field), text=text)
+    for j, location in enumerate(pack["locations"]):
+        text = location["pressure_modifiers"].get(pressure["id"])
+        if location["id"] in sites and text and anchored(text):
+            yield dict(path="$.locations[%d].pressure_modifiers.%s" % (j, pressure["id"]), text=text)
+
+
+def _relative_day_note(start, minutes, text):
+    """Distinguish the cutoff from later consequences, e.g. 今晚封存，明早送达."""
+    match = _NEXT.search(text)
+    if not match or re.search(r"[，。；！？]|若|一旦|等到|直到|再|迟|赶在|撑到|留到", text[:match.start()]):
+        return
+    tail = text[match.end():]
+    if tail.startswith(("的", "版", "起", "之后")) or re.search(r"前|届时|先|否则|若|才会|一旦|到时|就得|还要|再过", tail):
+        return
+    day, minute = divmod(start + minutes, 1440)
+    word = match[0]
+    hour = minute // 60
+    if (day != (2 if word.startswith("后天") else 1)
+            or (word.endswith(("早", "晨", "早上", "上午")) and not 4 <= hour < 12)
+            or (word.endswith(("明午", "中午")) and not 11 <= hour < 14)
+            or (word.endswith("下午") and not 12 <= hour < 19)
+            or (word.endswith("傍晚") and not 16 <= hour < 20)
+            or (word.endswith(("晚", "晚上")) and hour < 17)):
+        return "文中写“%s”，近期节点在第%d天 %s。核对交件与后续结果是否分开。" % (word, day + 1, clock.hm(minute))
+
+
+def _short_window(text, minutes):
+    for m in _SECONDS.finditer(text):
+        left, right = re.split(r"[。；，,！？]", text[:m.start()])[-1], text[m.end():]
+        if (re.search(r"片长|时长|录音|镜头长|每隔|每$|多出|延迟|时延|频率|回放|耗时|周期|录像", left)
+                or right.startswith(("的录音", "的镜头", "的延迟", "的录像", "钟的回放"))):
+            continue
+        seconds = _number(m[1])
+        if seconds and seconds < minutes * 60 and (
+                re.search(r"仅剩|只剩|还剩|倒数|读秒|倒计时|距.{0,10}仅|最后|再拖", left)
+                or re.match(r"内|后|断电|归零|挑不|倒数|读秒|死线|塌陷|逼近", right)):
+            return m[0]
+
+
+def _travel_note(text, near):
+    """A steady movement and a marked travel limit may describe the same object."""
+    limit = _DISTANCE.search(near["text"])
+    if not limit:
+        return
+    distance = _number(limit[1])
+    if not distance:
+        return
+    for match in _RATE.finditer(text):
+        clause = re.split(r"[。！？；]", text[:match.start()])[-1]
+        if re.search(r"一度|瞬时|瞬间|峰值|最快|最高|曾经|此前|刚才|原先", clause):
+            continue
+        speed = _number(match[2])
+        if not speed:
+            continue
+        cm = distance * (100 if limit[2] == "米" else 1)
+        per_minute = speed * (100 if match[3] == "米" else 1) * (60 if match[1] == "秒" else 1)
+        if per_minute * near["deadline_minutes"] > cm:
+            return "按“%s”持续移动，会在近期事件前越过“%s”。核对是否同一物体、方向和持续速度。" % (
+                match[0], limit[0])
+
+
 def _time_notes(p, start, key, text, heads):
     near = p["near"]["deadline_minutes"]
     first = p["immediate"]["minutes"]
     target = first if key == "immediate.text" else near
     due = (start + target) % 1440
+    if key in ("trigger", "immediate.text", "modifier") and "每" in text:
+        motion = _travel_note(text, p["near"])
+        if motion:
+            yield "speed", motion
     hours = list(_hours(text))
     if key == "far.trigger":
         # The far event is a foreshadowing. Flag only apparent deadlines that precede the near event.
@@ -127,21 +207,36 @@ def _time_notes(p, start, key, text, heads):
             if any((minute - start) % 1440 < near for minute in limits):
                 yield "clock", "远期条件似乎早于近期事件（%s），请核对日期。" % clock.hm(due)
         return
+    if key == "near.text":
+        note = _relative_day_note(start, near, text)
+        if note:
+            yield "calendar", note
+    if key in ("title", "trigger", "objective", "immediate.text", "near.text"):
+        limit = near if key == "near.text" else first
+        cue = _short_window(text, limit)
+        if cue:
+            yield "seconds", "核对“%s”指动作还是截止点。%s在%d分钟后，读秒不会另设事件。" % (
+                cue, "近期事件" if key == "near.text" else "眼前事件", limit)
     for anchor, fixed in heads.items():
         if key == "near.text" and anchor + "前" in text and (fixed - start) % 1440 < near:
             yield "anchor", "其他段落写%s%s，近期事件在%s。核对先后。" % (clock.hm(fixed), anchor, clock.hm(due))
     # An unqualified 十一点 can be 11:00 or 23:00. Don't flag a matching evening deadline.
     def matches(m, minute):
-        if (minute - start) % 1440 in (0, first, near):
+        times = (0, first % 1440, near % 1440)
+        if (minute - start) % 1440 in times:
             return True
         return (m["h"] and not m["period"] and 60 <= minute < 780 and
-                (minute + 720 - start) % 1440 in (0, first, near))
+                (minute + 720 - start) % 1440 in times)
 
     for match, minute in hours:
         distance = (minute - start) % 1440
         if matches(match, minute) or re.search(r"之后|再过|过后|随后|此前|才是|等|错过|届时", text[:match.start()]):
             continue
-        if any(v == due and m != match for m, v in hours):
+        # Two actions can have separate clocks. Repeating the same cutoff
+        # at two times still needs review even if one matches the engine.
+        action = re.match(r"(?:之前|前|整)?([\u4e00-\u9fff]{2})", text[match.end():])
+        if any(v == due and m != match and (not action or action[1] not in text[m.end():m.end() + 4])
+               for m, v in hours):
             continue
         anchor = _ANCHOR.match(text, match.end())
         if anchor and text[anchor.end():].startswith("后"):
@@ -166,8 +261,8 @@ def _time_notes(p, start, key, text, heads):
             continue
         if text[match.end():].startswith(("前", "后", "之前", "过后", "以后", "起")) and key != "near.text":
             continue
-        lo, hi = {"正午": (11, 14), "午夜": (23, 1), "子夜": (23, 1), "夜半": (22, 3), "后半夜": (0, 6),
-                  "五更": (3, 6)}.get(word, (4, 9))
+        lo, hi = {"正午": (11, 14), "中午": (11, 14), "傍晚": (16, 20), "午夜": (23, 1),
+                  "子夜": (23, 1), "夜半": (22, 3), "后半夜": (0, 6), "五更": (3, 6)}.get(word, (4, 9))
         points = [due] if key in ("near.text", "immediate.text") else [start, due]
         if (len(points) == 1 or target < 360) and all((v // 60 - lo) % 24 >= (hi - lo) % 24 for v in points):
             yield "daylight", "文中提到“%s”，开局%s，对照时刻%s。" % (word, clock.hm(start), clock.hm(due))
@@ -436,17 +531,23 @@ def clues(pack, scenes, *, daily_public=None):
             if key in ("trigger", "objective", "choice") and _UNFINISHED.search(text.rstrip()):
                 yield dict(info, kind="fragment", reason="句尾可能缺字，请连着目标、选择与出路读一遍。")
             for kind, reason in _time_notes(p, minute, key, text, heads):
-                yield dict(info, kind=kind, reason=reason)
+                note = dict(info, kind=kind, reason=reason)
+                if by_id[p["id"]]:
+                    row = by_id[p["id"]][0]
+                    note["example"] = dict(_example(row), hook=row["hooks"][0])
+                yield note
     pressures = {p["id"]: p for p in pack["pressures"]}
     yield from _shared_clues(pack, by_id, locations, roles, place_pattern, pressures, daily_public=daily_public)
     for i, loc in enumerate(pack["locations"]):
         for pid, text in loc["pressure_modifiers"].items():
-            if not any(r["place"] == loc["id"] for r in by_id[pid]):
+            row = next((r for r in by_id[pid] if r["place"] == loc["id"]), None)
+            if row is None:
                 continue
             p = pressures[pid]
             for kind, reason in _time_notes(p, _start(pack, p), "modifier", text, heads):
                 yield dict(path="$.locations[%d].pressure_modifiers.%s" % (i, pid),
-                           item=pid, text=text, kind=kind, reason=reason)
+                           item=pid, text=text, kind=kind, reason=reason,
+                           example=dict(_example(row), hook=row["hooks"][0]))
     for i, c in enumerate(pack["cast_combos"]):
         fields = [("chemistry", c["chemistry"])] + [("stakes." + k, v) for k, v in c["stakes"].items()]
         for key, text in fields:

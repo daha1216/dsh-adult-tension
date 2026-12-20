@@ -21,7 +21,7 @@ import _runtime  # noqa: E402
 _runtime.use_runtime()
 
 from adult_tension.content.store import ContentStore  # noqa: E402
-from adult_tension.domain import opening  # noqa: E402
+from adult_tension.domain import clock, director, opening, structure  # noqa: E402
 from adult_tension.errors import AppError  # noqa: E402
 
 
@@ -33,6 +33,28 @@ def load_pack(world_id, path):
 
     pack, _tags = compiler.validate_source(compiler.read_json(path), os.path.basename(path), custom=None)
     return pack, compiler.read_json(os.path.join(compiler.SRC, "content.json"))["content_version"]
+
+
+def relay_preview(state, pack):
+    """Author-only counterfactual. A pending lead has no due time."""
+    here = state["scene"]["location_id"]
+    arc = dict(act=1, used_ids=[state["pressure"]["id"]])
+    choice = director._relay_choice(state, pack, arc, state["turn"] + 1)
+    result = dict(assumption="假设下一回合在原地结清本幕，人物和边界不变。实际接幕随行动变化。",
+                  from_location=here, first=state["pressure"]["id"])
+    if not choice:
+        return dict(result, kind="ending", acts=1)
+    item, sites, missing = choice
+    result.update(next_id=item["id"], sites=sites, missing=missing,
+                  immediate_minutes=item["immediate"]["minutes"], near_minutes=item["near"]["deadline_minutes"])
+    if here not in sites or missing:
+        return dict(result, kind="lead", starts="抵达允许地点且所需人物在场后起算")
+    minutes = structure.DEFAULT_ADVANCE_MINUTES
+    start = clock.add_minutes(state["clock"], minutes)
+    due = clock.add_minutes(start, result["near_minutes"])
+    style = pack.get("clock_style", "hm")
+    return dict(result, kind="local", elapsed_minutes=minutes,
+                starts=clock.label(start, style), near_due=clock.label(due, style))
 
 
 def preview(pack, content_version, mode, seed, *, combo=None, hook=None, location=None, item=None, identity=None, gender=None):
@@ -68,6 +90,7 @@ def preview(pack, content_version, mode, seed, *, combo=None, hook=None, locatio
     else:
         out["trigger"] = payload["pressure"]["trigger"]
         out["due"] = payload["pressure"]["near"]["due_label"]
+        out["relay_preview"] = relay_preview(state, pack)
         out["pressure"] = "%s（%s；%s）" % (payload["pressure"]["title"], payload["pressure"]["immediate"], payload["pressure"]["near"]["text"])
     return out
 
@@ -195,6 +218,15 @@ def main(argv):
             print("  节拍　%s" % " / ".join(row["beats"]))
         else:
             print("  起因　%s　近期时限 %s" % (row["trigger"], row["due"]))
+            after = row["relay_preview"]
+            print("  接幕试算", after["assumption"])
+            if after["kind"] == "ending":
+                print("  预计一幕收束。")
+            elif after["kind"] == "lead":
+                print("  先给线索", "、".join(after["sites"]), after["starts"])
+            else:
+                print("  原地接幕　默认推进%d分钟，%s开始，近期节点%s。" %
+                      (after["elapsed_minutes"], after["starts"], after["near_due"]))
         print("  相遇：%s" % row["meeting_reason"])
         print("  共同知道的张力", "、".join(row["engines"]))
         print("  关系：%s" % row["chemistry"])

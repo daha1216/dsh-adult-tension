@@ -7,6 +7,7 @@ narrator, often action phrases, and read wrong in a receipt.
 """
 
 from ..domain import clock as CL
+from ..domain import director
 from ..domain import facts as FA
 from ..domain import meta
 from ..domain import state as SS
@@ -105,6 +106,9 @@ def lines(state, content):
     options = []
     if state["memory"]["open_action"]:
         options.append("眼下停在：%s" % state["memory"]["open_action"])
+    lead = director.pressure_lead(state, world)
+    if lead:
+        options.append(lead)
     if location:
         if location["affordances"]:
             options.append("现场条件：%s" % "、".join(location["affordances"][:3]))
@@ -237,8 +241,11 @@ def detail_sections(state, content):
     sections.append({"title": "人物", "items": people or ["身边没有熟人"]})
     movers = [char["name"] for cid, char in sorted(state["characters"].items()) if cid in state["scene"]["present"] and cid != player and char["tier"] != "background" and SS.can_act(state, cid)]
     sections.append({"title": "谁可能主动出手", "items": movers or ["眼下没有人会主动出手"]})
+    lead = director.pressure_lead(state, world)
+    if lead:
+        sections.append({"title": "下一幕的线索", "items": [lead + "。目前没有开启新的倒计时。"]})
     if state.get("epilogue_plaque"):
-        plaque = state["epilogue_plaque"]
+        plaque = director.visible_plaque(state["epilogue_plaque"])
         p_items = [plaque.get("summary") or "风波落定，关系铭刻成章。"]
         for bond in plaque.get("bonds") or ():
             verdict = bond.get("portrait") or bond.get("verdict") or ""

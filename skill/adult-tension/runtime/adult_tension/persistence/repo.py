@@ -32,8 +32,8 @@ _LINEAGE_ORIGIN_RE = re.compile(r"^(?:load_slot|import):(s_[a-z0-9]{2,38})$")
 _CLOCK_STYLE_CACHE = {}
 
 
-def pack(obj):
-    return zlib.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 6)
+def pack(obj, *, level=6):
+    return zlib.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), level)
 
 
 def hot(state):
@@ -49,7 +49,9 @@ def _session_blob(state):
     have padding after the zlib stream. Existing readers use zlib.decompress,
     which stops at the checksum. Exported milestone streams must stay exact.
     """
-    blob = pack(hot(state))
+    # Rewritten every turn. Spend less CPU searching a growing cast for
+    # repeated text. The zlib format and the archival encoder stay the same.
+    blob = pack(hot(state), level=1)
     return blob + bytes(-len(blob) % 512)
 
 
@@ -105,9 +107,9 @@ class FactSource(FA.FactsAPI):
         self.session_id = session_id
         self.cache = {}
 
-    def _rows(self, where, args, tail=" ORDER BY n"):
+    def _rows(self, where, args, tail=" ORDER BY n", *, query=None):
         out = []
-        sql = self.query + where + tail
+        sql = (query or self.query) + where + tail
         for fid, data in self.conn.execute(sql, (self.session_id,) + tuple(args)):
             fact = self.cache.get(fid)
             if fact is None:
@@ -133,9 +135,18 @@ class FactSource(FA.FactsAPI):
     def milestones(self, cid):
         # fact_row writes JSON with plain field names. This prefilter is
         # deliberately loose. Check the decoded flag, even on a text match.
+        # Without statistics SQLite can prefer the entire session in n
+        # order to the much smaller partial index in the same order. A
+        # busy upgrade can leave the index absent. Slots use another table.
+        query = self.query
+        if self.query == FactSource.query and self.conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='index' AND tbl_name='facts' AND name='facts_marked'"
+        ).fetchone():
+            query = "SELECT id, data FROM facts INDEXED BY facts_marked WHERE session_id=?"
         rows = self._rows(
             " AND instr(knowers, ?) > 0 AND " + MARKED_FACT_SQL,
             ("," + cid + ",",),
+            query=query,
         )
         return [f for f in rows if f.get("milestone")]
 
@@ -158,6 +169,13 @@ class FactSource(FA.FactsAPI):
         if exclude:
             where += " AND id NOT IN (%s)" % ",".join("?" * len(exclude))
             where_args.extend(exclude)
+        if not mention and limit is not None:
+            # Without an NPC mention boost, the recency bonus preserves the
+            # turn order. Unless the prefix contains a penalized setup fact,
+            # no later row can outrank it. Read just that indexed prefix.
+            prefix = self._rows(where, where_args + [limit], " ORDER BY turn DESC, n LIMIT ?")
+            if not any(f["origin"] == "setup" and f["key"].split(".", 1)[0] == "player" for f in prefix):
+                return prefix
         tail = (
             " ORDER BY (CASE WHEN %s THEN 3 ELSE 0 END) + (CASE WHEN turn >= ? THEN 2 ELSE 0 END)"
             " - (CASE WHEN origin='setup' AND head='player' THEN 1 ELSE 0 END) DESC, turn DESC, n"

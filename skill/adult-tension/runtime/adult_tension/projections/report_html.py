@@ -16,6 +16,7 @@ import os
 import re
 
 from ..domain import clock as CL
+from ..domain import director
 from ..domain import facts as FA
 from ..domain import opening
 from ..domain import state as SS
@@ -1175,16 +1176,25 @@ def _collect_open_hooks(state: dict, world: dict, player_id: str) -> list[str]:
     for ev in visible_events[:3]:
         due = ev.get("due")
         rem_txt = ""
+        # A later act starts on arrival. Its original wording may also quote
+        # an earlier estimate. Keep the actual deadline tied to the saved clock.
+        timed_pressure = (ev.get("tier") in ("immediate", "near")
+                          and (ev.get("dedupe_key") or "").startswith("pressure."))
         if isinstance(due, dict) and "day" in due and "minute" in due:
             diff = CL.to_abs(due) - now_abs
             if diff < 60:
-                rem_txt = "（余约 %d 分钟）" % max(1, diff)
+                remaining = "余约 %d 分钟" % max(1, diff)
             elif diff < ST.MINUTES_PER_DAY:
-                rem_txt = "（余约 %d 小时）" % max(1, round(diff / 60.0))
+                remaining = "余约 %d 小时" % max(1, round(diff / 60.0))
             else:
-                rem_txt = "（余约 %d 天）" % max(1, round(diff / float(ST.MINUTES_PER_DAY)))
+                remaining = "余约 %d 天" % max(1, round(diff / float(ST.MINUTES_PER_DAY)))
+            if timed_pressure:
+                remaining = "%s 到期，%s" % (CL.label(due, world.get("clock_style", "hm")), remaining)
+            rem_txt = "（%s）" % remaining
         ev_title = _clean_display_text(ev.get("title"))
         ev_text = _clean_display_text(ev.get("text"))
+        if timed_pressure and ev_text and (ev.get("created_turn") or 1) < state.get("turn", 1):
+            ev_text = "事发时的消息：“%s”" % ev_text
         if ev_title and ev_text:
             hooks.append("%s%s：%s" % (ev_title, rem_txt, ev_text))
         elif ev_title:
@@ -2359,7 +2369,7 @@ def render_report_html(
     plaque_raw = state.get("epilogue_plaque")
     if plaque_raw is None:
         plaque_raw = (state.get("memory") or {}).get("epilogue_plaque")
-    epilogue_html = _render_epilogue_plaque(plaque_raw)
+    epilogue_html = _render_epilogue_plaque(director.visible_plaque(plaque_raw))
 
     milestones = _collect_milestones_and_chapters(state, world_doc, player_id, facts)
     chronicle_html = "".join(

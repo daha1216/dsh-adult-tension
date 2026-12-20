@@ -53,6 +53,54 @@ class SceneReviewTest(unittest.TestCase):
             state, _ = self.replay(dict(example=sample["example"], places=[place]))
             self.assertEqual(state["opening"]["mode"], "pressure")
 
+    def test_invitation_needs_the_current_room_and_the_player(self):
+        hook = next(x for x in self.pack["hooks"] if x["id"] == "h_lift_help")
+        path = "$.hooks[%d].text" % self.pack["hooks"].index(hook)
+
+        def invitations(text):
+            hook["text"] = text
+            return [r for r in self.findings("return") if r["path"] == path]
+
+        for line in ("{npc.name}压低声音：“请你进温室谈谈。”", "{npc.name}请你进温室说话。"):
+            row, = invitations(line)
+            self.assertEqual(row["places"], ["greenhouse"])
+            _, opened = self.replay(row)
+            self.assertIn("进温室", opened["hook"]["text"])
+            delta = review.compare_compiled(self.pack, review.menu_info(self.pack), STORE)
+            self.assertFalse(delta["lost"] or delta["added"])
+            self.assertTrue(any(change["owner_path"] == "hooks.h_lift_help.text" and change["kind"] == "added"
+                                for change in delta["alert_changes"]))
+        for line in ("请门外的客人进入温室。", "等他进温室再谈。", "明早进温室说吧。", "跟我去温室门口。", "别进温室！"):
+            self.assertFalse(invitations("{npc.name}说：“" + line + "”"), line)
+
+    def test_opening_handoffs_and_completed_actions_need_a_shared_case(self):
+        hook = next(x for x in self.pack["hooks"] if x["id"] == "h_lift_help")
+        path = "$.hooks[%d].text" % self.pack["hooks"].index(hook)
+        beats = self.pack["daily_activities"][0]["beats"]
+        beats[0] = "摊主把铜匙交给了你。你已经坐下，顺手关上门。"
+
+        def matches(text):
+            hook["text"] = text
+            return [r for r in self.findings("action", "handoff") if r["second"] == path]
+
+        found = matches("{npc.name}又从口袋里掏出钥匙：“请你坐下。”随手关上门。")
+        self.assertEqual({f["cue"] for f in found}, {"玩家入座", "关门", "钥匙"})
+        for row in found:
+            self.assertEqual(row["places"], ["market_wall"])
+            state, opened = self.replay(row)
+            self.assertEqual(state["mode"], "daily")
+            self.assertIn("铜匙", opened["activity"]["beats"][0])
+        for text in ("你把钥匙交回。{npc.name}掏出钥匙。", "你从衣袋里拿出钥匙。", "{npc.name}又掏出备用钥匙。",
+                     "你起身开门。{npc.name}关上门：“请你坐下。”", "如果你把钥匙转交，{npc.name}会拿出钥匙。"):
+            self.assertFalse(matches(text), text)
+        self.assertTrue(matches("{npc.name}把钥匙递到你的手心。"))
+        hook["location_ids"] = ["greenhouse"]
+        self.assertFalse(matches("{npc.name}把钥匙递到你的手心。"))
+        terms = review.object_trail(self.pack, term="钥匙")
+        self.assertTrue(any(m["word"] == "铜匙" and m["alias"] and m["uncertain"] and "递给玩家" in m["actions"]
+                            for m in terms))
+        self.assertNotIn("$.daily_activities[0].beats[0]", {m["path"] for m in review.author.find_text(self.pack, "钥匙")})
+
     def test_background_lines_are_separate_from_public_meetings_and_can_be_remote(self):
         self.pack = copy.deepcopy(STORE.world("rocket_turbopump_valve_jam_crisis"))
         speaker = next(b for b in self.pack["background_cast"] if b["id"] == "bg_pad_control_officer")
