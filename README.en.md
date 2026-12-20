@@ -18,7 +18,9 @@ Supports Claude Code · Codex · OpenCode · DSH &amp; more<br>
 
 <br>
 
-[211 Worlds](#worlds) · [Support & Sponsor](#support) · [Live Session](#proof) · [Quick Start](#start) · [Install](#install)
+**[Download the player ZIP](https://github.com/daha1216/dsh-adult-tension/releases/latest/download/adult-tension.zip)** · [Release notes](https://github.com/daha1216/dsh-adult-tension/releases/latest)
+
+[239 Worlds](#worlds) · [Support & Sponsor](#support) · [Live Session](#proof) · [Quick Start](#start) · [Install](#install)
 
 </div>
 
@@ -188,23 +190,16 @@ If another window changed the same save, you're asked whether to load the latest
   <img src=".github/readme-lofi/section-install.svg?v=227" width="100%" alt="Install: just hand it to the AI, native SKILL">
 </p>
 
-No `pip install`, no environment variables, no API key.
+Requires Python 3.10 or later. The Skill needs no third-party packages, environment variables or API key.
 
 **Let the AI install it for you.** In your host, say:
 
 ```text
-Install this skill for me: https://github.com/daha1216/dsh-adult-tension (the Skill is in the skill/adult-tension directory)
+Please download and install the Adult Tension player edition. Keep my existing saves. The adult-tension folder inside the ZIP is the Skill directory.
+https://github.com/daha1216/dsh-adult-tension/releases/latest/download/adult-tension.zip
 ```
 
-**Or install by hand**: put `skill/adult-tension/` into your host's Skill directory.
-
-```bash
-git clone --depth 1 https://github.com/daha1216/dsh-adult-tension.git
-```
-
-```bash
-cp -r dsh-adult-tension/skill/adult-tension ~/.dsh/skills/
-```
+**Manual install**　[Download the player ZIP](https://github.com/daha1216/dsh-adult-tension/releases/latest/download/adult-tension.zip), extract it and place the entire `adult-tension` folder in your host's directory below. Check that `SKILL.md` sits directly inside that folder. When upgrading, back up your old installation, replace the program folder and keep your save directory intact.
 
 | Host | Skill directory |
 |---|---|

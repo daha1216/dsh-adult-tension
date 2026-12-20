@@ -18,7 +18,9 @@
 
 <br>
 
-[211 个世界](#世界) · [支持与赞助](#支持与赞助) · [体验切片](#实录) · [怎么开始](#开始) · [安装](#安装)
+**[下载玩家版 ZIP](https://github.com/daha1216/dsh-adult-tension/releases/latest/download/adult-tension.zip)** · [更新说明](https://github.com/daha1216/dsh-adult-tension/releases/latest)
+
+[239 个世界](#世界) · [支持与赞助](#支持与赞助) · [体验切片](#实录) · [怎么开始](#开始) · [安装](#安装)
 
 </div>
 
@@ -182,23 +184,16 @@
   <img src=".github/readme-lofi/section-install.svg?v=227" width="100%" alt="安装：只需交给 AI 操作，原生 SKILL">
 </p>
 
-不需要 `pip install`，不需要设环境变量，也不需要任何 API Key。
+需要 Python 3.10 或更高版本。无需安装第三方依赖、设置环境变量或为 Skill 配置 API Key。
 
 **让 AI 替你装**，在宿主里说：
 
 ```text
-帮我安装这个 skill：https://github.com/daha1216/dsh-adult-tension （Skill 在 skill/adult-tension 目录）
+请下载并安装 Adult Tension 玩家版，保留已有存档。压缩包里的 adult-tension 文件夹就是 Skill 目录。
+https://github.com/daha1216/dsh-adult-tension/releases/latest/download/adult-tension.zip
 ```
 
-**或者手动装**，把 `skill/adult-tension/` 放进宿主的 Skill 目录：
-
-```bash
-git clone --depth 1 https://github.com/daha1216/dsh-adult-tension.git
-```
-
-```bash
-cp -r dsh-adult-tension/skill/adult-tension ~/.dsh/skills/
-```
+**手动安装**　[下载玩家版 ZIP](https://github.com/daha1216/dsh-adult-tension/releases/latest/download/adult-tension.zip)，解压后把整个 `adult-tension` 文件夹放进下表对应的目录。确认打开该文件夹就能看到 `SKILL.md`。升级前先备份旧版，只替换程序目录，保留存档目录。
 
 | 宿主 | Skill 目录 |
 |---|---|
